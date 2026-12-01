@@ -6481,6 +6481,8 @@ function pdHandleText(text, fromBox) {
     pdToast('🔍 ' + (it.spec || '') + ' 로 찾았습니다');
     return;
   }
+  var box = document.getElementById('pdText');
+  if (box && !fromBox) { try { box.value = t.length > 4000 ? t.slice(0, 4000) : t; } catch (e) { } }
   pdShowItems(items);
 }
 
