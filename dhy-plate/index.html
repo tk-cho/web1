@@ -6409,7 +6409,8 @@ function pdBuild() {
 
   /* 검색카드 안 붙여넣기 줄 — 상단 바가 좁아 제목이 줄바꿈되므로 검색 자리에 둔다 */
   var card = document.querySelector('.searchcard');
-  var hintEl = card ? card.querySelector('.hint') : null;
+  var qrow = card ? card.querySelector('.qrow') : null;
+  var hintEl = qrow || (card ? card.querySelector('.hint') : null);
   if (card && !document.getElementById('pasteBtn')) {
     var pb = document.createElement('button');
     pb.id = 'pasteBtn';
