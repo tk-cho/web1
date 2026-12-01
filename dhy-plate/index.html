@@ -6133,10 +6133,183 @@ window.PD = (function () {
     return out;
   }
 
+  /* ---------- HTML 클립보드(엑셀 웹·메일 표) → 글 ---------- */
+  function textFromHTML(html) {
+    try {
+      var doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+      var tables = doc.querySelectorAll('table');
+      if (tables.length) {
+        var out = [];
+        for (var ti = 0; ti < tables.length; ti++) {
+          var trs = tables[ti].querySelectorAll('tr');
+          for (var r = 0; r < trs.length; r++) {
+            var cs = trs[r].querySelectorAll('th,td'), cells = [];
+            for (var c = 0; c < cs.length; c++) cells.push(clean(cs[c].textContent));
+            out.push(cells.join('\t'));
+          }
+        }
+        if (out.length) return out.join('\n');
+      }
+      var body = doc.body || doc.documentElement;
+      var brs = body.querySelectorAll('br');
+      for (var b = 0; b < brs.length; b++) brs[b].parentNode.replaceChild(doc.createTextNode('\n'), brs[b]);
+      var blocks = body.querySelectorAll('p,div,li,tr,h1,h2,h3');
+      for (var k = 0; k < blocks.length; k++) blocks[k].appendChild(doc.createTextNode('\n'));
+      return String(body.textContent || '').replace(/\n{3,}/g, '\n\n');
+    } catch (e) {
+      return String(html || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ');
+    }
+  }
+
+  /* ================= 붙여넣기 박스 (contenteditable) =================
+     <textarea>는 안드로이드 폰에서 길게 눌러 사진을 붙여넣지 못한다.
+     contenteditable 상자에서 paste 이벤트의 clipboardData 를 직접 받아 사진·글을 넘긴다. */
+  var PB_CSS_ID = 'pdPasteBlockCSS';
+  function pasteBlockCSS() {
+    if (document.getElementById(PB_CSS_ID)) return;
+    var st = document.createElement('style');
+    st.id = PB_CSS_ID;
+    st.textContent = [
+      '.pptop{margin:0 0 10px}',
+      '.ppbig{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;border:0;border-radius:14px;',
+      ' background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#fff;font-size:15.5px;font-weight:900;letter-spacing:-.3px;',
+      ' box-shadow:0 4px 14px rgba(29,78,216,.28);padding:0 10px;line-height:1.2}',
+      '.ppbig:active{transform:scale(.99)}',
+      '.ppbig .pp-ic{font-size:19px;flex:0 0 auto}',
+      '.ppclip{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:46px;margin-top:8px;border-radius:12px;',
+      ' border:1.5px solid #0b2b57;background:#fff;color:#0b2b57;font-size:14.5px;font-weight:900}',
+      '.ppclip:active{background:#eaf2ff}',
+      '.ppbox{margin-top:8px;min-height:80px;max-height:38vh;overflow:auto;border:2px dashed #7fa6d9;border-radius:12px;',
+      ' padding:11px 12px;background:#f7fbff;color:#101418;font-size:15px;font-weight:700;line-height:1.45;white-space:pre-wrap;',
+      ' word-break:break-all;-webkit-user-select:text;user-select:text}',
+      '.ppbox:empty::before{content:attr(data-ph);color:#7b8ea8;font-weight:800}',
+      '.ppbox:focus{outline:0;border-color:#1d4ed8;background:#fff;box-shadow:0 0 0 3px rgba(29,78,216,.12)}',
+      '.pphint{margin-top:6px;font-size:11.5px;font-weight:700;color:#6b7b90;line-height:1.4}',
+      '.pdx-dark .ppclip{border-color:rgba(76,201,240,.55);background:rgba(76,201,240,.1);color:#c9efff}',
+      '.pdx-dark .ppbox{border-color:rgba(76,201,240,.55);background:rgba(255,255,255,.05);color:#eaf3ff}',
+      '.pdx-dark .ppbox:empty::before{color:#7b93ad}',
+      '.pdx-dark .ppbox:focus{border-color:#4cc9f0;background:rgba(255,255,255,.09);box-shadow:0 0 0 3px rgba(76,201,240,.15)}',
+      '.pdx-dark .pphint{color:#8ea3bf}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function pasteBlockHTML(theme, ph) {
+    pasteBlockCSS();
+    var cls = theme === 'dark' ? 'pdx-dark' : 'pdx-light';
+    return '<div class="pptop ' + cls + '">' +
+      '<button type="button" class="ppbig"><span class="pp-ic">📎</span><span>사진 · 엑셀(.xlsx) 파일 바로 선택</span></button>' +
+      '<button type="button" class="ppclip">📋 클립보드에서 붙여넣기</button>' +
+      '<div class="ppbox" contenteditable="true" role="textbox" aria-multiline="true" aria-label="붙여넣기 칸"' +
+      ' data-ph="' + (ph || '여기를 길게 눌러 사진·텍스트 붙여넣기') + '"' +
+      ' autocorrect="off" autocapitalize="off" spellcheck="false"></div>' +
+      '<div class="pphint">폰: 위 점선 칸을 <b>길게 눌러 → 붙여넣기</b> · PC: <b>Ctrl+V</b></div>' +
+      '</div>';
+  }
+
+  function clearBox(box) { try { if (box) box.innerHTML = ''; } catch (e) { } }
+
+  /* opt: onPick · onImage(file) · onText(str) · onLive(str) · onNote(html, ok) · onEmpty() */
+  function wirePasteBlock(root, opt) {
+    opt = opt || {};
+    var big = root.querySelector('.ppbig'), clip = root.querySelector('.ppclip'), box = root.querySelector('.ppbox');
+    if (big) big.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (opt.onPick) opt.onPick();
+    });
+    if (clip) clip.addEventListener('click', function (e) {
+      e.preventDefault();
+      readClipboard(opt, box);
+    });
+    if (box) {
+      box.addEventListener('paste', function (e) {
+        var dt = e.clipboardData;
+        if (!dt) {
+          /* clipboardData 를 안 주는 브라우저 — 기본 붙여넣기를 살리고 잠깐 뒤 글을 읽는다 */
+          if (e.stopPropagation) e.stopPropagation();
+          setTimeout(function () {
+            var v = box.innerText || box.textContent || '';
+            clearBox(box);
+            if (/\S/.test(v)) { if (opt.onText) opt.onText(v); }
+          }, 80);
+          return;
+        }
+        e.preventDefault();
+        if (e.stopPropagation) e.stopPropagation();
+        var imgs = imageFilesFromDT(dt);
+        var txt = '', html = '';
+        try { txt = dt.getData('text/plain') || ''; } catch (err) { }
+        try { html = dt.getData('text/html') || ''; } catch (err) { }
+        clearBox(box);
+        try { box.blur(); } catch (err) { }
+        if (imgs.length) { if (opt.onImage) opt.onImage(imgs[0]); return; }
+        if (!String(txt).trim() && html) txt = textFromHTML(html);
+        if (String(txt).trim()) { if (opt.onText) opt.onText(txt); return; }
+        if (opt.onEmpty) opt.onEmpty();
+      });
+      var timer = null;
+      box.addEventListener('input', function () {
+        if (!opt.onLive) return;
+        var v = box.innerText || box.textContent || '';
+        clearTimeout(timer);
+        if (!/[0-9]/.test(v)) return;
+        timer = setTimeout(function () { opt.onLive(v); }, 550);
+      });
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey && opt.onEnter) {
+          e.preventDefault();
+          opt.onEnter(box.innerText || box.textContent || '');
+        }
+      });
+    }
+    return box;
+  }
+
+  function readClipboard(opt, box) {
+    var note = opt.onNote || function () { };
+    var nav = navigator;
+    var fallback = function (msg) {
+      note((msg ? msg + ' ' : '') + '아래 점선 칸을 <b>길게 눌러 붙여넣기</b> 해 주세요.', false);
+      try { if (box) box.focus(); } catch (e) { }
+    };
+    if (!nav.clipboard || !nav.clipboard.read) { fallback('이 브라우저는 클립보드 단추를 지원하지 않습니다.'); return; }
+    note('클립보드를 읽는 중…', true);
+    nav.clipboard.read().then(function (items) {
+      var got = { img: null, txt: '' }, chain = Promise.resolve();
+      (items || []).forEach(function (it) {
+        (it.types || []).forEach(function (ty) {
+          if (/^image\//.test(ty) && !got.img) {
+            chain = chain.then(function () { return it.getType(ty); }).then(function (blob) {
+              got.img = new File([blob], 'clipboard.png', { type: blob.type || 'image/png' });
+            });
+          } else if (ty === 'text/plain' && !got.txt) {
+            chain = chain.then(function () { return it.getType(ty); }).then(function (blob) { return blob.text(); })
+              .then(function (s) { got.txt = s || ''; });
+          }
+        });
+      });
+      return chain.then(function () { return got; });
+    }).then(function (got) {
+      if (got && got.img) { if (opt.onImage) opt.onImage(got.img); return; }
+      if (got && got.txt && String(got.txt).trim()) { if (opt.onText) opt.onText(got.txt); return; }
+      if (nav.clipboard.readText) {
+        return nav.clipboard.readText().then(function (t) {
+          if (t && String(t).trim()) { if (opt.onText) opt.onText(t); }
+          else fallback('클립보드에 사진이나 글자가 없습니다.');
+        });
+      }
+      fallback('클립보드에 사진이나 글자가 없습니다.');
+    }).catch(function () {
+      fallback('브라우저가 클립보드 읽기를 막았습니다.');
+    });
+  }
+
   return {
     clean: clean, num: num, tripleFromText: tripleFromText, pairFromText: pairFromText,
     itemsFromText: itemsFromText, itemsFromTable: itemsFromTable, itemsFromFile: itemsFromFile,
-    xlsxSheets: xlsxSheets, imageFilesFromDT: imageFilesFromDT, rowsFromText: rowsFromText
+    xlsxSheets: xlsxSheets, imageFilesFromDT: imageFilesFromDT, rowsFromText: rowsFromText,
+    textFromHTML: textFromHTML, pasteBlockHTML: pasteBlockHTML, wirePasteBlock: wirePasteBlock,
+    clearPasteBox: clearBox
   };
 })();
 /* ================= 📋 붙여넣기 · 파일 (PLATE v9.0) =================
@@ -6169,12 +6342,13 @@ function pdBuild() {
     ' box-shadow:0 -8px 30px rgba(11,20,32,.25)}',
     '.pdbody{padding:0 16px 8px;overflow-y:auto;-webkit-overflow-scrolling:touch}',
     '.pdhelp{margin:2px 0 10px;font-size:13px;font-weight:600;color:#4a5460;line-height:1.45}',
-    '.pdseg{display:flex;gap:6px;margin:0 0 10px}',
+    '.pdseglabel{margin:12px 0 5px;font-size:12px;font-weight:900;color:#5b6472}',
+    '.pdseg{display:flex;gap:6px;margin:0 0 6px}',
     '.pdseg button{flex:1;height:42px;border-radius:11px;border:1.5px solid #cdd6e0;background:#fff;color:#3c4a5a;font-size:13.5px;font-weight:900}',
     '.pdseg button.on{border-color:#0b2b57;background:#0b2b57;color:#fff}',
-    '.pddrop{border:2px dashed #9db8e0;border-radius:14px;background:#f6f9fe;padding:14px 12px;text-align:center}',
+    '.pddrop{border:1.5px dashed #c9d6e6;border-radius:11px;background:#f8fafd;padding:7px 10px;text-align:center;margin-top:9px}',
     '.pddrop .em{font-size:24px;line-height:1.1}',
-    '.pddrop .dt{font-size:13px;font-weight:800;color:#33404f;margin:4px 0 10px}',
+    '.pddrop .dt{font-size:11.5px;font-weight:700;color:#7d8896;margin:0}',
     '.pdbrow{display:flex;gap:8px}',
     '.pdb{flex:1;height:46px;border-radius:11px;border:1.5px solid #0b2b57;background:#fff;color:#0b2b57;font-size:14px;font-weight:900}',
     '.pdb.primary{background:#0b2b57;color:#fff}',
@@ -6215,23 +6389,16 @@ function pdBuild() {
     '<div id="pdModal" role="dialog" aria-modal="true" aria-label="붙여넣기 · 파일로 찾기">' +
     '<div class="shiphead"><h2>📋 붙여넣기 · 파일</h2><button id="pdClose" aria-label="닫기">✕</button></div>' +
     '<div class="pdbody">' +
-    '<p class="pdhelp">사진은 <b>지금 고른 모드</b>로 바로 읽고, 엑셀에서 복사한 규격·줄은 <b>자료와 대조</b>합니다. ' +
-    'PC에서는 화면 어디서나 <b>Ctrl+V</b>로 붙여넣어도 됩니다.</p>' +
+    window.PD.pasteBlockHTML('light') +
+    '<div class="pdseglabel">사진을 붙이면 →</div>' +
     '<div class="pdseg" id="pdMode">' +
-    '<button type="button" data-m="photo">📷 사진 → 치수 찾기</button>' +
+    '<button type="button" data-m="photo">📷 철판 치수 찾기</button>' +
     '<button type="button" data-m="inv">📥 송장 → 미입고 찾기</button></div>' +
-    '<div class="pddrop" id="pdDropZone">' +
-    '<div class="em">📎</div>' +
-    '<div class="dt">사진 · 엑셀 파일을 여기로 끌어다 놓으세요</div>' +
-    '<div class="pdbrow"><button type="button" class="pdb primary" id="pdPick">📎 파일 고르기</button>' +
-    '<button type="button" class="pdb" id="pdClip">📋 클립보드</button></div>' +
+    '<div class="pdbrow" style="margin-top:8px"><button type="button" class="pdb primary" id="pdGo">🔍 규격 · 줄 대조</button>' +
+    '<button type="button" class="pdb" id="pdClear">✕ 칸 비우기</button></div>' +
     '<input type="file" id="pdFile" class="hidden" accept="image/*,.xlsx,.xlsm,.csv,.txt,.tsv" multiple>' +
-    '</div>' +
-    '<div class="pdtext">' +
-    '<label for="pdText">규격 · 엑셀 복사한 줄 붙여넣기 (여러 줄 가능)</label>' +
-    '<textarea id="pdText" rows="2" placeholder="예) 6*1500*6100&#10;16T 2450 8050"></textarea>' +
-    '<div class="pdbrow"><button type="button" class="pdb primary" id="pdGo">🔍 조회</button>' +
-    '<button type="button" class="pdb" id="pdPaste2">📋 붙여넣기 칸 비우기</button></div>' +
+    '<div class="pddrop" id="pdDropZone">' +
+    '<div class="dt">💻 PC에서는 파일을 화면 아무 데나 끌어다 놓아도 됩니다</div>' +
     '</div>' +
     '<div id="pdNote" class="pdnote hidden"></div>' +
     '<div id="pdRes" class="pdres"></div>' +
@@ -6260,17 +6427,33 @@ function pdBuild() {
   document.getElementById('pdClose').addEventListener('click', pdClose);
   document.getElementById('pdDone').addEventListener('click', pdClose);
   w.addEventListener('click', function (e) { if (e.target === w) pdClose(); });
-  document.getElementById('pdPick').addEventListener('click', function () { document.getElementById('pdFile').click(); });
   document.getElementById('pdFile').addEventListener('change', function () {
     var fs = this.files, arr = [];
     for (var i = 0; i < (fs ? fs.length : 0); i++) arr.push(fs[i]);
     this.value = '';
     if (arr.length) pdFiles(arr);
   });
-  document.getElementById('pdClip').addEventListener('click', pdReadClipboard);
-  document.getElementById('pdGo').addEventListener('click', function () { pdHandleText(document.getElementById('pdText').value, true); });
-  document.getElementById('pdPaste2').addEventListener('click', function () {
-    var t = document.getElementById('pdText'); t.value = ''; t.focus();
+  /* 점선 붙여넣기 칸(contenteditable) — 폰에서도 길게 눌러 사진·글이 들어간다 */
+  var pb = document.querySelector('#pdWrap .pptop');
+  window.PD.wirePasteBlock(pb, {
+    onPick: function () { document.getElementById('pdFile').click(); },
+    onImage: function (f) { pdImageFile(f); },
+    onText: function (t) { pdHandleText(t, true); },
+    onLive: function (t) { pdHandleText(t, false); },
+    onEnter: function (t) { pdHandleText(t, true); },
+    onNote: function (h, ok) { pdNote(h, ok); },
+    onEmpty: function () { pdNote('붙여넣은 내용에 사진이나 글자가 없습니다.<br>사진은 <b>📎 파일 선택</b>, 규격은 <b>6*1500*6100</b> 처럼 넣어 주세요.', false); }
+  });
+  document.getElementById('pdGo').addEventListener('click', function () {
+    var b = document.querySelector('#pdWrap .ppbox');
+    pdHandleText(b ? (b.innerText || b.textContent || '') : '', true);
+  });
+  document.getElementById('pdClear').addEventListener('click', function () {
+    var b = document.querySelector('#pdWrap .ppbox');
+    window.PD.clearPasteBox(b);
+    pdNote('', true);
+    document.getElementById('pdRes').innerHTML = '';
+    try { if (b) b.focus(); } catch (e) { }
   });
   document.getElementById('pdMode').addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('button[data-m]') : null;
@@ -6279,12 +6462,6 @@ function pdBuild() {
     pdSyncMode();
     var m = pdModeGet();
     pdNote(m === 'inv' ? '📥 송장 모드 — 사진을 붙이면 <b>미입고 자재</b>를 찾습니다.' : '📷 사진 모드 — 사진을 붙이면 <b>철판 치수</b>를 읽습니다.', true);
-  });
-  document.getElementById('pdText').addEventListener('input', function () {
-    var v = this.value;
-    clearTimeout(pdBuild._t);
-    if (!v || !/[0-9]/.test(v)) return;
-    pdBuild._t = setTimeout(function () { pdHandleText(v, false); }, 450);
   });
 
   /* 드롭존 */
@@ -6364,8 +6541,9 @@ function pdOpen() {
   w.classList.remove('hidden');
   document.getElementById('pdRes').innerHTML = '';
   var n = document.getElementById('pdNote'); n.className = 'pdnote hidden'; n.innerHTML = '';
+  PD_STATE.preview = '';
   pdSyncMode();
-  setTimeout(function () { try { document.getElementById('pdText').focus(); } catch (e) { } }, 120);
+  try { document.querySelector('#pdWrap .pdbody').scrollTop = 0; } catch (e) { }
 }
 function pdClose() {
   var w = document.getElementById('pdWrap');
@@ -6401,46 +6579,6 @@ function pdImageFile(file) {
   }
 }
 
-/* ---------- 클립보드 ---------- */
-function pdReadClipboard() {
-  var nav = navigator;
-  if (!nav.clipboard || !nav.clipboard.read) {
-    pdNote('이 브라우저는 <b>클립보드 단추</b>를 지원하지 않습니다. 아래 칸을 <b>길게 눌러 붙여넣기</b> 하거나 PC에서 Ctrl+V를 써 주세요.', false);
-    try { document.getElementById('pdText').focus(); } catch (e) { }
-    return;
-  }
-  pdNote('클립보드를 읽는 중…', true);
-  nav.clipboard.read().then(function (items) {
-    var chain = Promise.resolve(null);
-    var got = { img: null, txt: '' };
-    (items || []).forEach(function (it) {
-      var types = it.types || [];
-      types.forEach(function (ty) {
-        if (/^image\//.test(ty) && !got.img) {
-          chain = chain.then(function () { return it.getType(ty); }).then(function (blob) {
-            got.img = new File([blob], 'clipboard.' + ((blob.type || 'image/png').split('/')[1] || 'png'), { type: blob.type || 'image/png' });
-          });
-        } else if (ty === 'text/plain' && !got.txt) {
-          chain = chain.then(function () { return it.getType(ty); }).then(function (blob) { return blob.text(); })
-            .then(function (s) { got.txt = s || ''; });
-        }
-      });
-    });
-    return chain.then(function () { return got; });
-  }).then(function (got) {
-    if (got && got.img) { pdImageFile(got.img); return; }
-    if (got && got.txt) { pdHandleText(got.txt, true); return; }
-    if (nav.clipboard.readText) {
-      return nav.clipboard.readText().then(function (t) {
-        if (t) pdHandleText(t, true); else pdNote('클립보드에 사진이나 글자가 없습니다.', false);
-      });
-    }
-    pdNote('클립보드에 사진이나 글자가 없습니다.', false);
-  }).catch(function () {
-    pdNote('브라우저가 클립보드 읽기를 막았습니다. 아래 칸을 <b>길게 눌러 붙여넣기</b> 하거나 PC에서 Ctrl+V를 써 주세요.', false);
-  });
-}
-
 /* ---------- 파일 ---------- */
 function pdFiles(files) {
   var arr = Array.prototype.slice.call(files || []);
@@ -6456,8 +6594,8 @@ function pdFiles(files) {
       pdNote('<b>' + esc(f.name) + '</b>에서 규격 줄을 찾지 못했습니다.<br>머리글(규격·두께·폭·길이·수량)이 있는 표이거나 <b>50*1840*16350</b> 같은 규격이 들어 있어야 합니다.', false);
       return;
     }
-    var extra = res.sheets && res.sheets.length > 1 ? ' · 시트 ' + res.sheets.length + '개' : '';
-    pdNote('📄 <b>' + esc(f.name) + '</b>에서 <b>' + res.items.length + '줄</b>을 읽었습니다' + extra + ' — 자료와 대조합니다.', true);
+    PD_STATE.preview = '📄 ' + f.name + ' — ' + res.items.length + '줄' +
+      (res.sheets && res.sheets.length > 1 ? ' · 시트 ' + res.sheets.length + '개' : '');
     pdShowItems(res.items);
   }).catch(function (err) {
     pdNote('파일을 읽지 못했습니다 — ' + esc(err && err.message ? err.message : '알 수 없는 오류'), false);
@@ -6481,8 +6619,9 @@ function pdHandleText(text, fromBox) {
     pdToast('🔍 ' + (it.spec || '') + ' 로 찾았습니다');
     return;
   }
-  var box = document.getElementById('pdText');
-  if (box && !fromBox) { try { box.value = t.length > 4000 ? t.slice(0, 4000) : t; } catch (e) { } }
+  var read = lines.slice(0, 2).join(' · ');
+  if (read.length > 70) read = read.slice(0, 70) + '…';
+  PD_STATE.preview = '📋 ' + (lines.length > 2 ? lines.length + '줄 — ' : '') + read;
   pdShowItems(items);
 }
 
@@ -6545,7 +6684,8 @@ function pdShowItems(items) {
       if (it) { pdClose(); pdSpecSearch(it); }
     });
   });
-  pdNote('<b>' + items.length + '줄</b> 중 <b>' + hit + '줄</b>이 자료와 맞았습니다. ' +
+  pdNote((PD_STATE.preview ? esc(PD_STATE.preview) + '<br>' : '') +
+    '<b>' + items.length + '줄</b> 중 <b>' + hit + '줄</b>이 자료와 맞았습니다. ' +
     (hit ? '맞는 줄을 눌러 바로 조회할 수 있습니다.' : '규격 표기를 확인해 주세요.'), hit > 0);
 }
 
