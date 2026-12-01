@@ -5738,6 +5738,843 @@ try {
   };
 } catch(e){}
 
+/* ================= 📋 붙여넣기 · 파일 (v9.0) ================= */
+/* ================= 붙여넣기·파일 공통 파서 (v1) =================
+   사진 · 텍스트(규격/엑셀 복사) · 엑셀(.xlsx)·CSV 파일을 브라우저 안에서만 읽는다.
+   서버로 보내지 않는다. window.PD 한 덩어리만 밖으로 내보낸다.
+*/
+window.PD = (function () {
+  'use strict';
+
+  /* ---------- 값 다듬기 ---------- */
+  function clean(v) {
+    if (v === null || v === undefined) return '';
+    var s = String(v);
+    try { s = s.normalize('NFKC'); } catch (e) { }
+    return s.replace(/\u00a0/g, ' ').replace(/^\s+|\s+$/g, '');
+  }
+  function num(v) {
+    if (v === null || v === undefined || v === '') return null;
+    if (typeof v === 'number') return isFinite(v) ? v : null;
+    var s = String(v).replace(/,/g, '').replace(/\s+/g, '').replace(/[^0-9.\-]/g, '');
+    if (!s || s === '-' || s === '.' || s === '-.') return null;
+    var n = Number(s);
+    return isFinite(n) ? n : null;
+  }
+  function key(s) {
+    return String(s || '').replace(/\([^)]*\)|\[[^\]]*\]/g, '').replace(/\s+/g, '').toLowerCase();
+  }
+
+  /* ---------- 규격 찾기 ---------- */
+  /* 50*1840*16350 · 10T×2440×6096 · 6 X 1500 X 6100 · 25x1840x19050 */
+  var TRIPLE = /(\d{1,4}(?:\.\d+)?)\s*(?:t|T|mm|MM|㎜)?\s*[xX×*]\s*(\d{1,4}(?:\.\d+)?)\s*[xX×*]\s*(\d{2,6}(?:\.\d+)?)/;
+  /* 10T 2440 6096 · 16 T 2450 8050 */
+  var SPACED = /(\d{1,3}(?:\.\d+)?)\s*(?:t|T|mm|MM|㎜)\s+(\d{2,4}(?:\.\d+)?)\s+(\d{2,6}(?:\.\d+)?)/;
+
+  function tripleFromText(s) {
+    var txt = clean(s);
+    if (!txt) return null;
+    var m = txt.match(TRIPLE);
+    if (m && valid(Number(m[1]), Number(m[2]), Number(m[3]))) return { t: Number(m[1]), w: Number(m[2]), l: Number(m[3]) };
+    var m2 = txt.match(SPACED);
+    if (m2 && valid(Number(m2[1]), Number(m2[2]), Number(m2[3]))) return { t: Number(m2[1]), w: Number(m2[2]), l: Number(m2[3]) };
+    /* 숫자 세 개만 있는 경우 (6 1500 6100 / 6,1500,6100) — 두께<폭<길이 모양일 때만 */
+    if (!/[a-zA-Z가-힣]/.test(txt)) {
+      var ns = txt.match(/\d+(?:\.\d+)?/g) || [];
+      if (ns.length === 3) {
+        var a = Number(ns[0]), b = Number(ns[1]), c = Number(ns[2]);
+        if (valid(a, b, c)) return { t: a, w: b, l: c };
+      }
+    }
+    return null;
+  }
+  /* 철판 길이는 mm 단위 — 300mm 미만이면 규격(H×B×t1×t2 등)으로 보고 건너뛴다 */
+  function valid(t, w, l) {
+    return t > 0 && t <= 200 && w >= 50 && w <= 3200 && l >= 300 && l <= 40000 && l > w;
+  }
+  /* 250*250 처럼 두 숫자만 있는 규격(재고 앱) */
+  function pairFromText(s) {
+    var m = clean(s).match(/^(\d{1,4}(?:\.\d+)?)\s*[xX×*]\s*(\d{1,4}(?:\.\d+)?)/);
+    if (m) return { a: Number(m[1]), b: Number(m[2]) };
+    return null;
+  }
+
+  /* ---------- 표(行列) → 품목 ---------- */
+  var HEADS = [
+    ['t', /^(두께|thick|thickness|plateT|t)$/i],
+    ['w', /^(폭|너비|width|w)$/i],
+    ['l', /^(길이|장길이|length|l)$/i],
+    ['spec', /(규격|사이즈|size|spec)/i],
+    ['qty', /^(수량|매수|qty|q'ty|개수|본수|요청수량)$/i],
+    ['code', /(발주코드|발주번호|품번|code|pono|po)/i],
+    ['proj', /(공사명|공사|현장명|현장|project|site)/i],
+    ['name', /(품명|품목|자재명|재질|material|name)/i]
+  ];
+
+  function headerOf(row) {
+    var col = {};
+    for (var c = 0; c < row.length; c++) {
+      var k = key(row[c]);
+      if (!k) continue;
+      for (var f = 0; f < HEADS.length; f++) {
+        var fld = HEADS[f][0];
+        if (col[fld] !== undefined) continue;
+        if (HEADS[f][1].test(k)) { col[fld] = c; break; }
+      }
+    }
+    return col;
+  }
+  function headerScore(col) {
+    var n = 0;
+    for (var k in col) if (k !== 'name') n++;
+    return n;
+  }
+  function findHeader(rows) {
+    var best = null, bestN = 0, bestAt = -1;
+    var lim = Math.min(rows.length, 14);
+    for (var i = 0; i < lim; i++) {
+      var row = rows[i] || [];
+      var col = headerOf(row);
+      var n = headerScore(col);
+      var hasDim = (col.t !== undefined && col.w !== undefined && col.l !== undefined) || col.spec !== undefined;
+      if (n > bestN && hasDim && (col.qty !== undefined || n >= 2)) { best = col; bestN = n; bestAt = i; }
+    }
+    return best ? { col: best, at: bestAt, score: bestN } : null;
+  }
+
+  var SKIP = /^(합\s*계|소\s*계|총\s*계|계|TOTAL|SUM)$/i;
+  function isSkipRow(row) {
+    for (var i = 0; i < Math.min(row.length, 3); i++) if (SKIP.test(clean(row[i]))) return true;
+    return false;
+  }
+
+  function itemFromRow(row, col, lineNo) {
+    var get = function (f) { return (col && col[f] !== undefined) ? row[col[f]] : undefined; };
+    var specRaw = clean(get('spec'));
+    var t = num(get('t')), w = num(get('w')), l = num(get('l'));
+    var trip = tripleFromText(specRaw);
+    if (trip) { t = trip.t; w = trip.w; l = trip.l; }
+    else if (specRaw && t === null && w !== null && l !== null) {
+      var tn = num(specRaw);
+      if (tn !== null && tn > 0 && tn <= 150) t = tn;   /* PLATE 원본: '규격' 칸이 두께 */
+    }
+    if (t === null && w === null && l === null && !specRaw) return null;
+    if (t === null && w === null && l === null) {
+      /* 규격 글자만 있는 줄 (예: 100*100) 은 살린다 */
+      if (!pairFromText(specRaw)) return null;
+    }
+    var qty = num(get('qty'));
+    var spec = specRaw;
+    if (trip || (t !== null && w !== null && l !== null)) {
+      spec = (trip ? (t + '*' + w + '*' + l) : (t + '*' + w + '*' + l));
+    }
+    return {
+      t: t, w: w, l: l, qty: (qty === null ? null : qty), spec: spec, specRaw: specRaw,
+      code: clean(get('code')), proj: clean(get('proj')), name: clean(get('name')),
+      line: lineNo
+    };
+  }
+
+  function itemsFromTable(rows) {
+    var out = [];
+    if (!rows || !rows.length) return out;
+    var hd = findHeader(rows);
+    if (hd) {
+      for (var i = hd.at + 1; i < rows.length; i++) {
+        var row = rows[i] || [];
+        if (!row.length) continue;
+        if (isSkipRow(row)) continue;
+        var it = itemFromRow(row, hd.col, i + 1);
+        if (it) out.push(it);
+      }
+      if (out.length) return out;
+    }
+    /* 머리글이 없거나 못 읽은 표 — 규격 모양을 직접 찾는다 */
+    for (var r = 0; r < rows.length; r++) {
+      var cells = rows[r] || [];
+      var spec = '', trip = null, qty = null, code = '', proj = '', name = '';
+      for (var c = 0; c < cells.length; c++) {
+        var cell = clean(cells[c]);
+        if (!cell) continue;
+        var tp = tripleFromText(cell);
+        if (tp && !trip) { trip = tp; spec = cell; continue; }
+        if (!spec && pairFromText(cell) && cell.length <= 24) { spec = cell; continue; }
+      }
+      if (!spec) continue;
+      for (var c2 = 0; c2 < cells.length; c2++) {
+        var v = clean(cells[c2]);
+        if (!v || v === spec) continue;
+        if (/^[A-Z]{2,4}-?\d{2,6}/.test(v) && !code) { code = v; continue; }
+        var n = num(v);
+        if (n !== null && n > 0 && n < 100000 && !/^\d+\.\d{3,}$/.test(v) && qty === null && !trip) qty = n;
+        else if (n !== null && n > 0 && n < 100000 && /본|매/.test(v) && qty === null) qty = n;
+      }
+      out.push({
+        t: trip ? trip.t : null, w: trip ? trip.w : null, l: trip ? trip.l : null,
+        qty: qty, spec: spec, specRaw: spec, code: code, proj: proj, name: name, line: r + 1
+      });
+    }
+    return out;
+  }
+
+  /* ---------- 텍스트(엑셀 복사 · TSV) ---------- */
+  function rowsFromText(text) {
+    var t = String(text || '').replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' ');
+    var lines = t.split('\n');
+    while (lines.length && !clean(lines[lines.length - 1])) lines.pop();
+    if (!lines.length) return [];
+    var rows = [], delim = null;
+    if (/\t/.test(t)) delim = '\t';
+    else {
+      var probe = lines.slice(0, 12).join('\n');
+      var counts = { ',': (probe.match(/,/g) || []).length, ';': (probe.match(/;/g) || []).length };
+      if (counts[';'] > counts[',']) delim = ';';
+      else if (counts[','] >= 2) delim = ',';
+    }
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      if (!ln) { rows.push([]); continue; }
+      if (delim) rows.push(splitCsv(ln, delim));
+      else rows.push([ln]);
+    }
+    return rows;
+  }
+  function splitCsv(line, d) {
+    var out = [], cur = '', q = false;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line[i];
+      if (q) {
+        if (ch === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+        else cur += ch;
+      } else {
+        if (ch === '"') q = true;
+        else if (ch === d) { out.push(cur); cur = ''; }
+        else cur += ch;
+      }
+    }
+    out.push(cur);
+    return out;
+  }
+  function itemsFromText(text) {
+    var rows = rowsFromText(text);
+    if (!rows.length) return [];
+    /* 한 줄에 규격 하나만 있으면 표로 만들 필요 없음 */
+    var flat = rows.filter(function (r) { return r.length; });
+    if (flat.length === 1 && !(/\t/.test(text) || /[,;]/.test(text))) {
+      var one = clean(flat[0][0]);
+      var tp = tripleFromText(one);
+      var pr = pairFromText(one);
+      if (tp) return [{ t: tp.t, w: tp.w, l: tp.l, qty: null, spec: one, specRaw: one, code: '', proj: '', name: '', line: 1 }];
+      if (pr) return [{ t: null, w: pr.a, l: null, qty: null, spec: one, specRaw: one, code: '', proj: '', name: '', line: 1 }];
+    }
+    return itemsFromTable(rows);
+  }
+
+  /* ---------- ZIP / XLSX ---------- */
+  function utf8(u8) { return new TextDecoder('utf-8').decode(u8); }
+
+  async function unzip(buf) {
+    var u8 = new Uint8Array(buf), dv = new DataView(buf);
+    var eocd = -1, min = Math.max(0, u8.length - 66000);
+    for (var i = u8.length - 22; i >= min; i--) {
+      if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error('엑셀 파일 구조를 읽지 못했습니다 (ZIP 아님)');
+    var cnt = dv.getUint16(eocd + 10, true), off = dv.getUint32(eocd + 16, true);
+    var files = {};
+    for (var n = 0, p = off; n < cnt && p + 46 <= u8.length; n++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      var method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+      var nlen = dv.getUint16(p + 28, true), elen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+      var lho = dv.getUint32(p + 42, true);
+      var name = utf8(u8.subarray(p + 46, p + 46 + nlen));
+      files[name] = { m: method, c: csize, o: lho };
+      p += 46 + nlen + elen + clen;
+    }
+    return { u8: u8, dv: dv, files: files };
+  }
+  async function entryText(z, name) {
+    var f = z.files[name];
+    if (!f) return null;
+    var p = f.o, dv = z.dv;
+    if (dv.getUint32(p, true) !== 0x04034b50) return null;
+    var nlen = dv.getUint16(p + 26, true), elen = dv.getUint16(p + 28, true);
+    var start = p + 30 + nlen + elen;
+    if (start + f.c > z.u8.length) throw new Error('엑셀 파일이 잘렸습니다');
+    var data = z.u8.subarray(start, start + f.c);
+    if (f.m === 0) return utf8(data);
+    if (typeof DecompressionStream === 'undefined') throw new Error('이 브라우저에서는 엑셀 압축을 풀 수 없습니다 — CSV로 저장해 주세요');
+    var stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return await new Response(stream).text();
+  }
+  function colIndex(ref) {
+    var m = /^([A-Z]+)/.exec(ref || '');
+    if (!m) return -1;
+    var s = m[1], n = 0;
+    for (var i = 0; i < s.length; i++) n = n * 26 + (s.charCodeAt(i) - 64);
+    return n - 1;
+  }
+  function parseSheet(xml, shared) {
+    var doc = new DOMParser().parseFromString(xml, 'application/xml');
+    var rows = [], rn = doc.getElementsByTagName('row');
+    for (var i = 0; i < rn.length; i++) {
+      var arr = [], cs = rn[i].getElementsByTagName('c');
+      for (var j = 0; j < cs.length; j++) {
+        var c = cs[j], ci = colIndex(c.getAttribute('r')), t = c.getAttribute('t'), v = null;
+        if (t === 'inlineStr') {
+          var ts = c.getElementsByTagName('t');
+          var buf = '';
+          for (var q = 0; q < ts.length; q++) buf += ts[q].textContent;
+          v = buf;
+        } else {
+          var ve = c.getElementsByTagName('v')[0];
+          if (ve) v = (t === 's') ? (shared[Number(ve.textContent)] || '') : ve.textContent;
+        }
+        if (ci >= 0 && v !== null && v !== '') arr[ci] = v;
+      }
+      rows.push(arr);
+    }
+    return rows;
+  }
+  function parseShared(xml) {
+    var out = [], doc = new DOMParser().parseFromString(xml, 'application/xml');
+    var sis = doc.getElementsByTagName('si');
+    for (var i = 0; i < sis.length; i++) {
+      var ts = sis[i].getElementsByTagName('t'), s = '';
+      for (var j = 0; j < ts.length; j++) s += ts[j].textContent;
+      out.push(s);
+    }
+    return out;
+  }
+  async function xlsxSheets(buf) {
+    var z = await unzip(buf);
+    var shared = [];
+    var ss = await entryText(z, 'xl/sharedStrings.xml');
+    if (ss) shared = parseShared(ss);
+    var order = [];
+    var wb = await entryText(z, 'xl/workbook.xml');
+    var rels = {};
+    var relXml = await entryText(z, 'xl/_rels/workbook.xml.rels');
+    if (relXml) {
+      var rd = new DOMParser().parseFromString(relXml, 'application/xml');
+      var rr = rd.getElementsByTagName('Relationship');
+      for (var i = 0; i < rr.length; i++) {
+        var id = rr[i].getAttribute('Id'), tg = rr[i].getAttribute('Target') || '';
+        rels[id] = tg.replace(/^\/?xl\//, '').replace(/^\//, '');
+      }
+    }
+    if (wb) {
+      var wd = new DOMParser().parseFromString(wb, 'application/xml');
+      var sh = wd.getElementsByTagName('sheet');
+      for (var j = 0; j < sh.length; j++) {
+        var nm = sh[j].getAttribute('name') || ('시트' + (j + 1));
+        var rid = sh[j].getAttribute('r:id') || sh[j].getAttribute('id') || '';
+        var target = rels[rid] || ('worksheets/sheet' + (j + 1) + '.xml');
+        var path = /^xl\//.test(target) ? target : ('xl/' + target);
+        order.push({ name: nm, path: path.replace(/^xl\/\.\//, 'xl/') });
+      }
+    }
+    if (!order.length) {
+      var names = Object.keys(z.files).filter(function (n) { return /^xl\/worksheets\/sheet\d+\.xml$/.test(n); });
+      names.sort(function (a, b) { return (parseInt(a.replace(/\D/g, ''), 10) || 0) - (parseInt(b.replace(/\D/g, ''), 10) || 0); });
+      order = names.slice(0, 12).map(function (n, i) { return { name: '시트' + (i + 1), path: n }; });
+    }
+    var out = [];
+    var lim = Math.min(order.length, 12);
+    for (var k = 0; k < lim; k++) {
+      var xml = await entryText(z, order[k].path);
+      if (!xml) continue;
+      out.push({ name: order[k].name, rows: parseSheet(xml, shared) });
+    }
+    return out;
+  }
+
+  /* ---------- 파일 → 품목 ---------- */
+  async function itemsFromFile(file) {
+    var name = String((file && file.name) || '').toLowerCase();
+    if (/\.xlsx$/.test(name) || /\.xlsm$/.test(name)) {
+      var buf = await file.arrayBuffer();
+      var sheets = await xlsxSheets(buf);
+      var items = [];
+      for (var i = 0; i < sheets.length; i++) {
+        var its = itemsFromTable(sheets[i].rows);
+        for (var j = 0; j < its.length; j++) {
+          if (!its[j].proj) its[j].proj = sheets[i].name;
+          its[j].sheet = sheets[i].name;
+          items.push(its[j]);
+        }
+      }
+      return { items: items, sheets: sheets.map(function (s) { return s.name; }), kind: 'xlsx' };
+    }
+    if (/\.xls$/.test(name)) throw new Error('.xls(엑셀 97-2003)는 읽지 못합니다 — .xlsx나 CSV로 저장해 주세요');
+    if (/\.(csv|txt|tsv)$/.test(name)) {
+      var text = await file.text();
+      return { items: itemsFromText(text), sheets: [], kind: 'csv' };
+    }
+    throw new Error('엑셀(.xlsx) · CSV · 사진 파일만 쓸 수 있습니다');
+  }
+
+  /* ---------- 클립보드/드롭 도우미 ---------- */
+  function imageFilesFromDT(dt) {
+    var out = [];
+    if (!dt) return out;
+    if (dt.items) {
+      for (var i = 0; i < dt.items.length; i++) {
+        var it = dt.items[i];
+        if (it.kind === 'file' && /^image\//.test(it.type || '')) {
+          var f = it.getAsFile ? it.getAsFile() : null;
+          if (f) out.push(f);
+        }
+      }
+    }
+    if (!out.length && dt.files) {
+      for (var j = 0; j < dt.files.length; j++) if (/^image\//.test(dt.files[j].type || '')) out.push(dt.files[j]);
+    }
+    return out;
+  }
+
+  return {
+    clean: clean, num: num, tripleFromText: tripleFromText, pairFromText: pairFromText,
+    itemsFromText: itemsFromText, itemsFromTable: itemsFromTable, itemsFromFile: itemsFromFile,
+    xlsxSheets: xlsxSheets, imageFilesFromDT: imageFilesFromDT, rowsFromText: rowsFromText
+  };
+})();
+/* ================= 📋 붙여넣기 · 파일 (PLATE v9.0) =================
+   사진(클립보드·드롭·파일)은 지금 고른 모드(사진/송장)로 바로 인식하고,
+   규격·엑셀 복사 글은 즉시 검색, 여러 줄·엑셀 파일은 자료와 대조해 보여준다.
+   바깥 서버로 보내지 않는다 — 폰 브라우저 안에서만 읽는다.
+*/
+var PD_MODE_LS = 'dhy_plate_pastemode_v1';
+var PD_STATE = { items: [], busy: false };
+
+function pdToast(msg) { try { invToast(msg); } catch (e) { } }
+function pdModeGet() { try { var v = localStorage.getItem(PD_MODE_LS); return (v === 'inv') ? 'inv' : 'photo'; } catch (e) { return 'photo'; } }
+function pdModeSet(m) { try { localStorage.setItem(PD_MODE_LS, m === 'inv' ? 'inv' : 'photo'); } catch (e) { } }
+function pdAppOpen() { var a = document.getElementById('app'); return !!a && !a.classList.contains('hidden'); }
+
+/* ---------- 화면 만들기 (한 번만) ---------- */
+function pdBuild() {
+  if (document.getElementById('pdWrap')) return;
+  var st = document.createElement('style');
+  st.id = 'pdStyle';
+  st.textContent = [
+    '.pastebar{display:flex;align-items:center;gap:6px;width:100%;height:40px;margin-top:9px;padding:0 11px;',
+    ' border-radius:11px;border:1.5px dashed #9db8e0;background:#f4f8fe;color:#0b2b57;font-size:13px;font-weight:900;letter-spacing:-.2px}',
+    '.pastebar .pb-ic{font-size:15px;line-height:1}',
+    '.pastebar .pb-sm{font-size:11.5px;font-weight:800;color:#5b6472;margin-left:2px}',
+    '.pastebar .pb-go{margin-left:auto;font-size:15px;font-weight:900;color:#7d8896}',
+    '.pastebar:active{background:#e8f2ff;border-color:#1d4ed8}',
+    '#pdWrap{position:fixed;inset:0;z-index:95;background:rgba(11,20,32,.55);display:flex;align-items:flex-end}',
+    '#pdModal{background:#fff;width:100%;max-height:92vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;',
+    ' box-shadow:0 -8px 30px rgba(11,20,32,.25)}',
+    '.pdbody{padding:0 16px 8px;overflow-y:auto;-webkit-overflow-scrolling:touch}',
+    '.pdhelp{margin:2px 0 10px;font-size:13px;font-weight:600;color:#4a5460;line-height:1.45}',
+    '.pdseg{display:flex;gap:6px;margin:0 0 10px}',
+    '.pdseg button{flex:1;height:42px;border-radius:11px;border:1.5px solid #cdd6e0;background:#fff;color:#3c4a5a;font-size:13.5px;font-weight:900}',
+    '.pdseg button.on{border-color:#0b2b57;background:#0b2b57;color:#fff}',
+    '.pddrop{border:2px dashed #9db8e0;border-radius:14px;background:#f6f9fe;padding:14px 12px;text-align:center}',
+    '.pddrop .em{font-size:24px;line-height:1.1}',
+    '.pddrop .dt{font-size:13px;font-weight:800;color:#33404f;margin:4px 0 10px}',
+    '.pdbrow{display:flex;gap:8px}',
+    '.pdb{flex:1;height:46px;border-radius:11px;border:1.5px solid #0b2b57;background:#fff;color:#0b2b57;font-size:14px;font-weight:900}',
+    '.pdb.primary{background:#0b2b57;color:#fff}',
+    '.pdb:active{transform:scale(.985)}',
+    '.pddrop.over{background:#e8f2ff;border-color:#1d4ed8}',
+    '.pdtext{margin-top:12px}',
+    '.pdtext label{display:block;font-size:12.5px;font-weight:900;color:#5b6472;margin-bottom:5px}',
+    '#pdText{width:100%;min-height:64px;border:1.5px solid #cdd6e0;border-radius:11px;padding:10px 12px;font-size:15px;',
+    ' font-weight:700;font-family:inherit;color:#101418;background:#fbfcfe;resize:vertical;line-height:1.4}',
+    '#pdText:focus{outline:0;border-color:#0b2b57;background:#fff;box-shadow:0 0 0 3px rgba(11,43,87,.1)}',
+    '.pdtext .pdbrow{margin-top:8px}',
+    '.pdnote{margin-top:10px;font-size:12.5px;font-weight:700;color:#8a5a00;background:#fff7e6;border:1px solid #f2d391;',
+    ' border-radius:10px;padding:9px 11px;line-height:1.45}',
+    '.pdnote.ok{background:#e8f5ec;border-color:#a9d5b9;color:#14713c}',
+    '.pdres{margin-top:10px}',
+    '.pditem{border:1px solid #dbe2ea;border-radius:12px;background:#fbfcfe;padding:9px 11px;margin-bottom:8px}',
+    '.pditem .sp{font-size:15px;font-weight:900;color:#101418;letter-spacing:-.3px;font-variant-numeric:tabular-nums}',
+    '.pditem .qt{font-size:12.5px;font-weight:800;color:#5b6472;margin-left:6px}',
+    '.pditem .mt{font-size:12px;font-weight:800;margin-top:3px;color:#14713c}',
+    '.pditem .mt.no{color:#c2410c}',
+    '.pditem .lk{font-size:11.5px;font-weight:700;color:#7d8896;margin-top:3px}',
+    '.pditem .row{display:flex;align-items:center;gap:8px;margin-top:7px}',
+    '.pditem .go{margin-left:auto;height:34px;padding:0 12px;border-radius:9px;border:1.5px solid #0b2b57;background:#fff;',
+    ' color:#0b2b57;font-size:12.5px;font-weight:900}',
+    '.pditem .go:active{transform:scale(.97)}',
+    '.pdcap{font-size:12px;font-weight:800;color:#7d8896;margin:2px 0 8px}',
+    '#pdDropHint{position:fixed;inset:0;z-index:120;background:rgba(11,43,87,.5);display:flex;align-items:center;justify-content:center;',
+    ' padding:24px;pointer-events:none}',
+    '#pdDropHint .box{background:#fff;border:3px dashed #0b2b57;border-radius:18px;padding:26px 22px;text-align:center;',
+    ' font-size:16px;font-weight:900;color:#0b2b57;line-height:1.5;max-width:300px}'
+  ].join('\n');
+  document.head.appendChild(st);
+
+  var w = document.createElement('div');
+  w.id = 'pdWrap';
+  w.className = 'hidden';
+  w.innerHTML = '' +
+    '<div id="pdModal" role="dialog" aria-modal="true" aria-label="붙여넣기 · 파일로 찾기">' +
+    '<div class="shiphead"><h2>📋 붙여넣기 · 파일</h2><button id="pdClose" aria-label="닫기">✕</button></div>' +
+    '<div class="pdbody">' +
+    '<p class="pdhelp">사진은 <b>지금 고른 모드</b>로 바로 읽고, 엑셀에서 복사한 규격·줄은 <b>자료와 대조</b>합니다. ' +
+    'PC에서는 화면 어디서나 <b>Ctrl+V</b>로 붙여넣어도 됩니다.</p>' +
+    '<div class="pdseg" id="pdMode">' +
+    '<button type="button" data-m="photo">📷 사진 → 치수 찾기</button>' +
+    '<button type="button" data-m="inv">📥 송장 → 미입고 찾기</button></div>' +
+    '<div class="pddrop" id="pdDropZone">' +
+    '<div class="em">📎</div>' +
+    '<div class="dt">사진 · 엑셀 파일을 여기로 끌어다 놓으세요</div>' +
+    '<div class="pdbrow"><button type="button" class="pdb primary" id="pdPick">📎 파일 고르기</button>' +
+    '<button type="button" class="pdb" id="pdClip">📋 클립보드</button></div>' +
+    '<input type="file" id="pdFile" class="hidden" accept="image/*,.xlsx,.xlsm,.csv,.txt,.tsv" multiple>' +
+    '</div>' +
+    '<div class="pdtext">' +
+    '<label for="pdText">규격 · 엑셀 복사한 줄 붙여넣기 (여러 줄 가능)</label>' +
+    '<textarea id="pdText" rows="2" placeholder="예) 6*1500*6100&#10;16T 2450 8050"></textarea>' +
+    '<div class="pdbrow"><button type="button" class="pdb primary" id="pdGo">🔍 조회</button>' +
+    '<button type="button" class="pdb" id="pdPaste2">📋 붙여넣기 칸 비우기</button></div>' +
+    '</div>' +
+    '<div id="pdNote" class="pdnote hidden"></div>' +
+    '<div id="pdRes" class="pdres"></div>' +
+    '</div>' +
+    '<div class="shipfoot"><button type="button" id="pdDone" class="primary">닫기</button></div>' +
+    '</div>';
+  document.body.appendChild(w);
+
+  /* 검색카드 안 붙여넣기 줄 — 상단 바가 좁아 제목이 줄바꿈되므로 검색 자리에 둔다 */
+  var card = document.querySelector('.searchcard');
+  var hintEl = card ? card.querySelector('.hint') : null;
+  if (card && !document.getElementById('pasteBtn')) {
+    var pb = document.createElement('button');
+    pb.id = 'pasteBtn';
+    pb.type = 'button';
+    pb.className = 'pastebar';
+    pb.setAttribute('aria-label', '붙여넣기 · 파일로 찾기');
+    pb.title = '붙여넣기 · 파일로 찾기 (PC에서는 Ctrl+V)';
+    pb.innerHTML = '<span class="pb-ic">📋</span> 붙여넣기 · 파일 <span class="pb-sm">사진 · 엑셀 · 규격</span><span class="pb-go">›</span>';
+    if (hintEl && hintEl.parentNode === card) card.insertBefore(pb, hintEl.nextSibling);
+    else card.appendChild(pb);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.getElementById('pasteBtn').addEventListener('click', pdOpen);
+  document.getElementById('pdClose').addEventListener('click', pdClose);
+  document.getElementById('pdDone').addEventListener('click', pdClose);
+  w.addEventListener('click', function (e) { if (e.target === w) pdClose(); });
+  document.getElementById('pdPick').addEventListener('click', function () { document.getElementById('pdFile').click(); });
+  document.getElementById('pdFile').addEventListener('change', function () {
+    var fs = this.files, arr = [];
+    for (var i = 0; i < (fs ? fs.length : 0); i++) arr.push(fs[i]);
+    this.value = '';
+    if (arr.length) pdFiles(arr);
+  });
+  document.getElementById('pdClip').addEventListener('click', pdReadClipboard);
+  document.getElementById('pdGo').addEventListener('click', function () { pdHandleText(document.getElementById('pdText').value, true); });
+  document.getElementById('pdPaste2').addEventListener('click', function () {
+    var t = document.getElementById('pdText'); t.value = ''; t.focus();
+  });
+  document.getElementById('pdMode').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-m]') : null;
+    if (!b) return;
+    pdModeSet(b.getAttribute('data-m'));
+    pdSyncMode();
+    var m = pdModeGet();
+    pdNote(m === 'inv' ? '📥 송장 모드 — 사진을 붙이면 <b>미입고 자재</b>를 찾습니다.' : '📷 사진 모드 — 사진을 붙이면 <b>철판 치수</b>를 읽습니다.', true);
+  });
+  document.getElementById('pdText').addEventListener('input', function () {
+    var v = this.value;
+    clearTimeout(pdBuild._t);
+    if (!v || !/[0-9]/.test(v)) return;
+    pdBuild._t = setTimeout(function () { pdHandleText(v, false); }, 450);
+  });
+
+  /* 드롭존 */
+  var dz = document.getElementById('pdDropZone');
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    dz.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); dz.classList.add('over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    dz.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); dz.classList.remove('over'); });
+  });
+  dz.addEventListener('drop', function (e) {
+    var dt = e.dataTransfer; if (!dt) return;
+    var fs = []; for (var i = 0; i < (dt.files ? dt.files.length : 0); i++) fs.push(dt.files[i]);
+    if (fs.length) { pdFiles(fs); return; }
+    var txt = dt.getData('text/plain') || '';
+    if (txt) pdHandleText(txt, true);
+  });
+
+  /* 화면 전체 드롭 */
+  var hint = document.createElement('div');
+  hint.id = 'pdDropHint'; hint.className = 'hidden';
+  hint.innerHTML = '<div class="box">📎 여기에 놓으면<br>바로 읽습니다</div>';
+  document.body.appendChild(hint);
+  var dragDepth = 0;
+  document.addEventListener('dragenter', function (e) {
+    if (!pdAppOpen()) return;
+    if (!e.dataTransfer) return;
+    var hasFiles = false;
+    try { hasFiles = Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0; } catch (err) { }
+    if (!hasFiles) return;
+    dragDepth++;
+    hint.classList.remove('hidden');
+  });
+  document.addEventListener('dragleave', function () {
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (!dragDepth) hint.classList.add('hidden');
+  });
+  document.addEventListener('dragover', function (e) { if (pdAppOpen() && e.dataTransfer) e.preventDefault(); });
+  document.addEventListener('drop', function (e) {
+    dragDepth = 0; hint.classList.add('hidden');
+    if (!pdAppOpen()) return;
+    var dt = e.dataTransfer; if (!dt) return;
+    var fs = []; for (var i = 0; i < (dt.files ? dt.files.length : 0); i++) fs.push(dt.files[i]);
+    if (fs.length) { e.preventDefault(); pdFiles(fs); }
+  });
+
+  /* Ctrl+V / 길게 눌러 붙여넣기 — 화면 어디서나 */
+  document.addEventListener('paste', function (e) {
+    if (!pdAppOpen()) return;
+    var dt = e.clipboardData; if (!dt) return;
+    var imgs = window.PD.imageFilesFromDT(dt);
+    if (imgs.length) { e.preventDefault(); pdImageFile(imgs[0]); return; }
+    var txt = dt.getData('text/plain') || '';
+    if (!txt) return;
+    var t = e.target;
+    var inField = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+    if (inField) return;                         /* 입력칸 안에서는 원래 붙여넣기 */
+    e.preventDefault();
+    pdHandleText(txt, false);
+  });
+
+  pdSyncMode();
+}
+
+function pdSyncMode() {
+  var m = pdModeGet();
+  var box = document.getElementById('pdMode');
+  if (!box) return;
+  Array.prototype.forEach.call(box.children, function (b) {
+    b.classList.toggle('on', b.getAttribute('data-m') === m);
+  });
+}
+
+function pdOpen() {
+  pdBuild();
+  var w = document.getElementById('pdWrap');
+  w.classList.remove('hidden');
+  document.getElementById('pdRes').innerHTML = '';
+  var n = document.getElementById('pdNote'); n.className = 'pdnote hidden'; n.innerHTML = '';
+  pdSyncMode();
+  setTimeout(function () { try { document.getElementById('pdText').focus(); } catch (e) { } }, 120);
+}
+function pdClose() {
+  var w = document.getElementById('pdWrap');
+  if (w) w.classList.add('hidden');
+  try { document.activeElement.blur(); } catch (e) { }
+}
+function pdNote(html, ok) {
+  var n = document.getElementById('pdNote');
+  if (!n) return;
+  if (!html) { n.className = 'pdnote hidden'; n.innerHTML = ''; return; }
+  n.className = 'pdnote' + (ok ? ' ok' : '');
+  n.innerHTML = html;
+}
+
+/* ---------- 사진 ---------- */
+function pdImageFile(file) {
+  if (!file) return;
+  if (!/^image\//.test(file.type || '')) { pdToast('사진 파일이 아닙니다'); return; }
+  var m = pdModeGet();
+  pdClose();
+  try {
+    if (m === 'inv') {
+      if (typeof invOpen === 'function') invOpen();
+      if (typeof invStart === 'function') invStart(file);
+      pdToast('📋 붙여넣은 사진으로 송장을 읽습니다…');
+    } else {
+      if (typeof photoOpen === 'function') photoOpen();
+      if (typeof photoStart === 'function') photoStart(file);
+      pdToast('📋 붙여넣은 사진에서 치수를 읽습니다…');
+    }
+  } catch (e) {
+    pdToast('사진을 열지 못했습니다 — 다시 시도해 주세요');
+  }
+}
+
+/* ---------- 클립보드 ---------- */
+function pdReadClipboard() {
+  var nav = navigator;
+  if (!nav.clipboard || !nav.clipboard.read) {
+    pdNote('이 브라우저는 <b>클립보드 단추</b>를 지원하지 않습니다. 아래 칸을 <b>길게 눌러 붙여넣기</b> 하거나 PC에서 Ctrl+V를 써 주세요.', false);
+    try { document.getElementById('pdText').focus(); } catch (e) { }
+    return;
+  }
+  pdNote('클립보드를 읽는 중…', true);
+  nav.clipboard.read().then(function (items) {
+    var chain = Promise.resolve(null);
+    var got = { img: null, txt: '' };
+    (items || []).forEach(function (it) {
+      var types = it.types || [];
+      types.forEach(function (ty) {
+        if (/^image\//.test(ty) && !got.img) {
+          chain = chain.then(function () { return it.getType(ty); }).then(function (blob) {
+            got.img = new File([blob], 'clipboard.' + ((blob.type || 'image/png').split('/')[1] || 'png'), { type: blob.type || 'image/png' });
+          });
+        } else if (ty === 'text/plain' && !got.txt) {
+          chain = chain.then(function () { return it.getType(ty); }).then(function (blob) { return blob.text(); })
+            .then(function (s) { got.txt = s || ''; });
+        }
+      });
+    });
+    return chain.then(function () { return got; });
+  }).then(function (got) {
+    if (got && got.img) { pdImageFile(got.img); return; }
+    if (got && got.txt) { pdHandleText(got.txt, true); return; }
+    if (nav.clipboard.readText) {
+      return nav.clipboard.readText().then(function (t) {
+        if (t) pdHandleText(t, true); else pdNote('클립보드에 사진이나 글자가 없습니다.', false);
+      });
+    }
+    pdNote('클립보드에 사진이나 글자가 없습니다.', false);
+  }).catch(function () {
+    pdNote('브라우저가 클립보드 읽기를 막았습니다. 아래 칸을 <b>길게 눌러 붙여넣기</b> 하거나 PC에서 Ctrl+V를 써 주세요.', false);
+  });
+}
+
+/* ---------- 파일 ---------- */
+function pdFiles(files) {
+  var arr = Array.prototype.slice.call(files || []);
+  if (!arr.length) return;
+  var imgs = arr.filter(function (f) { return /^image\//.test(f.type || '') || /\.(jpe?g|png|webp|heic|heif|bmp|gif)$/i.test(f.name || ''); });
+  var books = arr.filter(function (f) { return /\.(xlsx|xlsm|xls|csv|txt|tsv)$/i.test(f.name || ''); });
+  if (imgs.length) { pdImageFile(imgs[0]); if (imgs.length > 1) pdToast('사진은 한 장씩 읽습니다 — 첫 장을 열었습니다'); return; }
+  if (!books.length) { pdNote('사진 · 엑셀(.xlsx) · CSV 파일만 쓸 수 있습니다.', false); return; }
+  var f = books[0];
+  pdNote('📄 <b>' + esc(f.name) + '</b> 읽는 중…', true);
+  window.PD.itemsFromFile(f).then(function (res) {
+    if (!res.items.length) {
+      pdNote('<b>' + esc(f.name) + '</b>에서 규격 줄을 찾지 못했습니다.<br>머리글(규격·두께·폭·길이·수량)이 있는 표이거나 <b>50*1840*16350</b> 같은 규격이 들어 있어야 합니다.', false);
+      return;
+    }
+    var extra = res.sheets && res.sheets.length > 1 ? ' · 시트 ' + res.sheets.length + '개' : '';
+    pdNote('📄 <b>' + esc(f.name) + '</b>에서 <b>' + res.items.length + '줄</b>을 읽었습니다' + extra + ' — 자료와 대조합니다.', true);
+    pdShowItems(res.items);
+  }).catch(function (err) {
+    pdNote('파일을 읽지 못했습니다 — ' + esc(err && err.message ? err.message : '알 수 없는 오류'), false);
+  });
+}
+
+/* ---------- 글(규격 · 엑셀 복사) ---------- */
+function pdHandleText(text, fromBox) {
+  var t = String(text || '').replace(/\u00a0/g, ' ');
+  if (!t.trim()) { pdNote('붙여넣을 규격이나 줄이 없습니다.', false); return; }
+  var lines = t.replace(/\r\n?/g, '\n').split('\n').filter(function (x) { return x.trim(); });
+  var items = window.PD.itemsFromText(t);
+  if (!items.length) {
+    pdNote('규격을 찾지 못했습니다.<br>예: <b>6*1500*6100</b> · <b>16T 2450 8050</b> · 엑셀에서 복사한 여러 줄', false);
+    return;
+  }
+  if (items.length === 1 && lines.length === 1) {
+    var it = items[0];
+    pdClose();
+    pdSpecSearch(it);
+    pdToast('🔍 ' + (it.spec || '') + ' 로 찾았습니다');
+    return;
+  }
+  pdShowItems(items);
+}
+
+/* ---------- 대조 ---------- */
+function pdLookup(item) {
+  var st = { q: '', t: '', w: '', l: '', m: '', status: 'all', code: '', proj: '', partial: false };
+  if (item.code) st.code = String(item.code).toUpperCase();
+  if (item.t !== null && item.t !== undefined) st.t = String(item.t);
+  if (item.w !== null && item.w !== undefined) st.w = String(item.w);
+  if (item.l !== null && item.l !== undefined) st.l = String(item.l);
+  var hasDim = !!(st.t || st.w || st.l);
+  if (!hasDim && !st.code) {
+    st.q = item.spec || '';
+    st.partial = true;
+  }
+  return queryRows(st);
+}
+
+function pdShowItems(items) {
+  var box = document.getElementById('pdRes');
+  if (!box) { pdBuild(); box = document.getElementById('pdRes'); }
+  var wrap = document.getElementById('pdWrap');
+  if (wrap) wrap.classList.remove('hidden');
+  var cap = 60;
+  var list = items.slice(0, cap);
+  var h = '', hit = 0;
+  if (items.length > cap) h += '<div class="pdcap">' + items.length + '줄 중 앞 ' + cap + '줄만 보여줍니다</div>';
+  PD_STATE.found = [];
+  list.forEach(function (it, idx) {
+    var idxs = pdLookup(it);
+    var pend = 0, pendQty = 0;
+    for (var k = 0; k < idxs.length; k++) {
+      var i = idxs[k];
+      var un = unqtyOf(i);
+      if (un > 0) { pend++; pendQty += un; }
+    }
+    PD_STATE.found[idx] = idxs.length;
+    if (idxs.length) hit++;
+    var title = it.spec || (it.t || '') + '*' + (it.w || '') + '*' + (it.l || '');
+    h += '<div class="pditem">';
+    h += '<div class="row"><span class="sp">' + esc(title) + '</span>' +
+      (it.qty ? '<span class="qt">' + intTxt(it.qty) + '매</span>' : '') +
+      (idxs.length ? '<button class="go" data-pd="' + idx + '">보기 ›</button>' : '') + '</div>';
+    if (it.code) h += '<div class="lk">' + esc(it.code) + (it.proj ? ' · ' + esc(it.proj) : '') + '</div>';
+    else if (it.proj) h += '<div class="lk">' + esc(it.proj) + '</div>';
+    if (idxs.length) {
+      h += '<div class="mt">자료 ' + idxs.length + '건' + (pend ? ' · 미입고 ' + pend + '건 ' + intTxt(pendQty) + '매' : ' · 미입고 없음') + '</div>';
+    } else {
+      h += '<div class="mt no">자료에 없는 규격입니다</div>';
+    }
+    h += '</div>';
+  });
+  box.innerHTML = h;
+  PD_STATE.items = items;
+  PD_STATE.list = list;
+
+  box.querySelectorAll('button[data-pd]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var it = PD_STATE.list[Number(b.getAttribute('data-pd'))];
+      if (it) { pdClose(); pdSpecSearch(it); }
+    });
+  });
+  pdNote('<b>' + items.length + '줄</b> 중 <b>' + hit + '줄</b>이 자료와 맞았습니다. ' +
+    (hit ? '맞는 줄을 눌러 바로 조회할 수 있습니다.' : '규격 표기를 확인해 주세요.'), hit > 0);
+}
+
+function pdSpecSearch(item) {
+  switchTab('search');
+  state.code = ''; state.proj = state.proj || '';
+  state.q = '';
+  var q = document.getElementById('q'); if (q) q.value = '';
+  var dT = document.getElementById('dT'), dW = document.getElementById('dW'), dL = document.getElementById('dL'), dM = document.getElementById('dM');
+  dT.value = (item.t !== null && item.t !== undefined) ? String(item.t) : '';
+  dW.value = (item.w !== null && item.w !== undefined) ? String(item.w) : '';
+  dL.value = (item.l !== null && item.l !== undefined) ? String(item.l) : '';
+  dM.value = '';
+  if (item.code) { state.code = String(item.code).toUpperCase(); state.q = ''; }
+  if (!dT.value && !dW.value && !dL.value && item.spec && !state.code) {
+    q.value = item.spec; state.q = item.spec;
+  }
+  try { readInputs(); } catch (e) { }
+  try { syncChips(); } catch (e) { }
+  applyFilters();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+/* ---------- 시작 ---------- */
+function pdInit() {
+  try {
+    pdBuild();
+  } catch (e) { if (window.console) console.error('paste init', e); }
+}
+setTimeout(pdInit, 0);
+
 init();
 }
 
