@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="PLATE 전체공사">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow">
-<meta name="app-version" content="9.2">
+<meta name="app-version" content="9.3">
 <title>약동 PLATE 전체 공사 조회</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='9' y='21' width='46' height='10' rx='2' fill='%23ffd166'/%3E%3Crect x='9' y='35' width='46' height='8' rx='2' fill='%23ffffff'/%3E%3Ccircle cx='48' cy='47' r='7' fill='%230f172a' stroke='%23ffd166' stroke-width='2.5'/%3E%3Crect x='44.5' y='45.5' width='7' height='6' rx='1.5' fill='none' stroke='%23ffd166' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='9' y='21' width='46' height='10' rx='2' fill='%23ffd166'/%3E%3Crect x='9' y='35' width='46' height='8' rx='2' fill='%23ffffff'/%3E%3Ccircle cx='48' cy='47' r='7' fill='%230f172a' stroke='%23ffd166' stroke-width='2.5'/%3E%3Crect x='44.5' y='45.5' width='7' height='6' rx='1.5' fill='none' stroke='%23ffd166' stroke-width='1.6'/%3E%3C/svg%3E">
@@ -547,6 +547,60 @@ table.fields td.dim{color:#7d8896;font-weight:600}
 .fld textarea:focus{outline:0;border-color:#ca8a04;background:#fff;box-shadow:0 0 0 3px rgba(202,138,4,.14)}
 .memohelp{font-size:12px;font-weight:800;color:#7d8896;line-height:1.4;margin:-4px 0 8px}
 
+/* ---------- 📊 공정 대시보드 · 엑셀 내보내기 (v9.3) ---------- */
+.xlbtn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:47px;margin:10px 0 0;
+  border:1.5px solid #0b2b57;border-radius:12px;background:#fff;color:#0b2b57;font-size:14.5px;font-weight:900;
+  letter-spacing:-.3px}
+.xlbtn span{font-size:11px;font-weight:800;color:#5b6472;letter-spacing:0}
+.xlbtn:active{background:#e8f2ff}
+.dash{margin-top:10px;border:1px solid #d7e2f0;border-radius:13px;background:#fff;padding:11px 12px 11px}
+.dash .dh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.dash .dh b{font-size:13.5px;font-weight:900;color:#0b2b57;letter-spacing:-.3px}
+.dash .dh span{font-size:11.5px;font-weight:800;color:#5b6472;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash .dsum{margin:6px 0 4px;font-size:12px;font-weight:800;color:#42536a}
+.dash .dsum b{color:#101418;font-weight:900}
+.drow{display:flex;align-items:center;gap:8px;margin-top:7px}
+.drow .dl{flex:0 0 94px;display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.drow .dl span{font-size:11.5px;font-weight:900;color:#42536a}
+.drow .dl b{font-size:14px;font-weight:900;color:#101418;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.drow .dl em{font-style:normal;font-size:10.5px;font-weight:800;color:#7d8896;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drow .dbar{flex:1 1 auto;height:11px;border-radius:6px;background:#eef1f5;overflow:hidden;min-width:40px}
+.drow .dbar i{display:block;height:100%;border-radius:6px;background:#0e7490}
+.drow.un .dbar i{background:#d97706}
+.drow.sh .dbar i{background:#1d4ed8}
+.drow.pr .dbar i{background:#14713c}
+.drow .dp{flex:0 0 40px;text-align:right;font-size:11.5px;font-weight:900;color:#42536a;font-variant-numeric:tabular-nums}
+.dash .dgo{width:100%;height:38px;margin-top:10px;border-radius:10px;border:1.5px solid #0b2b57;background:#0b2b57;
+  color:#fff;font-size:13px;font-weight:900}
+
+/* ---------- 📊 공정 대시보드 · 엑셀 내보내기 (v9.3) ---------- */
+.xlbtn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:47px;margin:10px 0 0;
+  border:1.5px solid #0b2b57;border-radius:12px;background:#fff;color:#0b2b57;font-size:14.5px;font-weight:900;
+  letter-spacing:-.3px}
+.xlbtn span{font-size:11px;font-weight:800;color:#5b6472;letter-spacing:0}
+.xlbtn:active{background:#e8f2ff}
+.dash{margin-top:10px;border:1px solid #d7e2f0;border-radius:13px;background:#fff;padding:11px 12px 11px}
+.dash .dh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.dash .dh b{font-size:13.5px;font-weight:900;color:#0b2b57;letter-spacing:-.3px}
+.dash .dh span{font-size:11.5px;font-weight:800;color:#5b6472;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash .dsum{margin:6px 0 4px;font-size:12px;font-weight:800;color:#42536a}
+.dash .dsum b{color:#101418;font-weight:900}
+.dash .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.dc{border:1px solid #e3eaf3;border-radius:10px;background:#fafcff;padding:8px 9px;min-width:0}
+.dc .dt{display:flex;align-items:baseline;justify-content:space-between;gap:4px}
+.dc .dt span{font-size:11.5px;font-weight:900;color:#42536a}
+.dc .dt em{font-style:normal;font-size:11.5px;font-weight:900;color:#1d4ed8;font-variant-numeric:tabular-nums}
+.dc b{display:block;margin-top:2px;font-size:17px;font-weight:900;color:#101418;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1.15}
+.dc i{display:block;font-style:normal;font-size:10.5px;font-weight:800;color:#7d8896;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc .db{margin-top:6px;height:7px;border-radius:4px;background:#e9eef5;overflow:hidden}
+.dc .db u{display:block;height:100%;border-radius:4px;background:#0e7490;text-decoration:none}
+.dc.un .dt em{color:#b45309}
+.dc.un .db u{background:#d97706}
+.dc.sh .dt em{color:#1d4ed8}
+.dc.sh .db u{background:#1d4ed8}
+.dc.pr .dt em{color:#14713c}
+.dc.pr .db u{background:#14713c}
+
 /* ---------- help ---------- */
 #help{position:fixed;inset:0;z-index:70;background:rgba(11,20,32,.55);display:flex;align-items:flex-end}
 .helpbox{background:#fff;width:100%;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));
@@ -768,6 +822,11 @@ table.fields td.dim{color:#7d8896;font-weight:600}
     <span class="ps-m" id="sCheckQty">0매</span>
     <span class="ps-go">보기 ›</span>
   </button>
+  <button id="xlBtn" class="xlbtn" type="button">📊 엑셀(.xlsx) 내보내기 <span>지금 보고 있는 범위 · 자재+메모</span></button>
+  <div id="dash" class="dash">
+    <div class="dh"><b id="dashTitle">📊 공정 진행</b><span id="dashScope">—</span></div>
+    <div id="dashRows"></div>
+  </div>
 </section>
 
 <main>
@@ -1192,6 +1251,15 @@ table.fields td.dim{color:#7d8896;font-weight:600}
       <li><b>YD-022 · 10T · 무기리 20매</b>와 <b>YD-017 1공장 절단 33건(35매)</b>은 2026-11-24에 미리 <b>확인완료</b>로 표시해 두었습니다(합계 53건 · 55매). 현장에서 다시 누르면 해제되고, 해제한 상태는 새로고침해도 그대로 남습니다.</li>
     </ul>
 
+    <h3>📊 공정 진행 · 엑셀 내보내기</h3>
+    <ul>
+      <li>요약 아래 <b>📊 공정 진행</b>은 지금 고른 공사(전체면 11개 공사 합계)의 <b>발주 · 입고 · 미입고 · 출하 · 작업완료</b>를
+          매수·톤수·진행률(%)로 한눈에 보여 줍니다. 공사 칩을 누르면 그 공사 기준으로 바뀝니다.</li>
+      <li><b>📊 엑셀(.xlsx) 내보내기</b>를 누르면 지금 화면의 범위(공사 + 검색·상태 필터 결과)를 파일 하나로 내려받습니다.
+          시트는 <b>요약 · 자재목록 · 메모 · 내보낸 조건</b>이고, 폰에서 적은 <b>📝 메모</b>도 함께 담깁니다.</li>
+      <li>파일은 폰 브라우저 안에서 만들어지고 서버로 보내지 않습니다. 카카오톡·메일로 그대로 보내 Excel에서 열면 됩니다.</li>
+    </ul>
+
     <h3>📝 특이점 메모</h3>
     <ul>
       <li>자재 카드·상세 화면의 <b>📝 메모</b> 버튼을 누르면 <b>치수확인 · 사급 · 표면불량 · 보류 · 2차출하</b> 태그를 고르고
@@ -1236,7 +1304,7 @@ table.fields td.dim{color:#7d8896;font-weight:600}
       <p style="margin:0">원본에 <b>발주일이 0(1900-01-01)로 잘못 들어간 1건</b>(YD-008)과 발주일·공사명이 빈 12건은 날짜를 <b>—</b>로 표시했습니다.
       <b>더파크사이드(사급)</b>은 원본에 발주일이 월·일만 있어 시트 연도로 날짜를 만들고(입고일보다 뒤면 한 해 앞), 입고현황 <b>ㅇ/O</b>를 입고로 계산했습니다.</p>
     </div>
-    <p style="color:#7d8896;font-size:12px;margin-top:14px">PLATE v9.2 (2026-12-02) · 기준자료: 전체 공사별 발주현황 및 입고현황 (PLATE) — 2026-11-30 전달본 11개 시트</p>
+    <p style="color:#7d8896;font-size:12px;margin-top:14px">PLATE v9.3 (2026-12-02) · 기준자료: 전체 공사별 발주현황 및 입고현황 (PLATE) — 2026-11-30 전달본 11개 시트</p>
   </div>
 </div>
 </div>
@@ -1485,6 +1553,7 @@ function renderProcSummary(){
   el = $('chipInb'); if(el) el.textContent = intTxt(inbTotal());
   el = $('chipMemo'); if(el) el.textContent = intTxt(memoTotal());
   renderCheckSummary();
+  renderDash();
 }
 
 /* ================= ✂️ 1공장 절단 · 🚚 출하 (폰 저장) ================= */
@@ -5467,6 +5536,8 @@ function init(){
   $('memoExp').addEventListener('click',function(e){ if(!memoOnce(e)) return; memoExportFile(); });
   $('memoImp').addEventListener('click',function(e){ if(!memoOnce(e)) return; $('memoFile').click(); });
   $('memoFile').addEventListener('change',function(e){ if(!memoOnce(e)) return; var f=this.files&&this.files[0]; this.value=''; if(f) memoImportFile(f); });
+  if($('xlBtn')) $('xlBtn').onclick = plateExportXlsx;
+  if($('dashGo')) $('dashGo').onclick = plateExportXlsx;
   $('helpBtn').addEventListener('click',function(){ $('help').classList.remove('hidden'); document.body.style.overflow='hidden'; });
   $('helpClose').addEventListener('click',function(){ $('help').classList.add('hidden'); document.body.style.overflow=''; });
   $('help').addEventListener('click',function(e){ if(e.target===this){ this.classList.add('hidden'); document.body.style.overflow=''; } });
@@ -6090,7 +6161,7 @@ try {
   };
 } catch(e){}
 
-/* ================= 📋 붙여넣기 · 파일 분석 (v9.2) ================= */
+/* ================= 📋 붙여넣기 · 파일 분석 (v9.3) ================= */
 /* ================= 붙여넣기·파일 공통 분석 엔진 (v2) =================
    사진 · 텍스트(규격/엑셀 복사) · 엑셀(.xlsx)·CSV 파일을 브라우저 안에서만 읽는다.
    서버로 보내지 않는다.
@@ -7083,7 +7154,7 @@ window.PD = (function () {
     clearPasteBox: clearBox
   };
 })();
-/* ================= 📋 붙여넣기 · 파일 분석 (PLATE v9.1) =================
+/* ================= 📋 붙여넣기 · 파일 분석 (PLATE v9.3) =================
    사진은 지금 고른 모드(사진/송장)로 바로 인식하고,
    규격 한 줄은 즉시 검색, 여러 줄·엑셀 파일은 전수 분석해
    출하/입고를 자재와 대조하고 한 번에 반영한다.
@@ -7092,7 +7163,7 @@ window.PD = (function () {
 var PD_MODE_LS = 'dhy_plate_pastemode_v1';
 var PD_UNDO_KEY = 'dhy_plate_pd_undo_v1';
 var PD_DONE_KEY = 'dhy_plate_pd_done_v1';
-var PD_STATE = { items: [], busy: false, doc: null, kind2: '', rows: [], used: {}, undo: null, projList: null, filter: 'all' };
+var PD_STATE = { items: [], busy: false, doc: null, kind2: '', rows: [], used: {}, undo: null, projList: null, filter: 'all', corr: -1, corrQ: {} };
 
 function pdToast(msg) { try { invToast(msg); } catch (e) { } }
 function pdModeGet() { try { var v = localStorage.getItem(PD_MODE_LS); return (v === 'inv') ? 'inv' : 'photo'; } catch (e) { return 'photo'; } }
@@ -7180,9 +7251,26 @@ function pdBuild() {
     '.pdrow .l2{margin-top:3px;font-size:11.5px;font-weight:700;color:#5b6472;line-height:1.45}',
     '.pdrow .l3{display:flex;align-items:center;gap:6px;margin-top:4px}',
     '.pdrow .go{margin-left:auto;height:30px;padding:0 10px;border-radius:8px;border:1.5px solid #0b2b57;background:#fff;color:#0b2b57;font-size:11.5px;font-weight:900}',
+    /* v9.2 · 메모 */
     '.pdrow .memobtn{height:28px;padding:0 8px;font-size:11.5px;border-radius:8px;border-width:1px;flex:0 0 auto}',
     '.pdrow .pdmem{margin-top:5px;font-size:11.5px;font-weight:800;color:#854d0e;background:#fffbeb;',
-    ' border:1px solid #fde047;border-radius:7px;padding:4px 7px;line-height:1.4;overflow-wrap:anywhere}'
+    ' border:1px solid #fde047;border-radius:7px;padding:4px 7px;line-height:1.4;overflow-wrap:anywhere}',
+    /* v9.3 · 직접 찾기(보정) */
+    '.pdrow .corrbtn{height:30px;padding:0 9px;border-radius:8px;border:1.5px solid #b45309;background:#fff;color:#b45309;font-size:11.5px;font-weight:900;flex:0 0 auto}',
+    '.pdrow .corrbtn.on{background:#b45309;border-color:#b45309;color:#fff}',
+    '.pdcorr{margin-top:7px;border:1px dashed #e3b04b;border-radius:10px;background:#fffdf5;padding:8px}',
+    '.pdcorr .cq{width:100%;height:38px;border:1.5px solid #e5d3a8;border-radius:9px;padding:0 10px;font-size:13.5px;font-weight:800;background:#fff;color:#101418;font-family:inherit}',
+    '.pdcorr .cq:focus{outline:0;border-color:#b45309;box-shadow:0 0 0 3px rgba(180,83,9,.12)}',
+    '.pdcorr .ch{margin:7px 0 5px;font-size:11.5px;font-weight:800;color:#8a5a00;line-height:1.4}',
+    '.pdcand{display:flex;flex-direction:column;gap:5px;max-height:230px;overflow-y:auto;-webkit-overflow-scrolling:touch}',
+    '.pdci{display:flex;align-items:center;gap:6px;border:1px solid #eadfc4;border-radius:9px;background:#fff;padding:6px 8px}',
+    '.pdci .cs{font-size:12.5px;font-weight:900;color:#101418;font-variant-numeric:tabular-nums;letter-spacing:-.2px}',
+    '.pdci .cm{margin-top:2px;font-size:10.5px;font-weight:800;color:#5b6472;line-height:1.3}',
+    '.pdci .cq2{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#14713c;white-space:nowrap}',
+    '.pdci button{flex:0 0 auto;height:32px;padding:0 11px;border-radius:8px;border:1.5px solid #0b2b57;background:#0b2b57;color:#fff;font-size:11.5px;font-weight:900}',
+    '.pdcorr .cfoot{display:flex;gap:6px;margin-top:8px}',
+    '.pdcorr .cfoot button{flex:1;height:34px;border-radius:8px;border:1.5px solid #cdd6e0;background:#fff;color:#42536a;font-size:12px;font-weight:900}',
+    '.pdsel{margin-top:6px;font-size:11.5px;font-weight:900;color:#14713c;line-height:1.45;overflow-wrap:anywhere}'
   ].join('\n');
   document.head.appendChild(st);
 
@@ -7507,6 +7595,7 @@ function pdMatchAll() {
   var doc = PD_STATE.doc;
   if (!doc) return;
   var kind = PD_STATE.kind2;
+  PD_STATE.corr = -1; PD_STATE.corrQ = {};
   PD_STATE.rows = [];
   PD_STATE.used = {};
   PD_STATE.doneMap = pdDoneMap();
@@ -7596,7 +7685,7 @@ function pdMatchAll() {
 
 /* ---------- 리포트 그리기 ---------- */
 function pdStatusBadge(row) {
-  if (row.status === 'match') return { cls: 'm', txt: '매칭' };
+  if (row.status === 'match') return row.manual ? { cls: 'm', txt: '직접 매칭' } : { cls: 'm', txt: '매칭' };
   if (row.status === 'already') return { cls: 'a', txt: '이미 처리' };
   if (row.status === 'over') return { cls: 'o', txt: '수량 초과' };
   return { cls: 'n', txt: '자료에 없음' };
@@ -7612,7 +7701,7 @@ function pdRowInfo(row) {
     bits.push('T' + r[F.T] + '×' + r[F.W] + '×' + r[F.L]);
     if (kind === 'ship') bits.push('출하 전');
     else bits.push('미입고 ' + pdInt(unqtyOf(i)) + '매');
-    return bits.join(' · ');
+    return (row.manual ? '직접 매칭 · ' : '') + bits.join(' · ');
   }
   return row.why || '';
 }
@@ -7620,8 +7709,166 @@ function pdPlateDoc(doc) {
   PD_STATE.doc = doc;
   PD_STATE.kind2 = (doc.kind === 'inbound') ? 'in' : 'ship';
   PD_STATE.filter = 'all';
+  PD_STATE.corr = -1; PD_STATE.corrQ = {};
   pdRefreshUndo();
   pdMatchAll();
+  pdRenderDoc();
+}
+
+/* ---------- v9.3 · 자료에 없음 / 초과 줄을 직접 골라 매칭(보정) ----------
+   송장·입고리스트에만 있고 앱 자료에 없는 규격(사급·신규)이나 수량이 모자란 줄을
+   그 자리에서 자재를 검색해 골라 출하/입고 반영 목록에 넣는다.
+   - 고른 자재는 다른 줄이 다시 쓰지 못하게 PD_STATE.used 에 표시한다.
+   - 처음 상태는 row.base 에 기억해 두고 '고른 것 지우기'로 되돌린다. */
+function pdQtyPicked(row) {
+  var n = 0;
+  if (!row || !row.rows) return 0;
+  for (var i = 0; i < row.rows.length; i++) n += Number(row.rows[i].qty || 1);
+  return n;
+}
+function pdRecount() {
+  var c = { m: 0, a: 0, o: 0, n: 0 }, q = { m: 0, a: 0, o: 0, n: 0 };
+  for (var i = 0; i < PD_STATE.rows.length; i++) {
+    var row = PD_STATE.rows[i], it = row.item;
+    var b = row.status === 'match' ? 'm' : (row.status === 'already' ? 'a' : (row.status === 'over' ? 'o' : 'n'));
+    c[b] += 1;
+    q[b] += row.status === 'match' ? Math.max(1, Math.round(it.qty || 1)) : Number(it.qty || 0);
+  }
+  PD_STATE.count = c; PD_STATE.countQty = q;
+}
+function pdNormQ(s) {
+  return String(s || '').toLowerCase().replace(/[×*＊]/g, 'x').replace(/\s+/g, ' ').trim();
+}
+function pdNormQ2(s) {
+  return pdNormQ(s).replace(/[\s\-_]/g, '').replace(/x/g, '');
+}
+function pdCorrCands(row, q) {
+  var kind = PD_STATE.kind2;
+  var text = pdNormQ2(q);
+  var wantProj = pdProjName(row.item.proj || '');
+  var wantCode = row.item.code ? String(row.item.code).toUpperCase() : '';
+  var qd = String(q || '').replace(/[^0-9.]/g, '');
+  var out = [];
+  for (var i = 0; i < ROWS.length; i++) {
+    var r = ROWS[i];
+    if (PD_STATE.used[i]) continue;
+    if (kind === 'ship') { if (isShipped(i)) continue; }
+    else { if (!(unqtyOf(i) > 0)) continue; }
+    var raw = (r[F.CODE] || '') + ' ' + r[F.T] + 'x' + r[F.W] + 'x' + r[F.L] + ' ' + projOf(r) + ' ' + (r[F.MAT] || '');
+    var hay = pdNormQ2(raw);
+    if (text && hay.indexOf(text) < 0) {
+      /* 'PL20×3060' 처럼 글자가 섞여도 숫자만 맞으면 찾는다 */
+      var hayD = raw.replace(/[^0-9.]/g, '');
+      if (!(qd.length >= 3 && hayD.indexOf(qd) >= 0)) continue;
+    }
+    var sc = 0;
+    var code = String(r[F.CODE] || '').toUpperCase();
+    if (wantCode && code && (code === wantCode || code.indexOf(wantCode) >= 0 || wantCode.indexOf(code) >= 0)) sc += 6;
+    if (wantProj && projOf(r) === wantProj) sc += 4;
+    if (row.item.t !== null && row.item.t !== undefined && Number(r[F.T]) === Number(row.item.t)) sc += 3;
+    if (row.item.w !== null && row.item.w !== undefined && Number(r[F.W]) === Number(row.item.w)) sc += 3;
+    if (row.item.l !== null && row.item.l !== undefined && Number(r[F.L]) === Number(row.item.l)) sc += 3;
+    out.push({ i: i, sc: sc });
+  }
+  out.sort(function (a, b) {
+    if (b.sc !== a.sc) return b.sc - a.sc;
+    if (kind === 'ship') return (ROWS[a.i][F.QTY] || 0) - (ROWS[b.i][F.QTY] || 0);
+    return unqtyOf(b.i) - unqtyOf(a.i);
+  });
+  return out.slice(0, 25);
+}
+function pdCorrDefQ(row) {
+  var it = row.item || {};
+  var bits = [];
+  if (it.t !== null && it.t !== undefined) bits.push(it.t);
+  if (it.w !== null && it.w !== undefined) bits.push(it.w);
+  if (it.l !== null && it.l !== undefined) bits.push(it.l);
+  if (bits.length >= 2) return bits.join(' ');
+  if (it.spec) return String(it.spec).replace(/[^0-9.]+/g, ' ').trim();
+  if (it.code) return String(it.code);
+  return '';
+}
+function pdCorrHTML(row, k) {
+  var kind = PD_STATE.kind2;
+  var q = (PD_STATE.corrQ && PD_STATE.corrQ[k] != null) ? PD_STATE.corrQ[k] : pdCorrDefQ(row);
+  var cands = pdCorrCands(row, q);
+  var need = Math.max(1, Math.round(row.item.qty || 1));
+  var picked = pdQtyPicked(row);
+  var h = '<div class="pdcorr" data-pdcorr="' + k + '">';
+  h += '<input type="search" class="cq" data-pdq="' + k + '" value="' + esc(q) + '" ' +
+    'placeholder="규격 · 발주코드 · 공사로 찾기 (예: 20 2438, YD-017)" autocomplete="off" enterkeyhint="search">';
+  h += '<div class="ch">' + (q ? ('검색 결과 ' + cands.length + '건') : '아래에서 자재를 고르세요 — 규격·코드로 좁힐 수 있습니다') +
+    ' · ' + (kind === 'ship' ? '출하' : '입고') + ' ' + pdInt(picked) + '/' + pdInt(need) + '매 고름</div>';
+  if (!cands.length) {
+    h += '<div class="pdcap">맞는 자재가 없습니다. 규격이나 발주코드를 바꿔 보세요.<br>(출하된 자재와 미입고 0매 자재는 목록에 나오지 않습니다)</div>';
+  } else {
+    h += '<div class="pdcand">';
+    for (var i = 0; i < cands.length; i++) {
+      var ci = cands[i].i, r = ROWS[ci];
+      h += '<div class="pdci"><div style="min-width:0">' +
+        '<div class="cs">' + esc(rowCode(r)) + ' · ' + esc(spec(r)) + '</div>' +
+        '<div class="cm">' + esc(projOf(r)) + ' · ' + esc(r[F.MAT] || '') + ' · ' + pdInt(r[F.QTY]) + '매' +
+        (kind === 'ship' ? '' : ' · 미입고 ' + pdInt(unqtyOf(ci)) + '매') + '</div></div>' +
+        '<button type="button" data-pmp="' + k + '|' + ci + '">＋ 넣기</button></div>';
+    }
+    h += '</div>';
+  }
+  if (row.rows.length) {
+    var names = [];
+    for (var p = 0; p < row.rows.length; p++) names.push(rowCode(ROWS[row.rows[p].i]));
+    h += '<div class="pdsel">✔ 고른 자재: ' + esc(names.join(', ')) + '</div>';
+  }
+  h += '<div class="cfoot"><button type="button" data-pmx="' + k + '">고른 것 지우기</button>' +
+    '<button type="button" data-pdx="' + k + '">접기</button></div>';
+  h += '</div>';
+  return h;
+}
+function pdCorrPick(k, i) {
+  var row = PD_STATE.rows[k];
+  if (!row || row.status === 'already') return;
+  var kind = PD_STATE.kind2;
+  var need = Math.max(1, Math.round(row.item.qty || 1));
+  if (!row.base) row.base = { status: row.status, why: row.why, rows: row.rows.slice() };
+  var left = need - pdQtyPicked(row);
+  if (left <= 0) { pdToast('이미 ' + pdInt(need) + '매를 다 골랐습니다'); return; }
+  if (kind === 'ship') {
+    if (isShipped(i)) { pdToast('이미 출하된 자재입니다'); return; }
+    /* 자재 행 하나에 여러 매가 있으면 그 행을 통째로 출하하므로 행 수량만큼 채운다 */
+    var rq = Math.max(1, Math.round(Number(ROWS[i][F.QTY] || 1)));
+    row.rows.push({ i: i, qty: Math.min(left, rq) });
+  } else {
+    var take = Math.min(left, unqtyOf(i));
+    if (!(take > 0)) { pdToast('미입고가 없는 자재입니다'); return; }
+    row.rows.push({ i: i, qty: take });
+  }
+  PD_STATE.used[i] = 1;
+  row.manual = true;
+  var got = pdQtyPicked(row);
+  if (got >= need) {
+    row.status = 'match';
+    row.why = '직접 골라 매칭 — 자재 ' + row.rows.length + '건 · ' + pdInt(got) + '매';
+    PD_STATE.corr = -1;
+    pdToast('✔ 매칭에 넣었습니다 — 반영 목록에 포함됩니다');
+  } else {
+    row.status = 'over';
+    row.why = '직접 고르는 중 — ' + pdInt(got) + '/' + pdInt(need) + '매';
+  }
+  pdRecount();
+  pdRenderDoc();
+}
+function pdCorrReset(k) {
+  var row = PD_STATE.rows[k];
+  if (!row) return;
+  for (var i = 0; i < row.rows.length; i++) delete PD_STATE.used[row.rows[i].i];
+  if (row.base) {
+    row.rows = row.base.rows || [];
+    row.status = row.base.status;
+    row.why = row.base.why;
+    delete row.base;
+  } else { row.rows = []; }
+  for (var j = 0; j < row.rows.length; j++) PD_STATE.used[row.rows[j].i] = 1;
+  row.manual = false;
+  pdRecount();
   pdRenderDoc();
 }
 
@@ -7719,8 +7966,8 @@ function pdRenderDoc() {
     '<span>이미 처리 ' + c.a + '건 · ' + pdInt(cq.a) + '매</span>' +
     '<span class="warn">초과·불일치 ' + c.o + '건</span>' +
     '<span class="no">자료에 없음 ' + c.n + '건</span></div>';
-  if (c.n) h += '<div class="pdm" style="margin-top:6px;color:#b91c1c">※ 자료에 없음 ' + c.n + '건 — 앱의 PLATE 입고리스트에 없는 규격입니다(사급·신규·규격 확인 필요).</div>';
-  if (c.o) h += '<div class="pdm" style="margin-top:4px;color:#b45309">※ 초과·불일치 ' + c.o + '건 — 송장 수량보다 출하 가능한 자재가 적습니다. 반영에서 빠집니다.</div>';
+  if (c.n) h += '<div class="pdm" style="margin-top:6px;color:#b91c1c">※ 자료에 없음 ' + c.n + '건 — 앱의 PLATE 입고리스트에 없는 규격입니다(사급·신규·규격 확인 필요). <b>🔎 직접 찾기</b>로 자재를 골라 반영할 수 있습니다.</div>';
+  if (c.o) h += '<div class="pdm" style="margin-top:4px;color:#b45309">※ 초과·불일치 ' + c.o + '건 — 송장 수량보다 출하 가능한 자재가 적습니다. <b>🔎 직접 찾기</b>로 자재를 보태면 반영됩니다.</div>';
   h += '<div class="pdact">';
   if (kind === 'ship') {
     h += '<button type="button" class="go" data-pda="apply"' + (c.m ? '' : ' disabled') + '>🚚 매칭 ' + c.m + '건 일괄 출하 반영</button>';
@@ -7752,12 +7999,15 @@ function pdRenderDoc() {
       '<span class="bg ' + b.cls + '">' + b.txt + '</span></div>';
     h += '<div class="l2">' + esc(pdRowInfo(row)) + (it.note ? ' · ' + esc(it.note) : '') + '</div>';
     var _mk = pdMemoKeyOf(row, doc), _mm = _mk ? memoRaw(_mk) : null;
+    var canFix = (row.status === 'none' || row.status === 'over');
     h += '<div class="l3">' +
       '<span class="q">' + esc(it.sheet) + ' ' + it.line + '행</span>' +
       '<button type="button" class="memobtn sm' + (_mm ? ' on' : '') + '" data-pdm="' + k + '" aria-pressed="'
       + (_mm ? 'true' : 'false') + '">📝 메모</button>' +
+      (canFix ? '<button type="button" class="corrbtn' + (PD_STATE.corr === k ? ' on' : '') + '" data-pdc="' + k + '">🔎 직접 찾기</button>' : '') +
       '<button type="button" class="go" data-pdr="' + k + '">보기 ›</button></div>';
     if (_mm) h += '<div class="pdmem">📝 ' + memoShort(_mm) + (_mm.at ? ' · ' + esc(_mm.at) : '') + '</div>';
+    if (canFix && PD_STATE.corr === k) h += pdCorrHTML(row, k);
     h += '</div>';
   }
   if (!shown) h += '<div class="pdcap">이 유형에 해당하는 줄이 없습니다.</div>';
@@ -7783,6 +8033,44 @@ function pdRenderDoc() {
       if (btn.getAttribute('data-pda') === 'apply') pdPlateApply();
       else pdPlateUndo();
     });
+  });
+  box.querySelectorAll('[data-pdc]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k2 = Number(btn.getAttribute('data-pdc'));
+      PD_STATE.corr = (PD_STATE.corr === k2) ? -1 : k2;
+      pdRenderDoc();
+      var inp = document.querySelector('[data-pdq="' + k2 + '"]');
+      if (inp) { try { inp.focus(); } catch (e) { } }
+    });
+  });
+  box.querySelectorAll('[data-pdq]').forEach(function (inp) {
+    var k2 = Number(inp.getAttribute('data-pdq'));
+    var tmr = null;
+    inp.addEventListener('input', function () {
+      if (!PD_STATE.corrQ) PD_STATE.corrQ = {};
+      var val = inp.value;
+      PD_STATE.corrQ[k2] = val;
+      clearTimeout(tmr);
+      tmr = setTimeout(function () {
+        if (PD_STATE.corr !== k2) return;
+        pdRenderDoc();
+        var ni = document.querySelector('[data-pdq="' + k2 + '"]');
+        if (ni) { try { ni.focus(); ni.setSelectionRange(ni.value.length, ni.value.length); } catch (e) { } }
+      }, 180);
+    });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); try { inp.blur(); } catch (err) { } } });
+  });
+  box.querySelectorAll('[data-pmp]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var parts = String(btn.getAttribute('data-pmp')).split('|');
+      pdCorrPick(Number(parts[0]), Number(parts[1]));
+    });
+  });
+  box.querySelectorAll('[data-pmx]').forEach(function (btn) {
+    btn.addEventListener('click', function () { pdCorrReset(Number(btn.getAttribute('data-pmx'))); });
+  });
+  box.querySelectorAll('[data-pdx]').forEach(function (btn) {
+    btn.addEventListener('click', function () { PD_STATE.corr = -1; pdRenderDoc(); });
   });
   box.querySelectorAll('[data-pdm]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -7841,14 +8129,15 @@ function pdPlateApply() {
     var when = (iv && iv.date) || doc.date || pdToday();
     var party = (iv && iv.partyName) || doc.party || '';
     if (row.rows.length) itemsDone++;
+    var manualRow = !!row.manual;
     for (var b = 0; b < row.rows.length; b++) {
       var rr = row.rows[b];
       if (kind === 'ship') {
-        setShip(rr.i, when, party || '송장 출하');
+        setShip(rr.i, when, party || (manualRow ? '직접 매칭' : '송장 출하'));
         applied++;
         qty += (rr.qty || 1);
       } else {
-        var add = setInb(rr.i, when, rr.qty || row.need, party || '송장 입고');
+        var add = setInb(rr.i, when, rr.qty || row.need, party || (manualRow ? '직접 매칭' : '송장 입고'));
         if (add > 0) { applied++; qty += add; }
       }
     }
@@ -7942,6 +8231,389 @@ function pdInit() {
   } catch (e) { if (window.console) console.error('paste init', e); }
 }
 setTimeout(pdInit, 0);
+/* ================= 📊 엑셀(.xlsx) 쓰기 (v1 · 외부 라이브러리 없이) =================
+   폰 브라우저 안에서 바로 .xlsx 파일을 만든다. 서버·인터넷 없이 동작한다.
+   - XLW.save('파일명.xlsx', [{name:'시트명', rows:[[값,...],...], widths:[12,20,...], freeze:true}, ...])
+   - 값이 숫자면 숫자 셀, 아니면 글자 셀로 넣는다. 머리글(첫 줄)은 굵은 흰 글씨 + 남색 바탕.
+   - ZIP 은 무압축(store) 방식이라 라이브러리 없이도 엑셀이 그대로 연다. */
+window.XLW = (function () {
+  var CRC = null;
+  function crcTable() {
+    if (CRC) return CRC;
+    CRC = new Int32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      CRC[n] = c;
+    }
+    return CRC;
+  }
+  function crc32(u8) {
+    var t = crcTable(), c = 0 ^ (-1);
+    for (var i = 0; i < u8.length; i++) c = (c >>> 8) ^ t[(c ^ u8[i]) & 0xFF];
+    return (c ^ (-1)) >>> 0;
+  }
+  function utf8(s) {
+    if (window.TextEncoder) return new TextEncoder().encode(s);
+    var out = [], i, ch;
+    for (i = 0; i < s.length; i++) {
+      ch = s.charCodeAt(i);
+      if (ch < 0x80) out.push(ch);
+      else if (ch < 0x800) out.push(0xC0 | (ch >> 6), 0x80 | (ch & 63));
+      else if (ch < 0xD800 || ch >= 0xE000) out.push(0xE0 | (ch >> 12), 0x80 | ((ch >> 6) & 63), 0x80 | (ch & 63));
+      else { i++; ch = 0x10000 + (((ch & 0x3FF) << 10) | (s.charCodeAt(i) & 0x3FF)); out.push(0xF0 | (ch >> 18), 0x80 | ((ch >> 12) & 63), 0x80 | ((ch >> 6) & 63), 0x80 | (ch & 63)); }
+    }
+    return new Uint8Array(out);
+  }
+  function u16(n) { return [n & 255, (n >>> 8) & 255]; }
+  function u32(n) { return [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]; }
+  function zipStore(files) {
+    var now = new Date();
+    var dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+    var dosDate = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+    var parts = [], central = [], offset = 0, i;
+    for (i = 0; i < files.length; i++) {
+      var f = files[i], name = utf8(f.name), data = f.data, crc = crc32(data);
+      var head = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(dosTime), u16(dosDate),
+        u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+      parts.push(new Uint8Array(head), name, data);
+      central.push({ name: name, crc: crc, size: data.length, offset: offset });
+      offset += head.length + name.length + data.length;
+    }
+    var cen = [], cenStart = offset, cenLen = 0;
+    for (i = 0; i < central.length; i++) {
+      var c = central[i];
+      var h = [].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(dosTime), u16(dosDate),
+        u32(c.crc), u32(c.size), u32(c.size), u16(c.name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(c.offset));
+      cen.push(new Uint8Array(h), c.name);
+      cenLen += h.length + c.name.length;
+    }
+    var end = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(central.length), u16(central.length),
+      u32(cenLen), u32(cenStart), u16(0)));
+    var all = parts.concat(cen, [end]);
+    var total = 0;
+    for (i = 0; i < all.length; i++) total += all[i].length;
+    var out = new Uint8Array(total), pos = 0;
+    for (i = 0; i < all.length; i++) { out.set(all[i], pos); pos += all[i].length; }
+    return out;
+  }
+  function xesc(s) {
+    return String(s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function colName(n) {
+    var s = '';
+    n = n + 1;
+    while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+    return s;
+  }
+  function sheetXml(sh) {
+    var rows = sh.rows || [], widths = sh.widths || [], freeze = sh.freeze !== false;
+    var h = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">';
+    h += '<sheetViews><sheetView workbookViewId="0">' +
+      (freeze ? '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' : '') +
+      '</sheetView></sheetViews><sheetFormatPr defaultRowHeight="16"/>';
+    if (widths.length) {
+      h += '<cols>';
+      for (var w = 0; w < widths.length; w++) {
+        if (!widths[w]) continue;
+        h += '<col min="' + (w + 1) + '" max="' + (w + 1) + '" width="' + widths[w] + '" customWidth="1"/>';
+      }
+      h += '</cols>';
+    }
+    h += '<sheetData>';
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows[r] || [];
+      h += '<row r="' + (r + 1) + '">';
+      for (var c = 0; c < row.length; c++) {
+        var v = row[c];
+        if (v === null || v === undefined || v === '') continue;
+        var ref = colName(c) + (r + 1);
+        var st = (r === 0) ? ' s="1"' : '';
+        if (typeof v === 'number' && isFinite(v)) {
+          h += '<c r="' + ref + '"' + st + '><v>' + v + '</v></c>';
+        } else {
+          var t = String(v);
+          var sp = /^\s|\s$/.test(t) ? ' xml:space="preserve"' : '';
+          h += '<c r="' + ref + '"' + st + ' t="inlineStr"><is><t' + sp + '>' + xesc(t) + '</t></is></c>';
+        }
+      }
+      h += '</row>';
+    }
+    h += '</sheetData>';
+    if (rows.length && rows[0].length) {
+      h += '<autoFilter ref="A1:' + colName(rows[0].length - 1) + rows.length + '"/>';
+    }
+    h += '</worksheet>';
+    return h;
+  }
+  var STYLES = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="2">' +
+    '<font><sz val="10"/><name val="맑은 고딕"/></font>' +
+    '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="맑은 고딕"/></font>' +
+    '</fonts>' +
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FF0B2B57"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="1"><border/></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="2">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center"/></xf>' +
+    '</cellXfs>' +
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
+    '</styleSheet>';
+
+  function build(sheets) {
+    var files = [], i;
+    var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>';
+    var wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>';
+    var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">';
+    for (i = 0; i < sheets.length; i++) {
+      var sn = String(sheets[i].name || ('Sheet' + (i + 1))).replace(/[\\\/\?\*\[\]:]/g, ' ').slice(0, 31) || ('Sheet' + (i + 1));
+      ct += '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+      wb += '<sheet name="' + xesc(sn) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>';
+      rels += '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>';
+      files.push({ name: 'xl/worksheets/sheet' + (i + 1) + '.xml', data: utf8(sheetXml(sheets[i])) });
+    }
+    ct += '</Types>';
+    wb += '</sheets></workbook>';
+    rels += '<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+    var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+      '</Relationships>';
+    var all = [
+      { name: '[Content_Types].xml', data: utf8(ct) },
+      { name: '_rels/.rels', data: utf8(rootRels) },
+      { name: 'xl/workbook.xml', data: utf8(wb) },
+      { name: 'xl/_rels/workbook.xml.rels', data: utf8(rels) },
+      { name: 'xl/styles.xml', data: utf8(STYLES) }
+    ].concat(files);
+    return zipStore(all);
+  }
+  function save(name, sheets) {
+    var bin = build(sheets);
+    var blob = new Blob([bin], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { try { URL.revokeObjectURL(a.href); a.remove(); } catch (e) { } }, 1500);
+    return bin.length;
+  }
+  return { save: save, build: build };
+})();
+/* ================= 📊 공정 대시보드 · 원클릭 엑셀 (PLATE v9.3) =================
+   - 상단 요약 아래에 선택 공사(또는 전체)의 발주·입고·미입고·출하·작업완료를 매수/톤수/진행률로 보여 준다.
+   - 지금 보고 있는 범위(공사 + 검색·필터 결과)를 .xlsx 파일 하나로 내려받는다.
+     (요약 · 자재목록 · 메모 · 필터내용 4개 시트)  데이터는 폰 브라우저 안에서만 만든다. */
+
+/* ---------- 범위 집계 ---------- */
+function v93Sums(idxList){
+  var s = {
+    rows: 0,
+    order: { q: 0, w: 0 }, inb: { q: 0, w: 0 }, un: { q: 0, w: 0 },
+    ship: { q: 0, w: 0, n: 0 }, proc: { q: 0, w: 0, n: 0 }, chk: { n: 0 }
+  };
+  var list = idxList;
+  if (!list) {
+    list = [];
+    for (var z = 0; z < ROWS.length; z++) if (inScope(z)) list.push(z);
+  }
+  var n = list.length;
+  for (var k = 0; k < n; k++) {
+    var i = list[k];
+    var r = ROWS[i];
+    if (!r) continue;
+    s.rows++;
+    var q = Number(r[F.QTY] || 0), w = Number(r[F.WGT] || 0);
+    s.order.q += q; s.order.w += w;
+    var iq = inQtyOf(i), iw = inWgtOf(i);
+    s.inb.q += iq; s.inb.w += iw;
+    s.un.q += unqtyOf(i); s.un.w += unWgtOf(i);
+    if (isShip(i)) { s.ship.q += q; s.ship.w += w; s.ship.n++; }
+    if (isProc(i)) { s.proc.q += Number(r[F.USEMAT] || r[F.QTY] || 0); s.proc.w += w; s.proc.n++; }
+    if (isCheck(i)) s.chk.n++;
+  }
+  return s;
+}
+function v93Pct(a, b){ return b > 0 ? Math.min(100, Math.round(a / b * 1000) / 10) : 0; }
+function v93T(kg){
+  var t = Math.round((kg || 0) / 100) / 10;
+  var a = Math.abs(t), r = Math.round(a * 10) / 10;
+  var s = (r % 1 === 0) ? String(r) : r.toFixed(1);
+  return (t < 0 ? '-' : '') + s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function v93DashRow(label, cls, s, order, extra){
+  var pct = v93Pct(s.q, order);
+  return '<div class="dc ' + cls + '">' +
+    '<div class="dt"><span>' + label + '</span><em>' + pct + '%</em></div>' +
+    '<b>' + intTxt(s.q) + '매</b>' +
+    '<i>' + v93T(s.w) + 't' + (extra || '') + '</i>' +
+    '<div class="db"><u style="width:' + pct + '%"></u></div></div>';
+}
+function renderDash(){
+  var box = $('dashRows');
+  if (!box) return;
+  var s = v93Sums(null);
+  var sc = $('dashScope'); if (sc) sc.textContent = state.proj ? state.proj : '전체 11개 공사';
+  var t = $('dashTitle'); if (t) t.textContent = '📊 공정 진행';
+  var html = '';
+  html += '<div class="dsum">발주 <b>' + intTxt(s.order.q) + '매</b> · ' + v93T(s.order.w) + 't · ' + intTxt(s.rows) + '건' +
+    (s.chk.n ? ' · 🔍 확인 ' + intTxt(s.chk.n) + '건' : '') + '</div><div class="dgrid">';
+  html += v93DashRow('입고', 'in', s.inb, s.order.q, '');
+  html += v93DashRow('미입고', 'un', s.un, s.order.q, '');
+  html += v93DashRow('출하', 'sh', s.ship, s.order.q, '');
+  html += v93DashRow('작업완료', 'pr', s.proc, s.order.q, '');
+  html += '</div>';
+  box.innerHTML = html;
+}
+
+/* ---------- 엑셀 내보내기 ---------- */
+function v93Stamp(){
+  var d = new Date();
+  return '' + d.getFullYear() + memoPad(d.getMonth() + 1) + memoPad(d.getDate()) + '_' + memoPad(d.getHours()) + memoPad(d.getMinutes());
+}
+function v93ScopeIdx(){
+  /* 지금 화면에 보이는 결과(검색·상태 필터)를 그대로 내보낸다. 필터가 없으면 선택 공사 전체 */
+  try {
+    if (typeof resultIdx !== 'undefined' && resultIdx && resultIdx.length) return resultIdx.slice();
+  } catch (e) { }
+  var out = [];
+  for (var i = 0; i < ROWS.length; i++) if (inScope(i)) out.push(i);
+  return out;
+}
+function v93FilterText(){
+  var bits = [];
+  bits.push('공사: ' + (state.proj || '전체'));
+  if (state.q) bits.push('검색어: ' + state.q);
+  if (state.t) bits.push('두께: ' + state.t);
+  if (state.w) bits.push('폭: ' + state.w);
+  if (state.l) bits.push('길이: ' + state.l);
+  if (state.m) bits.push('재질: ' + state.m);
+  if (state.code) bits.push('발주코드: ' + state.code);
+  if (state.status && state.status !== 'all') bits.push('상태: ' + state.status);
+  if (state.partial) bits.push('부분일치 포함');
+  return bits.join(' · ');
+}
+function v93ProjectSums(){
+  /* 공사별 집계 — 전체를 내보낼 때 요약 시트에 한 줄씩 */
+  var m = {}, order = [];
+  for (var i = 0; i < ROWS.length; i++) {
+    var p = projOf(ROWS[i]) || '(공사 미지정)';
+    if (!m[p]) { m[p] = { p: p, rows: 0, order: { q: 0, w: 0 }, inb: { q: 0, w: 0 }, un: { q: 0, w: 0 }, ship: { q: 0, w: 0, n: 0 }, proc: { q: 0, w: 0, n: 0 } }; order.push(p); }
+    var o = m[p], r = ROWS[i];
+    var q = Number(r[F.QTY] || 0), w = Number(r[F.WGT] || 0);
+    o.rows++; o.order.q += q; o.order.w += w;
+    o.inb.q += inQtyOf(i); o.inb.w += inWgtOf(i);
+    o.un.q += unqtyOf(i); o.un.w += unWgtOf(i);
+    if (isShip(i)) { o.ship.q += q; o.ship.w += w; o.ship.n++; }
+    if (isProc(i)) { o.proc.q += Number(r[F.USEMAT] || r[F.QTY] || 0); o.proc.w += w; o.proc.n++; }
+  }
+  return order.map(function (p) { return m[p]; });
+}
+function plateExportXlsx(){
+  if (!window.XLW) { invToast('엑셀 내보내기 기능을 불러오지 못했습니다'); return; }
+  var idx = v93ScopeIdx();
+  var label = state.proj || '전체';
+  var sums = v93Sums(idx);
+  var stamp = v93Stamp();
+  var sheets = [];
+
+  /* 1) 요약 */
+  var sum = [
+    ['약동 PLATE 공정 현황 — ' + label],
+    ['만든 때', new Date().toLocaleString('ko-KR')],
+    ['범위', v93FilterText()],
+    ['자재 건수', idx.length],
+    [],
+    ['공사', '자재건', '발주(매)', '입고(매)', '미입고(매)', '출하(매)', '작업완료(매)',
+      '발주(t)', '입고(t)', '미입고(t)', '출하(t)', '작업완료(t)', '입고율%', '출하율%', '작업완료율%']
+  ];
+  if (state.proj) {
+    sum.push([label, sums.rows, sums.order.q, sums.inb.q, sums.un.q, sums.ship.q, sums.proc.q,
+      +v93T(sums.order.w), +v93T(sums.inb.w), +v93T(sums.un.w), +v93T(sums.ship.w), +v93T(sums.proc.w),
+      v93Pct(sums.inb.q, sums.order.q), v93Pct(sums.ship.q, sums.order.q), v93Pct(sums.proc.q, sums.order.q)]);
+  } else {
+    var ps = v93ProjectSums();
+    for (var k = 0; k < ps.length; k++) {
+      var o = ps[k];
+      sum.push([o.p, o.rows, o.order.q, o.inb.q, o.un.q, o.ship.q, o.proc.q,
+        +v93T(o.order.w), +v93T(o.inb.w), +v93T(o.un.w), +v93T(o.ship.w), +v93T(o.proc.w),
+        v93Pct(o.inb.q, o.order.q), v93Pct(o.ship.q, o.order.q), v93Pct(o.proc.q, o.order.q)]);
+    }
+    sum.push(['합계', sums.rows, sums.order.q, sums.inb.q, sums.un.q, sums.ship.q, sums.proc.q,
+      +v93T(sums.order.w), +v93T(sums.inb.w), +v93T(sums.un.w), +v93T(sums.ship.w), +v93T(sums.proc.w),
+      v93Pct(sums.inb.q, sums.order.q), v93Pct(sums.ship.q, sums.order.q), v93Pct(sums.proc.q, sums.order.q)]);
+  }
+  sheets.push({ name: '요약', rows: sum, widths: [26, 9, 10, 10, 10, 10, 12, 11, 11, 11, 11, 12, 9, 9, 11], freeze: false });
+
+  /* 2) 자재목록 */
+  var head = ['공사', '발주일', '발주코드', '구역', '재질', '두께(T)', '폭', '길이', '발주(매)', '단중', '발주중량(kg)',
+    '입고일', '입고(매)', '현장입고(매)', '입고중량(kg)', '미입고(매)', '미입고중량(kg)',
+    '출하일', '출하업체', '작업완료', '확인완료', '메모태그', '메모', '메모일시'];
+  var rows = [head];
+  for (var a = 0; a < idx.length; a++) {
+    var i = idx[a], r = ROWS[i];
+    if (!r) continue;
+    var sh = shipInfo(i), mm = memoOf(i);
+    rows.push([
+      projOf(r), r[F.DATE] || '', rowCode(r), r[F.ZONE] || '', r[F.MAT] || '',
+      Number(r[F.T]) || r[F.T] || '', Number(r[F.W]) || r[F.W] || '', Number(r[F.L]) || r[F.L] || '',
+      Number(r[F.QTY] || 0), Number(r[F.UNIT] || 0), Math.round((r[F.WGT] || 0) * 10) / 10,
+      r[F.INDATE] || '', inQtyOf(i), inbQty(i) || '', Math.round(inWgtOf(i) * 10) / 10,
+      unqtyOf(i), Math.round(unWgtOf(i) * 10) / 10,
+      sh ? sh.date : '', sh ? (sh.vendor || '') : '', isProc(i) ? ('완료 ' + (procDateText(i) || '')) : '', isCheck(i) ? '확인' : '',
+      mm ? (mm.tags || []).join(' · ') : '', mm ? (mm.text || '') : '', mm ? (mm.at || '') : ''
+    ]);
+  }
+  sheets.push({ name: '자재목록', rows: rows, widths: [18, 11, 12, 14, 8, 8, 8, 8, 9, 9, 11, 11, 9, 10, 11, 9, 11, 11, 14, 12, 9, 18, 34, 15] });
+
+  /* 3) 메모 */
+  var mrow = [['공사', '발주코드', '규격', '태그', '메모', '적은 때']];
+  var mseen = {}, mn = 0;
+  for (var b = 0; b < idx.length; b++) {
+    var ib = idx[b], mb = memoOf(ib), rb = ROWS[ib];
+    if (!mb) continue;
+    mseen[ib] = 1; mn++;
+    mrow.push([projOf(rb), rowCode(rb), spec(rb), (mb.tags || []).join(' · '), mb.text || '', mb.at || '']);
+  }
+  if (mn) sheets.push({ name: '메모', rows: mrow, widths: [18, 12, 22, 20, 44, 16] });
+
+  /* 4) 필터 내용 */
+  sheets.push({
+    name: '내보낸 조건', rows: [
+      ['항목', '값'],
+      ['공사', state.proj || '전체'],
+      ['검색어', state.q || ''],
+      ['두께', state.t || ''], ['폭', state.w || ''], ['길이', state.l || ''], ['재질', state.m || ''],
+      ['발주코드', state.code || ''],
+      ['상태', state.status || 'all'],
+      ['부분일치 포함', state.partial ? '예' : '아니오'],
+      ['결과 건수', idx.length],
+      ['만든 때', new Date().toLocaleString('ko-KR')]
+    ], widths: [18, 40]
+  });
+
+  var name = '약동_PLATE_' + String(label).replace(/[\\\/:*?"<>|]/g, '_') + '_' + stamp + '.xlsx';
+  try {
+    XLW.save(name, sheets);
+    invToast('📊 엑셀 파일을 만들었습니다 — ' + intTxt(idx.length) + '건 · ' + name);
+  } catch (e) {
+    invToast('엑셀 파일을 만들지 못했습니다: ' + (e && e.message ? e.message : e));
+  }
+}
 
 init();
 }
