@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="PLATE 전체공사">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow">
+<meta name="app-version" content="9.2">
 <title>약동 PLATE 전체 공사 조회</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='9' y='21' width='46' height='10' rx='2' fill='%23ffd166'/%3E%3Crect x='9' y='35' width='46' height='8' rx='2' fill='%23ffffff'/%3E%3Ccircle cx='48' cy='47' r='7' fill='%230f172a' stroke='%23ffd166' stroke-width='2.5'/%3E%3Crect x='44.5' y='45.5' width='7' height='6' rx='1.5' fill='none' stroke='%23ffd166' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='9' y='21' width='46' height='10' rx='2' fill='%23ffd166'/%3E%3Crect x='9' y='35' width='46' height='8' rx='2' fill='%23ffffff'/%3E%3Ccircle cx='48' cy='47' r='7' fill='%230f172a' stroke='%23ffd166' stroke-width='2.5'/%3E%3Crect x='44.5' y='45.5' width='7' height='6' rx='1.5' fill='none' stroke='%23ffd166' stroke-width='1.6'/%3E%3C/svg%3E">
@@ -510,6 +511,42 @@ table.fields td.dim{color:#7d8896;font-weight:600}
   font-size:15.5px;font-weight:900;flex:0 0 auto}
 #shCheckBtn.on{background:#0f766e;color:#fff}
 
+/* ---------- 📝 특이점 메모 (v9.2) ---------- */
+.badge.memo{background:#fef9c3;color:#854d0e;border-color:#fde047;margin-left:0}
+.badge.memo .mt{font-size:10.5px;font-weight:900;margin-left:4px;opacity:.9;letter-spacing:0}
+.memoline{margin-top:7px;display:block;max-width:100%;font-size:12.5px;font-weight:900;color:#854d0e;
+  background:#fffbeb;border:1px solid #fde047;border-radius:8px;padding:5px 9px;line-height:1.35;overflow-wrap:anywhere}
+.memoline b{font-weight:900;color:#713f12}
+.memoline .mt2{font-size:11px;font-weight:800;color:#a16207;margin-left:5px;white-space:nowrap}
+.memobtn{height:42px;flex:0 1 auto;padding:0 10px;border-radius:11px;border:1.5px solid #a16207;background:#fff;
+  color:#854d0e;font-size:13.5px;font-weight:900;letter-spacing:-.2px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.memobtn:active{transform:scale(.97)}
+.memobtn.on{background:#ca8a04;border-color:#ca8a04;color:#fff}
+.rowactions .memobtn{min-width:0;padding:0 9px}
+.chip.memo{border-color:#fde047;color:#854d0e}
+.chip.on.memo{background:#a16207;border-color:#a16207;color:#fff}
+.cmeta .cmemo{color:#a16207}
+.memobar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fffbeb;border:1px solid #fde047;
+  border-radius:12px;padding:9px 11px;margin:0 0 8px}
+.memobar .mb-tx{flex:1 1 130px;min-width:0;font-size:12.5px;font-weight:800;color:#854d0e;line-height:1.35}
+.memobar button{height:36px;padding:0 12px;border-radius:10px;border:1.5px solid #d6b95a;background:#fff;
+  color:#854d0e;font-size:12.5px;font-weight:900;white-space:nowrap}
+/* 메모 입력창 */
+#memoWrap{position:fixed;inset:0;z-index:98;background:rgba(11,20,32,.58);display:flex;align-items:flex-end}
+#memoModal{background:#fff;width:100%;max-width:560px;margin:0 auto;max-height:92vh;border-radius:18px 18px 0 0;
+  display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom);animation:up .18s ease-out;overflow:hidden}
+.memotags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.mtag{height:38px;padding:0 13px;border-radius:19px;border:1.5px solid #e5d27a;background:#fffdf2;
+  color:#854d0e;font-size:13.5px;font-weight:900}
+.mtag.on{background:#ca8a04;border-color:#ca8a04;color:#fff}
+.mtag:active{transform:scale(.97)}
+.fld textarea{-webkit-appearance:none;appearance:none;width:100%;min-height:98px;border:1.5px solid #cdd6e0;
+  border-radius:12px;padding:11px 13px;font-size:16px;font-weight:700;background:#fbfcfe;color:#101418;
+  font-family:inherit;line-height:1.45;resize:vertical}
+.fld textarea:focus{outline:0;border-color:#ca8a04;background:#fff;box-shadow:0 0 0 3px rgba(202,138,4,.14)}
+.memohelp{font-size:12px;font-weight:800;color:#7d8896;line-height:1.4;margin:-4px 0 8px}
+
 /* ---------- help ---------- */
 #help{position:fixed;inset:0;z-index:70;background:rgba(11,20,32,.55);display:flex;align-items:flex-end}
 .helpbox{background:#fff;width:100%;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));
@@ -770,6 +807,7 @@ table.fields td.dim{color:#7d8896;font-weight:600}
         <button class="chip inb" data-status="inbound">📥 현장입고<span class="cnt" id="chipInb">0</span></button>
         <button class="chip chk" data-status="checked">🔍 확인완료<span class="cnt" id="chipCheck">0</span></button>
         <button class="chip" data-status="unchecked">미확인</button>
+        <button class="chip memo" data-status="memo">📝 메모<span class="cnt" id="chipMemo">0</span></button>
         <button class="chip d2" data-status="d2">2착지<span class="cnt" id="chipD2">0</span></button>
         <label class="switch"><input type="checkbox" id="partialChk" checked>부분검색</label>
       </div>
@@ -782,6 +820,13 @@ table.fields td.dim{color:#7d8896;font-weight:600}
     <div class="resultbar">
       <div class="n" id="resultCount">—</div>
       <button id="resetBtn">조건 초기화</button>
+    </div>
+
+    <div id="memoBar" class="memobar hidden">
+      <span class="mb-tx">📝 메모 <b id="memoBarN">0</b>건 · 이 폰에만 저장됩니다</span>
+      <button id="memoExp" type="button">📤 백업</button>
+      <button id="memoImp" type="button">📥 복원</button>
+      <input type="file" id="memoFile" class="hidden" accept="application/json,.json">
     </div>
 
     <div id="list"></div>
@@ -858,6 +903,7 @@ table.fields td.dim{color:#7d8896;font-weight:600}
       <button id="shShipBtn">🚚 출하 기록</button>
       <button id="shProcBtn">작업 완료 체크</button>
       <div class="sfrow">
+        <button id="shMemoBtn">📝 특이점 메모</button>
         <button id="shCodeBtn">이 발주코드만 보기</button>
         <button id="shCloseBtn" class="primary">닫기</button>
       </div>
@@ -884,6 +930,26 @@ table.fields td.dim{color:#7d8896;font-weight:600}
     <div class="shipfoot">
       <button id="shipDel" class="danger hidden">출하 취소</button>
       <button id="shipSave" class="primary">출하 기록</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 📝 특이점 메모 ============ -->
+<div id="memoWrap" class="hidden">
+  <div id="memoModal" role="dialog" aria-modal="true" aria-label="특이점 메모">
+    <div class="shiphead"><h2>📝 특이점 메모</h2><button id="memoClose" aria-label="닫기">✕</button></div>
+    <div class="shipbody">
+      <div class="shipspec" id="memoSpec">—</div>
+      <div class="memotags" id="memoTags"></div>
+      <label class="fld"><span>메모</span>
+        <textarea id="memoText" rows="3" placeholder="현장에서 본 특이점을 적어 두세요 (예: 표면 스크래치 있음 · 사급 자재라 반납 확인)"></textarea>
+      </label>
+      <div class="memohelp" id="memoAt">저장하면 이 폰에만 남습니다</div>
+      <div class="shiperr" id="memoErr" role="alert"></div>
+    </div>
+    <div class="shipfoot">
+      <button id="memoDel" class="danger hidden">메모 삭제</button>
+      <button id="memoSave" class="primary">저장</button>
     </div>
   </div>
 </div>
@@ -1126,6 +1192,17 @@ table.fields td.dim{color:#7d8896;font-weight:600}
       <li><b>YD-022 · 10T · 무기리 20매</b>와 <b>YD-017 1공장 절단 33건(35매)</b>은 2026-11-24에 미리 <b>확인완료</b>로 표시해 두었습니다(합계 53건 · 55매). 현장에서 다시 누르면 해제되고, 해제한 상태는 새로고침해도 그대로 남습니다.</li>
     </ul>
 
+    <h3>📝 특이점 메모</h3>
+    <ul>
+      <li>자재 카드·상세 화면의 <b>📝 메모</b> 버튼을 누르면 <b>치수확인 · 사급 · 표면불량 · 보류 · 2차출하</b> 태그를 고르고
+          자유롭게 글을 적을 수 있습니다(태그 여러 개 선택 가능).</li>
+      <li>저장하면 카드에 <b>📝 메모</b> 배지와 적은 내용이 바로 보이고, 위쪽 <b>📝 메모 N</b> 칩을 누르면
+          메모가 있는 자재만 모아 볼 수 있습니다.</li>
+      <li><b>📋 붙여넣기 · 파일</b>로 분석한 줄에도 <b>📝 메모</b> 버튼이 붙습니다.</li>
+      <li>메모는 <b>이 폰 브라우저에만</b> 저장됩니다. <b>📝 메모</b> 칩을 눌러 나오는 <b>📤 백업 · 📥 복원</b>으로
+          메모만 JSON 파일로 저장하거나 합칠 수 있습니다(자재 수량·체크는 건드리지 않습니다).</li>
+    </ul>
+
     <h3>🏭 2착지</h3>
     <ul>
       <li>엑셀에 <b>2착지</b>가 적힌 자재 <b>289건</b>은 카드에 <b>🏭 2착지: 칠원 · 2026-10-01 · 1매</b>처럼 바로 표시됩니다. 위쪽 <b>2착지</b> 칩으로 모아 볼 수 있습니다.</li>
@@ -1159,7 +1236,7 @@ table.fields td.dim{color:#7d8896;font-weight:600}
       <p style="margin:0">원본에 <b>발주일이 0(1900-01-01)로 잘못 들어간 1건</b>(YD-008)과 발주일·공사명이 빈 12건은 날짜를 <b>—</b>로 표시했습니다.
       <b>더파크사이드(사급)</b>은 원본에 발주일이 월·일만 있어 시트 연도로 날짜를 만들고(입고일보다 뒤면 한 해 앞), 입고현황 <b>ㅇ/O</b>를 입고로 계산했습니다.</p>
     </div>
-    <p style="color:#7d8896;font-size:12px;margin-top:14px">기준자료: 전체 공사별 발주현황 및 입고현황 (PLATE) — 2026-11-30 전달본 11개 시트</p>
+    <p style="color:#7d8896;font-size:12px;margin-top:14px">PLATE v9.2 (2026-12-02) · 기준자료: 전체 공사별 발주현황 및 입고현황 (PLATE) — 2026-11-30 전달본 11개 시트</p>
   </div>
 </div>
 </div>
@@ -1406,6 +1483,7 @@ function renderProcSummary(){
   el = $('sShipQty'); if(el) el.textContent = intTxt(shipQtyTotal()) + '매';
   el = $('chipShip'); if(el) el.textContent = intTxt(sh);
   el = $('chipInb'); if(el) el.textContent = intTxt(inbTotal());
+  el = $('chipMemo'); if(el) el.textContent = intTxt(memoTotal());
   renderCheckSummary();
 }
 
@@ -1541,6 +1619,7 @@ function matchRow(r,i,st){
   if(st.status==='shipped' && !isShip(i)) return -1;
   if(st.status==='unshipped' && isShip(i)) return -1;
   if(st.status==='checked' && !isCheck(i)) return -1;
+  if(st.status==='memo' && !memoOf(i)) return -1;
   if(st.status==='unchecked' && isCheck(i)) return -1;
   var pen=0,sc;
   sc=dimScore(r[F.T],st.t,st.partial);        if(sc<0) return -1; pen+=sc;
@@ -4504,6 +4583,237 @@ try{
                       confirm: invConfirm, undo: invUndoInb, setInb: setInb, clearInb: clearInb, inbInfo: inbInfo };
 }catch(e){}
 
+/* ================= 📝 특이점 메모 (v9.2) =================
+   현장에서 본 특이점(치수확인·사급·표면불량·보류·2차출하)을 자재 행마다 적어 둔다.
+   - 저장: localStorage['dhy_plate_memo_v1'] 하나. 이 폰 브라우저에만 남는다.
+   - 키: 다른 체크(작업·출하·확인·입고)와 같은 행 내용 기반 ROWKEY + 예전 키 별칭.
+        새 엑셀로 자료를 갱신해도 keyalias 로 메모가 이어진다.
+   - 붙여넣기 분석 줄은 'PD|전표|시트|행|규격|길이' 키로 따로 적는다.
+   - 값: { tags:[...], text:'...', at:'YYYY-MM-DD HH:MM', ts:밀리초 }  (예전 문자열 값도 읽는다)
+   - 📤 백업 · 📥 복원: 메모만 JSON 으로 저장/합친다(자재 수량·체크는 건드리지 않는다). */
+var MEMO_KEY = 'dhy_plate_memo_v1';
+var MEMO_TAGS = ['치수확인', '사급', '표면불량', '보류', '2차출하'];
+/* 이 앱은 처음 열 때 시작 코드가 두 번 도는 구조라, 메모 저장소는 window 에 하나만 두고 함께 쓴다.
+   (따로 두면 한쪽에서 저장한 메모를 다른 쪽 화면이 못 본다) */
+var memoSet = (window.__PLATE_MEMO && typeof window.__PLATE_MEMO === 'object')
+  ? window.__PLATE_MEMO : (window.__PLATE_MEMO = {});
+var memoTarget = null;
+
+function memoPad(n){ return (n < 10 ? '0' : '') + n; }
+function memoNow(){
+  var d = new Date();
+  return d.getFullYear() + '-' + memoPad(d.getMonth() + 1) + '-' + memoPad(d.getDate()) + ' '
+       + memoPad(d.getHours()) + ':' + memoPad(d.getMinutes());
+}
+function memoNorm(v){
+  if(!v) return null;
+  if(typeof v === 'string') v = { text: v };
+  var tags = [], i, t;
+  if(v.tags && v.tags.length){
+    for(i = 0; i < v.tags.length; i++){ t = String(v.tags[i] || '').trim(); if(t && tags.indexOf(t) < 0) tags.push(t); }
+  } else if(v.tag){
+    t = String(v.tag).trim(); if(t) tags = [t];
+  }
+  var text = String(v.text || v.t || '').trim();
+  if(!tags.length && !text) return null;
+  return { tags: tags, text: text, at: String(v.at || ''), ts: Number(v.ts || 0) || 0 };
+}
+function loadMemo(){
+  for(var dk in memoSet){ delete memoSet[dk]; }
+  try{
+    var raw = localStorage.getItem(MEMO_KEY);
+    if(raw){
+      var o = JSON.parse(raw);
+      for(var k in o){ var m = memoNorm(o[k]); if(m) memoSet[k] = m; }
+    }
+  }catch(e){ for(var ek in memoSet){ delete memoSet[ek]; } }
+}
+function saveMemo(){ try{ localStorage.setItem(MEMO_KEY, JSON.stringify(memoSet)); }catch(e){} }
+function memoRaw(k){ return (k && memoSet[k]) ? memoSet[k] : null; }
+function memoOf(i){
+  if(i < 0 || i >= ROWS.length) return null;
+  var ks = keyList(i);
+  for(var j = 0; j < ks.length; j++){ if(memoSet[ks[j]]) return memoSet[ks[j]]; }
+  return null;
+}
+function memoPut(k, tags, text){
+  if(!k) return;
+  var m = memoNorm({ tags: tags, text: text });
+  if(!m){ delete memoSet[k]; saveMemo(); return; }
+  m.at = memoNow(); m.ts = Date.now();
+  memoSet[k] = m; saveMemo();
+}
+function memoPutRow(i, tags, text){
+  var ks = keyList(i);
+  for(var j = 1; j < ks.length; j++){ delete memoSet[ks[j]]; }   /* 예전 키에 남은 같은 메모는 지운다 */
+  memoPut(ks[0], tags, text);
+}
+function memoTotal(){
+  var n = 0;
+  for(var i = 0; i < ROWS.length; i++){ if(inScope(i) && memoOf(i)) n++; }
+  return n;
+}
+function memoAllTotal(){ return Object.keys(memoSet).length; }
+function memoTagText(m){ return (m && m.tags && m.tags.length) ? m.tags.join(' · ') : ''; }
+function memoShort(m){
+  var t = memoTagText(m), s = String((m && m.text) || '');
+  if(s.length > 46) s = s.slice(0, 46) + '…';
+  return (t ? ('<b>' + esc(t) + '</b>' + (s ? ' ' : '')) : '') + (s ? esc(s) : '');
+}
+function memoBadgeHTML(i){
+  var m = memoOf(i);
+  if(!m) return '';
+  var t = memoTagText(m);
+  return '<span class="badge memo">📝 메모' + (t ? '<b class="mt">' + esc(t.split(' · ')[0]) + '</b>' : '') + '</span>';
+}
+function memoLineHTML(i){
+  var m = memoOf(i);
+  if(!m) return '';
+  return '<div class="memoline">📝 ' + memoShort(m) + (m.at ? '<span class="mt2">' + esc(m.at) + '</span>' : '') + '</div>';
+}
+function memoBtnHTML(i){
+  var m = memoOf(i);
+  return '<button type="button" class="memobtn' + (m ? ' on' : '') + '" data-memo="' + i + '" aria-pressed="'
+    + (m ? 'true' : 'false') + '">📝 메모</button>';
+}
+/* ---------- 메모 입력창 ---------- */
+function memoOpen(target){
+  if(!target) return;
+  memoTarget = target;
+  var m = (target.kind === 'row') ? memoOf(target.i) : memoRaw(target.key);
+  $('memoSpec').innerHTML = target.label || '—';
+  $('memoErr').textContent = '';
+  $('memoText').value = m ? m.text : '';
+  memoDrawTags(m ? m.tags : []);
+  $('memoDel').classList.toggle('hidden', !m);
+  $('memoAt').textContent = (m && m.at) ? ('마지막 저장 ' + m.at) : '저장하면 이 폰에만 남습니다';
+  $('memoWrap').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  setTimeout(function(){ try{ $('memoText').focus(); }catch(e){} }, 120);
+}
+function openMemoRow(i, noFocus){
+  if(i < 0 || i >= ROWS.length) return;
+  var r = ROWS[i];
+  memoOpen({ kind: 'row', i: i,
+    label: '<b>' + esc(rowCode(r)) + '</b> · ' + esc(spec(r)) + ' · ' + intTxt(r[F.QTY]) + '매 · ' + esc(projOf(r)) });
+}
+function memoDrawTags(sel){
+  sel = sel || [];
+  var h = '';
+  for(var i = 0; i < MEMO_TAGS.length; i++){
+    var t = MEMO_TAGS[i], on = sel.indexOf(t) >= 0;
+    h += '<button type="button" class="mtag' + (on ? ' on' : '') + '" data-tag="' + esc(t) + '" aria-pressed="'
+      + (on ? 'true' : 'false') + '">' + esc(t) + '</button>';
+  }
+  $('memoTags').innerHTML = h;
+}
+function memoPickTags(){
+  var out = [], bs = $('memoTags').querySelectorAll('.mtag.on');
+  for(var i = 0; i < bs.length; i++) out.push(bs[i].getAttribute('data-tag'));
+  return out;
+}
+function memoClose(){
+  $('memoWrap').classList.add('hidden');
+  memoTarget = null;
+  var pd = document.getElementById('pdWrap');
+  if($('sheetWrap').classList.contains('hidden') && !(pd && !pd.classList.contains('hidden'))) document.body.style.overflow = '';
+}
+function memoSave(){
+  if(!memoTarget) return;
+  var tags = memoPickTags(), text = $('memoText').value.trim();
+  if(!tags.length && !text){ $('memoErr').textContent = '태그를 고르거나 메모를 적어 주세요'; return; }
+  var tgt = { kind: memoTarget.kind, i: memoTarget.i, key: memoTarget.key };
+  if(tgt.kind === 'row') memoPutRow(tgt.i, tags, text);
+  else memoPut(tgt.key, tags, text);
+  memoClose();
+  memoAfter(tgt);
+}
+function memoDelete(){
+  if(!memoTarget) return;
+  if(!confirm('이 메모를 지울까요?')) return;
+  var tgt = { kind: memoTarget.kind, i: memoTarget.i, key: memoTarget.key };
+  if(tgt.kind === 'row'){
+    var ks = keyList(tgt.i);
+    for(var j = 0; j < ks.length; j++) delete memoSet[ks[j]];
+    saveMemo();
+  } else { delete memoSet[tgt.key]; saveMemo(); }
+  memoClose();
+  memoAfter(tgt);
+}
+function memoAfter(tgt){
+  if(tgt.kind === 'row'){
+    try{ refreshRow(tgt.i); }catch(e){}
+    if(state.status === 'memo' && !memoOf(tgt.i)){ try{ applyFilters(true); }catch(e){} }
+  } else {
+    try{ pdRenderDoc(); }catch(e){}
+  }
+  try{ renderProcSummary(); }catch(e){}
+  syncMemoBar();
+}
+function syncMemoBar(){
+  var b = $('memoBar');
+  if(!b) return;
+  b.classList.toggle('hidden', state.status !== 'memo');
+  var n = $('memoBarN');
+  if(n) n.textContent = intTxt(memoTotal());
+}
+function memoStamp(){
+  var d = new Date();
+  return '' + d.getFullYear() + memoPad(d.getMonth() + 1) + memoPad(d.getDate()) + '_'
+       + memoPad(d.getHours()) + memoPad(d.getMinutes());
+}
+/* 📤 메모만 JSON 으로 백업 — 자재 수량·체크는 담지 않는다 */
+function memoExportFile(){
+  var out = { app: 'dhy-plate', kind: 'memo', version: 1, exportedAt: new Date().toISOString(), memos: memoSet };
+  try{
+    var blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '약동_PLATE_메모_' + memoStamp() + '.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ try{ URL.revokeObjectURL(a.href); a.remove(); }catch(e){} }, 1200);
+    invToast('📝 메모 ' + intTxt(memoAllTotal()) + '건을 파일로 저장했습니다');
+  }catch(e){ invToast('백업 파일을 만들지 못했습니다'); }
+}
+function memoMerge(src){
+  var add = 0, upd = 0;
+  for(var k in src){
+    var m = memoNorm(src[k]);
+    if(!m) continue;
+    var old = memoSet[k];
+    if(!old){ memoSet[k] = m; add++; }
+    else if((m.ts || 0) >= (old.ts || 0)){ memoSet[k] = m; upd++; }
+  }
+  saveMemo();
+  return { add: add, upd: upd };
+}
+function memoImportFile(file){
+  if(!file) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    var o = null;
+    try{ o = JSON.parse(String(rd.result || '')); }catch(e){ o = null; }
+    var src = (o && o.memos) ? o.memos : o;
+    if(!src || typeof src !== 'object'){ invToast('백업 파일에서 메모를 찾지 못했습니다'); return; }
+    var r = memoMerge(src);
+    try{ renderProcSummary(); applyFilters(true); syncMemoBar(); }catch(e){}
+    invToast('📝 메모 복원 — 새로 ' + intTxt(r.add) + '건 · 갱신 ' + intTxt(r.upd) + '건');
+  };
+  rd.onerror = function(){ invToast('파일을 읽지 못했습니다'); };
+  rd.readAsText(file, 'utf-8');
+}
+/* init() 가 두 번 불리는 경우가 있어(기존 구조) 한 이벤트를 두 번 처리하지 않게 막는다.
+   특히 태그 선택은 toggle 이라 두 번 처리되면 원래대로 돌아간다. */
+function memoOnce(e){
+  if(!e) return true;
+  if(e.__memoSeen) return false;
+  try{ e.__memoSeen = 1; }catch(_e){}
+  return true;
+}
+function pdMemoKeyOf(row, doc){
+  try{ return row ? ('PD|' + pdItemKey(row.item, doc)) : ''; }catch(e){ return ''; }
+}
+
 /* ================= UI ================= */
 var PAGE=100;
 var state={q:'',t:'',w:'',l:'',m:'',status:'all',code:'',proj:'',partial:true};
@@ -4581,7 +4891,7 @@ function rowCardHTML(i){
   if(c1) h+=cut1BadgeHTML(i);
   h+=partBadgeHTML(i);
   if(pc) h+=procBadgeHTML(i);
-  h+=checkBadgeHTML(i)+inbBadgeHTML(i);
+  h+=checkBadgeHTML(i)+inbBadgeHTML(i)+memoBadgeHTML(i);
   h+='<span class="badge'+(p?' pend':'')+'">'+esc(statusOf(i))+'</span></span></div>';
   h+='<div class="spec">'+esc(spec(r))+'<span class="mat">'+esc(r[F.MAT]||'')+'</span></div>';
   h+='<div class="r3"><span>'+intTxt(r[F.QTY])+'매</span><span class="w">'+numTxt(r[F.WGT],1)+' kg</span>';
@@ -4596,7 +4906,8 @@ function rowCardHTML(i){
   h+=shipLineHTML(i);
   h+=checkLineHTML(i);
   h+=inbLineHTML(i);
-  h+='<div class="rowactions">'+procBtnHTML(i)+shipBtnHTML(i)+checkBtnHTML(i)+inbUndoBtnHTML(i)+'</div>';
+  h+=memoLineHTML(i);
+  h+='<div class="rowactions">'+procBtnHTML(i)+shipBtnHTML(i)+checkBtnHTML(i)+inbUndoBtnHTML(i)+memoBtnHTML(i)+'</div>';
   h+='</div>';
   return h;
 }
@@ -4604,7 +4915,7 @@ function activeFlagFilter(){
   return state.status==='proc' || state.status==='unproc' || state.status==='part'
       || state.status==='shipped' || state.status==='unshipped'
       || state.status==='checked' || state.status==='unchecked'
-      || state.status==='inbound';
+      || state.status==='inbound' || state.status==='memo';
 }
 function refreshRow(i){
   renderProcSummary();
@@ -4792,6 +5103,7 @@ function syncChips(){
   for(var i=0;i<chips.length;i++){
     chips[i].classList.toggle('on',chips[i].getAttribute('data-status')===state.status);
   }
+  syncMemoBar();
   var cc=$('codeChip');
   if(state.code){ cc.classList.remove('hidden'); $('codeChipVal').textContent=state.code; }
   else cc.classList.add('hidden');
@@ -4867,6 +5179,12 @@ function openSheet(i){
     var _c=checkInfo(i);
     body+='<div class="sect"><div class="checkcall">🔍 확인완료'+(_c.checkedAt?' · '+esc(_c.checkedAt):'')+'</div></div>';
   }
+  var _mk = memoOf(i);
+  body += '<div class="sect"><div class="memoline" style="margin:0 0 7px">📝 '
+    + ( _mk ? memoShort(_mk) + (_mk.at ? '<span class="mt2">' + esc(_mk.at) + '</span>' : '')
+            : '<b style="color:#a16207">메모 없음</b> <span style="font-weight:800;color:#7d8896">— 현장 특이점을 적어 두세요</span>' )
+    + '</div><button type="button" class="memobtn' + (_mk ? ' on' : '') + '" data-memo="' + i + '">📝 메모'
+    + (_mk ? ' 수정' : ' 쓰기') + '</button></div>';
   if(isInb(i)){
     var _i=inbInfo(i);
     body+='<div class="sect"><div class="inbcall"><span>📥 현장 입고 · '+esc((_i&&_i.date)||'')+' · '+intTxt(inbQty(i))+'매'
@@ -5000,6 +5318,7 @@ function init(){
   loadShip();
   loadCheck();
   loadInb();
+  loadMemo();
   refreshScope();
   renderProjChips();
   renderSummary();
@@ -5049,6 +5368,8 @@ function init(){
   $('codeChipClear').addEventListener('click',function(){ state.code=''; syncChips(); applyFilters(); });
 
   $('list').addEventListener('click',function(e){
+    var mb=e.target.closest?e.target.closest('.memobtn'):null;
+    if(mb){ e.preventDefault(); e.stopPropagation(); openMemoRow(Number(mb.getAttribute('data-memo'))); return; }
     var cb=e.target.closest?e.target.closest('.checkbtn'):null;
     if(cb){ e.preventDefault(); e.stopPropagation(); toggleCheck(Number(cb.getAttribute('data-check'))); return; }
     var pb=e.target.closest?e.target.closest('.procbtn'):null;
@@ -5091,6 +5412,8 @@ function init(){
     openShip(lastSheetRow);
   });
   $('shBody').addEventListener('click',function(e){
+    var mb=e.target.closest?e.target.closest('.memobtn'):null;
+    if(mb){ e.preventDefault(); e.stopPropagation(); openMemoRow(Number(mb.getAttribute('data-memo'))); return; }
     var ib=e.target.closest?e.target.closest('.inbcancel'):null;
     if(!ib) return;
     e.preventDefault(); e.stopPropagation();
@@ -5115,6 +5438,22 @@ function init(){
     closeSheet(); gotoCode(code, pr);
   });
 
+  $('shMemoBtn').addEventListener('click',function(){ if(lastSheetRow>=0) openMemoRow(lastSheetRow); });
+  $('memoClose').addEventListener('click',memoClose);
+  $('memoWrap').addEventListener('click',function(e){ if(e.target===this) memoClose(); });
+  $('memoSave').addEventListener('click',function(e){ if(!memoOnce(e)) return; memoSave(); });
+  $('memoDel').addEventListener('click',function(e){ if(!memoOnce(e)) return; memoDelete(); });
+  $('memoText').addEventListener('input',function(){ $('memoErr').textContent=''; });
+  $('memoTags').addEventListener('click',function(e){
+    if(!memoOnce(e)) return;
+    var b=e.target.closest?e.target.closest('.mtag'):null; if(!b) return;
+    b.classList.toggle('on');
+    b.setAttribute('aria-pressed', b.classList.contains('on')?'true':'false');
+    $('memoErr').textContent='';
+  });
+  $('memoExp').addEventListener('click',function(e){ if(!memoOnce(e)) return; memoExportFile(); });
+  $('memoImp').addEventListener('click',function(e){ if(!memoOnce(e)) return; $('memoFile').click(); });
+  $('memoFile').addEventListener('change',function(e){ if(!memoOnce(e)) return; var f=this.files&&this.files[0]; this.value=''; if(f) memoImportFile(f); });
   $('helpBtn').addEventListener('click',function(){ $('help').classList.remove('hidden'); document.body.style.overflow='hidden'; });
   $('helpClose').addEventListener('click',function(){ $('help').classList.add('hidden'); document.body.style.overflow=''; });
   $('help').addEventListener('click',function(e){ if(e.target===this){ this.classList.add('hidden'); document.body.style.overflow=''; } });
@@ -5738,7 +6077,7 @@ try {
   };
 } catch(e){}
 
-/* ================= 📋 붙여넣기 · 파일 분석 (v9.1) ================= */
+/* ================= 📋 붙여넣기 · 파일 분석 (v9.2) ================= */
 /* ================= 붙여넣기·파일 공통 분석 엔진 (v2) =================
    사진 · 텍스트(규격/엑셀 복사) · 엑셀(.xlsx)·CSV 파일을 브라우저 안에서만 읽는다.
    서버로 보내지 않는다.
@@ -6827,7 +7166,10 @@ function pdBuild() {
     '.bg.n{background:#fdeaea;color:#b91c1c}',
     '.pdrow .l2{margin-top:3px;font-size:11.5px;font-weight:700;color:#5b6472;line-height:1.45}',
     '.pdrow .l3{display:flex;align-items:center;gap:6px;margin-top:4px}',
-    '.pdrow .go{margin-left:auto;height:30px;padding:0 10px;border-radius:8px;border:1.5px solid #0b2b57;background:#fff;color:#0b2b57;font-size:11.5px;font-weight:900}'
+    '.pdrow .go{margin-left:auto;height:30px;padding:0 10px;border-radius:8px;border:1.5px solid #0b2b57;background:#fff;color:#0b2b57;font-size:11.5px;font-weight:900}',
+    '.pdrow .memobtn{height:28px;padding:0 8px;font-size:11.5px;border-radius:8px;border-width:1px;flex:0 0 auto}',
+    '.pdrow .pdmem{margin-top:5px;font-size:11.5px;font-weight:800;color:#854d0e;background:#fffbeb;',
+    ' border:1px solid #fde047;border-radius:7px;padding:4px 7px;line-height:1.4;overflow-wrap:anywhere}'
   ].join('\n');
   document.head.appendChild(st);
 
@@ -7396,9 +7738,13 @@ function pdRenderDoc() {
       (it.qty ? '<span class="q">' + pdInt(it.qty) + '매</span>' : '') +
       '<span class="bg ' + b.cls + '">' + b.txt + '</span></div>';
     h += '<div class="l2">' + esc(pdRowInfo(row)) + (it.note ? ' · ' + esc(it.note) : '') + '</div>';
+    var _mk = pdMemoKeyOf(row, doc), _mm = _mk ? memoRaw(_mk) : null;
     h += '<div class="l3">' +
       '<span class="q">' + esc(it.sheet) + ' ' + it.line + '행</span>' +
+      '<button type="button" class="memobtn sm' + (_mm ? ' on' : '') + '" data-pdm="' + k + '" aria-pressed="'
+      + (_mm ? 'true' : 'false') + '">📝 메모</button>' +
       '<button type="button" class="go" data-pdr="' + k + '">보기 ›</button></div>';
+    if (_mm) h += '<div class="pdmem">📝 ' + memoShort(_mm) + (_mm.at ? ' · ' + esc(_mm.at) : '') + '</div>';
     h += '</div>';
   }
   if (!shown) h += '<div class="pdcap">이 유형에 해당하는 줄이 없습니다.</div>';
@@ -7423,6 +7769,18 @@ function pdRenderDoc() {
     btn.addEventListener('click', function () {
       if (btn.getAttribute('data-pda') === 'apply') pdPlateApply();
       else pdPlateUndo();
+    });
+  });
+  box.querySelectorAll('[data-pdm]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var row = PD_STATE.rows[Number(btn.getAttribute('data-pdm'))];
+      if (!row) return;
+      var k2 = pdMemoKeyOf(row, doc);
+      if (!k2) return;
+      var it2 = row.item;
+      memoOpen({ kind: 'raw', key: k2,
+        label: '<b>' + esc(it2.spec || it2.specPair || ('T' + it2.t + '×' + it2.w)) + '</b> · '
+          + esc(it2.sheet) + ' ' + it2.line + '행' + (it2.qty ? ' · ' + pdInt(it2.qty) + '매' : '') });
     });
   });
   box.querySelectorAll('[data-pdr]').forEach(function (btn) {
