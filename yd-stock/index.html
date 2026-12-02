@@ -11,7 +11,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow">
 <title>약동 재고관리</title>
-<meta name="app-version" content="2.1">
+<meta name="app-version" content="2.2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='10' y='16' width='44' height='9' rx='2' fill='%23ffd166'/%3E%3Crect x='10' y='29' width='44' height='7' rx='2' fill='%23ffffff'/%3E%3Crect x='14' y='40' width='14' height='7' rx='2' fill='%238fa3bf'/%3E%3Crect x='32' y='40' width='18' height='7' rx='2' fill='%238fa3bf'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='10' y='16' width='44' height='9' rx='2' fill='%23ffd166'/%3E%3Crect x='10' y='29' width='44' height='7' rx='2' fill='%23ffffff'/%3E%3Crect x='14' y='40' width='14' height='7' rx='2' fill='%238fa3bf'/%3E%3Crect x='32' y='40' width='18' height='7' rx='2' fill='%238fa3bf'/%3E%3C/svg%3E">
 <style>/* ===== 약동 재고관리 (yd-stock) — mobile first, 390px ===== */
@@ -176,6 +176,29 @@ main{padding:10px 12px calc(84px + env(safe-area-inset-bottom));width:100%}
 .memoinput:focus{outline:0;border-color:#ffd166;box-shadow:0 0 0 3px rgba(255,209,102,.16)}
 .memohelp{font-size:11px;font-weight:700;color:#8ea3bf;margin-top:6px;line-height:1.4}
 
+/* ---------- ⚠️ 부족 필터 · 규격 타임라인 · 엑셀 (v2.2) ---------- */
+.seg button[data-st="low"].on{background:#b45309;border-color:#b45309;color:#fff}
+#stateSeg button,#stateSeg2 button{flex:0 1 auto;padding:0 8px;white-space:nowrap;font-size:11.5px}
+#stateSeg button .c,#stateSeg2 button .c{margin-left:3px;font-size:10px}
+.rsum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:10px}
+.rsum .rs{border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.04);padding:8px 9px;min-width:0}
+.rsum .rs span{display:block;font-size:10.5px;font-weight:800;color:#8ea3bf}
+.rsum .rs b{font-size:19px;font-weight:900;color:#eaf2fb;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.rsum .rs b.negv{color:#ffb4b4}
+.rsum .rs i{font-style:normal;font-size:10.5px;font-weight:800;color:#8ea3bf;margin-left:2px}
+.tlhead{margin:15px 0 6px;font-size:12.5px;font-weight:900;color:#c6d5ea}
+.tlhead b{color:#8fe6ff}
+.tlhead .sum{font-size:10.5px;font-weight:700;color:#7d8896}
+.tlbox{border:1px solid rgba(255,255,255,.10);border-radius:11px;overflow:hidden;margin-bottom:10px}
+.tli{display:flex;gap:8px;padding:8px 10px;border-top:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02)}
+.tli:first-child{border-top:0}
+.tli .tt{flex:0 0 22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:900;background:rgba(255,126,126,.16);color:#ffb4b4}
+.tli.i .tt{background:rgba(126,230,178,.16);color:#8fe6b4}
+.tli .tb{min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.tli .tb b{font-size:12.5px;font-weight:900;color:#eaf2fb;font-variant-numeric:tabular-nums}
+.tli .tb span{font-size:11px;font-weight:700;color:#9fb2ca;overflow-wrap:anywhere}
+.tli .tb em{font-style:normal;font-size:10.5px;font-weight:800;color:#c9a94f;overflow-wrap:anywhere}
 /* summary blocks (tab4) */
 .vrow{display:flex;gap:9px;align-items:center;background:#101b2c;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:9px 10px;width:100%;text-align:left}
 .vrow .idx{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.06);color:#9fb3cc;
@@ -410,8 +433,10 @@ main{padding:10px 12px calc(84px + env(safe-area-inset-bottom));width:100%}
         <button data-st="all">전체</button>
         <button data-st="pos" class="on">잔량 &gt; 0</button>
         <button data-st="warn">음수 · 0</button>
+        <button data-st="low">⚠️ 부족·음수<span class="c" id="nLow1">0</span></button>
         <button data-st="memo">📝 메모<span class="c" id="nMemo1">0</span></button>
       </div>
+      <div class="btnrow" style="margin:8px 0 0"><button class="btn" id="expXlsx">📊 재고·불출 엑셀(.xlsx)</button></div>
       <div class="listmeta">
         <span id="cnt1">불러오는 중…</span>
         <select id="sort1" aria-label="정렬">
@@ -441,6 +466,7 @@ main{padding:10px 12px calc(84px + env(safe-area-inset-bottom));width:100%}
           <button data-st="all">전체</button>
           <button data-st="pos" class="on">잔량 &gt; 0</button>
           <button data-st="warn">음수 · 0</button>
+          <button data-st="low">⚠️ 부족·음수<span class="c" id="nLow2">0</span></button>
           <button data-st="memo">📝 메모<span class="c" id="nMemo2">0</span></button>
         </div>
         <div class="chips" id="kindChips2" style="margin-top:7px"></div>
@@ -454,8 +480,9 @@ main{padding:10px 12px calc(84px + env(safe-area-inset-bottom));width:100%}
 
       <div id="view2hist" class="hidden">
         <div class="btnrow" style="margin-top:8px">
-          <button class="btn" id="expCsv">⬇ CSV 내보내기</button>
-          <button class="btn" id="expJson">🗂 JSON 백업</button>
+          <button class="btn" id="expXlsx2">📊 엑셀(.xlsx)</button>
+          <button class="btn" id="expCsv">⬇ CSV</button>
+          <button class="btn" id="expJson">🗂 JSON</button>
         </div>
         <div class="listmeta"><span id="cntHist">…</span><span class="sum">↩ 취소로 되돌리기</span></div>
         <div class="cards" id="histList"></div>
@@ -540,7 +567,7 @@ var LS_ADJ = 'yd_stock_adj_v1', LS_HIST = 'yd_stock_hist_v1', LS_MEMO = 'yd_stoc
 var adj = {}, hist = [];
 var state = { k: '전체', st: 'pos', q: '', sort: 'rem', limit1: 120, limit2: 120, seg2: 'list', seg4: 'v' };
 var KINDS = ['전체', 'H-Beam', '찬넬', '앵글', '파이프', '환봉', '각관', '레일', '군북공장'];
-var STLBL = { all: '전체', pos: '잔량 > 0', warn: '음수 · 0', memo: '📝 메모' };
+var STLBL = { all: '전체', pos: '잔량 > 0', warn: '음수 · 0', low: '⚠️ 부족·음수', memo: '📝 메모' };
 
 /* ---------- helpers ---------- */
 function $(id){ return document.getElementById(id); }
@@ -621,11 +648,13 @@ function filtered(extra){
     var c = curRow(r);
     if (state.st === 'pos' && !(c > 0)) continue;
     if (state.st === 'warn' && !(c <= 0)) continue;
+    if (state.st === 'low' && !isLowRow(r, c)) continue;
     if (state.st === 'memo' && !memoOfRow(r)) continue;
     if (!matchText(r, state.q)) continue;
     out.push(r);
   }
-  if (state.sort === 'rem') out.sort(function(a, b){ return curRow(b) - curRow(a); });
+  if (state.st === 'low') out.sort(function(a, b){ return curRow(a) - curRow(b); });
+  else if (state.sort === 'rem') out.sort(function(a, b){ return curRow(b) - curRow(a); });
   else if (state.sort === 'len') out.sort(function(a, b){ return (b.L || 0) - (a.L || 0); });
   return out;
 }
@@ -640,6 +669,7 @@ function kindCount(k){
     var c = curRow(r);
     if (state.st === 'pos' && !(c > 0)) continue;
     if (state.st === 'warn' && !(c <= 0)) continue;
+    if (state.st === 'low' && !isLowRow(r, c)) continue;
     if (state.st === 'memo' && !memoOfRow(r)) continue;
     n++;
   }
@@ -717,7 +747,8 @@ function kindNote(){
 function renderTab1(){
   renderChips($('kindChips'), true);
   var rows = filtered();
-  $('list1').innerHTML = kindNote() + listHTML(rows, state.limit1, false);
+  $('list1').innerHTML = kindNote() + lowNote() + listHTML(rows, state.limit1, false);
+  renderLowCounts();
   var t = totals();
   $('cnt1').textContent = STLBL[state.st] + ' · ' + rows.length + '개 품목 · 잔량 ' + fmtSigned(rows.reduce(function(a, r){ return a + curRow(r); }, 0)) + '본';
   var more = $('more1');
@@ -729,7 +760,8 @@ function renderTab1(){
 function renderTab2(){
   renderChips($('kindChips2'), false);
   var rows = filtered();
-  $('list2').innerHTML = kindNote() + listHTML(rows, state.limit2, true);
+  $('list2').innerHTML = kindNote() + lowNote() + listHTML(rows, state.limit2, true);
+  renderLowCounts();
   $('cnt2').textContent = STLBL[state.st] + ' · ' + rows.length + '개 품목';
   renderMemoCounts();
   var more = $('more2');
@@ -1795,6 +1827,393 @@ function importMemoFile(file){
   rd.readAsText(file, 'utf-8');
 }
 
+
+/* ---- xlw.js ---- */
+/* ================= 📊 엑셀(.xlsx) 쓰기 (v1 · 외부 라이브러리 없이) =================
+   폰 브라우저 안에서 바로 .xlsx 파일을 만든다. 서버·인터넷 없이 동작한다.
+   - XLW.save('파일명.xlsx', [{name:'시트명', rows:[[값,...],...], widths:[12,20,...], freeze:true}, ...])
+   - 값이 숫자면 숫자 셀, 아니면 글자 셀로 넣는다. 머리글(첫 줄)은 굵은 흰 글씨 + 남색 바탕.
+   - ZIP 은 무압축(store) 방식이라 라이브러리 없이도 엑셀이 그대로 연다. */
+window.XLW = (function () {
+  var CRC = null;
+  function crcTable() {
+    if (CRC) return CRC;
+    CRC = new Int32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      CRC[n] = c;
+    }
+    return CRC;
+  }
+  function crc32(u8) {
+    var t = crcTable(), c = 0 ^ (-1);
+    for (var i = 0; i < u8.length; i++) c = (c >>> 8) ^ t[(c ^ u8[i]) & 0xFF];
+    return (c ^ (-1)) >>> 0;
+  }
+  function utf8(s) {
+    if (window.TextEncoder) return new TextEncoder().encode(s);
+    var out = [], i, ch;
+    for (i = 0; i < s.length; i++) {
+      ch = s.charCodeAt(i);
+      if (ch < 0x80) out.push(ch);
+      else if (ch < 0x800) out.push(0xC0 | (ch >> 6), 0x80 | (ch & 63));
+      else if (ch < 0xD800 || ch >= 0xE000) out.push(0xE0 | (ch >> 12), 0x80 | ((ch >> 6) & 63), 0x80 | (ch & 63));
+      else { i++; ch = 0x10000 + (((ch & 0x3FF) << 10) | (s.charCodeAt(i) & 0x3FF)); out.push(0xF0 | (ch >> 18), 0x80 | ((ch >> 12) & 63), 0x80 | ((ch >> 6) & 63), 0x80 | (ch & 63)); }
+    }
+    return new Uint8Array(out);
+  }
+  function u16(n) { return [n & 255, (n >>> 8) & 255]; }
+  function u32(n) { return [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]; }
+  function zipStore(files) {
+    var now = new Date();
+    var dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+    var dosDate = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+    var parts = [], central = [], offset = 0, i;
+    for (i = 0; i < files.length; i++) {
+      var f = files[i], name = utf8(f.name), data = f.data, crc = crc32(data);
+      var head = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(dosTime), u16(dosDate),
+        u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+      parts.push(new Uint8Array(head), name, data);
+      central.push({ name: name, crc: crc, size: data.length, offset: offset });
+      offset += head.length + name.length + data.length;
+    }
+    var cen = [], cenStart = offset, cenLen = 0;
+    for (i = 0; i < central.length; i++) {
+      var c = central[i];
+      var h = [].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(dosTime), u16(dosDate),
+        u32(c.crc), u32(c.size), u32(c.size), u16(c.name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(c.offset));
+      cen.push(new Uint8Array(h), c.name);
+      cenLen += h.length + c.name.length;
+    }
+    var end = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(central.length), u16(central.length),
+      u32(cenLen), u32(cenStart), u16(0)));
+    var all = parts.concat(cen, [end]);
+    var total = 0;
+    for (i = 0; i < all.length; i++) total += all[i].length;
+    var out = new Uint8Array(total), pos = 0;
+    for (i = 0; i < all.length; i++) { out.set(all[i], pos); pos += all[i].length; }
+    return out;
+  }
+  function xesc(s) {
+    return String(s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function colName(n) {
+    var s = '';
+    n = n + 1;
+    while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+    return s;
+  }
+  function sheetXml(sh) {
+    var rows = sh.rows || [], widths = sh.widths || [], freeze = sh.freeze !== false;
+    var h = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">';
+    h += '<sheetViews><sheetView workbookViewId="0">' +
+      (freeze ? '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' : '') +
+      '</sheetView></sheetViews><sheetFormatPr defaultRowHeight="16"/>';
+    if (widths.length) {
+      h += '<cols>';
+      for (var w = 0; w < widths.length; w++) {
+        if (!widths[w]) continue;
+        h += '<col min="' + (w + 1) + '" max="' + (w + 1) + '" width="' + widths[w] + '" customWidth="1"/>';
+      }
+      h += '</cols>';
+    }
+    h += '<sheetData>';
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows[r] || [];
+      h += '<row r="' + (r + 1) + '">';
+      for (var c = 0; c < row.length; c++) {
+        var v = row[c];
+        if (v === null || v === undefined || v === '') continue;
+        var ref = colName(c) + (r + 1);
+        var st = (r === 0) ? ' s="1"' : '';
+        if (typeof v === 'number' && isFinite(v)) {
+          h += '<c r="' + ref + '"' + st + '><v>' + v + '</v></c>';
+        } else {
+          var t = String(v);
+          var sp = /^\s|\s$/.test(t) ? ' xml:space="preserve"' : '';
+          h += '<c r="' + ref + '"' + st + ' t="inlineStr"><is><t' + sp + '>' + xesc(t) + '</t></is></c>';
+        }
+      }
+      h += '</row>';
+    }
+    h += '</sheetData>';
+    if (rows.length && rows[0].length) {
+      h += '<autoFilter ref="A1:' + colName(rows[0].length - 1) + rows.length + '"/>';
+    }
+    h += '</worksheet>';
+    return h;
+  }
+  var STYLES = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="2">' +
+    '<font><sz val="10"/><name val="맑은 고딕"/></font>' +
+    '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="맑은 고딕"/></font>' +
+    '</fonts>' +
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FF0B2B57"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="1"><border/></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="2">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center"/></xf>' +
+    '</cellXfs>' +
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
+    '</styleSheet>';
+
+  function build(sheets) {
+    var files = [], i;
+    var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>';
+    var wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>';
+    var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">';
+    for (i = 0; i < sheets.length; i++) {
+      var sn = String(sheets[i].name || ('Sheet' + (i + 1))).replace(/[\\\/\?\*\[\]:]/g, ' ').slice(0, 31) || ('Sheet' + (i + 1));
+      ct += '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+      wb += '<sheet name="' + xesc(sn) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>';
+      rels += '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>';
+      files.push({ name: 'xl/worksheets/sheet' + (i + 1) + '.xml', data: utf8(sheetXml(sheets[i])) });
+    }
+    ct += '</Types>';
+    wb += '</sheets></workbook>';
+    rels += '<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+    var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+      '</Relationships>';
+    var all = [
+      { name: '[Content_Types].xml', data: utf8(ct) },
+      { name: '_rels/.rels', data: utf8(rootRels) },
+      { name: 'xl/workbook.xml', data: utf8(wb) },
+      { name: 'xl/_rels/workbook.xml.rels', data: utf8(rels) },
+      { name: 'xl/styles.xml', data: utf8(STYLES) }
+    ].concat(files);
+    return zipStore(all);
+  }
+  function save(name, sheets) {
+    var bin = build(sheets);
+    var blob = new Blob([bin], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { try { URL.revokeObjectURL(a.href); a.remove(); } catch (e) { } }, 1500);
+    return bin.length;
+  }
+  return { save: save, build: build };
+})();
+
+/* ---- yd_v22.js ---- */
+/* ================= 📊 야적장 재고 v2.2 — 부족 필터 · 규격 타임라인 · 재고·불출 엑셀 =================
+   - ⚠️ 부족·음수 : 잔량 2본 이하(음수 포함)와 불출대장 확인필요에 걸린 규격을 한 번에 모아 본다.
+   - 규격 카드를 누르면 그 규격의 최근 불출·입고 타임라인(불출대장 + 이 폰에서 반영한 기록)을 보여 준다.
+   - 📊 재고·불출 엑셀 : 재고현황 · 불출이력 · 현장기록 · 메모 4개 시트를 .xlsx 한 파일로 내려받는다.
+   저장은 이 폰 브라우저에서만 한다. 서버로 보내지 않는다. */
+
+/* ---------- 확인필요(불출대장 issue) ↔ 재고 행 ---------- */
+function ydIssueMap(){
+  if (window.__ydIssueMap) return window.__ydIssueMap;
+  var m = {};
+  (DB && DB.issues ? DB.issues : []).forEach(function (x) {
+    var ids = String(x.row || '').match(/[A-Z]+\d+/g) || [];
+    ids.forEach(function (id) { (m[id] = m[id] || []).push(x); });
+  });
+  window.__ydIssueMap = m;
+  return m;
+}
+function ydIssueOf(id) { return ydIssueMap()[id] || []; }
+function ydUnmatchedCount() {
+  if (!DB || !DB.issues) return 0;
+  return DB.issues.filter(function (x) { return x.kind === '미매칭'; }).length;
+}
+function isLowRow(r, c) {
+  if (c <= 2) return true;
+  return ydIssueOf(r.i).length > 0;
+}
+function lowCount() {
+  var n = 0;
+  for (var i = 0; i < ROWS.length; i++) { if (isLowRow(ROWS[i], curRow(ROWS[i]))) n++; }
+  return n;
+}
+function renderLowCounts() {
+  var n = lowCount();
+  ['nLow1', 'nLow2'].forEach(function (id) { var e = $(id); if (e) e.textContent = n; });
+}
+function lowNote() {
+  if (state.st !== 'low') return '';
+  var neg = 0, zero = 0, few = 0, iss = 0;
+  for (var i = 0; i < ROWS.length; i++) {
+    var r = ROWS[i], c = curRow(r);
+    if (c < 0) neg++; else if (c === 0) zero++; else if (c <= 2) few++;
+    if (ydIssueOf(r.i).length) iss++;
+  }
+  var un = ydUnmatchedCount();
+  var h = '<div class="notice warn" style="margin:0 0 3px">⚠️ <b>잔량 2본 이하 ' + (neg + zero + few) + '건</b> — 음수 <b>' + neg + '</b> · 0본 <b>' + zero + '</b> · 1~2본 <b>' + few + '</b>' +
+    (iss ? ' · 불출대장 확인필요 <b>' + iss + '</b>' : '') + '<br>음수 → 0 → 적은 순으로 보여 줍니다. 카드를 누르면 그 규격의 불출·입고 이력이 나옵니다.</div>';
+  if (un) h += '<button class="btn" id="lowGoIss" style="width:100%;margin:0 0 4px">📋 미매칭 전표 ' + un + '건 — 불출대장 확인필요에서 보기</button>';
+  return h;
+}
+
+/* ---------- 규격별 불출·입고 타임라인 ---------- */
+function ydKeyOf(spec, L) {
+  var d = String(spec || '').replace(/[^0-9.]/g, '');
+  if (!d) return '';
+  var l = (L === null || L === undefined || L === '') ? '' : Number(L).toFixed(2);
+  return d + '|' + l;
+}
+function ydRowKey(r) { return ydKeyOf((r.s || '') + (r.d || ''), r.L); }
+function ydDetailMap() {
+  if (window.__ydDetMap) return window.__ydDetMap;
+  var m = {};
+  (DB && DB.details ? DB.details : []).forEach(function (x) {
+    var k = ydKeyOf(x.spec, x.L);
+    if (!k) return;
+    (m[k] = m[k] || []).push(x);
+  });
+  window.__ydDetMap = m;
+  return m;
+}
+function ydFullDate(ts) {
+  var d = new Date(ts);
+  function p(x) { return (x < 10 ? '0' : '') + x; }
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function ydTimeline(r) {
+  var out = [];
+  var arr = ydDetailMap()[ydRowKey(r)] || [];
+  arr.forEach(function (x) {
+    var t = 0;
+    try { t = Date.parse(String(x.date || '').slice(0, 10) + 'T00:00:00'); } catch (e) { t = 0; }
+    out.push({
+      at: t || 0, date: x.date || '', ty: 'out', q: x.q, w: x.w,
+      head: (x.date || '') + ' · 불출 ' + fmt(x.q) + '본',
+      line: (x.doc || '') + (x.proj ? ' · ' + x.proj : ''),
+      tail: (x.st && x.st !== '기반영' ? x.st : '') + (x.nt ? ' · ' + x.nt : '')
+    });
+  });
+  (hist || []).forEach(function (e) {
+    if (e.row !== r.i || e.cx) return;
+    out.push({
+      at: e.at, date: ydFullDate(e.at), ty: e.ty, q: e.q, w: null,
+      head: ydFullDate(e.at) + ' · ' + (e.ty === 'out' ? '불출 ' : '입고 ') + fmt(e.q) + '본',
+      line: '이 폰에서 반영' + (e.p ? ' · ' + e.p : ''),
+      tail: '잔량 ' + fmtSigned(e.b) + ' → ' + fmtSigned(e.a) + (e.nt ? ' · ' + e.nt : '')
+    });
+  });
+  out.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+  return out;
+}
+function openRowSheet(id) {
+  var r = BYID[id];
+  if (!r) return;
+  var c = curRow(r), w = rowW(r, c), m = memoOfRow(r), iss = ydIssueOf(r.i), tl = ydTimeline(r);
+  var h = '<div class="grab"></div><button class="close" data-close>✕</button>';
+  h += '<h2>' + esc(r.s || '–') + (r.d ? ' <span class="det">' + esc(r.d) + '</span>' : '') + '</h2>';
+  h += '<div class="sh-sub">' + esc(r.k) + ' · ' + fmtL(r.L) + (r.loc ? ' · ' + esc(r.loc) : '') + '</div>';
+  h += '<div class="rsum">' +
+    '<div class="rs"><span>현재 잔량</span><b' + (c < 0 ? ' class="negv"' : '') + '>' + fmtSigned(c) + '</b><i>본</i></div>' +
+    '<div class="rs"><span>중량</span><b>' + (w === null ? '–' : fmt(Math.abs(w))) + '</b><i>kg</i></div>' +
+    '<div class="rs"><span>기준 잔량</span><b>' + fmtSigned(r.r || 0) + '</b><i>본</i></div>' +
+    '</div>';
+  if (iss.length) {
+    h += '<div class="notice warn" style="margin-top:9px">⚠️ 불출대장 확인필요 — ' +
+      iss.map(function (x) { return esc(x.kind) + (x.doc ? ' · 전표 ' + esc(x.doc) : '') + (x.why ? ' · ' + esc(x.why) : ''); }).join('<br>') + '</div>';
+  }
+  h += '<div class="memoact" style="justify-content:flex-start;margin-top:9px">' +
+    '<button class="memo' + (m ? ' on' : '') + '" id="rsMemo">📝 ' + (m ? '특이점 메모 수정' : '특이점 메모') + '</button></div>';
+  if (m) h += '<div class="memoline">📝 ' + memoShort(m) + (m.at ? '<span class="mat">' + esc(m.at) + '</span>' : '') + '</div>';
+  h += '<div class="btnrow" style="margin-top:10px"><button class="btn" id="rsOut">− 불출</button><button class="btn primary" id="rsIn">+ 입고</button></div>';
+  h += '<div class="tlhead">🕘 최근 불출·입고 <b>' + tl.length + '건</b>' + (tl.length ? '' : ' <span class="sum">(불출대장·이 폰 기록에 이 규격이 없습니다)</span>') + '</div>';
+  if (tl.length) {
+    h += '<div class="tlbox">';
+    tl.forEach(function (e) {
+      h += '<div class="tli ' + (e.ty === 'out' ? 'o' : 'i') + '">' +
+        '<span class="tt">' + (e.ty === 'out' ? '−' : '+') + '</span>' +
+        '<div class="tb"><b>' + esc(e.head) + '</b>' +
+        (e.line ? '<span>' + esc(e.line) + '</span>' : '') +
+        (e.tail ? '<em>' + esc(e.tail) + '</em>' : '') + '</div></div>';
+    });
+    h += '</div>';
+  }
+  openSheet(h, function () {
+    if ($('rsMemo')) $('rsMemo').addEventListener('click', function () { openMemoRow(BYID[id]); });
+    if ($('rsOut')) $('rsOut').addEventListener('click', function () { closeSheet(); openAdjust(id, 'out'); });
+    if ($('rsIn')) $('rsIn').addEventListener('click', function () { closeSheet(); openAdjust(id, 'in'); });
+  });
+}
+
+/* ---------- 엑셀(.xlsx) 내보내기 ---------- */
+function ydStamp() {
+  var d = new Date();
+  function p(x) { return (x < 10 ? '0' : '') + x; }
+  return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes());
+}
+function exportXlsx() {
+  if (!window.XLW) { toast('엑셀 내보내기 기능을 불러오지 못했습니다'); return; }
+  var t = totals();
+  var head = ['품종', '품명', '규격', '상세', '길이(m)', '기준잔량', '현재잔량', '조정', '단중(kg/m)', '중량(kg)', '위치', '비고', '메모태그', '메모'];
+  var rws = [head];
+  ROWS.forEach(function (r) {
+    var c = curRow(r), m = memoOfRow(r);
+    rws.push([r.k, r.n, r.s, r.d || '', r.L, r.r, c, Math.round(((adj[r.i] || 0)) * 100) / 100,
+      r.u || '', rowW(r, c) === null ? '' : Math.round(rowW(r, c) * 10) / 10, r.loc || '', r.nt || '',
+      m ? (m.tags || []).join(' · ') : '', m ? (m.text || '') : '']);
+  });
+
+  var dh = ['전표', '문서', '날짜', '공사', '품명', '규격', '길이(m)', '수량(본)', '중량(kg)', '상태', '비고'];
+  var dr = [dh];
+  (DB.details || []).forEach(function (x) {
+    dr.push([x.no, x.doc, x.date, x.proj, x.name, x.spec, x.L, x.q, x.w, x.st || '', x.nt || '']);
+  });
+
+  var hh = ['일시', '구분', '수량(본)', '품목', '잔량 전', '잔량 후', '공사', '메모', '취소'];
+  var hr = [hh];
+  (hist || []).slice().reverse().forEach(function (e) {
+    var r = BYID[e.row];
+    hr.push([ydFullDate(e.at), e.ty === 'out' ? '불출' : '입고', e.q,
+      r ? (r.s + (r.d ? ' ' + r.d : '') + ' · ' + fmtL(r.L)) : e.row,
+      e.b, e.a, e.p || '', e.nt || '', e.cx ? '취소' : '']);
+  });
+
+  var mh = ['대상', '구분 / 전표', '태그', '메모', '적은 때'];
+  var mr = [mh];
+  Object.keys(memos || {}).forEach(function (k) {
+    var m = memos[k];
+    if (!m) return;
+    if (String(k).indexOf('V:') === 0) {
+      var no = String(k).slice(2), v = (DB.vouchers || []).filter(function (x) { return String(x.no) === no; })[0];
+      mr.push(['전표', v ? (no + ' · ' + v.doc + ' · ' + v.proj) : no, (m.tags || []).join(' · '), m.text || '', m.at || '']);
+    } else {
+      var rr = BYID[k];
+      mr.push(['재고', rr ? (rr.s + (rr.d ? ' ' + rr.d : '') + ' · ' + fmtL(rr.L)) : k, (m.tags || []).join(' · '), m.text || '', m.at || '']);
+    }
+  });
+
+  var sheets = [
+    { name: '재고현황', rows: rws, widths: [10, 14, 18, 14, 9, 9, 9, 8, 11, 11, 12, 22, 18, 34] },
+    { name: '불출이력', rows: dr, widths: [7, 18, 11, 34, 10, 18, 9, 9, 11, 10, 20] },
+    { name: '현장기록', rows: hr, widths: [17, 7, 9, 26, 9, 9, 26, 24, 7] },
+    { name: '메모', rows: mr, widths: [8, 40, 18, 40, 17] }
+  ];
+  var name = '약동_재고_불출_' + ydStamp() + '.xlsx';
+  try {
+    XLW.save(name, sheets);
+    toast('📊 엑셀을 만들었습니다 — 재고 ' + fmt(ROWS.length) + '건 · 불출 ' + fmt((DB.details || []).length) + '줄');
+  } catch (e) {
+    toast('엑셀 파일을 만들지 못했습니다: ' + (e && e.message ? e.message : e));
+  }
+}
+
 /* ================= start ================= */
 window.__ydStart = function(db){
   if (inited) return;
@@ -1858,6 +2277,22 @@ window.__ydStart = function(db){
     var b = e.target.closest('[data-act]'); if (!b) return;
     openAdjust(b.getAttribute('data-id'), b.getAttribute('data-act'));
   });
+  ['list1','list2'].forEach(function(id){
+    var el = $(id); if(!el) return;
+    el.addEventListener('click', function(e){
+      var low = e.target.closest ? e.target.closest('#lowGoIss') : null;
+      if (low){
+        state.seg4 = 'i';
+        Array.prototype.forEach.call($('seg4').children, function(x){ x.classList.toggle('on', x.getAttribute('data-v') === 'i'); });
+        goto('4');
+        return;
+      }
+      if (e.target.closest && e.target.closest('[data-act]')) return;
+      var c = e.target.closest ? e.target.closest('.card') : null;
+      if (!c) return;
+      openRowSheet(c.getAttribute('data-id'));
+    });
+  });
   $('histList').addEventListener('click', function(e){
     var b = e.target.closest('[data-undo]'); if (!b) return;
     if (!confirm('이 변경을 취소하고 잔량을 되돌릴까요?')) return;
@@ -1894,11 +2329,12 @@ window.__ydStart = function(db){
       '<div class="notice" style="margin-top:10px">📝 특이점 메모 <b>' + memoAllCount() + '건</b>도 JSON 백업에 함께 담깁니다.' +
         '<br>복원은 <b>메모만</b> 합칩니다(잔량·이력은 그대로).</div>' +
       '<input type="file" id="memoFile" accept="application/json,.json" class="hidden">' +
-      '<div class="btnrow" style="margin-top:12px"><button class="btn" id="bkCsv">⬇ CSV</button><button class="btn primary" id="bkJson">🗂 JSON</button></div>' +
+      '<div class="btnrow" style="margin-top:12px"><button class="btn" id="bkCsv">⬇ CSV</button><button class="btn" id="bkJson">🗂 JSON</button><button class="btn primary" id="bkXlsx">📊 엑셀</button></div>' +
       '<div class="btnrow" style="margin-top:8px"><button class="btn" id="bkMemo">📥 JSON 복원 (메모)</button></div>',
       function(){
         $('bkCsv').addEventListener('click', function(){ exportCsv(); });
         $('bkJson').addEventListener('click', function(){ exportJson(); });
+        if($('bkXlsx')) $('bkXlsx').addEventListener('click', exportXlsx);
         $('bkMemo').addEventListener('click', function(){ $('memoFile').click(); });
         $('memoFile').addEventListener('change', function(){
           var f = this.files && this.files[0]; this.value = '';
@@ -1914,6 +2350,8 @@ window.__ydStart = function(db){
   });
   $('expCsv').addEventListener('click', exportCsv);
   $('expJson').addEventListener('click', exportJson);
+  if($('expXlsx')) $('expXlsx').onclick = exportXlsx;
+  if($('expXlsx2')) $('expXlsx2').onclick = exportXlsx;
   $('btnCamera').addEventListener('click', function(){ $('camInput').click(); });
   $('btnGallery').addEventListener('click', function(){ $('fileInput').click(); });
   $('fileInput').addEventListener('change', function(){ readFile(this.files && this.files[0]); this.value = ''; });
