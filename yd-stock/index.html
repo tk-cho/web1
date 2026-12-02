@@ -11,6 +11,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow">
 <title>약동 재고관리</title>
+<meta name="app-version" content="2.1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='10' y='16' width='44' height='9' rx='2' fill='%23ffd166'/%3E%3Crect x='10' y='29' width='44' height='7' rx='2' fill='%23ffffff'/%3E%3Crect x='14' y='40' width='14' height='7' rx='2' fill='%238fa3bf'/%3E%3Crect x='32' y='40' width='18' height='7' rx='2' fill='%238fa3bf'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='10' y='16' width='44' height='9' rx='2' fill='%23ffd166'/%3E%3Crect x='10' y='29' width='44' height='7' rx='2' fill='%23ffffff'/%3E%3Crect x='14' y='40' width='14' height='7' rx='2' fill='%238fa3bf'/%3E%3Crect x='32' y='40' width='18' height='7' rx='2' fill='%238fa3bf'/%3E%3C/svg%3E">
 <style>/* ===== 약동 재고관리 (yd-stock) — mobile first, 390px ===== */
@@ -142,6 +143,38 @@ main{padding:10px 12px calc(84px + env(safe-area-inset-bottom));width:100%}
   background:rgba(255,255,255,.06);font-size:11.5px;font-weight:800;color:#cfdcee}
 .hist.cx{opacity:.5}
 .hist.cx .undo{display:none}
+
+/* ---------- 📝 특이점 메모 (v2.1) ---------- */
+.badge.memo{color:#ffe9a8;background:rgba(255,209,102,.18);border:1px solid rgba(255,209,102,.45)}
+.memoline{display:flex;gap:5px;align-items:baseline;margin-top:6px;font-size:11.5px;font-weight:800;color:#ffe9a8;
+  background:rgba(255,209,102,.10);border:1px solid rgba(255,209,102,.28);border-radius:8px;padding:4px 8px;
+  line-height:1.4;overflow-wrap:anywhere}
+.memoline b{color:#ffd166;font-weight:900}
+.memoline .mat{flex:0 0 auto;margin-left:auto;font-size:10px;font-weight:700;color:#c9a94f;white-space:nowrap}
+.memoact{display:flex;justify-content:flex-end;margin-top:7px}
+.memoact .memo{height:30px;padding:0 10px;border-radius:9px;border:1px solid rgba(255,209,102,.4);
+  background:rgba(255,209,102,.10);color:#ffe1a0;font-size:11.5px;font-weight:800;
+  display:flex;align-items:center;gap:4px}
+.memoact .memo.on{background:rgba(255,209,102,.22);border-color:rgba(255,209,102,.7);color:#fff3cd}
+.memoact .memo:active{filter:brightness(1.3)}
+.vrow .vmemo{flex:0 0 auto;height:30px;width:32px;border-radius:9px;border:1px solid rgba(255,209,102,.35);
+  background:rgba(255,209,102,.08);color:#ffe1a0;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center}
+.vrow .vmemo.on{background:rgba(255,209,102,.24);border-color:rgba(255,209,102,.75)}
+.vrow .vmemo:active{filter:brightness(1.3)}
+.vrow .vmem{display:block;margin-top:3px;font-size:10.5px;font-weight:800;color:#ffe9a8;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg button .c{font-size:9.5px;font-weight:800;color:#8ea3bf;margin-left:2px}
+.seg button.on .c{color:#8fe6ff}
+.memotags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.mtag{height:34px;padding:0 12px;border-radius:17px;border:1px solid rgba(255,209,102,.35);
+  background:rgba(255,209,102,.07);color:#ffe1a0;font-size:12.5px;font-weight:800}
+.mtag.on{background:#ffd166;border-color:#ffd166;color:#12202f}
+.mtag:active{filter:brightness(1.25)}
+.memoinput{width:100%;min-height:96px;border:1px solid rgba(255,255,255,.16);border-radius:12px;
+  background:rgba(255,255,255,.05);color:#eaf2fb;font-size:14px;font-weight:700;line-height:1.45;
+  padding:10px 12px;font-family:inherit;resize:vertical}
+.memoinput:focus{outline:0;border-color:#ffd166;box-shadow:0 0 0 3px rgba(255,209,102,.16)}
+.memohelp{font-size:11px;font-weight:700;color:#8ea3bf;margin-top:6px;line-height:1.4}
 
 /* summary blocks (tab4) */
 .vrow{display:flex;gap:9px;align-items:center;background:#101b2c;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:9px 10px;width:100%;text-align:left}
@@ -377,6 +410,7 @@ main{padding:10px 12px calc(84px + env(safe-area-inset-bottom));width:100%}
         <button data-st="all">전체</button>
         <button data-st="pos" class="on">잔량 &gt; 0</button>
         <button data-st="warn">음수 · 0</button>
+        <button data-st="memo">📝 메모<span class="c" id="nMemo1">0</span></button>
       </div>
       <div class="listmeta">
         <span id="cnt1">불러오는 중…</span>
@@ -407,6 +441,7 @@ main{padding:10px 12px calc(84px + env(safe-area-inset-bottom));width:100%}
           <button data-st="all">전체</button>
           <button data-st="pos" class="on">잔량 &gt; 0</button>
           <button data-st="warn">음수 · 0</button>
+          <button data-st="memo">📝 메모<span class="c" id="nMemo2">0</span></button>
         </div>
         <div class="chips" id="kindChips2" style="margin-top:7px"></div>
         <div class="listmeta">
@@ -465,6 +500,7 @@ main{padding:10px 12px calc(84px + env(safe-area-inset-bottom));width:100%}
         <button data-v="v" class="on">전표 <span id="nV"></span></button>
         <button data-v="p">공사별 <span id="nP"></span></button>
         <button data-v="i">확인필요 <span id="nI"></span></button>
+        <button data-v="m">📝 메모 <span id="nM">0</span></button>
       </div>
       <div id="view4v">
         <div class="listmeta"><span id="cntV">…</span><span class="sum">누르면 품목 상세</span></div>
@@ -473,6 +509,10 @@ main{padding:10px 12px calc(84px + env(safe-area-inset-bottom));width:100%}
       <div id="view4p" class="hidden">
         <div class="listmeta"><span id="cntP">…</span><span class="sum">공사명 기준</span></div>
         <div class="cards" id="pList"></div>
+      </div>
+      <div id="view4m" class="hidden">
+        <div class="listmeta"><span id="cntM">…</span><span class="sum">📝 단 특이점이 적힌 전표</span></div>
+        <div class="cards" id="mList"></div>
       </div>
       <div id="view4i" class="hidden">
         <div class="notice warn" id="issueNote"></div>
@@ -496,11 +536,11 @@ main{padding:10px 12px calc(84px + env(safe-area-inset-bottom));width:100%}
 <script>
 /* ================= 약동 재고관리 (yd-stock) app ================= */
 var DB = null, ROWS = [], BYID = {}, inited = false;
-var LS_ADJ = 'yd_stock_adj_v1', LS_HIST = 'yd_stock_hist_v1';
+var LS_ADJ = 'yd_stock_adj_v1', LS_HIST = 'yd_stock_hist_v1', LS_MEMO = 'yd_stock_memo_v1';
 var adj = {}, hist = [];
 var state = { k: '전체', st: 'pos', q: '', sort: 'rem', limit1: 120, limit2: 120, seg2: 'list', seg4: 'v' };
 var KINDS = ['전체', 'H-Beam', '찬넬', '앵글', '파이프', '환봉', '각관', '레일', '군북공장'];
-var STLBL = { all: '전체', pos: '잔량 > 0', warn: '음수 · 0' };
+var STLBL = { all: '전체', pos: '잔량 > 0', warn: '음수 · 0', memo: '📝 메모' };
 
 /* ---------- helpers ---------- */
 function $(id){ return document.getElementById(id); }
@@ -581,6 +621,7 @@ function filtered(extra){
     var c = curRow(r);
     if (state.st === 'pos' && !(c > 0)) continue;
     if (state.st === 'warn' && !(c <= 0)) continue;
+    if (state.st === 'memo' && !memoOfRow(r)) continue;
     if (!matchText(r, state.q)) continue;
     out.push(r);
   }
@@ -599,6 +640,7 @@ function kindCount(k){
     var c = curRow(r);
     if (state.st === 'pos' && !(c > 0)) continue;
     if (state.st === 'warn' && !(c <= 0)) continue;
+    if (state.st === 'memo' && !memoOfRow(r)) continue;
     n++;
   }
   return n;
@@ -624,6 +666,8 @@ function cardHTML(r, withActs){
   if (c < 0) badge = '<span class="badge neg">재고 부족</span>';
   else if (d) badge = '<span class="badge warn">' + signed(d) + ' 조정</span>';
   if (r.um) badge += '<span class="badge warn">단위확인</span>';
+  var mm = memoOfRow(r);
+  if (mm) badge += '<span class="badge memo">📝</span>';
   var w = rowW(r, c);
   var h = '';
   h += '<article class="' + cls + '" data-id="' + esc(r.i) + '">';
@@ -641,6 +685,9 @@ function cardHTML(r, withActs){
   if (r.loc) foot += '<span class="loc">' + esc(r.loc) + '</span>';
   if (r.nt) foot += '<span class="nt">' + esc(r.nt) + '</span>';
   if (foot) h += '<div class="foot">' + foot + '</div>';
+  if (mm) h += '<div class="memoline">📝 ' + memoShort(mm) + (mm.at ? '<span class="mat">' + esc(mm.at) + '</span>' : '') + '</div>';
+  h += '<div class="memoact"><button class="memo' + (mm ? ' on' : '') + '" data-memo="' + esc(r.i) + '">📝 메모'
+     + (mm ? ' · 수정' : '') + '</button></div>';
   if (withActs){
     h += '<div class="acts">';
     h += '<button class="out" data-act="out" data-id="' + esc(r.i) + '">− 불출</button>';
@@ -676,6 +723,7 @@ function renderTab1(){
   var more = $('more1');
   if (rows.length > state.limit1){ more.classList.remove('hidden'); more.textContent = '더 보기 (' + (rows.length - state.limit1) + '개 남음)'; }
   else more.classList.add('hidden');
+  renderMemoCounts();
 }
 /* ---------- render tab2 ---------- */
 function renderTab2(){
@@ -683,6 +731,7 @@ function renderTab2(){
   var rows = filtered();
   $('list2').innerHTML = kindNote() + listHTML(rows, state.limit2, true);
   $('cnt2').textContent = STLBL[state.st] + ' · ' + rows.length + '개 품목';
+  renderMemoCounts();
   var more = $('more2');
   if (rows.length > state.limit2){ more.classList.remove('hidden'); more.textContent = '더 보기 (' + (rows.length - state.limit2) + '개 남음)'; }
   else more.classList.add('hidden');
@@ -873,35 +922,46 @@ function exportJson(){
   var out = {
     app: 'yd-stock', exportedAt: new Date().toISOString(), meta: DB.meta,
     rows: ROWS.map(function(r){ return { id: r.i, kind: r.k, name: r.n, spec: r.s, detail: r.d, length: r.L, base: r.r, now: curRow(r), unit: r.u, loc: r.loc, note: r.nt }; }),
-    history: hist
+    history: hist,
+    memos: memos
   };
   download('약동_재고백업_' + stamp() + '.json', JSON.stringify(out, null, 1), 'application/json');
   toast('JSON으로 백업했습니다');
 }
 
 /* ---------- tab4 ---------- */
+function vrowHTML(x){
+  var st = x.st.indexOf('신규') === 0 ? 'ok' : '';
+  var mm = memoOfVoucher(x);
+  var h = '';
+  h += '<div class="vrow" data-v="' + x.no + '" role="button" tabindex="0">';
+  h += '<span class="idx">' + x.no + '</span>';
+  h += '<span class="vb"><span class="t1">' + esc(x.doc) + '</span>';
+  h += '<span class="t2">' + esc(x.proj) + '</span>';
+  h += '<span class="t2">' + esc(x.date) + ' · ' + esc(x.dest) + (x.st !== '기반영' ? ' · ' + esc(x.st) : '') + '</span>';
+  if (mm) h += '<span class="vmem">📝 ' + memoShort(mm) + '</span>';
+  h += '</span>';
+  h += '<span class="q"><b>' + fmt(x.q) + '</b><span>본 · ' + fmt(x.w / 1000) + 't</span>';
+  if (st) h += '<span class="badge ok" style="display:inline-block;margin-top:3px">신규</span>';
+  h += '</span>';
+  h += '<button class="vmemo' + (mm ? ' on' : '') + '" data-memo="V:' + esc(String(x.no)) + '" aria-label="전표 메모">📝</button>';
+  h += '</div>';
+  return h;
+}
 function renderTab4(){
   var v = DB.vouchers, p = DB.projects, iss = DB.issues;
   $('nV').textContent = v.length;
   $('nP').textContent = p.length;
   $('nI').textContent = iss.filter(function(x){ return x.kind !== '배분확인'; }).length;
   $('view4v').classList.toggle('hidden', state.seg4 !== 'v');
+  $('view4m').classList.toggle('hidden', state.seg4 !== 'm');
+  renderMemoCounts();
   $('view4p').classList.toggle('hidden', state.seg4 !== 'p');
   $('view4i').classList.toggle('hidden', state.seg4 !== 'i');
 
   if (state.seg4 === 'v' && !$('vList').dataset.done){
     var h = '';
-    v.forEach(function(x){
-      var st = x.st.indexOf('신규') === 0 ? 'ok' : '';
-      h += '<button class="vrow" data-v="' + x.no + '">';
-      h += '<span class="idx">' + x.no + '</span>';
-      h += '<span class="vb"><span class="t1">' + esc(x.doc) + '</span>';
-      h += '<span class="t2">' + esc(x.proj) + '</span>';
-      h += '<span class="t2">' + esc(x.date) + ' · ' + esc(x.dest) + (x.st !== '기반영' ? ' · ' + esc(x.st) : '') + '</span></span>';
-      h += '<span class="q"><b>' + fmt(x.q) + '</b><span>본 · ' + fmt(x.w / 1000) + 't</span>';
-      if (st) h += '<span class="badge ok" style="display:inline-block;margin-top:3px">신규</span>';
-      h += '</span></button>';
-    });
+    v.forEach(function(x){ h += vrowHTML(x); });
     $('vList').innerHTML = h;
     $('vList').dataset.done = '1';
     $('cntV').textContent = v.length + '전표 · ' + fmt(v.reduce(function(a, x){ return a + (x.q || 0); }, 0)) + '본 · ' + fmt(v.reduce(function(a, x){ return a + (x.w || 0); }, 0) / 1000) + '톤';
@@ -918,6 +978,13 @@ function renderTab4(){
     $('pList').innerHTML = hp;
     $('pList').dataset.done = '1';
     $('cntP').textContent = p.length + '공사 · ' + fmt(p.reduce(function(a, x){ return a + (x.q || 0); }, 0)) + '본';
+  }
+  if (state.seg4 === 'm' && !$('mList').dataset.done){
+    var mv = v.filter(function(x){ return memoOfVoucher(x); });
+    $('mList').innerHTML = mv.length ? mv.map(vrowHTML).join('')
+      : '<div class="empty">📝 메모가 적힌 전표가 없습니다.<br>전표 오른쪽 <b>📝</b> 버튼으로 특이점을 적어 두세요.</div>';
+    $('mList').dataset.done = '1';
+    $('cntM').textContent = '메모 ' + mv.length + '전표 · ' + fmt(mv.reduce(function(a, x){ return a + (x.q || 0); }, 0)) + '본';
   }
   if (state.seg4 === 'i' && !$('iList').dataset.done){
     var hi = '';
@@ -968,11 +1035,28 @@ function openVoucher(no){
     '<div class="sumrow" style="margin-top:10px"><span>품목 ' + ds.length + '건</span><span>' + fmt(tq) + '본 · ' + fmt(tw) + 'kg</span></div>' +
     '<table class="tbl"><thead><tr><th>품명</th><th>규격</th><th class="n">길이</th><th class="n">본</th><th class="n">kg</th></tr></thead><tbody>' +
     rows + '</tbody></table>' +
-    (v.nt ? '<div class="notice" style="margin-top:10px">' + esc(v.nt) + '</div>' : '')
+    (v.nt ? '<div class="notice" style="margin-top:10px">' + esc(v.nt) + '</div>' : '') +
+    (memoOfVoucher(v) ? '<div class="memoline" style="margin-top:10px">📝 ' + memoShort(memoOfVoucher(v)) + '</div>' : '') +
+    '<div class="btnrow" style="margin-top:10px"><button class="btn" data-memo="V:' + esc(String(v.no)) + '">📝 특이점 메모'
+      + (memoOfVoucher(v) ? ' 수정' : ' 쓰기') + '</button></div>'
   );
 }
 document.addEventListener('click', function(e){
   var t = e.target;
+  var mo = t && t.closest ? t.closest('[data-memo]') : null;
+  if (mo){
+    e.preventDefault(); e.stopPropagation();
+    var mk = mo.getAttribute('data-memo');
+    if (mk.indexOf('V:') === 0){
+      var no2 = mk.slice(2), vx = null, j2;
+      for (j2 = 0; j2 < DB.vouchers.length; j2++) if (String(DB.vouchers[j2].no) === no2) vx = DB.vouchers[j2];
+      if (vx) openMemoVoucher(vx);
+    } else {
+      var rr = BYID[mk];
+      if (rr) openMemoRow(rr);
+    }
+    return;
+  }
   var vr = t && t.closest ? t.closest('[data-v]') : null;
   if (vr) openVoucher(vr.getAttribute('data-v'));
 });
@@ -1545,6 +1629,162 @@ function openAiModal(){
   );
 }
 
+/* ================= 📝 특이점 메모 (v2.1) =================
+   재고 행(yd_stock_memo_v1 키 = 행 id)과 불출대장 전표(키 = 'V:'+전표번호)에
+   현장 특이점을 적어 둔다. 이 폰 브라우저에만 저장되고, JSON 백업에 함께 담긴다.
+   값: { tags:[...], text:'...', at:'YYYY-MM-DD HH:MM', ts:밀리초 } */
+var MEMO_TAGS = ['단위확인', '실물차이', '보류', '파손·불량', '현장확인'];
+var memos = {};
+
+function memoPad(n){ return (n < 10 ? '0' : '') + n; }
+function memoNow(){
+  var d = new Date();
+  return d.getFullYear() + '-' + memoPad(d.getMonth() + 1) + '-' + memoPad(d.getDate()) + ' '
+       + memoPad(d.getHours()) + ':' + memoPad(d.getMinutes());
+}
+function normMemo(v){
+  if(!v) return null;
+  if(typeof v === 'string') v = { text: v };
+  var tags = [], i, t;
+  if(v.tags && v.tags.length){
+    for(i = 0; i < v.tags.length; i++){ t = String(v.tags[i] || '').trim(); if(t && tags.indexOf(t) < 0) tags.push(t); }
+  } else if(v.tag){ t = String(v.tag).trim(); if(t) tags = [t]; }
+  var text = String(v.text || v.t || '').trim();
+  if(!tags.length && !text) return null;
+  return { tags: tags, text: text, at: String(v.at || ''), ts: Number(v.ts || 0) || 0 };
+}
+function loadMemos(){
+  memos = {};
+  try{
+    var raw = localStorage.getItem(LS_MEMO);
+    if(raw){
+      var o = JSON.parse(raw);
+      for(var k in o){ var m = normMemo(o[k]); if(m) memos[k] = m; }
+    }
+  }catch(e){ memos = {}; }
+}
+function saveMemos(){ try{ localStorage.setItem(LS_MEMO, JSON.stringify(memos)); }catch(e){} }
+function memoOfKey(k){ return (k && memos[k]) ? memos[k] : null; }
+function memoOfRow(r){ return r ? memoOfKey(r.i) : null; }
+function memoOfVoucher(x){ return x ? memoOfKey('V:' + x.no) : null; }
+function memoPut(k, tags, text){
+  if(!k) return;
+  var m = normMemo({ tags: tags, text: text });
+  if(!m){ delete memos[k]; saveMemos(); return; }
+  m.at = memoNow(); m.ts = Date.now();
+  memos[k] = m; saveMemos();
+}
+function memoTagText(m){ return (m && m.tags && m.tags.length) ? m.tags.join(' · ') : ''; }
+function memoShort(m){
+  var t = memoTagText(m), s = String((m && m.text) || '');
+  if(s.length > 42) s = s.slice(0, 42) + '…';
+  return (t ? ('<b>' + esc(t) + '</b>' + (s ? ' ' : '')) : '') + (s ? esc(s) : '');
+}
+function memoRowCount(){
+  var n = 0;
+  for(var i = 0; i < ROWS.length; i++){ if(memoOfRow(ROWS[i])) n++; }
+  return n;
+}
+function memoVoucherCount(){
+  var n = 0;
+  if(DB && DB.vouchers){ for(var i = 0; i < DB.vouchers.length; i++){ if(memoOfVoucher(DB.vouchers[i])) n++; } }
+  return n;
+}
+function memoAllCount(){ return Object.keys(memos).length; }
+function renderMemoCounts(){
+  var rc = memoRowCount(), vc = memoVoucherCount();
+  ['nMemo1', 'nMemo2'].forEach(function(id){ var e = $(id); if(e) e.textContent = rc; });
+  var t = $('nM'); if(t) t.textContent = vc;
+  var k = $('memoKpi'); if(k) k.textContent = rc;
+}
+function refreshAfterMemo(){
+  ['vList', 'pList', 'iList', 'mList'].forEach(function(id){ var e = $(id); if(e) delete e.dataset.done; });
+  renderMemoCounts();
+  renderAll();
+}
+/* ---------- 메모 입력 창 ---------- */
+function openMemoSheet(key, label){
+  var m = memoOfKey(key);
+  var tags = m ? m.tags : [];
+  var h = '';
+  h += '<div class="grab"></div><button class="close" data-close>✕</button>';
+  h += '<h2>📝 특이점 메모</h2>';
+  h += '<div class="sh-sub">' + label + '</div>';
+  h += '<div class="memotags" id="memoTagsBox">';
+  for(var i = 0; i < MEMO_TAGS.length; i++){
+    var t = MEMO_TAGS[i], on = tags.indexOf(t) >= 0;
+    h += '<button class="mtag' + (on ? ' on' : '') + '" data-tag="' + esc(t) + '">' + esc(t) + '</button>';
+  }
+  h += '</div>';
+  h += '<textarea id="memoText" class="memoinput" rows="3" placeholder="현장에서 본 특이점을 적어 두세요 (예: 실물이 2본 적음 · 단위 확인 필요)">' + esc(m ? m.text : '') + '</textarea>';
+  h += '<div class="memohelp" id="memoHelp">' + (m && m.at ? ('마지막 저장 ' + esc(m.at)) : '저장하면 이 폰에만 남습니다') + '</div>';
+  h += '<div class="btnrow" style="margin-top:10px">';
+  if(m) h += '<button class="btn" id="memoDel" style="flex:0 0 34%">메모 삭제</button>';
+  h += '<button class="btn primary" id="memoSave">저장</button></div>';
+  openSheet(h, function(){
+    $('memoTagsBox').addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.mtag') : null;
+      if(!b) return;
+      b.classList.toggle('on');
+    });
+    $('memoSave').addEventListener('click', function(){
+      var picked = [], bs = $('memoTagsBox').querySelectorAll('.mtag.on');
+      for(var j = 0; j < bs.length; j++) picked.push(bs[j].getAttribute('data-tag'));
+      var text = String($('memoText').value || '').trim();
+      if(!picked.length && !text){ toast('태그를 고르거나 메모를 적어 주세요'); return; }
+      memoPut(key, picked, text);
+      closeSheet();
+      refreshAfterMemo();
+      toast('📝 메모를 저장했습니다');
+    });
+    if($('memoDel')) $('memoDel').addEventListener('click', function(){
+      if(!confirm('이 메모를 지울까요?')) return;
+      delete memos[key]; saveMemos();
+      closeSheet();
+      refreshAfterMemo();
+      toast('메모를 지웠습니다');
+    });
+  });
+}
+function openMemoRow(r){
+  if(!r) return;
+  var c = curRow(r), w = rowW(r, c);
+  openMemoSheet(r.i,
+    '<b>' + esc(r.s || '–') + '</b>' + (r.d ? ' ' + esc(r.d) : '') + ' · ' + fmtL(r.L) +
+    ' · 잔량 ' + fmtSigned(c) + '본' + (w === null ? '' : ' · ' + fmt(Math.abs(w)) + 'kg') +
+    (r.loc ? ' · ' + esc(r.loc) : ''));
+}
+function openMemoVoucher(x){
+  if(!x) return;
+  openMemoSheet('V:' + x.no,
+    '전표 <b>' + esc(String(x.no)) + '</b> · ' + esc(x.doc) + ' · ' + esc(x.proj) +
+    '<br>' + esc(x.date) + ' · ' + fmt(x.q) + '본 · ' + fmt((x.w || 0) / 1000) + 't');
+}
+/* ---------- 메모 복원 (백업 파일에서 메모만) ---------- */
+function importMemoFile(file){
+  if(!file) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    var o = null;
+    try{ o = JSON.parse(String(rd.result || '')); }catch(e){ o = null; }
+    var src = (o && o.memos) ? o.memos : null;
+    if(!src || typeof src !== 'object'){ toast('백업 파일에 📝 메모가 없습니다'); return; }
+    var add = 0, upd = 0;
+    for(var k in src){
+      var m = normMemo(src[k]);
+      if(!m) continue;
+      var old = memos[k];
+      if(!old){ memos[k] = m; add++; }
+      else if((m.ts || 0) >= (old.ts || 0)){ memos[k] = m; upd++; }
+    }
+    saveMemos();
+    refreshAfterMemo();
+    toast('📝 메모 복원 — 새로 ' + add + '건 · 갱신 ' + upd + '건');
+  };
+  rd.onerror = function(){ toast('파일을 읽지 못했습니다'); };
+  rd.readAsText(file, 'utf-8');
+}
+
 /* ================= start ================= */
 window.__ydStart = function(db){
   if (inited) return;
@@ -1555,6 +1795,7 @@ window.__ydStart = function(db){
   ROWS.forEach(function(r){ BYID[r.i] = r; });
   projNames = (db.projects || []).map(function(p){ return p.p; });
   loadStore();
+  loadMemos();
 
   var meta = db.meta || {};
   $('hdrSub').textContent = '야적장 재고 · 불출대장 ' + (meta.asOf || '');
@@ -1640,10 +1881,19 @@ window.__ydStart = function(db){
       '<h2>💾 데이터 백업</h2><div class="sh-sub">현재 잔량과 변경 이력을 파일로 저장합니다</div>' +
       '<div class="notice" style="margin-top:10px">기준 데이터: ' + esc(meta.invSrc || '') + '<br>불출대장: ' + esc(meta.ledSrc || '') +
       '<br>기준일 ' + esc(meta.baseDate || '') + ' · 정리 ' + esc(meta.asOf || '') + '</div>' +
-      '<div class="btnrow" style="margin-top:12px"><button class="btn" id="bkCsv">⬇ CSV</button><button class="btn primary" id="bkJson">🗂 JSON</button></div>',
+      '<div class="notice" style="margin-top:10px">📝 특이점 메모 <b>' + memoAllCount() + '건</b>도 JSON 백업에 함께 담깁니다.' +
+        '<br>복원은 <b>메모만</b> 합칩니다(잔량·이력은 그대로).</div>' +
+      '<input type="file" id="memoFile" accept="application/json,.json" class="hidden">' +
+      '<div class="btnrow" style="margin-top:12px"><button class="btn" id="bkCsv">⬇ CSV</button><button class="btn primary" id="bkJson">🗂 JSON</button></div>' +
+      '<div class="btnrow" style="margin-top:8px"><button class="btn" id="bkMemo">📥 JSON 복원 (메모)</button></div>',
       function(){
         $('bkCsv').addEventListener('click', function(){ exportCsv(); });
         $('bkJson').addEventListener('click', function(){ exportJson(); });
+        $('bkMemo').addEventListener('click', function(){ $('memoFile').click(); });
+        $('memoFile').addEventListener('change', function(){
+          var f = this.files && this.files[0]; this.value = '';
+          if (f) importMemoFile(f);
+        });
       }
     );
   });
