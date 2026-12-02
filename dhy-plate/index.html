@@ -8589,7 +8589,8 @@ function plateExportXlsx(){
     mseen[ib] = 1; mn++;
     mrow.push([projOf(rb), rowCode(rb), spec(rb), (mb.tags || []).join(' · '), mb.text || '', mb.at || '']);
   }
-  if (mn) sheets.push({ name: '메모', rows: mrow, widths: [18, 12, 22, 20, 44, 16] });
+  if (!mn) mrow.push(['(이 범위에는 📝 메모가 없습니다)', '', '', '', '', '']);
+  sheets.push({ name: '메모', rows: mrow, widths: [18, 12, 22, 20, 44, 16] });
 
   /* 4) 필터 내용 */
   sheets.push({
