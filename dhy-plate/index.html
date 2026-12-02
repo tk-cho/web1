@@ -7281,7 +7281,16 @@ function pdDoneMap() {
   try { return JSON.parse(localStorage.getItem(PD_DONE_KEY) || '{}') || {}; } catch (e) { return {}; }
 }
 function pdDoneSave(m) {
-  try { localStorage.setItem(PD_DONE_KEY, JSON.stringify(m || {})); } catch (e) { }
+  m = m || {};
+  try {
+    var ks = Object.keys(m);
+    if (ks.length > 800) {
+      var keep = {};
+      ks.sort(function (a, b) { return m[b] - m[a]; }).slice(0, 500).forEach(function (k) { keep[k] = m[k]; });
+      m = keep;
+    }
+    localStorage.setItem(PD_DONE_KEY, JSON.stringify(m));
+  } catch (e) { }
 }
 function pdItemKey(it, doc) {
   var iv = (doc.invoices && doc.invoices[it.inv]) ? doc.invoices[it.inv] : {};
