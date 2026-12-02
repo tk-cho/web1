@@ -7200,6 +7200,10 @@ function pdMatchAll() {
           row.why = '이미 입고완료 (미입고 0매)';
         }
       } else if (kind === 'ship') {
+        /* 송장 수량과 행 수량이 같은 행을 먼저 — 1매 송장이 2매 행을 통째로 출하하지 않게 */
+        usable.sort(function (a2, b2) {
+          return Math.abs((ROWS[a2][F.QTY] || 1) - need) - Math.abs((ROWS[b2][F.QTY] || 1) - need);
+        });
         if (usable.length < need) {
           row.status = 'over';
           row.why = '출하 가능 ' + usable.length + '건 < 필요 ' + need + '매';
@@ -7425,19 +7429,20 @@ function pdPlateApply() {
     snap.done = localStorage.getItem(PD_DONE_KEY);
   } catch (e) { }
   var before = pdFlagTotal(kind);
-  var applied = 0, qty = 0;
+  var applied = 0, qty = 0, itemsDone = 0;
 
   for (var a = 0; a < pick.length; a++) {
     var row = pick[a], it = row.item;
     var iv = (doc.invoices && doc.invoices[it.inv]) ? doc.invoices[it.inv] : null;
     var when = (iv && iv.date) || doc.date || pdToday();
     var party = (iv && iv.partyName) || doc.party || '';
+    if (row.rows.length) itemsDone++;
     for (var b = 0; b < row.rows.length; b++) {
       var rr = row.rows[b];
       if (kind === 'ship') {
         setShip(rr.i, when, party || '송장 출하');
         applied++;
-        qty += (ROWS[rr.i][F.QTY] || 1);
+        qty += (rr.qty || 1);
       } else {
         var add = setInb(rr.i, when, rr.qty || row.need, party || '송장 입고');
         if (add > 0) { applied++; qty += add; }
@@ -7459,7 +7464,7 @@ function pdPlateApply() {
     if (typeof applyFilters === 'function') applyFilters(true);
   } catch (e) { }
 
-  pdNote((kind === 'ship' ? '🚚 출하' : '📥 입고') + ' <b>' + applied + '건 · ' + pdInt(qty) + '매</b>를 반영했습니다.' +
+  pdNote((kind === 'ship' ? '🚚 출하' : '📥 입고') + ' <b>' + itemsDone + '건(자재 ' + applied + '행) · ' + pdInt(qty) + '매</b>를 반영했습니다.' +
     '<br>' + (kind === 'ship' ? '출하완료 ' : '현장입고 ') + before + '건 → <b>' + after + '건</b>' +
     (kind === 'ship' ? ' · 작업완료 자동 연동' : ' · 미입고 ' + pdInt(unTotal()) + '매') +
     ' · 대시보드 갱신됨. 실수였으면 아래 <b>↩ 되돌리기</b>를 누르세요.', true);
