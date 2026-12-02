@@ -6740,7 +6740,7 @@ window.PD = (function () {
 var PD_MODE_LS = 'dhy_plate_pastemode_v1';
 var PD_UNDO_KEY = 'dhy_plate_pd_undo_v1';
 var PD_DONE_KEY = 'dhy_plate_pd_done_v1';
-var PD_STATE = { items: [], busy: false, doc: null, kind2: '', rows: [], used: {}, undo: null, projList: null };
+var PD_STATE = { items: [], busy: false, doc: null, kind2: '', rows: [], used: {}, undo: null, projList: null, filter: 'all' };
 
 function pdToast(msg) { try { invToast(msg); } catch (e) { } }
 function pdModeGet() { try { var v = localStorage.getItem(PD_MODE_LS); return (v === 'inv') ? 'inv' : 'photo'; } catch (e) { return 'photo'; } }
@@ -6812,6 +6812,9 @@ function pdBuild() {
     '.pdact button.go{background:#0b2b57;color:#fff}',
     '.pdact button.undo{border-color:#b45309;color:#b45309}',
     '.pdact button:disabled{opacity:.45}',
+    '.pdfilters{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}',
+    '.pdfilters button{height:30px;padding:0 9px;border-radius:8px;border:1.5px solid #cdd6e0;background:#fff;color:#42536a;font-size:11.5px;font-weight:900}',
+    '.pdfilters button.on{border-color:#0b2b57;background:#0b2b57;color:#fff}',
     '.pdlist{margin-top:11px;display:flex;flex-direction:column;gap:7px}',
     '.pdrow{border:1px solid #e0e7f0;border-radius:11px;background:#fff;padding:8px 10px}',
     '.pdrow .l1{display:flex;align-items:center;gap:7px}',
@@ -7261,6 +7264,7 @@ function pdRowInfo(row) {
 function pdPlateDoc(doc) {
   PD_STATE.doc = doc;
   PD_STATE.kind2 = (doc.kind === 'inbound') ? 'in' : 'ship';
+  PD_STATE.filter = 'all';
   pdRefreshUndo();
   pdMatchAll();
   pdRenderDoc();
@@ -7363,9 +7367,20 @@ function pdRenderDoc() {
   h += '<button type="button" class="undo" data-pda="undo"' + (un ? '' : ' disabled') + '>↩ 방금 반영 되돌리기' +
     (un ? ' (' + (un.n || 0) + '건)' : '') + '</button>';
   h += '</div>';
+  var fl = PD_STATE.filter || 'all';
+  h += '<div class="pdfilters">';
+  var FL = [['all', '전체'], ['match', '매칭'], ['already', '이미 처리'], ['over', '초과·불일치'], ['none', '자료에 없음']];
+  var fcnt = { all: PD_STATE.rows.length, match: c.m, already: c.a, over: c.o, none: c.n };
+  for (var fi = 0; fi < FL.length; fi++) {
+    h += '<button type="button" data-pdf="' + FL[fi][0] + '" class="' + (fl === FL[fi][0] ? 'on' : '') + '">' + FL[fi][1] + ' ' + (fcnt[FL[fi][0]] || 0) + '</button>';
+  }
+  h += '</div>';
   h += '<div class="pdlist">';
+  var shown = 0;
   for (var k = 0; k < PD_STATE.rows.length; k++) {
     var row = PD_STATE.rows[k], it = row.item, b = pdStatusBadge(row);
+    if (fl !== 'all' && row.status !== fl) continue;
+    shown++;
     h += '<div class="pdrow">';
     h += '<div class="l1"><span class="sp">' + esc(it.spec || it.specPair || ('T' + it.t + '×' + it.w)) + '</span>' +
       (it.l ? '<span class="q">L' + it.l + '</span>' : '') +
@@ -7377,9 +7392,16 @@ function pdRenderDoc() {
       '<button type="button" class="go" data-pdr="' + k + '">보기 ›</button></div>';
     h += '</div>';
   }
+  if (!shown) h += '<div class="pdcap">이 유형에 해당하는 줄이 없습니다.</div>';
   h += '</div></div>';
   box.innerHTML = h;
 
+  box.querySelectorAll('[data-pdf]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      PD_STATE.filter = btn.getAttribute('data-pdf');
+      pdRenderDoc();
+    });
+  });
   box.querySelectorAll('[data-k]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var k2 = btn.getAttribute('data-k');
