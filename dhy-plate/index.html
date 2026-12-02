@@ -4775,9 +4775,10 @@ function memoExportFile(){
     invToast('📝 메모 ' + intTxt(memoAllTotal()) + '건을 파일로 저장했습니다');
   }catch(e){ invToast('백업 파일을 만들지 못했습니다'); }
 }
-function memoMerge(src){
+function memoMerge(src, allowStr){
   var add = 0, upd = 0;
   for(var k in src){
+    if(!memoLooks(src[k], allowStr)) continue;
     var m = memoNorm(src[k]);
     if(!m) continue;
     var old = memoSet[k];
@@ -4787,15 +4788,27 @@ function memoMerge(src){
   saveMemo();
   return { add: add, upd: upd };
 }
+/* 백업 파일 값이 메모 모양인지 확인 — {tags|tag|text|t} 만 받는다.
+   (앱이 내보낸 memos 안에서는 예전 글자열 값도 받는다) */
+function memoLooks(v, allowStr){
+  if(!v) return false;
+  if(typeof v === 'string') return !!allowStr && v.trim().length > 0;
+  if(typeof v !== 'object') return false;
+  return ('tags' in v) || ('tag' in v) || ('text' in v) || ('t' in v);
+}
 function memoImportFile(file){
   if(!file) return;
   var rd = new FileReader();
   rd.onload = function(){
     var o = null;
     try{ o = JSON.parse(String(rd.result || '')); }catch(e){ o = null; }
-    var src = (o && o.memos) ? o.memos : o;
+    var wrap = !!(o && o.memos);
+    var src = wrap ? o.memos : o;
     if(!src || typeof src !== 'object'){ invToast('백업 파일에서 메모를 찾지 못했습니다'); return; }
-    var r = memoMerge(src);
+    var valid = 0;
+    for(var vk in src){ if(memoLooks(src[vk], wrap)) valid++; }
+    if(!valid){ invToast('백업 파일에서 메모를 찾지 못했습니다'); return; }
+    var r = memoMerge(src, wrap);
     try{ renderProcSummary(); applyFilters(true); syncMemoBar(); }catch(e){}
     invToast('📝 메모 복원 — 새로 ' + intTxt(r.add) + '건 · 갱신 ' + intTxt(r.upd) + '건');
   };

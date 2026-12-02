@@ -1761,6 +1761,12 @@ function openMemoVoucher(x){
     '<br>' + esc(x.date) + ' · ' + fmt(x.q) + '본 · ' + fmt((x.w || 0) / 1000) + 't');
 }
 /* ---------- 메모 복원 (백업 파일에서 메모만) ---------- */
+function memoLooks(v){
+  if(!v) return false;
+  if(typeof v === 'string') return v.trim().length > 0;
+  if(typeof v !== 'object') return false;
+  return ('tags' in v) || ('tag' in v) || ('text' in v) || ('t' in v);
+}
 function importMemoFile(file){
   if(!file) return;
   var rd = new FileReader();
@@ -1769,8 +1775,12 @@ function importMemoFile(file){
     try{ o = JSON.parse(String(rd.result || '')); }catch(e){ o = null; }
     var src = (o && o.memos) ? o.memos : null;
     if(!src || typeof src !== 'object'){ toast('백업 파일에 📝 메모가 없습니다'); return; }
+    var valid = 0;
+    for(var vk in src){ if(memoLooks(src[vk])) valid++; }
+    if(!valid){ toast('백업 파일에 📝 메모가 없습니다'); return; }
     var add = 0, upd = 0;
     for(var k in src){
+      if(!memoLooks(src[k])) continue;
       var m = normMemo(src[k]);
       if(!m) continue;
       var old = memos[k];
