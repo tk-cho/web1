@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>PROJECT CANON V8.1 — 상용 그래픽·타격감 · 음성 인식 안정화 · 연구 4호</title>
+<title>PROJECT CANON V8.2 — 도트 스태킹(스프라이트 3D) · 리얼 3D · 연구 4호</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -54,6 +54,31 @@
     backdrop-filter: blur(6px);
   }
   .tag { font-size: 10px; letter-spacing: 1.1px; color: #7dd3fc; font-weight: 800; }
+  /* ---------- V8.2 실시간 그래픽 모드 토글 (리얼 3D ↔ 도트 스태킹) ---------- */
+  #hud-status .tagrow { display: flex; align-items: center; gap: 6px; }
+  #hud-status .tagrow .tag { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #btn-gfx {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; pointer-events: auto; touch-action: manipulation;
+    padding: 1px 7px 1px 5px; border-radius: 6px; cursor: pointer;
+    border: 1px solid rgba(125, 211, 252, 0.5);
+    background: linear-gradient(180deg, rgba(9, 32, 46, 0.94), rgba(6, 20, 30, 0.94));
+    color: #a9e8ff; font-size: 9.5px; font-weight: 800; letter-spacing: 0.6px;
+    font-family: inherit; line-height: 1.45; white-space: nowrap;
+    box-shadow: inset 0 0 8px rgba(56, 189, 248, 0.16);
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  #btn-gfx .ic { width: 12px; height: 12px; stroke-width: 1.9; }
+  #btn-gfx.on {
+    border-color: rgba(251, 191, 36, 0.85); color: #ffe6a8;
+    background: linear-gradient(180deg, rgba(62, 42, 8, 0.95), rgba(30, 19, 3, 0.95));
+    box-shadow: inset 0 0 10px rgba(251, 191, 36, 0.28), 0 0 8px rgba(251, 191, 36, 0.22);
+  }
+  #btn-gfx:active { transform: translateY(1px); }
+  body.dot-mode #canvas-wrap canvas { image-rendering: pixelated; }
+  @media (max-width: 900px) {
+    #btn-gfx { font-size: 8.5px; letter-spacing: 0.2px; padding: 1px 5px 1px 4px; gap: 3px; }
+    #btn-gfx .ic { width: 10px; height: 10px; }
+  }
   .gold { color: #fbbf24; text-shadow: 0 0 8px rgba(251,191,36,0.5); }
   .cyan { color: #22d3ee; text-shadow: 0 0 8px rgba(34,211,238,0.5); }
   .red  { color: #fb7185; text-shadow: 0 0 8px rgba(251,113,133,0.55); }
@@ -900,6 +925,7 @@
   <symbol id="i-terrain" viewBox="0 0 24 24"><path d="M2.4 18.6h19.2"/><path d="M3.6 18.6l5.2-8.4 3.2 4.6 2.6-3.6 5.8 7.4"/><path d="M15.4 6.2l1.4 2.4 2.6.4-1.9 1.9.5 2.7-2.6-1.4-2.6 1.4.5-2.7-1.9-1.9 2.6-.4z" opacity=".7"/></symbol>
   <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 2.4c3.4 3.2 5.4 6.4 5.4 9.8a5.4 5.4 0 1 1-10.8 0c0-1.8.7-3.3 1.9-4.7.4 1.4 1.2 2.3 2.1 2.5.7-2.6.6-5 1.4-7.6z"/><path d="M12 21.6a3.2 3.2 0 0 0 3.2-3.2c0-1.6-1.4-3.2-3.2-4.6-1.8 1.4-3.2 3-3.2 4.6A3.2 3.2 0 0 0 12 21.6z" opacity=".6"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.8 12s3.8-6.2 10.2-6.2S22.2 12 22.2 12s-3.8 6.2-10.2 6.2S1.8 12 1.8 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-pixel" viewBox="0 0 24 24"><path d="M3.2 3.2h5.4v5.4H3.2zM15.4 3.2h5.4v5.4h-5.4zM9.3 9.3h5.4v5.4H9.3zM3.2 15.4h5.4v5.4H3.2zM15.4 15.4h5.4v5.4h-5.4z"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9.1" y="2.4" width="5.8" height="11.4" rx="2.9"/><path d="M5.4 11.6a6.6 6.6 0 0 0 13.2 0"/><path d="M12 18.2v3.2M8.6 21.4h6.8"/></symbol>
 </defs></svg>
 <div id="canvas-wrap"></div>
@@ -1069,7 +1095,11 @@
 <div id="hud">
   <!-- 1. Unit status -->
   <div id="hud-status" class="panel">
-    <div class="tag" id="hud-mode-tag">CANON V8.1 · 대대장 · 3개 중대</div>
+    <div class="tagrow">
+      <div class="tag" id="hud-mode-tag">CANON V8.2 · 대대장 · 3개 중대</div>
+      <button id="btn-gfx" onclick="window._toggleGfxMode()" aria-pressed="false"
+              title="그래픽 모드 전환 — 리얼 3D(K2 PBR) ↔ 도트 스태킹(스프라이트 14층) [Y]"><svg class="ic"><use href="#i-pixel"/></svg><span id="gfx-lbl">리얼 3D</span></button>
+    </div>
     <div class="row">
       <span>아군 <strong id="hud-allies" class="cyan">0</strong></span>
       <span>적전차 <strong id="hud-etanks" class="red">0</strong></span>
@@ -1209,7 +1239,7 @@
 
   <!-- 7. Keyboard hints -->
   <div id="hud-controls" class="panel controls">
-    <div class="tag" style="margin-bottom:3px;">V8.1 모바일 터치 조준·자동추적 — 탭 락온 · 엄지 조이스틱 · PBR 금속 반사 · 히트마커 · 유폭 연출</div>
+    <div class="tag" style="margin-bottom:3px;">V8.2 도트 스태킹 — 2D 단면 14층 스프라이트 기갑 · 리얼 3D(K2 PBR) 실시간 전환 · V8.1 터치 락온 · 히트마커</div>
     • <b>차체</b> <kbd>W/A/S/D</kbd>·<kbd>↑←↓→</kbd> 주행·선회 · <kbd>Y</kbd> 터보 · <kbd>P</kbd> 자율기동<br>
     • <b>포탑</b> 마우스 이동(락온 후) 또는 드래그 · <kbd>Q</kbd><kbd>E</kbd> 선회 · <kbd>R</kbd><kbd>F</kbd> 고저 · <kbd>U</kbd> 안정화 · <kbd>Tab</kbd> 락온<br>
     • <kbd>1</kbd>철갑 · <kbd>2</kbd>고폭 · <kbd>3</kbd>유도 · <kbd>4</kbd>기관 · <kbd>C</kbd> APS 요격 · <kbd>I</kbd> ECM 교란 · <kbd>L</kbd> 연막수리<br>
@@ -1260,9 +1290,10 @@
 <div id="overlay" class="modal-bg">
   <div class="modal">
     <div id="gift-banner" class="gift-ribbon"></div>
-    <div class="tag">대장님 연구 4호 · V8.1 모바일 터치 조준·자동추적 에디션</div>
-    <h1 style="margin:6px 0 8px;">PROJECT CANON V8.1 : 폰에서 톡 치면 잡히는 기갑전</h1>
+    <div class="tag">대장님 연구 4호 · V8.2 도트 스태킹(스프라이트 3D) 에디션</div>
+    <h1 style="margin:6px 0 8px;">PROJECT CANON V8.2 : 도트로 세운 기갑, 360도로 도는 전장</h1>
     <p style="font-size:13px; color:#cbd5e1; line-height:1.55; margin:0 0 8px;">
+      HUD 왼쪽 위 <strong>도트 스태킹</strong> 버튼을 누르면 전장이 <strong>레트로 도트 3D</strong>로 바뀝니다 — 전차·IFV·자주포·보급 컨테이너·벙커가 <strong>2D 픽셀 단면 14층을 쌓아 만든 스프라이트 스태킹</strong>으로 서고, 포탑은 차체와 따로 조준 방향을 따라 돌며, 다시 누르면 원래의 K2 PBR 리얼 3D로 그대로 돌아옵니다.
       이제 <strong>말로 지휘합니다</strong> — <strong>"발사"·"철갑"·"교란 전파"·"1중대 우측 우회"·"포격"·"3인칭"</strong>처럼 말하면 즉시 실행됩니다. V8.1 은 <strong>폰에서 적 전차를 손가락으로 톡 치면 사통장치가 그 놈을 락온</strong>해 포탑이 알아서 따라가고(초록 브래킷 = 지금 쏘면 맞음), 조이스틱·발사 버튼도 엄지에 맞게 키웠습니다. V8.0 의 <strong>ACES 톤매핑 · 스카이+지형 환경맵(IBL) · PCF 소프트 그림자</strong>로 강철 장갑의 반사를 살리고, <strong>궤도 자국·흙먼지 웨이크·다층 포구 화염·충격파 링·히트마커·3D 데미지 태그·2차 유폭</strong>으로 실제 전차전의 손맛을 냅니다. 말로 지휘하는 음성 엔진(V7.4 안정화)은 그대로 살아 있습니다.
       음향포 대신 <strong>실전 기갑 무장(철갑·고폭·유도·기관)</strong>을 쓰고, 날아오는 적 대전차 탄두는 <strong>APS 요격탄</strong>이 공중에서 폭파하며
       <strong>ECM 교란전파</strong>는 적 사통과 유도탄 락온을 무력화합니다. 대장은 <strong>전체 · 1·2·3중대 · 자주포</strong>를 골라 전진 돌격·엄폐 사격·좌우 우회·화력 집중·연막 후퇴를 따로 명할 수 있고,
@@ -1297,7 +1328,7 @@
     <p style="font-size:12px; color:#fbbf24; margin:0 0 4px;">아군 편성은 지휘 계급이 결정합니다 — 전차장(1개 소대) · 대대장(3개 중대+포병) · 사단장(전차대대+기계화+포병대대+CAS). 출격 후 HUD 지휘소에서 전환하십시오.</p>
     <p id="modal-result" style="display:none; font-size:15px; font-weight:800;"></p>
     <button id="btn-start" class="btn-start"><svg class="ic lg"><use href="#i-engine"/></svg> 기동전투 엔진 가동 · 연구 4호 전면전 출격</button>
-    <button class="btn-gift-open" onclick="window._openGiftModal()"><svg class="ic"><use href="#i-gift"/></svg> V8.1 선물용 HTML 생성</button>
+    <button class="btn-gift-open" onclick="window._openGiftModal()"><svg class="ic"><use href="#i-gift"/></svg> V8.2 선물용 HTML 생성</button>
   </div>
 </div>
 
@@ -1311,6 +1342,7 @@
     <div class="slider-row"><span>한국어 무선 음성(TTS)</span><input id="chk-voice" type="checkbox" checked></div>
     <div class="slider-row"><span>마우스 포탑 조준 감도</span><input id="sl-sens" type="range" min="5" max="35" value="18"></div>
     <div class="slider-row"><span>화면 터치 조이스틱 표시</span><input id="chk-touch" type="checkbox"></div>
+    <div class="slider-row"><span>도트 스태킹 그래픽 (스프라이트 3D)</span><input id="chk-dot" type="checkbox"></div>
     <button class="btn-start" onclick="window._closeSettings()"><svg class="ic"><use href="#i-stab"/></svg> 설정 저장 및 전투 복귀</button>
   </div>
 </div>
@@ -1319,7 +1351,7 @@
 <div id="gift-modal" class="modal-bg" style="display:none; z-index:75;">
   <div class="modal" style="max-width:520px;">
     <div class="tag">GIFT PACKAGING ENGINE · 1-FILE STANDALONE</div>
-    <h2 style="margin:6px 0 8px;"><svg class="ic lg"><use href="#i-gift"/></svg> V8.1 선물용 맞춤 게임 만들기</h2>
+    <h2 style="margin:6px 0 8px;"><svg class="ic lg"><use href="#i-gift"/></svg> V8.2 선물용 맞춤 게임 만들기</h2>
     <p style="font-size:12.5px; color:#cbd5e1;">받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V7.0 전체가 담긴 단일 HTML 파일이 생성됩니다.</p>
     <label style="font-size:12px; color:#94a3b8;">보내는 사람</label>
     <input id="gift-from" class="inp" value="대장님">
@@ -2948,6 +2980,670 @@
   const muzzleCone = new THREE.Mesh(new THREE.ConeGeometry(0.95, 2.8, 10), new THREE.MeshBasicMaterial({ color: 0xffcc55, transparent: true, opacity: 0 }));
   muzzleCone.rotation.x = -Math.PI / 2; muzzleCone.position.set(0, 0, -1.3); muzzleTip.add(muzzleCone);
 
+  // ============================================================================
+  // V8.2 SPRITE STACKING (도트 3D) — 2D 단면 레이어를 쌓아 만드는 레트로 입체 기갑
+  //   · 차체 14층 · 포탑 12층의 수평 단면을 픽셀아트로 그려 한 장의 아틀라스에 굽고,
+  //     레이어마다 4정점씩 이어 붙여 메시 1개로 만든다 → 층수만큼 드로우콜이 늘지 않는다
+  //   · NearestFilter 알파 컷아웃 + 층별 명암 + 실루엣 외곽선 → 어떤 방위각에서도 각진 도트 3D
+  //   · 리얼 3D(K2 PBR) 모델은 손대지 않고 visible 만 바꾼다 → 모드 복귀 시 원형 그대로
+  // ============================================================================
+  const V82 = {
+    mode: 'real', N_HULL: 14, N_TUR: 12, PIX: 0.145, version: 'V8.2',
+    units: [], props: [], debris: [], atlases: new Map(), geoCache: new Map(), shadowTex: new Map(),
+    player: null, built: 0
+  };
+
+  // 팔레트 — 도트 명암은 층 높이(t)에 따라 자동으로 구워진다
+  const V82PAL = {
+    player: { base: '#65764c', dark: '#3b472d', lite: '#8a9c6b', edge: '#1e2318', track: '#3f464e', trk2: '#5b646e',
+              metal: '#7b868f', metL: '#a3adb5', glint: '#22d3ee', acc: '#e0ac44' },
+    ally:   { base: '#5a6a45', dark: '#39452b', lite: '#7f9160', edge: '#1e2318', track: '#3d444c', trk2: '#58616b',
+              metal: '#79848d', metL: '#a1abb3', glint: '#22d3ee', acc: '#d3a044' },
+    enemy:  { base: '#6d6650', dark: '#47412d', lite: '#8d8461', edge: '#221f17', track: '#3e3b30', trk2: '#575343',
+              metal: '#8a846f', metL: '#a8a18a', glint: '#ff4d5a', acc: '#a08a46' },
+    boss:   { base: '#5a5443', dark: '#37321f', lite: '#7d7557', edge: '#1c1911', track: '#3a3529', trk2: '#544e3d',
+              metal: '#847d68', metL: '#a49c84', glint: '#ffb347', acc: '#d4ad2c' },
+    ifv:    { base: '#5c6c46', dark: '#3a472c', lite: '#819363', edge: '#1e2318', track: '#3d444c', trk2: '#58616b',
+              metal: '#79848d', metL: '#a1abb3', glint: '#7de3c8', acc: '#d3a044' },
+    spg:    { base: '#576641', dark: '#36422a', lite: '#7c8d5e', edge: '#1c2115', track: '#3d444c', trk2: '#58616b',
+              metal: '#79848d', metL: '#a1abb3', glint: '#7de3c8', acc: '#d3a044' },
+    concrete: { base: '#8f8b7f', dark: '#6a675e', lite: '#aaa698', edge: '#3b3934', track: '#6a675e', trk2: '#7c786d',
+              metal: '#6e6a60', metL: '#8b8778', glint: '#c9973f', acc: '#6a675e' },
+    container: { base: '#48523d', dark: '#333b2c', lite: '#5d694e', edge: '#1e2419', track: '#3a4433', trk2: '#4a5540',
+              metal: '#6e6a60', metL: '#8b8778', glint: '#c9973f', acc: '#7a5a3a' }
+  };
+
+  function v82shade(hex, k) {
+    const n = parseInt(hex.slice(1), 16);
+    const r = Math.max(0, Math.min(255, Math.round(((n >> 16) & 255) * k)));
+    const g = Math.max(0, Math.min(255, Math.round(((n >> 8) & 255) * k)));
+    const b = Math.max(0, Math.min(255, Math.round((n & 255) * k)));
+    return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  }
+
+  // ---- 단면 한 장을 그리는 픽셀 캔버스 헬퍼 (좌표 단위 = m, 픽셀 = V82.PIX) ----
+  function v82G(ctx, GW, GH, oy, W, L, t) {
+    const PIX = V82.PIX;
+    const X = (x) => (x + W / 2) / PIX, Y = (z) => (z + L / 2) / PIX;
+    const k = 0.76 + 0.28 * t + (t > 0.97 ? 0.08 : 0);
+    const g = {
+      ctx, GW, GH, PIX, W, L, t, k,
+      rect(x0, z0, x1, z1, col) {
+        const a = Math.round(X(Math.min(x0, x1))), b = Math.round(X(Math.max(x0, x1)));
+        const c = Math.round(Y(Math.min(z0, z1))), d = Math.round(Y(Math.max(z0, z1)));
+        ctx.fillStyle = v82shade(col, k);
+        ctx.fillRect(a, oy + c, Math.max(1, b - a), Math.max(1, d - c));
+      },
+      ell(x, z, rx, rz, col) {
+        const cx = X(x), cy = Y(z), rx2 = Math.max(0.5, rx / PIX), rz2 = Math.max(0.5, rz / PIX);
+        ctx.fillStyle = v82shade(col, k);
+        const ya = Math.max(0, Math.floor(cy - rz2)), yb = Math.min(GH - 1, Math.ceil(cy + rz2));
+        const xa = Math.max(0, Math.floor(cx - rx2)), xb = Math.min(GW - 1, Math.ceil(cx + rx2));
+        for (let py = ya; py <= yb; py++) for (let px = xa; px <= xb; px++) {
+          const dx = (px + 0.5 - cx) / rx2, dz = (py + 0.5 - cy) / rz2;
+          if (dx * dx + dz * dz <= 1) ctx.fillRect(px, oy + py, 1, 1);
+        }
+      },
+      line(x0, z0, x1, z1, col, th) {
+        const ax = X(x0), az = Y(z0), bx = X(x1), bz = Y(z1);
+        const n = Math.max(1, Math.max(Math.abs(bx - ax), Math.abs(bz - az)));
+        const w = th || 1;
+        ctx.fillStyle = v82shade(col, k);
+        for (let i = 0; i <= n; i++) {
+          const px = Math.round(ax + (bx - ax) * (i / n)), py = Math.round(az + (bz - az) * (i / n));
+          if (py < 0 || py >= GH || px < 0 || px >= GW) continue;
+          ctx.fillRect(Math.round(px - (w - 1) / 2), oy + Math.round(py - (w - 1) / 2), w, w);
+        }
+      },
+      on(fn) { ctx.save(); ctx.globalCompositeOperation = 'source-atop'; fn(); ctx.restore(); },
+      rnd(seed) { let a = (seed || 1) >>> 0; return () => ((a = (a * 1664525 + 1013904223) >>> 0) / 4294967296); }
+    };
+    return g;
+  }
+
+  // 실루엣 외곽선 — 빈 칸과 맞닿은 픽셀을 어둡게 칠해 '픽셀 벽'의 단면을 만든다
+  function v82Outline(ctx, ox, oy, GW, GH, edge) {
+    const img = ctx.getImageData(ox, oy, GW, GH), d = img.data;
+    const src = new Uint8ClampedArray(d);
+    const n = parseInt(edge.slice(1), 16), er = (n >> 16) & 255, eg = (n >> 8) & 255, eb = n & 255;
+    const A = (x, y) => (x < 0 || y < 0 || x >= GW || y >= GH) ? 0 : src[((y * GW + x) << 2) + 3];
+    for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
+      const i = (y * GW + x) << 2;
+      if (src[i + 3] < 128) continue;
+      if (A(x - 1, y) < 128 || A(x + 1, y) < 128 || A(x, y - 1) < 128 || A(x, y + 1) < 128) {
+        d[i] = er; d[i + 1] = eg; d[i + 2] = eb; d[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, ox, oy);
+  }
+
+  function v82Atlas(key, W, L, N, drawLayer) {
+    const hit = V82.atlases.get(key);
+    if (hit) return hit;
+    const PIX = V82.PIX;
+    const GW = Math.max(10, Math.round(W / PIX)), GH = Math.max(10, Math.round(L / PIX));
+    const c = document.createElement('canvas'); c.width = GW; c.height = GH * N;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.imageSmoothingEnabled = false;
+    for (let i = 0; i < N; i++) {
+      const t = N > 1 ? i / (N - 1) : 1;
+      drawLayer(v82G(ctx, GW, GH, i * GH, W, L, t), t, i);
+      v82Outline(ctx, 0, i * GH, GW, GH, '#1b2015');
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.magFilter = THREE.NearestFilter;
+    tex.minFilter = THREE.NearestFilter;
+    tex.generateMipmaps = false;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true;
+    const rec = { tex, canvas: c, GW, GH, N, W, L };
+    V82.atlases.set(key, rec);
+    V82.built++;
+    return rec;
+  }
+
+  // 바닥 그림자 — 모든 층 실루엣의 합집합(복셀 그림자)을 한 장으로
+  function v82ShadowTex(atlas, key) {
+    if (V82.shadowTex.has(key)) return V82.shadowTex.get(key);
+    const { canvas, GW, GH, N } = atlas;
+    const sctx = canvas.getContext('2d', { willReadFrequently: true });
+    const c = document.createElement('canvas'); c.width = GW; c.height = GH;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    const out = ctx.createImageData(GW, GH);
+    for (let i = 0; i < N; i++) {
+      const d = sctx.getImageData(0, i * GH, GW, GH).data;
+      for (let p = 0, n = GW * GH; p < n; p++) if (d[(p << 2) + 3] > 128) out.data[(p << 2) + 3] = 255;
+    }
+    ctx.putImageData(out, 0, 0);
+    const tex = new THREE.CanvasTexture(c);
+    tex.magFilter = THREE.NearestFilter; tex.minFilter = THREE.NearestFilter;
+    tex.generateMipmaps = false;
+    V82.shadowTex.set(key, tex);
+    return tex;
+  }
+
+  // 12~16층짜리 스택 지오메트리
+  //   · 각 층 = 아틀라스 한 줄을 UV로 참조하는 수평 단면(윗면)
+  //   · 각 층의 외곽선 픽셀은 아래로 한 층 높이만큼 세워 '복셀 벽'을 만든다
+  //     → 카메라가 낮아 단면이 옆으로 눕게 보여도 기갑이 각진 입체로 선다
+  //   · 벽은 방향(+X/-X/+Z/-Z)별로 직선 구간을 런(run)으로 병합해 정점을 아낀다
+  function v82StackGeometry(atlas, N, W, L, y0, y1) {
+    const GW = atlas.GW, GH = atlas.GH, PIX = V82.PIX;
+    const sctx = atlas.canvas.getContext('2d', { willReadFrequently: true });
+    const lh = (y1 - y0) / N;
+    const pos = [], uv = [], vc = [], idx = [];
+    const X = (px) => -W / 2 + px * PIX;
+    const Z = (py) => -L / 2 + py * PIX;
+    const push = (x, y, z, u, vv, c) => { pos.push(x, y, z); uv.push(u, vv); vc.push(c, c, c); return pos.length / 3 - 1; };
+    const quad = (a, b, c, d) => idx.push(a, b, c, a, c, d);
+    for (let i = 0; i < N; i++) {
+      const d = sctx.getImageData(0, i * GH, GW, GH).data;
+      const A = (x, y) => (x < 0 || y < 0 || x >= GW || y >= GH) ? 0 : d[((y * GW + x) << 2) + 3];
+      const yTop = y0 + (i + 1) * lh + 0.004, yBot = y0 + i * lh;
+      const vT = 1 - i / N, vB = 1 - (i + 1) / N, vC = (vT + vB) / 2;
+      const tt = N > 1 ? i / (N - 1) : 1;
+      const band = (i % 2 ? 0.93 : 1.0) * (tt < 0.18 ? 0.84 : 1.0);
+      // ---- 수평 단면 (윗면) ----
+      const f = push(-W / 2, yTop, -L / 2, 0, vT, 1);
+      push(W / 2, yTop, -L / 2, 1, vT, 1);
+      push(W / 2, yTop, L / 2, 1, vB, 1);
+      push(-W / 2, yTop, L / 2, 0, vB, 1);
+      quad(f, f + 2, f + 1, f + 3);
+      // ---- 세로 벽: +X / -X (z축 런 병합) ----
+      for (let dir = 0; dir < 2; dir++) {
+        const shade = (dir === 0 ? 0.80 : 0.60) * band;
+        for (let px = 0; px < GW; px++) {
+          const nb = dir === 0 ? 1 : -1;
+          let py = 0;
+          while (py < GH) {
+            if (A(px, py) > 128 && A(px + nb, py) < 128) {
+              let p2 = py;
+              while (p2 + 1 < GH && A(px, p2 + 1) > 128 && A(px + nb, p2 + 1) < 128) p2++;
+              const z0 = Z(py), z1 = Z(p2 + 1), xw = dir === 0 ? X(px) + PIX : X(px);
+              const sx = (dir === 0 ? px - 1 : px + 1);
+              const u = (Math.max(0, Math.min(GW - 1, A(sx, py) > 128 ? sx : px)) + 0.5) / GW;
+              const a = push(xw, yBot, z0, u, vC, shade);
+              push(xw, yBot, z1, u, vC, shade); push(xw, yTop, z1, u, vC, shade); push(xw, yTop, z0, u, vC, shade);
+              quad(a, a + 1, a + 2, a + 3);
+              py = p2 + 1;
+            } else py++;
+          }
+        }
+      }
+      // ---- 세로 벽: +Z / -Z (x축 런 병합) ----
+      for (let dir = 0; dir < 2; dir++) {
+        const shade = (dir === 0 ? 0.70 : 0.64) * band;
+        for (let py = 0; py < GH; py++) {
+          const nb = dir === 0 ? 1 : -1;
+          let px = 0;
+          while (px < GW) {
+            if (A(px, py) > 128 && A(px, py + nb) < 128) {
+              let p2 = px;
+              while (p2 + 1 < GW && A(p2 + 1, py) > 128 && A(p2 + 1, py + nb) < 128) p2++;
+              const x0 = X(px), x1 = X(p2 + 1), zw = dir === 0 ? Z(py) + PIX : Z(py);
+              const u = ((px + p2) / 2 + 0.5) / GW;
+              const a = push(x0, yBot, zw, u, vC, shade);
+              push(x1, yBot, zw, u, vC, shade); push(x1, yTop, zw, u, vC, shade); push(x0, yTop, zw, u, vC, shade);
+              quad(a, a + 1, a + 2, a + 3);
+              px = p2 + 1;
+            } else px++;
+          }
+        }
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(vc, 3));
+    geo.setIndex(idx);
+    geo.computeBoundingSphere();
+    return geo;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 단면 드로잉 — 차체 / 포탑 / 보급·엄폐 구조물
+  // ---------------------------------------------------------------------------
+  function v82DrawHull(g, pal, o) {
+    const t = g.t;
+    const trkTop = o.trkTop, halfW = o.halfW, trkOut = o.trkOut, trkIn = o.trkIn;
+    const zF = o.zF, zB = o.zB;
+    // 궤도 (양쪽)
+    if (t < trkTop + 0.03) {
+      const tc = t < 0.09 ? pal.edge : pal.track;
+      g.rect(-trkOut, zF, -trkIn, zB, tc);
+      g.rect(trkIn, zF, trkOut, zB, tc);
+      for (let z = zF + 0.1; z < zB; z += 0.46) {
+        g.rect(-trkOut, z, -trkIn, z + 0.055, pal.trk2);
+        g.rect(trkIn, z, trkOut, z + 0.055, pal.trk2);
+      }
+      if (t < 0.2) {
+        for (let z = zF + 0.9; z < zB - 0.3; z += 1.05) {
+          g.rect(-trkOut + 0.09, z, -trkIn - 0.09, z + 0.2, pal.metL);
+          g.rect(trkIn + 0.09, z, trkOut - 0.09, z + 0.2, pal.metL);
+        }
+      }
+      if (o.skirt) {
+        for (let z = zF + 0.35; z < zB - 0.4; z += 1.12) {
+          g.rect(-trkOut - 0.03, z, -trkOut + 0.10, z + 0.92, pal.dark);
+          g.rect(trkOut - 0.10, z, trkOut + 0.03, z + 0.92, pal.dark);
+        }
+      }
+    }
+    // 차체 본체 — 전면 경사(위로 갈수록 뒤로 물러난다)
+    const zNose = zF + 0.52 * Math.min(1, Math.max(0, (t - 0.05) * 1.3));
+    g.rect(-halfW, zNose, halfW, zB, pal.base);
+    if (t < 0.62) g.rect(-halfW + 0.12, zNose, halfW - 0.12, zNose + 0.20, pal.lite);   // 경사장갑
+    // 측면 펜더
+    g.rect(-halfW - 0.02, zNose + 0.2, -halfW + 0.06, zB - 0.15, pal.lite);
+    g.rect(halfW - 0.06, zNose + 0.2, halfW + 0.02, zB - 0.15, pal.lite);
+    // 후방 엔진 데크 · 배기 그릴
+    if (t > 0.66) {
+      g.rect(-halfW + 0.08, zB - 2.0, halfW - 0.08, zB - 0.18, pal.dark);
+      for (let z = zB - 1.9; z < zB - 0.3; z += 0.28) g.rect(-halfW + 0.16, z, halfW - 0.16, z + 0.08, pal.track);
+      g.rect(-halfW + 0.3, zB - 0.9, halfW - 0.3, zB - 0.75, pal.metal);
+    }
+    // 상판: 포탑 링 · 해치 · 헤드라이트
+    if (t > 0.84) {
+      g.ell(0, -0.35, 1.16, 1.16, pal.dark);
+      g.ell(0, -0.35, 1.00, 1.00, pal.base);
+      g.ell(-0.62, -1.95, 0.34, 0.34, pal.metal);
+      g.ell(0.05, -2.15, 0.28, 0.28, pal.metal);
+      g.rect(-1.18, zNose + 0.02, -0.92, zNose + 0.16, pal.metL);
+      g.rect(0.92, zNose + 0.02, 1.18, zNose + 0.16, pal.metL);
+      g.rect(-1.1, zB - 0.55, -0.7, zB - 0.35, pal.lite);
+      g.rect(0.7, zB - 0.55, 1.1, zB - 0.35, pal.lite);
+    }
+    // ---- 옆벽·앞뒤벽 스킨: 벽 정점이 샘플하는 1픽셀 외곽 띠에 스커트/적재함/배기 무늬를 굽는다 ----
+    const w = V82.PIX * 2.4;
+    if (t > 0.10) {
+      for (let z = zNose + 0.30; z < zB - 0.25; z += 1.06) {
+        const seg = Math.round(z * 10) % 3;
+        const col = seg === 0 ? pal.dark : (seg === 1 ? pal.base : pal.lite);
+        g.rect(-halfW, z, -halfW + w, z + 0.92, t > 0.30 && t < 0.66 ? col : pal.base);
+        g.rect(halfW - w, z, halfW, z + 0.92, t > 0.30 && t < 0.66 ? col : pal.base);
+      }
+      // 후면판: 그릴 세로줄 + 후미등
+      for (let x = -halfW + 0.25; x < halfW - 0.25; x += 0.46) {
+        g.rect(x, zB - w, x + 0.30, zB, pal.dark);
+      }
+      if (t > 0.55) {
+        g.rect(-halfW + 0.30, zB - w, -halfW + 0.62, zB, pal.acc);
+        g.rect(halfW - 0.62, zB - w, halfW - 0.30, zB, pal.acc);
+      }
+      // 전면: 헤드라이트 + 견인 고리
+      g.rect(-halfW + 0.30, zNose, -halfW + 0.72, zNose + w, pal.metL);
+      g.rect(halfW - 0.72, zNose, halfW - 0.30, zNose + w, pal.metL);
+      g.rect(-0.34, zNose, 0.34, zNose + w, pal.dark);
+    }
+    // 위장 얼룩 — 실루엣 안쪽에만
+    g.on(() => {
+      const rnd = g.rnd(o.seed || 7);
+      for (let i = 0; i < 8; i++) {
+        const cx = (rnd() - 0.5) * 2.3, cz = zF + 0.6 + rnd() * (zB - zF - 1.2);
+        g.ell(cx, cz, 0.22 + rnd() * 0.38, 0.30 + rnd() * 0.55, i % 2 ? pal.dark : pal.lite);
+      }
+    });
+    // 차체 앞쪽 식별 표식 (아군 청록 / 적 적색)
+    if (t > 0.9 && o.mark) {
+      g.rect(-0.28, zNose + 0.05, -0.12, zNose + 0.17, pal.glint);
+      g.rect(0.12, zNose + 0.05, 0.28, zNose + 0.17, pal.glint);
+    }
+  }
+
+  function v82DrawTurret(g, pal, o) {
+    const t = g.t;
+    const style = o.style || 'k2';
+    // 주포 — 포탑 중간 높이의 2개 층(≈0.18m)만 쌓아 120mm 포신 굵기로 보이게
+    if (t > 0.33 && t < 0.53) {
+      const bx = o.barrelW || 0.17;
+      const bz = o.barrelLen || 6.9;
+      g.rect(-bx, -1.80, bx, -bz, pal.metal);
+      g.rect(-bx * 0.45, -6.45, bx * 0.45, -2.1, pal.metL);
+      if (o.evac !== false) g.rect(-bx * 1.45, -4.3, bx * 1.45, -3.5, pal.dark);
+      g.rect(-bx * 1.6, -6.35, bx * 1.6, -bz, pal.metL);     // 소염기
+      g.rect(-bx * 1.6, -bz + 0.06, bx * 1.6, -bz, pal.edge);
+    }
+    if (style === 'k2') {
+      g.rect(-1.44, -1.25, 1.44, 2.10, pal.base);
+      g.rect(-1.10, -2.35, 1.10, -1.25, pal.base);
+      g.rect(-0.92, -2.62, -0.62, -2.35, pal.dark);
+      g.rect(0.62, -2.62, 0.92, -2.35, pal.dark);
+      g.rect(-1.50, -1.05, -1.44, 0.62, pal.dark);
+      g.rect(1.44, -1.05, 1.50, 0.62, pal.dark);
+      g.rect(-1.30, -1.2, 1.30, -1.05, pal.lite);
+      if (t > 0.68) {
+        g.rect(-1.06, 2.10, 1.06, 2.58, pal.dark);         // 바스켓
+        for (let z = 2.14; z < 2.56; z += 0.15) g.rect(-1.06, z, 1.06, z + 0.04, pal.base);
+        g.ell(-0.62, 0.36, 0.40, 0.40, pal.metal);          // 큐폴라
+        g.ell(-0.62, 0.36, 0.26, 0.26, pal.base);
+        g.rect(0.52, 0.05, 0.86, 0.52, pal.dark);           // 조준경
+        g.rect(0.58, 0.12, 0.80, 0.24, pal.glint);
+        g.rect(-0.30, 1.55, 0.30, 1.80, pal.lite);          // 상부 상자
+      }
+      if (t > 0.9) {
+        g.rect(-1.28, -1.0, -1.1, -0.2, pal.lite);
+      }
+    } else {
+      // T-90M: 둥근 포탑 + 코른택트 ERA 링
+      const rr = 1.34 - 0.10 * Math.max(0, t - 0.5);
+      g.ell(0, 0.18, rr, 1.72, pal.base);
+      if (t < 0.66) {
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2;
+          g.ell(Math.cos(a) * 1.40, 0.18 + Math.sin(a) * 1.62, 0.30, 0.24, pal.dark);
+        }
+      }
+      if (t > 0.66) {
+        g.ell(0, 0.10, 0.95, 1.15, pal.dark);
+        g.ell(0, 0.10, 0.80, 1.00, pal.base);
+        g.ell(0.62, -0.62, 0.38, 0.38, pal.metal);
+        g.ell(0.62, -0.62, 0.24, 0.24, pal.base);
+        g.rect(-0.94, 0.95, -0.62, 1.45, pal.dark);         // 슈토라 자머
+        g.rect(0.62, 0.95, 0.94, 1.45, pal.dark);
+        g.rect(-0.30, 1.60, 0.30, 1.86, pal.lite);
+      }
+      if (style === 't90' && t > 0.82) {
+        g.ell(-0.80, 1.30, 0.22, 0.22, pal.metal);
+        g.ell(0.80, 1.30, 0.22, 0.22, pal.metal);
+      }
+    }
+    // ---- 옆벽 스킨: 포탑 측면 ERA 블록 / 바스켓 망 ----
+    if (style === 'k2') {
+      const w2 = V82.PIX * 2.4;
+      for (let z = -1.05; z < 0.62; z += 0.58) {
+        const seg = Math.round(z * 10) % 2;
+        g.rect(-1.50, z, -1.50 + w2, z + 0.48, seg ? pal.dark : pal.lite);
+        g.rect(1.50 - w2, z, 1.50, z + 0.48, seg ? pal.dark : pal.lite);
+      }
+    }
+    // 위장 얼룩
+    g.on(() => {
+      const rnd = g.rnd(o.seed || 31);
+      for (let i = 0; i < 5; i++) {
+        g.ell((rnd() - 0.5) * 2.0, (rnd() - 0.4) * 2.4, 0.16 + rnd() * 0.3, 0.2 + rnd() * 0.4, i % 2 ? pal.dark : pal.lite);
+      }
+    });
+  }
+
+  // ---- 차량별 스펙 (치수 단위 = m, y = 지면 기준 절대 높이) ----
+  const V82SPECS = {
+    k2: (pal) => ({
+      hull: { W: 4.34, L: 7.34, N: 14, y0: 0.02, y1: 1.66,
+        draw: (g) => v82DrawHull(g, pal, { trkTop: 0.66, halfW: 1.30, trkOut: 2.08, trkIn: 1.30, zF: -3.44, zB: 3.44, skirt: true, seed: 11, mark: true }) },
+      turret: { W: 3.94, L: 11.6, N: 12, y0: 1.54, y1: 2.62,
+        draw: (g) => v82DrawTurret(g, pal, { style: 'k2', seed: 23 }) }
+    }),
+    t90: (pal) => ({
+      hull: { W: 4.34, L: 7.34, N: 14, y0: 0.02, y1: 1.62,
+        draw: (g) => v82DrawHull(g, pal, { trkTop: 0.68, halfW: 1.28, trkOut: 2.08, trkIn: 1.30, zF: -3.44, zB: 3.44, skirt: false, seed: 41, mark: false }) },
+      turret: { W: 3.90, L: 11.4, N: 12, y0: 1.50, y1: 2.42,
+        draw: (g) => v82DrawTurret(g, pal, { style: 't90', seed: 47 }) }
+    }),
+    ifv: (pal) => ({
+      hull: { W: 3.90, L: 6.90, N: 14, y0: 0.02, y1: 1.92,
+        draw: (g) => v82DrawHull(g, pal, { trkTop: 0.62, halfW: 1.42, trkOut: 1.90, trkIn: 1.36, zF: -3.20, zB: 3.20, skirt: false, seed: 61, mark: true }) },
+      turret: { W: 2.90, L: 6.40, N: 12, y0: 1.94, y1: 2.72,
+        draw: (g) => v82DrawTurret(g, pal, { style: 'k2', barrelW: 0.09, barrelLen: 4.4, evac: false, seed: 67 }) }
+    }),
+    spg: (pal) => ({
+      hull: { W: 4.20, L: 7.10, N: 14, y0: 0.02, y1: 1.80,
+        draw: (g) => v82DrawHull(g, pal, { trkTop: 0.62, halfW: 1.34, trkOut: 2.06, trkIn: 1.30, zF: -3.30, zB: 3.30, skirt: true, seed: 71, mark: true }) },
+      turret: { W: 3.60, L: 10.6, N: 12, y0: 1.74, y1: 2.86,
+        draw: (g) => v82DrawTurret(g, pal, { style: 'k2', barrelW: 0.22, barrelLen: 7.0, seed: 73 }) }
+    }),
+    arty: (pal) => ({
+      hull: { W: 4.10, L: 7.00, N: 12, y0: 0.02, y1: 2.86,
+        draw: (g) => {
+          // 차체 + 후방 조종실이 한 덩어리로 선 자주포 차량
+          v82DrawHull(g, pal, { trkTop: 0.36, halfW: 1.42, trkOut: 1.80, trkIn: 1.40, zF: -3.30, zB: 3.30, skirt: false, seed: 83, mark: false });
+          if (g.t > 0.36) {
+            g.rect(-1.55, 0.90, 1.55, 3.20, pal.base);       // 후방 조종실
+            if (g.t > 0.62) g.rect(-1.30, 1.10, 1.30, 2.90, pal.dark);
+            if (g.t > 0.80) {
+              g.rect(-1.55, 0.86, 1.55, 1.02, pal.lite);
+              g.rect(-0.30, 2.0, 0.30, 2.6, pal.base);
+            }
+          }
+        } },
+      turret: { W: 3.10, L: 3.60, N: 12, y0: 1.96, y1: 2.92,
+        draw: (g) => {
+          const t = g.t;
+          g.ell(0, 0, 1.30, 1.45, pal.base);
+          if (t > 0.6) { g.ell(0, 0, 1.05, 1.15, pal.dark); g.ell(0, 0, 0.85, 0.95, pal.base); }
+          if (t > 0.24 && t < 0.7) {
+            g.rect(-0.20, -0.4, 0.20, -1.8, pal.metal);
+          }
+        } }
+    }),
+    bunker: (pal, dim) => ({
+      hull: { W: dim.w + 1.6, L: dim.d + 1.6, N: 12, y0: 0.02, y1: dim.h + 1.10,
+        draw: (g) => {
+          const t = g.t, hw = dim.w / 2, hd = dim.d / 2;
+          g.rect(-hw, -hd, hw, hd, pal.base);
+          if (t > 0.72) {
+            g.rect(-hw - 0.5, -hd - 0.5, hw + 0.5, hd + 0.5, pal.dark);   // 상부 슬래브
+            g.rect(-hw - 0.2, -hd - 0.2, hw + 0.2, hd + 0.2, pal.lite);
+          }
+          if (t > 0.55) {
+            g.rect(-hw * 0.8, hd - 0.4, hw * 0.8, hd + 0.6, pal.track);  // 사격 슬릿 그림자
+          }
+          g.on(() => {
+            const rnd = g.rnd(97);
+            for (let i = 0; i < 6; i++) g.ell((rnd() - 0.5) * dim.w, (rnd() - 0.5) * dim.d, 0.3 + rnd() * 0.5, 0.3 + rnd() * 0.5, i % 2 ? pal.dark : pal.lite);
+          });
+        } },
+      turret: null
+    }),
+    container: (pal) => ({
+      hull: { W: 3.44, L: 8.44, N: 12, y0: 0.02, y1: 3.06,
+        draw: (g) => {
+          const t = g.t;
+          g.rect(-1.60, -4.10, 1.60, 4.10, pal.base);
+          for (let z = -4.0; z < 4.10; z += 0.86) g.rect(-1.60, z, 1.60, z + 0.13, pal.dark);
+          if (t > 0.80) {
+            g.rect(-1.52, -4.0, 1.52, 4.0, pal.lite);
+            g.rect(-1.56, -0.08, 1.56, 0.08, pal.dark);
+          }
+          if (t < 0.12) g.rect(-1.60, -4.10, 1.60, 4.10, pal.dark);
+        } },
+      turret: null
+    })
+  };
+
+  // ---- 파트 메시(스택) 만들기 ----
+  function v82PartMesh(key, spec, rec, o) {
+    const oy = o.originY || 0;
+    const y0 = spec.y0 - oy, y1 = spec.y1 - oy;
+    const atlas = v82Atlas(key, spec.W, spec.L, spec.N, spec.draw);
+    const gk = key + '|' + y0.toFixed(2) + '|' + y1.toFixed(2);
+    let geo = V82.geoCache.get(gk);
+    if (!geo) { geo = v82StackGeometry(atlas, spec.N, spec.W, spec.L, y0, y1); V82.geoCache.set(gk, geo); }
+    const mat = new THREE.MeshBasicMaterial({ map: atlas.tex, alphaTest: 0.5, side: THREE.DoubleSide, toneMapped: false, vertexColors: true });
+    rec.mats.push(mat);
+    const wrap = new THREE.Group();
+    if (o.flip) wrap.rotation.y = Math.PI;
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.castShadow = false; mesh.receiveShadow = false;
+    mesh.frustumCulled = false;
+    wrap.add(mesh);
+    if (o.shadow) {
+      const sk = 'shadow:' + key;
+      let sg = V82.geoCache.get(sk);
+      if (!sg) { sg = new THREE.PlaneGeometry(spec.W * 0.92, spec.L * 0.92); V82.geoCache.set(sk, sg); }
+      const sm = new THREE.MeshBasicMaterial({ map: v82ShadowTex(atlas, key), transparent: true, opacity: 0.23, depthWrite: false, color: 0x0b0e08, toneMapped: false });
+      const sh = new THREE.Mesh(sg, sm);
+      sh.rotation.x = -Math.PI / 2; sh.position.y = 0.045; sh.renderOrder = 2;
+      wrap.add(sh);
+      rec.mats.push(sm);
+      // 플래시 대상에서 그림자는 제외 (검게 굳지 않게)
+      sm.userData.noFlash = true;
+    }
+    o.parent.add(wrap);
+    wrap.visible = V82.mode === 'dot';
+    return wrap;
+  }
+
+  function v82Apply(rec) {
+    const dot = V82.mode === 'dot';
+    rec.real.forEach(o => { o.visible = !dot; });
+    rec.dot.forEach(o => { o.visible = dot; });
+  }
+
+  function v82AttachUnit(u, o) {
+    const pal = V82PAL[o.pal] || V82PAL.enemy;
+    const spec = V82SPECS[o.spec](pal, o.dim);
+    const rec = { real: [], dot: [], mats: [], flash: 0, kind: o.spec, pal: o.pal };
+    u.hullGrp.children.slice().forEach(c => rec.real.push(c));
+    if (u.turretGrp) u.turretGrp.children.slice().forEach(c => rec.real.push(c));
+    rec.dot.push(v82PartMesh(o.spec + ':h:' + o.pal, spec.hull, rec,
+      { parent: u.hullGrp, flip: o.flip, shadow: true, originY: 0 }));
+    if (spec.turret && u.turretGrp) {
+      rec.dot.push(v82PartMesh(o.spec + ':t:' + o.pal, spec.turret, rec,
+        { parent: u.turretGrp, flip: o.flip, shadow: false, originY: o.originY || 0 }));
+    }
+    u._dotRec = rec;
+    V82.units.push(rec);
+    v82Apply(rec);
+    return rec;
+  }
+
+  function v82AttachProp(grp, specKey, palKey, key, dim) {
+    const pal = V82PAL[palKey] || V82PAL.concrete;
+    const spec = V82SPECS[specKey](pal, dim || { w: 3, h: 3, d: 8 });
+    const rec = { real: grp.children.slice(), dot: [], mats: [], flash: 0, kind: specKey };
+    rec.dot.push(v82PartMesh(key, spec.hull, rec, { parent: grp, shadow: false, originY: 0 }));
+    V82.props.push(rec);
+    v82Apply(rec);
+    return rec;
+  }
+
+  // ---- 피격 플래시 · 도트 파편 ----
+  function v82Flash(rec, amt) {
+    if (!rec || V82.mode !== 'dot') return;
+    rec.flash = Math.max(rec.flash, amt === undefined ? 0.4 : amt);
+  }
+
+  const V82_DEB_GEO = new THREE.BoxGeometry(0.30, 0.30, 0.30);
+  const V82_DEB_MATS = [0x3a3f46, 0x6b4a2a, 0xffb14a, 0x2a2d33, 0xd9d2c2].map(c =>
+    new THREE.MeshBasicMaterial({ color: c, toneMapped: false }));
+
+  function v82DebrisBurst(pos, big) {
+    if (V82.mode !== 'dot') return 0;
+    const n = big ? 14 : 6;
+    let made = 0;
+    for (let i = 0; i < n; i++) {
+      if (V82.debris.length > 110) break;
+      const m = new THREE.Mesh(V82_DEB_GEO, V82_DEB_MATS[(i + (Math.random() * 5 | 0)) % V82_DEB_MATS.length]);
+      m.position.copy(pos).add(new THREE.Vector3((Math.random() - 0.5) * 2.4, 0.9 + Math.random() * 1.5, (Math.random() - 0.5) * 2.4));
+      m.scale.setScalar(0.55 + Math.random() * 1.0);
+      m.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
+      scene.add(m);
+      V82.debris.push({
+        m, life: 1.0 + Math.random() * 0.9, max: 1.9,
+        v: new THREE.Vector3((Math.random() - 0.5) * 15, 5 + Math.random() * 12, (Math.random() - 0.5) * 15),
+        spin: new THREE.Vector3((Math.random() - 0.5) * 9, (Math.random() - 0.5) * 9, (Math.random() - 0.5) * 9)
+      });
+      made++;
+    }
+    return made;
+  }
+
+  function v82Tick(dt) {
+    // 피격 플래시 감쇠 (도트 모드에서만 색이 타오른다)
+    if (V82.mode === 'dot') {
+      for (let i = 0; i < V82.units.length; i++) {
+        const rec = V82.units[i];
+        if (rec.flash <= 0) continue;
+        rec.flash = Math.max(0, rec.flash - dt * 2.6);
+        const f = rec.flash;
+        for (let m = 0; m < rec.mats.length; m++) {
+          const mat = rec.mats[m];
+          if (mat.userData.noFlash) continue;
+          if (f === 0) mat.color.setRGB(1, 1, 1);
+          else mat.color.setRGB(1 + f * 2.3, 1 + f * 1.45, 1 + f * 0.85);
+        }
+      }
+    }
+    // 도트 파편 물리
+    for (let i = V82.debris.length - 1; i >= 0; i--) {
+      const d = V82.debris[i];
+      d.life -= dt;
+      d.v.y -= 24 * dt;
+      d.m.position.addScaledVector(d.v, dt);
+      d.m.rotation.x += d.spin.x * dt; d.m.rotation.y += d.spin.y * dt; d.m.rotation.z += d.spin.z * dt;
+      const th = terrainHeight(d.m.position.x, d.m.position.z) + 0.14;
+      if (d.m.position.y < th) {
+        d.m.position.y = th;
+        d.v.y = Math.abs(d.v.y) * 0.32; d.v.x *= 0.62; d.v.z *= 0.62;
+        d.spin.multiplyScalar(0.55);
+      }
+      if (d.life <= 0) {
+        scene.remove(d.m);
+        V82.debris.splice(i, 1);
+        continue;
+      }
+      const k = Math.min(1, d.life / 0.4);
+      d.m.scale.setScalar(Math.max(0.05, k) * (0.55 + 0.0));
+    }
+  }
+
+  // ---- 모드 전환 ----
+  function v82SetMode(mode, quiet) {
+    V82.mode = (mode === 'dot') ? 'dot' : 'real';
+    const dotOn = V82.mode === 'dot';
+    document.body.classList.toggle('dot-mode', dotOn);
+    V82.units.forEach(v82Apply);
+    V82.props.forEach(v82Apply);
+    if (!dotOn) {
+      V82.debris.slice().forEach(d => scene.remove(d.m));
+      V82.debris.length = 0;
+      V82.units.forEach(rec => { rec.flash = 0; rec.mats.forEach(m => { if (!m.userData.noFlash) m.color.setRGB(1, 1, 1); }); });
+    }
+    const btn = document.getElementById('btn-gfx');
+    if (btn) {
+      btn.classList.toggle('on', dotOn);
+      btn.setAttribute('aria-pressed', dotOn ? 'true' : 'false');
+    }
+    const lbl = document.getElementById('gfx-lbl');
+    if (lbl) lbl.textContent = dotOn ? '도트 스태킹' : '리얼 3D';
+    const chk = document.getElementById('chk-dot');
+    if (chk) chk.checked = dotOn;
+    if (!quiet && typeof showBeat === 'function') {
+      showBeat(dotOn ? '도트 스태킹 모드 — 단면 14층 스프라이트가 3D 기갑으로 선다' : '리얼 3D 모드 — K2 PBR 장갑 복원', dotOn ? 'cyan' : 'green');
+    }
+    return V82.mode;
+  }
+  window._toggleGfxMode = () => v82SetMode(V82.mode === 'dot' ? 'real' : 'dot');
+  window._setGfxMode = (m) => v82SetMode(m);
+
+  // ---- 플레이어 전차 등록 (이 시점에 K2 PBR 모델이 완성되어 있다) ----
+  V82.player = (function () {
+    const rec = { real: [], dot: [], mats: [], flash: 0, kind: 'k2' };
+    playerHullPivot.children.slice().forEach(c => { if (c !== playerTurret) rec.real.push(c); });
+    playerTurret.children.slice().forEach(c => rec.real.push(c));
+    const pal = V82PAL.player;
+    const spec = V82SPECS.k2(pal);
+    rec.dot.push(v82PartMesh('k2:h:player', spec.hull, rec, { parent: playerHullPivot, flip: false, shadow: true, originY: 0 }));
+    rec.dot.push(v82PartMesh('k2:t:player', spec.turret, rec, { parent: playerTurret, flip: false, shadow: false, originY: playerTurret.position.y }));
+    V82.units.push(rec);
+    v82Apply(rec);
+    return rec;
+  })();
+
+  // ---- 씬에 직접 놓인 오브젝트(컨테이너 등)를 위한 독립 스택 ----
+  function v82AttachStandalone(realObjs, x, y, z, rotY, specKey, palKey, key, dim) {
+    const pal = V82PAL[palKey] || V82PAL.concrete;
+    const spec = V82SPECS[specKey](pal, dim || { w: 3, h: 3, d: 8 });
+    const rec = { real: realObjs, dot: [], mats: [], flash: 0, kind: specKey };
+    const holder = new THREE.Group();
+    holder.position.set(x, y, z); holder.rotation.y = rotY || 0;
+    scene.add(holder);
+    rec.dot.push(v82PartMesh(key, spec.hull, rec, { parent: holder, shadow: false, originY: 0 }));
+    V82.props.push(rec);
+    v82Apply(rec);
+    return rec;
+  }
+
   // ---- V7.2 APS 능동방어 하드웨어: 포탑 좌우 요격탄 발사기 + AESA 탐지 패널 ----
   const apsMat = new THREE.MeshStandardMaterial({ color: 0x7f8570, roughness: 0.72, metalness: 0.42, envMapIntensity: 0.5 });
   const apsPanelMat = new THREE.MeshStandardMaterial({ color: 0x2b3a32, roughness: 0.38, metalness: 0.66, envMapIntensity: 0.6 });
@@ -3086,6 +3782,8 @@
     ant.position.set(w * 0.34, h + 3.0, -d * 0.2); grp.add(ant);
     const net = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.62, d * 0.62, 6, 6), matCamoNet);
     net.rotation.x = -Math.PI / 2; net.position.set(-w * 0.14, h + 1.05, 0); grp.add(net);
+    // V8.2 도트 모드용 벙커 스택
+    v82AttachProp(grp, 'bunker', 'concrete', 'bunker:' + w + 'x' + h + 'x' + d, { w: w, h: h, d: d });
     addObstacleProxy(x, z, w, h, d, rotY);
   }
   function addBarracks(x, z, w, d, rotY) {
@@ -3206,6 +3904,7 @@
     doorBar.position.set(0, 0, 4.16); c.add(doorBar);
     c.userData = { w: 3.2, d: 8.2, radius: 4.5 };
     obstacles.push(c);
+    v82AttachStandalone([c], x, terrainHeight(x, z), z, rotY, 'container', alt ? 'container' : 'ally', 'container:prop', { w: 3.2, h: 3.0, d: 8.2 });
   }
   addContainer(-28, 30, 0.15, false); addContainer(-24, 31, 0.15, true);
   addContainer(32, 26, -0.3, false); addContainer(-58, -32, 1.2, true); addContainer(60, -34, -1.1, false);
@@ -3483,6 +4182,7 @@
   }
   function spawnExplosion(pos, big = true) {
     audio.playExplosion(big);
+    v82DebrisBurst(pos, big);
     if (pos.distanceTo(playerRoot.position) < 110) state.screenShake = Math.max(state.screenShake, big ? 0.56 : 0.22);
     const px = pos.x, py = pos.y, pz = pos.z;
     // 1) 섬광 (한 프레임짜리 강한 빛무리)
@@ -3975,6 +4675,12 @@
       holdTimer: 0, smokePuff: false, lastZone: null
     };
     hitbox.userData = { unit: u, isEnemyTank: !isAlly };
+    // V8.2: 도트 스태킹 스택(차체 14층 + 포탑 12층)을 같은 그룹에 붙여 둔다
+    v82AttachUnit(u, {
+      spec: isAlly ? 'k2' : 't90',
+      pal: isAlly ? 'ally' : (cfg.isBoss ? 'boss' : 'enemy'),
+      flip: !isAlly, originY: 1.64 * scl
+    });
     if (isAlly) { u.company = cfg.company || 1; allies.push(u); } else enemies.push(u);
     return u;
   }
@@ -4034,6 +4740,7 @@
       fireCdBase: 1.15, dmg: 18, fireRange: 150, maxSpeed: kind === 'ifv' ? 11.5 : 9.0
     };
     hitbox.userData = { unit: u, isEnemyTank: false };
+    v82AttachUnit(u, { spec: kind === 'ifv' ? 'ifv' : 'spg', pal: 'ally', flip: false, originY: turretGrp.position.y });
     allies.push(u);
     return u;
   }
@@ -4066,6 +4773,16 @@
       barrelPivot.rotation.x = -0.42;
       const muzzle = new THREE.Object3D(); muzzle.position.set(0, 0, -8.0); barrelPivot.add(muzzle);
       scene.add(root);
+      // V8.2 도트 스태킹: 차체+조종실은 한 덩어리, 포탑 마운트는 독립 회전
+      {
+        const rec = { real: root.children.slice().filter(c => c !== mount), dot: [], mats: [], flash: 0, kind: 'arty' };
+        const pal = V82PAL.spg;
+        const spec = V82SPECS.arty(pal);
+        rec.dot.push(v82PartMesh('arty:h:ally', spec.hull, rec, { parent: root, shadow: true, originY: 0 }));
+        rec.dot.push(v82PartMesh('arty:t:ally', spec.turret, rec, { parent: mount, shadow: false, originY: mount.position.y }));
+        V82.units.push(rec); v82Apply(rec);
+        root.userData.dotRec = rec;
+      }
       artyPieces.push({ root, mount, barrelPivot, muzzle });
     }
   }
@@ -4604,7 +5321,7 @@
       if (key === 'battalion') setTimeout(() => comms.say('대대 포병지원반', '대대장 지휘 계통 접속. 155mm 화력 지원 대기.', { prio: true }), 2200);
       if (key === 'division') setTimeout(() => comms.say('사단 포병대대', '사단장 지휘 계통 접속. 포병대대·기계화·CAS 전력 배속 완료.', { prio: true }), 2200);
     } else {
-      document.getElementById('hud-mode-tag').textContent = `CANON V8.1 · ${R.label} 지휘`;
+      document.getElementById('hud-mode-tag').textContent = `CANON V8.2 · ${R.label} 지휘`;
     }
   };
 
@@ -5098,7 +5815,7 @@
       ctx.fillStyle = 'rgba(6,14,24,0.94)'; ctx.fillRect(12, state.tacH - 32, tw, 24);
       ctx.strokeStyle = 'rgba(56,189,248,0.32)'; ctx.strokeRect(12, state.tacH - 32, tw, 24);
       ctx.fillStyle = '#7dd3fc'; ctx.font = '800 9.5px Consolas, monospace'; ctx.textAlign = 'left';
-      ctx.fillText('PROJECT CANON V8.1 · 작전구역 380×350m · GRID 50m · 등고 0.75m', 19, state.tacH - 16);
+      ctx.fillText('PROJECT CANON V8.2 · 작전구역 380×350m · GRID 50m · 등고 0.75m', 19, state.tacH - 16);
     }
     ctx.restore();
     // 아군 포병 사거리 / CAS 범위
@@ -5441,6 +6158,8 @@
     state.mouseSens = document.getElementById('sl-sens').value * 0.0001;
     const showT = document.getElementById('chk-touch').checked;
     document.body.classList.toggle('touch-ui', showT);
+    const dotChk = document.getElementById('chk-dot');
+    if (dotChk) v82SetMode(dotChk.checked ? 'dot' : 'real', true);
     document.getElementById('settings-modal').style.display = 'none';
   };
   window._cycleCamera = () => {
@@ -5601,7 +6320,7 @@
     const R = RANKS[state.rank];
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
     const tag = document.getElementById('hud-mode-tag');
-    if (tag) tag.textContent = `CANON V8.1 · ${R.label} · ${state.phase ? state.phase + '/3 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
+    if (tag) tag.textContent = `CANON V8.2 · ${R.label} · ${state.phase ? state.phase + '/3 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
   }
   function spawnPhase(idx) {
     const P = phaseCfg()[idx] || { n: 4 };
@@ -5718,7 +6437,7 @@
     state.ecmActive = 0; state.ecmCd = 0; state.ecmLocks = 0;
     state.jetSpawnTimer = 5.5; state.droneSpawnTimer = 3.5;
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
-    document.getElementById('hud-mode-tag').textContent = `CANON V8.1 · ${R.label} · ${echelon}`;
+    document.getElementById('hud-mode-tag').textContent = `CANON V8.2 · ${R.label} · ${echelon}`;
     document.getElementById('hud-echelon').textContent = echelon + (R.ifv ? ' + 기계화' : '');
     updateDriveUI();
     updateCmdUI();
@@ -6081,6 +6800,7 @@
       if (nowMs - state.lastHitMsg > 1400) { state.lastHitMsg = nowMs; showBeat('도탄! 정면 장갑이 막아냈다', 'cyan'); }
     }
     const dmgPct = Math.max(0.35, dmg * mult * V71.playerDmgScale);
+    v82Flash(V82.player, 0.55);
     state.hitsTaken++;
     state.hp = Math.max(0, state.hp - dmgPct);
     setHpUI();
@@ -6093,6 +6813,7 @@
 
   function damageTank(u, dmg, stressGain = 0, byPlayer = false) {
     if (u.state !== 'active') return;
+    v82Flash(u._dotRec, 0.45);
     u.hp = Math.max(0, u.hp - dmg); u.stress = Math.min(100, u.stress + stressGain);
     if (u.isAlly && u.hp > 0 && Math.random() < 0.22) {
       const cs = u.name || '아군 전차';
@@ -6468,6 +7189,7 @@
     if (e.code === 'KeyN') window._setStance('focus');
     if (e.code === 'KeyJ') window._callArtillery();
     if (e.code === 'KeyK') window._callCAS();
+    if (e.code === 'KeyY') window._toggleGfxMode();
     if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') state.zoom = true;
   });
   window.addEventListener('keyup', (e) => { state.keys[e.code] = false; if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') state.zoom = false; });
@@ -7629,6 +8351,7 @@
     renderMap(miniCtx, 210, 290);
     if (state.bigMapOpen) renderTacMap();
     updateLockHUD();
+    v82Tick(dt);
     renderer.render(scene, camera);
   }
   // 읽기 전용 검증 훅 (테스트/디버깅용 — 게임 상태를 바꾸지 않음)
@@ -7782,7 +8505,7 @@
   window.__v80 = () => {
     const gl = renderer.getContext();
     return {
-      version: 'V8.1',
+      version: 'V8.2',
       toneMapping: renderer.toneMapping === THREE.ACESFilmicToneMapping,
       toneMappingExposure: +renderer.toneMappingExposure.toFixed(3),
       shadowMapOn: renderer.shadowMap.enabled,
@@ -7895,7 +8618,7 @@
     const lt = state.lockedTarget;
     const sol = (lt && lt.state === 'active') ? v81AimSolution(lt) : null;
     return {
-      version: 'V8.1',
+      version: 'V8.2',
       running: state.running, camMode: state.camMode, touchUI: document.body.classList.contains('touch-ui'),
       locked: lt ? lt.name : null,
       lockedHp: lt ? Math.round(lt.hp) : null,
@@ -7925,6 +8648,65 @@
       }),
     };
   };
+  // ---- V8.2 읽기 전용 검증 훅 — 스프라이트 스태킹 모드 상태 ----
+  window.__v82 = () => {
+    const btn = document.getElementById('btn-gfx');
+    const br = btn ? btn.getBoundingClientRect() : null;
+    const st = document.getElementById('hud-status').getBoundingClientRect();
+    const layers = [];
+    V82.units.concat(V82.props).forEach(rec => rec.dot.forEach(g => {
+      g.children.forEach(m => { if (m.isMesh && m.geometry && m.geometry.index) layers.push(m.geometry.attributes.position.count / 4); });
+    }));
+    return {
+      version: 'V8.2', mode: V82.mode, dotBody: document.body.classList.contains('dot-mode'),
+      atlases: V82.atlases.size, units: V82.units.length, props: V82.props.length,
+      layerCounts: layers.slice(0, 8), layerMax: layers.length ? Math.max.apply(null, layers) : 0,
+      meshes: V82.units.concat(V82.props).reduce((n, r) => n + r.dot.length, 0),
+      dotVisible: V82.units.concat(V82.props).reduce((n, r) => n + r.dot.filter(o => o.visible).length, 0),
+      realHidden: V82.units.reduce((n, r) => n + r.real.filter(o => !o.visible).length, 0),
+      realTotal: V82.units.reduce((n, r) => n + r.real.length, 0),
+      texPx: (function () { const a = V82.atlases.values().next().value; return a ? [a.GW, a.GH, a.N] : null; })(),
+      player: { flash: +V82.player.flash.toFixed(2), mats: V82.player.mats.length,
+                turretYaw: +playerTurret.rotation.y.toFixed(3), dotChildren: V82.player.dot.length },
+      button: btn ? { label: (document.getElementById('gfx-lbl') || {}).textContent, on: btn.classList.contains('on'),
+                      x: Math.round(br.x), y: Math.round(br.y), w: Math.round(br.width), h: Math.round(br.height),
+                      insideStatus: br.x >= st.x - 1 && br.y >= st.y - 1 && br.right <= st.right + 1 && br.bottom <= st.bottom + 1 } : null,
+      debris: V82.debris.length,
+      pixelRatio: +renderer.getPixelRatio().toFixed(2),
+      hullYaw: +state.hullYaw.toFixed(3),
+      turretWorldYaw: (function () {
+        const q = playerTurret.getWorldQuaternion(new THREE.Quaternion());
+        const v = new THREE.Vector3(0, 0, -1).applyQuaternion(q);
+        return +Math.atan2(-v.x, -v.z).toFixed(3);
+      })(),
+      enemyFlashes: enemies.filter(e => e._dotRec && e._dotRec.flash > 0).length,
+      drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles
+    };
+  };
+  // 검증용: 지정 유형 유닛을 지휘전차 정면에 세워 도트 외형을 확인한다
+  window.__v82Park = (kind = 'ifv', dist = 22, side = 0) => {
+    const pool = allies.filter(a => a.state === 'active' && (a.isSupport ? a.role === kind : kind === 'tank'));
+    const u = pool[0];
+    if (!u) return null;
+    const yaw = state.hullYaw;
+    const fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw);
+    const x = playerRoot.position.x + fx * dist + rx * side, z = playerRoot.position.z + fz * dist + rz * side;
+    u.root.position.set(x, terrainHeight(x, z), z);
+    u.hullYaw = yaw + Math.PI * 0.55;
+    u.hullGrp.rotation.y = u.hullYaw;
+    if (u.turretGrp) u.turretGrp.rotation.y = 0.5;
+    return { kind: kind, role: u.role || 'tank', name: u.name, x: +x.toFixed(1), z: +z.toFixed(1) };
+  };
+  window.__v82Boom = () => {
+    const e = enemies.find(x => x.state === 'active');
+    if (!e) return null;
+    spawnExplosion(e.root.position.clone().add(new THREE.Vector3(0, 1.4, 0)), true);
+    v82Flash(e._dotRec, 0.55);
+    return { name: e.name, debris: V82.debris.length };
+  };
+  window.__v82AtlasKeys = () => Array.from(V82.atlases.keys());
+  window.__v82AtlasCanvas = (k) => { const a = V82.atlases.get(k); return a ? { url: a.canvas.toDataURL(), GW: a.GW, GH: a.GH, N: a.N } : null; };
+  window.__v82FlashEnemy = () => { const e = enemies.find(x => x.state === 'active'); if (!e) return null; v82Flash(e._dotRec, 0.5); return Math.round(e.hp); };
   window.__v81ClearLock = () => { releaseLock(); return true; };
   window.__v81TapAim = (x, y) => tapAim(x, y);
   window.__v81Yaw = (y) => { V81.tapYaw = null; V81.tapPitch = null; state.turretYaw = wrapAngle(y); return state.turretYaw; };
