@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>PROJECT CANON V9.1 — 상용 1차 빌드 · 5단계 캠페인 · 원터치 모바일 기갑전 · 연구 4호</title>
+<title>PROJECT CANON V9.2 — 상용 1차 빌드 · 5단계 캠페인 · 원터치 모바일 기갑전 · 연구 4호</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -1632,7 +1632,7 @@
         <button class="dr-btn quit" type="button" onclick="window._v9QuitToTitle()">기지로 복귀</button>
       </div>
     </div>
-    <p class="v9-hint-line">V9.1 상용 1차 빌드 — 5단계 캠페인 · 4종 업그레이드 · 보상형 광고는 판 종료 시에만</p>
+    <p class="v9-hint-line">V9.2 상용 1차 빌드 — 5단계 캠페인 · 4종 업그레이드 · 보상형 광고는 판 종료 시에만</p>
   </div>
 </div>
 
@@ -1640,7 +1640,7 @@
 <div id="overlay" class="modal-bg">
   <div class="modal v9-modal">
     <div id="gift-banner" class="gift-ribbon"></div>
-    <div class="v9-brand">PROJECT CANON <b>V9.1</b></div>
+    <div class="v9-brand">PROJECT CANON <b>V9.2</b></div>
     <h1 class="v9-title">원터치 <span>기갑전</span> · 5단계 캠페인</h1>
     <p class="v9-subline" id="v9-start-sub">조이스틱으로 기동 · 적 전차를 탭하면 자동 조준 · FIRE 로 사격</p>
     <div class="v9-stat-row">
@@ -1656,7 +1656,7 @@
       <button class="v9-mini" type="button" onclick="window._v9ToggleDrawer(true)">전술/설정</button>
       <button class="v9-mini" type="button" onclick="window._openSettings()">사운드</button>
     </div>
-    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V9.1 · 상용 1차 빌드</p>
+    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V9.2 · 상용 1차 빌드</p>
     <p id="modal-result" style="display:none; font-size:14px; font-weight:800;"></p>
   </div>
 </div>
@@ -1879,7 +1879,8 @@
       ];
       const playBar = () => {
         if (!this.ctx || !state.running) return;
-        const now = this.ctx.currentTime, barDur = 2.4;
+        const now = this.ctx.currentTime, barDur = 1.75;      // V9.2: 2.4 → 1.75초(전투 템포)
+        this._barN = (this._barN || 0) + 1;                   // V9.2 검증용: 연주한 마디 수
         const cur = prog[this.barStep % prog.length]; this.barStep++;
         cur.chord.forEach((freq, idx) => {
           const osc = this.ctx.createOscillator(), flt = this.ctx.createBiquadFilter(), g = this.ctx.createGain();
@@ -1905,19 +1906,43 @@
         bG.gain.exponentialRampToValueAtTime(0.001, now + barDur + 0.2);
         bOsc.connect(bF); bF.connect(bG); bG.connect(this.bgmBus);
         bOsc.start(now); bOsc.stop(now + barDur + 0.25);
-        [0, 0.9, 1.5, 2.1].forEach((off, i) => {
+        // V9.2 긴박한 8비트 전술 타악 — 킥(사인 다운스윕) + 짧은 스네어 노이즈 히트
+        const e8 = barDur / 8;
+        for (let k = 0; k < 8; k++) {
+          const t = now + k * e8;
+          if (k % 2 === 0) {
+            // 킥 — 한 박자씩 밀어주는 저역
+            const kick = this.ctx.createOscillator(), kg = this.ctx.createGain();
+            kick.type = 'sine';
+            kick.frequency.setValueAtTime(k % 4 === 0 ? 104 : 84, t);
+            kick.frequency.exponentialRampToValueAtTime(38, t + 0.16);
+            kg.gain.setValueAtTime(k % 4 === 0 ? 0.18 : 0.11, t);
+            kg.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+            kick.connect(kg); kg.connect(this.bgmBus); kick.start(t); kick.stop(t + 0.2);
+          } else {
+            // 스네어 — 짧은 노이즈 히트로 전투 리듬을 조인다
+            const sn = this.ctx.createBufferSource(); sn.buffer = this.noiseBuf; sn.playbackRate.value = 1.8;
+            const bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2100; bp.Q.value = 0.9;
+            const sg = this.ctx.createGain();
+            sg.gain.setValueAtTime(k % 4 === 1 ? 0.075 : 0.05, t);
+            sg.gain.exponentialRampToValueAtTime(0.001, t + 0.10);
+            sn.connect(bp); bp.connect(sg); sg.connect(this.bgmBus); sn.start(t); sn.stop(t + 0.12);
+          }
+        }
+        [0, 0.66, 1.1, 1.54].forEach((off, i) => {
           const t = now + off, drum = this.ctx.createOscillator(), dg = this.ctx.createGain();
           drum.type = 'sine';
           drum.frequency.setValueAtTime(i === 0 ? 96 : 78, t);
           drum.frequency.exponentialRampToValueAtTime(34, t + 0.34);
-          dg.gain.setValueAtTime(i === 0 ? 0.28 : 0.16, t);
+          dg.gain.setValueAtTime(i === 0 ? 0.22 : 0.12, t);   // V9.2: 타악 추가로 기존 드럼은 조금 낮춤
           dg.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
           drum.connect(dg); dg.connect(this.bgmBus);
           drum.start(t); drum.stop(t + 0.4);
         });
       };
       playBar();
-      this.bgmInterval = setInterval(playBar, 2400);
+      this.bgmBar = 1.75;                                     // V9.2 검증용 노출
+      this.bgmInterval = setInterval(playBar, 1750);
     }
     setEngineSpeed(s) {
       if (!this.ctx || !this.engOsc) return;
@@ -1926,22 +1951,60 @@
     }
     playRadioChatter(sender, textKo, priority = false, speak = true) {
       if (this.ctx) {
+        this._radioN = (this._radioN || 0) + 1;                 // V9.2 검증용 계수
         const now = this.ctx.currentTime;
-        const squelch = (t0, dur) => {
-          const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf;
+        // (1) 스쿼치 — 노이즈 버스트. 송신 시작 "치직-"과 교신 종료 "칙-"
+        const squelch = (t0, dur, g0) => {
+          const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf; src.playbackRate.value = 1.15;
           const bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1850; bp.Q.value = 2.8;
+          const hp = this.ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 640;
           const g = this.ctx.createGain();
-          g.gain.setValueAtTime(0.16, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-          src.connect(bp); bp.connect(g); g.connect(this.sfxBus);
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(g0, t0 + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+          src.connect(bp); bp.connect(hp); hp.connect(g); g.connect(this.sfxBus);
           src.start(t0); src.stop(t0 + dur + 0.02);
         };
+        // (2) 로저 비프 — 2단(1480 → 1980Hz), 교신 시작을 또렷하게 알린다
         const rogerBeep = (t0, f1, f2) => {
           const o = this.ctx.createOscillator(), g = this.ctx.createGain();
-          o.type = 'sine'; o.frequency.setValueAtTime(f1, t0); o.frequency.setValueAtTime(f2, t0 + 0.055);
-          g.gain.setValueAtTime(0.15, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.12);
-          o.connect(g); g.connect(this.sfxBus); o.start(t0); o.stop(t0 + 0.13);
+          o.type = 'sine';
+          o.frequency.setValueAtTime(f1, t0);
+          o.frequency.setValueAtTime(f2, t0 + 0.075);
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(0.26, t0 + 0.008);
+          g.gain.setValueAtTime(0.26, t0 + 0.062);
+          g.gain.exponentialRampToValueAtTime(0.055, t0 + 0.080);
+          g.gain.setValueAtTime(0.055, t0 + 0.078);
+          g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.19);
+          o.connect(g); g.connect(this.sfxBus); o.start(t0); o.stop(t0 + 0.2);
         };
-        squelch(now, 0.12); rogerBeep(now + 0.05, 1320, 1760);
+        // (3) PTT 클릭 — 무전기 손잡이를 누르는 "딸깍"
+        const pttClick = (t0) => {
+          const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf; src.playbackRate.value = 2.2;
+          const bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 1.2;
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.30, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.035);
+          src.connect(bp); bp.connect(g); g.connect(this.sfxBus); src.start(t0); src.stop(t0 + 0.05);
+        };
+        // (4) 무전 변조음 — 좁은 대역(약 520Hz)에 갈린 낮은 웅웅거림 = 군용 무전기 질감
+        const pttTone = (t0, dur) => {
+          const o = this.ctx.createOscillator(), bp = this.ctx.createBiquadFilter(), g = this.ctx.createGain();
+          o.type = 'square';
+          o.frequency.setValueAtTime(196, t0);
+          o.frequency.linearRampToValueAtTime(214, t0 + dur * 0.5);
+          o.frequency.linearRampToValueAtTime(188, t0 + dur);
+          bp.type = 'bandpass'; bp.frequency.value = 520; bp.Q.value = 3.2;
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(0.085, t0 + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+          o.connect(bp); bp.connect(g); g.connect(this.sfxBus); o.start(t0); o.stop(t0 + dur + 0.02);
+        };
+        pttClick(now);                                    // 딸깍
+        squelch(now + 0.02, 0.14, 0.28);                  // 치직-
+        pttTone(now + 0.05, 0.22);                        // 무전 변조음
+        rogerBeep(now + 0.17, 1480, 1980);                // 띠딩- 2단 로저 비프
+        squelch(now + 0.45, 0.10, 0.22);                  // 칙- 교신 종료
       }
       if (window.__pushRadio) window.__pushRadio(sender, textKo, priority);
       const hdr = document.getElementById('radio-sender');
@@ -1951,7 +2014,7 @@
           if (priority) window.speechSynthesis.cancel();
           if (!window.speechSynthesis.speaking) {
             const u = new SpeechSynthesisUtterance(textKo);
-            u.lang = 'ko-KR'; u.rate = 1.12; u.pitch = 0.85; u.volume = Math.min(1, this.sfxVol * 0.9);
+            u.lang = 'ko-KR'; u.rate = 1.18; u.pitch = 0.85; u.volume = 1.0;   // V9.2: 또렷하고 빠르게
             window.speechSynthesis.speak(u);
           }
         } catch (_) {}
@@ -2134,6 +2197,84 @@
       o.type = 'sawtooth'; o.frequency.setValueAtTime(60, t); o.frequency.linearRampToValueAtTime(240, t + 0.9);
       og.gain.setValueAtTime(0.12, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.95);
       o.connect(og); og.connect(this.sfxBus); o.start(t); o.stop(t + 0.98);
+    }
+    // V9.2 장갑 도탄·피격음 — 30mm 기관포 세례를 맞는 "탕-챙! 따다닥!"
+    playArmorRicochet() {
+      if (!this.ctx) return;
+      this._ricN = (this._ricN || 0) + 1;
+      const t = this.ctx.currentTime;
+      // (1) 장갑판 금속 공진 — 짧게 내려앉는 고역 "탕-챙" (3개 성분 합성)
+      [[2480, 0.28, 0.0], [3260, 0.18, 0.012], [1760, 0.15, 0.032]].forEach(([f, g0, off], i) => {
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = i === 2 ? 'triangle' : 'sine';
+        o.frequency.setValueAtTime(f, t + off);
+        o.frequency.exponentialRampToValueAtTime(f * 0.72, t + off + 0.22);
+        g.gain.setValueAtTime(0.0001, t + off);
+        g.gain.exponentialRampToValueAtTime(g0, t + off + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.001, t + off + 0.26);
+        o.connect(g); g.connect(this.sfxBus); o.start(t + off); o.stop(t + off + 0.3);
+      });
+      // (2) 크랙 — 피탄 순간의 금속 파열
+      const cr = this.ctx.createBufferSource(); cr.buffer = this.noiseBuf; cr.playbackRate.value = 1.5;
+      const hp = this.ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2200;
+      const cg = this.ctx.createGain();
+      cg.gain.setValueAtTime(0.30, t); cg.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+      cr.connect(hp); hp.connect(cg); cg.connect(this.sfxBus); cr.start(t); cr.stop(t + 0.1);
+      // (3) 따다닥 — 뒤따라 튀는 작은 도탄 4발
+      for (let i = 0; i < 4; i++) {
+        const off = 0.07 + i * (0.045 + Math.random() * 0.03);
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'square';
+        o.frequency.setValueAtTime(1500 + Math.random() * 1400, t + off);
+        g.gain.setValueAtTime(0.0001, t + off);
+        g.gain.exponentialRampToValueAtTime(0.085, t + off + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.001, t + off + 0.055);
+        o.connect(g); g.connect(this.sfxBus); o.start(t + off); o.stop(t + off + 0.06);
+      }
+    }
+    // V9.2 원거리 전장 포성 — 내 포성이 아닌, 저 멀리서 들려오는 은은한 저역 울림
+    playDistantBoom() {
+      if (!this.ctx) return;
+      this._boomN = (this._boomN || 0) + 1;
+      const t = this.ctx.currentTime, dur = 2.2;
+      const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf; src.playbackRate.value = 0.8;
+      const fl = this.ctx.createBiquadFilter(); fl.type = 'lowpass';
+      fl.frequency.setValueAtTime(300, t); fl.frequency.exponentialRampToValueAtTime(58, t + dur);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.16, t + 0.10);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      src.connect(fl); fl.connect(g); g.connect(this.sfxBus); src.start(t); src.stop(t + dur + 0.05);
+      const sub = this.ctx.createOscillator(), sg = this.ctx.createGain();
+      sub.type = 'sine'; sub.frequency.setValueAtTime(74, t); sub.frequency.exponentialRampToValueAtTime(36, t + dur * 0.8);
+      sg.gain.setValueAtTime(0.0001, t); sg.gain.exponentialRampToValueAtTime(0.18, t + 0.14);
+      sg.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      sub.connect(sg); sg.connect(this.sfxBus); sub.start(t); sub.stop(t + dur);
+      // 먼 잔향의 '퍼석' — 아주 옅은 중고역
+      const air = this.ctx.createBufferSource(); air.buffer = this.noiseBuf; air.playbackRate.value = 1.6;
+      const ab = this.ctx.createBiquadFilter(); ab.type = 'bandpass'; ab.frequency.value = 900; ab.Q.value = 0.7;
+      const ag = this.ctx.createGain();
+      ag.gain.setValueAtTime(0.0001, t + 0.03); ag.gain.exponentialRampToValueAtTime(0.05, t + 0.16);
+      ag.gain.exponentialRampToValueAtTime(0.001, t + 0.9);
+      air.connect(ab); ab.connect(ag); ag.connect(this.sfxBus); air.start(t + 0.03); air.stop(t + 0.95);
+    }
+    // V9.2 전술 경보 핑 — 체력 위험·자폭드론/적 포격 근접 시 두 번 울리는 짧은 경보
+    playAlertPing() {
+      if (!this.ctx) return;
+      this._pingN = (this._pingN || 0) + 1;
+      const t = this.ctx.currentTime;
+      const ping = (t0, f, g0) => {
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(f, t0);
+        o.frequency.exponentialRampToValueAtTime(f * 0.88, t0 + 0.12);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(g0, t0 + 0.010);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.15);
+        o.connect(g); g.connect(this.sfxBus); o.start(t0); o.stop(t0 + 0.16);
+      };
+      ping(t, 1180, 0.16);
+      ping(t + 0.19, 1560, 0.13);
     }
     // V9.1 동시 폭발 음량 상한 — 0.25초 안에 겹치는 폭발은 게인을 자동으로 낮춘다
     explosionGain() {
@@ -3787,7 +3928,7 @@
   // ============================================================================
   // 6. REALISTIC ALLY, ENEMY T-90M, SU-34 JET & QUAD DRONE ENTITIES
   // ============================================================================
-  const allies = [], enemies = [], aircrafts = [], drones = [], bombs = [];
+  const allies = [], enemies = [], aircrafts = [], drones = [], bombs = [], tracers = [];
   const projectiles = [], particles = [], shockDomes = [], activeFires = [], flyingTurrets = [], laserBeams = [];
   const blastQueue = [];            // V9.1 탄약고 2차 유폭 예약 큐 (동시 5발 상한)
   const geoShockRing = new THREE.RingGeometry(1, 1.22, 44);
@@ -3990,6 +4131,7 @@
   const FXB = { t: [] };
   // V9.1 검증용 계수기 (읽기 전용 노출)
   const FXMET = { impact: 0, big: 0, secondary: 0, peakSmoke: 0, peakSpark: 0, peakDebris: 0 };
+  const SIMT = { t: 0 };      // V9.2 검증용 시뮬레이션 시계(프레임 dt 누적) — 실기기 60fps 기준 초
   function blastBudget() {
     const now = performance.now();
     FXB.t = FXB.t.filter(x => now - x < 200);
@@ -4236,7 +4378,8 @@
 
   setTimeout(() => pushRadioLog('본부', '전 부대, 무전 점검. 이상 무. 대기 상태 유지.', false), 900);
   const comms = {
-    queue: [], timer: 1.2, ambient: 9, said: new Map(), voiceGap: 0, lastT: null,
+    queue: [], timer: 1.2, ambient: 6, said: new Map(), voiceGap: 0, lastT: null,
+    boomT: 5, alertCd: 0,                                   // V9.2 원거리 포성·경보 핑 타이머
     say(sender, text, opt = {}) {
       const now = performance.now() / 1000;
       const last = this.said.get(text);
@@ -4270,15 +4413,26 @@
       this.timer -= rdt; this.voiceGap -= rdt;
       if (this.timer <= 0 && this.queue.length) {
         const m = this.queue.shift();
-        this.timer = m.prio ? 4.2 : 3.3;
+        this.timer = m.prio ? 3.4 : 2.6;
         audio.playRadioChatter(m.sender, m.text, m.prio, m.voice && this.voiceGap <= 0);
-        if (m.voice) this.voiceGap = 6.5;
+        if (m.voice) this.voiceGap = 3.0;                   // V9.2: 6.5 → 3.0초 (교신 간격 단축)
       }
       this.ambient -= rdt;
       if (this.ambient <= 0) {
-        this.ambient = 16 + Math.random() * 14;
+        this.ambient = 7 + Math.random() * 5;               // V9.2: 16~30 → 7~12초
         if (state.running && enemies.filter(e => e.state === 'active').length > 0) {
-          const pool = [
+          const hot = [
+            ['본부', '적 포구 섬광! 회피 기동!'],
+            ['1호차', '탄약 장전 완료, 즉각 사격!'],
+            ['2호차', '전차대 돌격, 화력 집중!'],
+            ['포수', '적 전차 조준 중! 즉시 사격하십시오!'],
+            ['3호차', '적 돌격 개시! 전방 화력 집중!'],
+            ['본부', '적 기갑 접근! 포탑 전방 고정, 사격 준비!'],
+            ['정비반', '피격 경고! 장갑 손상, 엄폐 기동!'],
+            ['1호차', '좌측 능선에 적 포진! 관통탄 장전!'],
+            ['본부', '전 부대, 화력 집중! 지금이다, 쏴라!']
+          ];
+          const calm = [
             ['본부', '전 부대, 적 포성 뜸하다. 재장전 중으로 판단, 기동 기회 확보.'],
             ['항공정찰', '본부, 항공정찰. 적 후방 보급로 차량 4대 북측 이동 중.'],
             ['2호차', '연료 70%, 탄약 충분. 계속 기동 가능.'],
@@ -4288,9 +4442,28 @@
             ['1호차', '본부, 좌측 능선에 적 기갑 열상 접촉. 계속 감시 중.'],
             ['본부', '전 부대, 아군 전차 손실 최소화. 엄폐 기동 유지.']
           ];
-          const pick = pool[Math.floor(Math.random() * pool.length)];
+          // 교전 중이므로 긴박한 무전 대사 비율을 높인다 (약 65%)
+          const src = Math.random() < 0.65 ? hot : calm;
+          const pick = src[Math.floor(Math.random() * src.length)];
           this.say(pick[0], pick[1]);
         }
+      }
+      // V9.2 원거리 전장 포성 — 전투 중 9~15초 간격으로 저 멀리서 울린다
+      this.boomT -= rdt;
+      if (this.boomT <= 0) {
+        this.boomT = 9 + Math.random() * 6;
+        if (state.running) { try { audio.playDistantBoom(); } catch (_) {} }
+      }
+      // V9.2 전술 경보 핑 — 체력 35% 이하·자폭드론 접근·적 포격 좌표 수신 시 (쿨다운 4.5초)
+      this.alertCd -= rdt;
+      if (this.alertCd <= 0 && state.running) {
+        let danger = state.hp <= 35;
+        if (!danger) {
+          const pp = playerRoot.position;
+          danger = drones.some(d => d.state === 'active' && d.root.position.distanceTo(pp) < 55)
+            || state.artyQueue.length > 0;
+        }
+        if (danger) { try { audio.playAlertPing(); } catch (_) {} this.alertCd = 4.5; }
       }
     }
   };
@@ -4774,6 +4947,108 @@
     const wr = new THREE.Mesh(new THREE.RingGeometry(4.5, 6.2, 24), new THREE.MeshBasicMaterial({ color: 0xff2222, transparent: true, opacity: 0.72, side: THREE.DoubleSide }));
     wr.rotation.x = -Math.PI / 2; wr.position.set(start.x + jet.vel.x*0.45*ft, 0.12, start.z + jet.vel.z*0.45*ft); scene.add(wr);
     bombs.push({ mesh, warnRing: wr, vel: new THREE.Vector3(jet.vel.x*0.45, -2, jet.vel.z*0.45), active: true });
+  }
+
+  // ============================================================================
+  // V9.2 Su-34 30mm 기관포 소사(스트레이핑) — 예광탄 스트릭 + 장갑 도탄 스파크
+  // ============================================================================
+  const tracerGeo = cylG(0.09, 0.09, 7.0, 5);
+  const tracerMat = new THREE.MeshBasicMaterial({
+    color: 0xffd166, transparent: true, opacity: 0.95,
+    blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  const UP_Y = new THREE.Vector3(0, 1, 0);
+
+  // 목표 선택 — 플레이어를 우선하고, 멀면 가까운 아군 전차를 노린다
+  function strafeTargetFor(j) {
+    const p = j.root.position;
+    const hd = (r) => Math.hypot(p.x - r.position.x, p.z - r.position.z);
+    if (hd(playerRoot) < 135) return playerRoot;
+    let best = null, bd = 135;
+    allies.forEach(a => { if (a.state !== 'active') return; const d = hd(a.root); if (d < bd) { bd = d; best = a.root; } });
+    return best;
+  }
+
+  // Su-34 가 상공을 스처 지나갈 때 1~2회 소사한다 (0.08~0.11초 간격 6~9발)
+  function updateJetStrafe(j, dt) {
+    if (j.strafeN == null) { j.strafeN = 1 + (Math.random() < 0.5 ? 1 : 0); j.strafeCd = 0.9; j.strafe = null; }
+    if (j.strafe) {
+      const s = j.strafe;
+      s.t -= dt;
+      if (s.t <= 0) {
+        fireStrafeRound(j, s.target, s.left);
+        s.left--;
+        s.t = 0.08 + Math.random() * 0.03;
+        if (s.left <= 0) { j.strafe = null; j.strafeCd = 1.6; }
+      }
+      return;
+    }
+    j.strafeCd -= dt;
+    if (j.strafeN <= 0 || j.strafeCd > 0) return;
+    const y = j.root.position.y;
+    if (y < 18 || y > 80) return;                 // 고도가 맞을 때만
+    const tgt = strafeTargetFor(j);
+    if (!tgt) return;
+    j.strafeN--;
+    j.strafe = { left: 6 + Math.floor(Math.random() * 4), t: 0.02, target: tgt };   // 6~9발
+    if (j.strafeN <= 0) j.strafeCd = 999;
+    // 소사 개시를 무전으로 알린다 (도배 방지 — 전역 쿨다운)
+    const nowMs = performance.now();
+    if (nowMs - (state.lastStrafeCall || 0) > 11000) {
+      state.lastStrafeCall = nowMs;
+      comms.say('방공관제소', '적기 기관포 소사! 상공 주의, 해치 폐쇄!', { prio: true });
+    }
+  }
+
+  function fireStrafeRound(j, tgtRoot, left) {
+    const origin = j.root.position.clone().add(new THREE.Vector3(0, -1.4, 0));
+    const aim = tgtRoot.position.clone();
+    const isPlayer = tgtRoot === playerRoot;
+    const hullHit = isPlayer && Math.random() < 0.42;       // 일부는 차체 장갑에 직접 맞는다
+    if (hullHit) {
+      aim.set(aim.x + (Math.random() - 0.5) * 2.4, aim.y + 1.3 + Math.random() * 1.2, aim.z + (Math.random() - 0.5) * 2.4);
+    } else {
+      aim.x += (Math.random() - 0.5) * 7.0;
+      aim.z += (Math.random() - 0.5) * 7.0;
+      aim.y = terrainHeight(aim.x, aim.z) + 0.22;
+    }
+    const d = new THREE.Vector3().subVectors(aim, origin);
+    const dist = d.length(); d.normalize();
+    const mesh = new THREE.Mesh(tracerGeo, tracerMat);
+    mesh.position.copy(origin).addScaledVector(d, 3.2);
+    mesh.quaternion.setFromUnitVectors(UP_Y, d);
+    scene.add(mesh);
+    tracers.push({ mesh, dir: d, speed: 300, dist, travel: 0, impact: aim, life: 2.0, hullHit });
+    // 포구 섬광 (Su-34 기수 아래)
+    emitSpark(origin.x, origin.y, origin.z, d.x * 30, d.y * 30, d.z * 30, 0xffe08a, 0.7, 0.25, 0.12, 0.9, -2, 0.5);
+  }
+
+  function tracerImpact(tr) {
+    const p = tr.impact;
+    // 지면 착탄 — 먼지 기둥 + 튀는 스파크
+    for (let i = 0; i < 5; i++) {
+      emitSpark(p.x, p.y + 0.2, p.z, (Math.random() - 0.5) * 9, Math.random() * 7 + 3, (Math.random() - 0.5) * 9,
+        0xffd08a, 0.5, 0.16, 0.5 + Math.random() * 0.4, 0.9, -16, 0.3);
+    }
+    emitSmoke(p.x, p.y + 0.25, p.z, (Math.random() - 0.5) * 0.8, 1.6 + Math.random() * 1.4, (Math.random() - 0.5) * 0.8,
+      0x8a7a63, 0.55, 2.0, 0.5, 0.28, 0.6, 0.9, 1.2);
+    if (!tr.hullHit) return;
+    // 장갑 피탄 — 금속 도탄 스파크 + 미세 흔들림 + 소량 피해(1~1.6%)
+    for (let i = 0; i < 6; i++) {
+      emitSpark(p.x, p.y, p.z, (Math.random() - 0.5) * 14, Math.random() * 10 + 2, (Math.random() - 0.5) * 14,
+        0xfff0b0, 0.6, 0.18, 0.4, 0.95, -18, 0.25);
+    }
+    state.screenShake = Math.max(state.screenShake, 0.16);
+    state.hitsTaken++;
+    state.hp = Math.max(0, state.hp - (1 + Math.random() * 0.6));
+    setHpUI();
+    try { audio.playArmorRicochet(); } catch (_) {}
+    if (state.hp <= 0) { endBattle(false); return; }
+    const nowMs = performance.now();
+    if (nowMs - (state.lastStrafeMsg || 0) > 9000) {
+      state.lastStrafeMsg = nowMs;
+      comms.say('조종수', '기관포 소사! 해치 폐쇄!', { prio: true, force: true });
+    }
   }
 
   // Obstacle Collision Resolver (전차가 건물·바위·반사탑을 통과하지 않도록!)
@@ -6126,6 +6401,7 @@
     aircrafts.forEach(a => scene.remove(a.root)); aircrafts.length = 0;
     drones.forEach(d => scene.remove(d.root)); drones.length = 0;
     bombs.forEach(b => { scene.remove(b.mesh); scene.remove(b.warnRing); }); bombs.length = 0;
+    tracers.forEach(tr => scene.remove(tr.mesh)); tracers.length = 0;      // V9.2 기관포 예광탄
     projectiles.forEach(p => scene.remove(p.mesh)); projectiles.length = 0;
     flyingTurrets.forEach(ft => scene.remove(ft.mesh)); flyingTurrets.length = 0;
     wrecks.length = 0; clearDamageTags(); TrackMarks.reset();
@@ -6150,7 +6426,7 @@
     const R = RANKS[state.rank];
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
     const tag = document.getElementById('hud-mode-tag');
-    if (tag) tag.textContent = `CANON V9.1 · ${R.label} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
+    if (tag) tag.textContent = `CANON V9.2 · ${R.label} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
   }
   function spawnPhase(idx) { V9.spawnStage(idx); }
   function phaseRepair() {
@@ -6227,7 +6503,7 @@
     state.ecmActive = 0; state.ecmCd = 0; state.ecmLocks = 0;
     state.jetSpawnTimer = 5.5; state.droneSpawnTimer = 3.5;
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
-    document.getElementById('hud-mode-tag').textContent = `CANON V9.1 · ${R.label} · ${echelon}`;
+    document.getElementById('hud-mode-tag').textContent = `CANON V9.2 · ${R.label} · ${echelon}`;
     document.getElementById('hud-echelon').textContent = echelon + (R.ifv ? ' + 기계화' : '');
     updateDriveUI();
     updateCmdUI();
@@ -6624,7 +6900,10 @@
     flyingTurrets.push({
       mesh: u.turretGrp,
       vel: new THREE.Vector3((Math.random() - 0.5) * 12, 15 + Math.random() * 7, (Math.random() - 0.5) * 12),
-      rotVel: new THREE.Vector3(Math.random() * 5, Math.random() * 5, Math.random() * 5)
+      rotVel: new THREE.Vector3(Math.random() * 5, Math.random() * 5, Math.random() * 5),
+      bounces: 0, settled: false,            // V9.2: 착지 판정·정지 상태
+      born: SIMT.t,                          // V9.2 검증용: 비산 시각(시뮬레이션 초) → 정지까지 걸린 시간
+      settledAt: 0
     });
     wrecks.push({ root: u.root, base, t: 0, life: 22 + Math.random() * 10, timer: 0.1 });
     // V9.1: 한 박자(0.26~0.35초) 뒤 탄약고 2차 유폭 — 프레임 타이머로 예약(동시 3발 상한)
@@ -8100,7 +8379,21 @@
         const j = aircrafts[i]; if (j.state !== 'active') { aircrafts.splice(i,1); continue; }
         j.root.position.addScaledVector(j.vel, dt);
         j.bombTimer -= dt; if (j.bombTimer <= 0 && j.bombsLeft > 0) { j.bombsLeft--; j.bombTimer = 0.65; dropBomb(j); }
+        updateJetStrafe(j, dt);                    // V9.2 Su-34 30mm 기관포 소사
         if (Math.abs(j.root.position.x) > 330) { scene.remove(j.root); aircrafts.splice(i,1); }
+      }
+      // V9.2 기관포 예광탄 — 착탄 지점까지 날아가 스파크·먼지를 남긴다
+      for (let i = tracers.length-1; i >= 0; i--) {
+        const tr = tracers[i];
+        tr.life -= dt;
+        const stepLen = tr.speed * dt;
+        tr.travel += stepLen;
+        tr.mesh.position.addScaledVector(tr.dir, stepLen);
+        if (tr.travel >= tr.dist || tr.life <= 0) {
+          tracerImpact(tr);
+          scene.remove(tr.mesh);
+          tracers.splice(i, 1);
+        }
       }
       for (let i = bombs.length-1; i >= 0; i--) {
         const b = bombs[i]; if (!b.active) { bombs.splice(i,1); continue; }
@@ -8217,7 +8510,32 @@
           0x1b1b1c, 1.0*f.intensity, 3.4*f.intensity, 1.6+Math.random()*0.9, 0.42, 0.4, 0.8, 1.5);
       }
     });
-    flyingTurrets.forEach(ft => { ft.vel.y -= 24*dt; ft.mesh.position.addScaledVector(ft.vel, dt); ft.mesh.rotation.x += ft.rotVel.x*dt; ft.mesh.rotation.y += ft.rotVel.y*dt; if (ft.mesh.position.y<0.65) { ft.mesh.position.y=0.65; ft.vel.y*=-0.35; ft.vel.x*=0.65; ft.vel.z*=0.65; } });
+    // V9.2: 비산한 포탑 — 지면 높이(terrainHeight)로 착지 판정하고, 한두 번 구른 뒤 rotVel·vel 을
+    //       0 으로 굳혀 땅 위에서 계속 회전·미세반사하며 "춤추는" 현상을 없앤다.
+    //       settled === true 가 되면 물리·회전 갱신을 아예 건너뛴다.
+    SIMT.t += dt;                              // V9.2 시뮬레이션 시계
+    for (let fti = 0; fti < flyingTurrets.length; fti++) {
+      const ft = flyingTurrets[fti];
+      if (ft.settled) continue;
+      ft.vel.y -= 24 * dt;
+      ft.mesh.position.addScaledVector(ft.vel, dt);
+      ft.mesh.rotation.x += ft.rotVel.x * dt;
+      ft.mesh.rotation.y += ft.rotVel.y * dt;
+      const gy = terrainHeight(ft.mesh.position.x, ft.mesh.position.z) + 0.55;
+      if (ft.mesh.position.y <= gy) {
+        ft.mesh.position.y = gy;
+        ft.bounces = (ft.bounces || 0) + 1;
+        ft.rotVel.multiplyScalar(0.35);
+        ft.vel.x *= 0.5; ft.vel.z *= 0.5;
+        if (Math.abs(ft.vel.y) < 2.0 || ft.bounces >= 2) {
+          ft.vel.set(0, 0, 0); ft.rotVel.set(0, 0, 0); ft.settled = true;
+          ft.settledAt = SIMT.t;
+          ft.mesh.updateMatrixWorld(true);
+        } else {
+          ft.vel.y *= -0.35;                 // 살짝 튀어 오른 뒤 다음 착지에서 굳는다
+        }
+      }
+    }
     for (let i = shockDomes.length-1; i >= 0; i--) { const sd=shockDomes[i]; sd.life-=dt; if (sd.life<=0) { scene.remove(sd.mesh); shockDomes.splice(i,1); } else { const p=1-sd.life/sd.maxLife; sd.mesh.scale.setScalar(1+p*sd.maxScale); sd.mesh.material.opacity=(1-p)*0.52; } }
     for (let i = particles.length-1; i >= 0; i--) { const pt=particles[i]; pt.life-=dt; if (pt.life<=0) { scene.remove(pt.mesh); if (pt.mesh.material) pt.mesh.material.dispose(); particles.splice(i,1); } else { pt.vel.y+=pt.grav*dt; pt.mesh.position.addScaledVector(pt.vel, dt); if (pt.mesh.position.y<0.15 && pt.grav<0) { pt.mesh.position.y=0.15; pt.vel.y*=-0.3; } if (pt.rotVel) { pt.mesh.rotation.x += pt.rotVel.x*dt; pt.mesh.rotation.y += pt.rotVel.y*dt; } if (pt.grow) pt.mesh.scale.addScalar(pt.grow*dt); if (pt.mesh.material && pt.mesh.material.opacity !== undefined) pt.mesh.material.opacity=Math.max(0,(pt.life/pt.maxLife)*0.88); } }
     smokeFX.update(dt); sparkFX.update(dt);
@@ -9680,7 +9998,7 @@
   window.__v9 = () => {
     const g = (id) => { const el = document.getElementById(id); if (!el) return null; const r = el.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), shown: getComputedStyle(el).display !== 'none' && r.width > 0 }; };
     return {
-      version: 'V9.1',
+      version: 'V9.2',
       running: !!state.running, phase: state.phase, stageIdx: state.stageIdx,
       hp: +state.hp.toFixed(1), kills: state.kills, score: state.score,
       gold: V9SAVE.gold, runGold: V9RUN.gold, upgrade: { ...V9SAVE.up },
@@ -9704,6 +10022,132 @@
   };
   window.__v9Hurt = (dmg) => damagePlayer(Number(dmg) || 200, null, null);
   window.__v9AddGold = (n) => { v9Gold(Number(n) || 0); return V9SAVE.gold; };
+  // V9.2 검증 훅 — 비산 포탑의 정지 상태와 신규 오디오/무전 주기를 읽기만 한다
+  window.__v92 = () => ({
+    version: 'V9.2',
+    turrets: flyingTurrets.map(ft => ({
+      settled: !!ft.settled, bounces: ft.bounces || 0,
+      y: +ft.mesh.position.y.toFixed(3),
+      gy: +terrainHeight(ft.mesh.position.x, ft.mesh.position.z).toFixed(3),
+      restGap: +(ft.mesh.position.y - terrainHeight(ft.mesh.position.x, ft.mesh.position.z)).toFixed(3),
+      vel: [+ft.vel.x.toFixed(4), +ft.vel.y.toFixed(4), +ft.vel.z.toFixed(4)],
+      velMag: +ft.vel.length().toFixed(4),
+      rotVel: [+ft.rotVel.x.toFixed(4), +ft.rotVel.y.toFixed(4), +ft.rotVel.z.toFixed(4)],
+      rotMag: +ft.rotVel.length().toFixed(4),
+      rotX: +ft.mesh.rotation.x.toFixed(4), rotY: +ft.mesh.rotation.y.toFixed(4),
+      settleMs: ft.settledAt ? Math.round(ft.settledAt - ft.born) : null,
+      settleSimMs: ft.settledAt ? Math.round((ft.settledAt - ft.born) * 1000) : null,
+      ageMs: Math.round(performance.now())
+    })),
+    audio: { radio: audio._radioN || 0, boom: audio._boomN || 0, ping: audio._pingN || 0,
+             ric: audio._ricN || 0,
+             big: audio._bigN || 0, hit: audio._hitN || 0, sec: audio._secN || 0, ctx: !!audio.ctx },
+    jets: aircrafts.filter(a => a.state === 'active').map(a => ({
+      name: a.name, x: +a.root.position.x.toFixed(1), y: +a.root.position.y.toFixed(1), z: +a.root.position.z.toFixed(1),
+      strafing: !!a.strafe, shotsLeft: a.strafe ? a.strafe.left : 0, strafeN: a.strafeN == null ? null : a.strafeN
+    })),
+    tracers: tracers.length,
+    comms: { voiceGap: +comms.voiceGap.toFixed(2), ambient: +comms.ambient.toFixed(2),
+             timer: +comms.timer.toFixed(2), queue: comms.queue.length,
+             boomT: +comms.boomT.toFixed(2), alertCd: +comms.alertCd.toFixed(2) },
+    bgm: { bar: audio.bgmBar || null, bars: audio._barN || 0, vol: audio.bgmVol, bus: audio.bgmBus ? +audio.bgmBus.gain.value.toFixed(3) : null },
+    hp: +state.hp.toFixed(1), running: !!state.running, drones: drones.filter(d => d.state === 'active').length,
+    artyQueue: state.artyQueue.length
+  });
+  // V9.2 검증용: Su-34 를 플레이어 옆 상공에 소환해 소사를 즉시 유도한다
+  window.__v92Jet = () => {
+    spawnJet();
+    const j = aircrafts[aircrafts.length - 1];
+    if (!j) return null;
+    const side = Math.random() > 0.5 ? 1 : -1;
+    j.root.position.set(playerRoot.position.x - side * 62, 46, playerRoot.position.z - 24);
+    j.vel.set(side * 56, 0, 0);
+    j.bombsLeft = 0;                       // 폭탄 없이 소사만 보도록
+    j.strafeN = 2; j.strafeCd = 0.02; j.strafe = null;
+    return { name: j.name, pos: [+j.root.position.x.toFixed(1), +j.root.position.y.toFixed(1), +j.root.position.z.toFixed(1)] };
+  };
+  // V9.2 검증용: 플레이어 정면 16m 에 적 1대를 세우고 실제 격파 경로로 잔해+비산 포탑을 만든다
+  window.__v92CloseWreck = () => {
+    const e = enemies.find(x => x.state === 'active');
+    if (!e) return null;
+    const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd); fwd.y = 0; fwd.normalize();
+    const px = camera.position.x + fwd.x * 22, pz = camera.position.z + fwd.z * 22;
+    e.root.position.set(px, terrainHeight(px, pz), pz);
+    damageTank(e, 99999, 0, true);
+    return { name: e.name, pos: [+px.toFixed(1), +pz.toFixed(1)] };
+  };
+  window.__v92Audio = () => audio;      // V9.2 검증용: 오디오 함수 직접 호출
+  // V9.2 검증용 — 무전 교신음(스쿼치+PTT+2단 비프+종료 스쿼치)을 오프라인 렌더해
+  //   구간별 피크와 대역 에너지를 실측한다(TTS 가 없는 폰에서도 들리는지 확인)
+  window.__v92RadioProbe = async () => {
+    const sr = 48000, dur = 1.2, N = 4096;
+    const off = new OfflineAudioContext(1, Math.floor(sr * dur), sr);
+    const save = { ctx: audio.ctx, sfx: audio.sfxBus, nb: audio.noiseBuf, rn: audio._radioN };
+    audio.ctx = off;
+    const bus = off.createGain(); bus.gain.value = 0.80 * 0.65;
+    bus.connect(off.destination);
+    audio.sfxBus = bus;
+    const nb = off.createBuffer(1, Math.floor(sr * 2.5), sr);
+    const ch = nb.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+    audio.noiseBuf = nb; audio._radioN = 0;
+    audio.playRadioChatter('1호차', '기관포 소사! 해치 폐쇄!', true, false);   // TTS 없이 무전음만
+    const buf = await off.startRendering();
+    const d = buf.getChannelData(0);
+    audio.ctx = save.ctx; audio.sfxBus = save.sfx; audio.noiseBuf = save.nb;
+    const n0 = save.rn; audio._radioN = (n0 || 0) + 1;
+    let peak = 0;
+    const win = [];
+    const wl = Math.floor(sr * 0.05);
+    for (let w = 0; w < 24; w++) {
+      let p = 0;
+      for (let i = w * wl; i < Math.min(d.length, (w + 1) * wl); i++) p = Math.max(p, Math.abs(d[i]));
+      win.push(+p.toFixed(3));
+      peak = Math.max(peak, p);
+    }
+    const seg = new Float32Array(N);
+    for (let i = 0; i < N; i++) seg[i] = d[i] * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / N));
+    const bands = [[300, 700], [700, 1200], [1200, 1600], [1600, 2200], [2200, 3500], [3500, 8000]];
+    const energy = bands.map(() => 0);
+    for (let k = 1; k <= 700; k++) {
+      const f = k * sr / N;
+      let re = 0, im = 0;
+      for (let i = 0; i < N; i++) { const a = 2 * Math.PI * k * i / N; re += seg[i] * Math.cos(a); im -= seg[i] * Math.sin(a); }
+      const p = re * re + im * im;
+      for (let b = 0; b < bands.length; b++) if (f >= bands[b][0] && f < bands[b][1]) energy[b] += p;
+    }
+    const total = energy.reduce((a, b) => a + b, 0) || 1;
+    const out = { peak: +peak.toFixed(3), windows50ms: win, bands: {} };
+    bands.forEach((b, i) => { out.bands[`${b[0]}-${b[1]}Hz`] = +(100 * energy[i] / total).toFixed(1); });
+    return out;
+  };
+  window.__v92Strafe = () => ({
+    jets: aircrafts.filter(a => a.state === 'active').map(a => ({
+      strafing: !!a.strafe, shotsLeft: a.strafe ? a.strafe.left : 0, strafeN: a.strafeN,
+      x: +a.root.position.x.toFixed(1), y: +a.root.position.y.toFixed(1)
+    })),
+    tracers: tracers.length,
+    ricAudio: audio._ricN || 0,
+    hp: +state.hp.toFixed(1), shake: +state.screenShake.toFixed(3),
+    hitsTaken: state.hitsTaken
+  });
+  // V9.2 검증용: 포탑 비산만 단독 주입(1초 간격으로 정지 재측정)
+  window.__v92TurretShot = (n = 1) => {
+    let made = 0;
+    for (let i = 0; i < n; i++) {
+      const g = new THREE.Group();
+      g.position.set(playerRoot.position.x + (Math.random() - 0.5) * 26, terrainHeight(playerRoot.position.x, playerRoot.position.z) + 2.1, playerRoot.position.z - 30 - i * 6);
+      scene.add(g);
+      flyingTurrets.push({
+        mesh: g,
+        vel: new THREE.Vector3((Math.random() - 0.5) * 12, 15 + Math.random() * 7, (Math.random() - 0.5) * 12),
+        rotVel: new THREE.Vector3(Math.random() * 5, Math.random() * 5, Math.random() * 5),
+        bounces: 0, settled: false, born: SIMT.t, settledAt: 0
+      });
+      made++;
+    }
+    return made;
+  };
   window.__v9Reset = () => { try { localStorage.removeItem('canon_v9_save'); localStorage.removeItem('canon_v9_metrics'); } catch (_) {} return true; };
 
   // ---------------------------------------------------------------- 부트
