@@ -1211,6 +1211,40 @@
   #v9-onboard small { font-size: 10.5px; color: #93b4cc; font-weight: 800; text-align: center; }
   body.lang-en #radio-log:empty::before { content: 'STANDBY — CH-01 TACTICAL NET'; }
 </style>
+<!-- CrazyGames 분리 빌드: SDK + 어댑터 (기본 빌드에는 이 블록이 없다) -->
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+<script>
+window.__PORTAL_ADAPTER__ = {
+  kind: 'crazygames',
+  init: function () {
+    try {
+      if (!window.CrazyGames || !window.CrazyGames.SDK) return;
+      var p = window.CrazyGames.SDK.init && window.CrazyGames.SDK.init();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  },
+  showRewarded: function (reason, finish) {
+    try {
+      if (!window.CrazyGames || !window.CrazyGames.SDK) return finish(false);
+      window.CrazyGames.SDK.ad.requestAd('rewarded', {
+        adStarted: function () {},
+        adFinished: function () { finish(true); },
+        adError: function () { finish(false); }
+      });
+    } catch (e) { finish(false); }
+  },
+  portal: function (ev) {
+    try {
+      var g = window.CrazyGames && window.CrazyGames.SDK && window.CrazyGames.SDK.game;
+      if (!g) return;
+      if (ev === 'start' && g.gameplayStart) g.gameplayStart();
+      else if (ev === 'stop' && g.gameplayStop) g.gameplayStop();
+      else if (ev === 'happy' && g.happytime) g.happytime();
+    } catch (e) {}
+  }
+  // interstitial 없음 — CrazyGames Basic Launch 는 스테이지 사이 강제 광고를 넣지 않는다
+};
+</script>
 </head>
 <body>
 <!-- ======================= V6.4 MILITARY ICON SPRITE ======================= -->
@@ -1455,7 +1489,7 @@
   <!-- 2. Command / camera buttons -->
   <div id="hud-actions">
     <button id="btn-cam-tps" class="hud-btn active" onclick="window._setCameraMode('tps')"><svg class="ic"><use href="#i-cam-tps"/></svg><span class="lbl">3인칭 [V]</span></button>
-    <button id="btn-cam-fps" class="hud-btn" onclick="window._setCameraMode('fps')"><svg class="ic"><use href="#i-cam-fps"/></svg><span class="lbl">1인칭</span></button>
+    <button id="btn-cam-fps" class="hud-btn" onclick="window._setCameraMode('fps')"><svg class="ic"><use href="#i-cam-fps"/></svg><span class="lbl">전차장</span></button>
     <button id="btn-cam-top" class="hud-btn" onclick="window._setCameraMode('top')"><svg class="ic"><use href="#i-cam-top"/></svg><span class="lbl">탑뷰</span></button>
     <button id="btn-cam-cmd" class="hud-btn" onclick="window._setCameraMode('cmd')"><svg class="ic"><use href="#i-cam-cmd"/></svg><span class="lbl">지휘 부감</span></button>
     <div id="cam-cycle-wrap"><button id="btn-cam-cycle" class="hud-btn" onclick="window._cycleCamera()"><svg class="ic"><use href="#i-cam-tps"/></svg><span class="lbl2">시점</span></button></div>
@@ -5476,7 +5510,7 @@
   };
 
   window._selectScale = (k) => { state.scaleKey = k; ['platoon','company','division'].forEach(x => document.getElementById(`sc-${x}`).classList.toggle('selected', x===k)); };
-  window._setCameraMode = (m) => {
+  window._setCameraMode = (m) => { try{window.__canonState=state;}catch(e){}
     state.camMode = m;
     ['tps','fps','top','cmd'].forEach(k => { const b = document.getElementById(`btn-cam-${k}`); if (b) b.classList.toggle('active', m===k); });
     const cyc = document.getElementById('btn-cam-cycle');
@@ -8231,7 +8265,7 @@
         camera.position.lerp(twp.clone().addScaledVector(aimD, -rig.d).add(new THREE.Vector3(0, rig.h, 0)), Math.min(1, dt*14));
         camera.lookAt(twp.clone().addScaledVector(aimD, 75).add(new THREE.Vector3(0, 1.0, 0)));
       } else if (state.camMode === 'fps') {
-        const fp = twp.clone().add(new THREE.Vector3(0, 1.95, 0)).addScaledVector(aimD, 3.4);
+        const _side = new THREE.Vector3(aimD.z, 0, -aimD.x); const fp = twp.clone().add(new THREE.Vector3(0, 2.7, 0)).addScaledVector(aimD, 0.6).addScaledVector(_side, -0.9);
         camera.position.copy(fp); camera.lookAt(fp.clone().addScaledVector(aimD, 90));
       } else if (state.camMode === 'cmd') {
         // 지휘관 전술 부감 (고공 드론/지휘 시점)
@@ -11344,5 +11378,7 @@
   animate(performance.now());
 })();
 </script>
+<div id="hatch-overlay" style="display:none;position:fixed;inset:0;pointer-events:none;z-index:40;background:radial-gradient(ellipse 72% 62% at 50% 46%, transparent 62%, rgba(10,14,10,.55) 78%, rgba(5,8,5,.92) 100%);"><div style="position:absolute;left:50%;bottom:-6%;transform:translateX(-50%);width:88%;height:26%;background:linear-gradient(180deg,rgba(52,64,48,0),rgba(38,48,36,.85) 45%,#232d22);border-radius:50% 50% 0 0/100% 100% 0 0;box-shadow:inset 0 18px 24px rgba(0,0,0,.6);"></div><div style="position:absolute;top:12px;left:50%;transform:translateX(-50%);color:#cfe8c8;font:700 13px sans-serif;letter-spacing:2px;text-shadow:0 1px 3px #000;">COMMANDER HATCH VIEW</div></div>
+<script>setInterval(function(){var o=document.getElementById('hatch-overlay');if(!o)return;try{o.style.display=(window.__canonState&&window.__canonState.camMode==='fps')?'block':'none';}catch(e){}},200);</script>
 </body>
 </html>
