@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>PROJECT CANON V9.2 — 상용 1차 빌드 · 5단계 캠페인 · 원터치 모바일 기갑전 · 연구 4호</title>
+<title>PROJECT CANON V9.3 — 상용 1차 빌드 · 5단계 캠페인 · 원터치 모바일 기갑전 · 연구 4호</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -1632,7 +1632,7 @@
         <button class="dr-btn quit" type="button" onclick="window._v9QuitToTitle()">기지로 복귀</button>
       </div>
     </div>
-    <p class="v9-hint-line">V9.2 상용 1차 빌드 — 5단계 캠페인 · 4종 업그레이드 · 보상형 광고는 판 종료 시에만</p>
+    <p class="v9-hint-line">V9.3 상용 1차 빌드 — 5단계 캠페인 · 4종 업그레이드 · 보상형 광고는 판 종료 시에만</p>
   </div>
 </div>
 
@@ -1640,7 +1640,7 @@
 <div id="overlay" class="modal-bg">
   <div class="modal v9-modal">
     <div id="gift-banner" class="gift-ribbon"></div>
-    <div class="v9-brand">PROJECT CANON <b>V9.2</b></div>
+    <div class="v9-brand">PROJECT CANON <b>V9.3</b></div>
     <h1 class="v9-title">원터치 <span>기갑전</span> · 5단계 캠페인</h1>
     <p class="v9-subline" id="v9-start-sub">조이스틱으로 기동 · 적 전차를 탭하면 자동 조준 · FIRE 로 사격</p>
     <div class="v9-stat-row">
@@ -1656,7 +1656,7 @@
       <button class="v9-mini" type="button" onclick="window._v9ToggleDrawer(true)">전술/설정</button>
       <button class="v9-mini" type="button" onclick="window._openSettings()">사운드</button>
     </div>
-    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V9.2 · 상용 1차 빌드</p>
+    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V9.3 · 상용 1차 빌드</p>
     <p id="modal-result" style="display:none; font-size:14px; font-weight:800;"></p>
   </div>
 </div>
@@ -1801,12 +1801,46 @@
   // ============================================================================
   // 1. EPIC SYMPHONY ORCHESTRA BGM + CONVOLUTION REVERB + MILITARY RADIO COMMS
   // ============================================================================
+  // V9.3 — 실제 생성한 남자 군인 무전 음성 클립 (radio/*.mp3). 폰 기본 speechSynthesis 의
+  //   평온한 낭독 대신, 숨가쁘게 끊어치는 전장 교신을 WebAudio 무전기 필터로 내보낸다.
+  const RADIO_CLIPS = ['start', 'spot', 'reload', 'kill', 'strafe', 'air', 'drone',
+                       'lowhp', 'arty', 'dodge', 'charge', 'win', 'boss', 'bounce'];
+  // 상황 키워드 → 클립. 구체적인 상황을 앞에 둔다(먼저 맞는 것이 이긴다).
+  const RADIO_RULES = [
+    ['win',    ['전멸', '승리', '해냈', '완전 제압']],
+    ['boss',   ['지휘전차']],
+    ['strafe', ['기관포', '소사']],
+    ['air',    ['폭격기', '공습', 'su-34', '편대', '폭장', '투하']],
+    ['drone',  ['드론']],
+    ['bounce', ['도탄', '각도를', '튕긴']],
+    ['dodge',  ['포탄', '낙하', '산개', '회피', '엄폐', '정지하면']],
+    ['lowhp',  ['관통', '장갑', '손상', '차체', '피격', '손실']],
+    ['arty',   ['포병', '집속탄', '포격', '자주포']],
+    ['kill',   ['격파', '명중', '날아갔', '소멸', '전투불능', '무력화', '격추', '제압']],
+    ['reload', ['장전']],
+    ['charge', ['돌격', '밀고']],
+    ['spot',   ['전차다', '조준', '적 전차', '접촉', '방향', '표적', '포진', '기갑', '열상', '능선']],
+    ['start',  ['개시', '출격', '몰려', '전 부대']],
+  ];
+  function radioClipFor(text, tag) {
+    if (tag && RADIO_CLIPS.indexOf(tag) >= 0) return tag;      // 상황 태그가 있으면 그대로
+    const s = String(text || '').toLowerCase().replace(/\s+/g, ' ');
+    for (let i = 0; i < RADIO_RULES.length; i++) {
+      const keys = RADIO_RULES[i][1];
+      for (let k = 0; k < keys.length; k++) if (s.indexOf(keys[k]) >= 0) return RADIO_RULES[i][0];
+    }
+    return null;
+  }
   class EpicSymphonyAudio {
     constructor() {
       this.ctx = null; this.master = null; this.bgmBus = null; this.sfxBus = null;
       this.reverb = null; this.noiseBuf = null; this.engOsc = null; this.engGain = null;
       this.bgmInterval = null; this.barStep = 0; this.limiter = null; this._expT = [];
       this._bigN = 0; this._hitN = 0; this._secN = 0;          // V9.1 검증용 계수
+      // V9.3 무전 음성 클립 상태
+      this.radioBufs = {}; this.radioPend = {}; this.radioReady = 0; this.radioFail = 0;
+      this.radioSrc = null; this.radioEnd = 0; this._clipN = 0; this._clipLast = null;
+      this._clipMiss = 0; this._ttsN = 0;
       this.bgmVol = 0.55; this.sfxVol = 0.80; this.voiceOn = true; this.duck = 1;
     }
     init() {
@@ -1852,6 +1886,7 @@
       this.engOsc.connect(ef); ef.connect(this.engGain); this.engGain.connect(this.sfxBus);
       this.engOsc.start();
       this.startOrchestraLoop();
+      this.preloadRadio();                                    // V9.3: 무전 음성 클립 비동기 프리로드
     }
     setVolumes(bgm, sfx, voice) {
       this.bgmVol = bgm; this.sfxVol = sfx; this.voiceOn = voice;
@@ -1949,7 +1984,8 @@
       this.engOsc.frequency.setTargetAtTime(40 + s * 3.4, this.ctx.currentTime, 0.08);
       this.engGain.gain.setTargetAtTime(0.04 + Math.min(0.06, s * 0.0025), this.ctx.currentTime, 0.1);
     }
-    playRadioChatter(sender, textKo, priority = false, speak = true) {
+    playRadioChatter(sender, textKo, priority = false, speak = true, tag = null) {
+      let squelch = null;
       if (this.ctx) {
         this._radioN = (this._radioN || 0) + 1;                 // V9.2 검증용 계수
         const now = this.ctx.currentTime;
@@ -2004,21 +2040,105 @@
         squelch(now + 0.02, 0.14, 0.28);                  // 치직-
         pttTone(now + 0.05, 0.22);                        // 무전 변조음
         rogerBeep(now + 0.17, 1480, 1980);                // 띠딩- 2단 로저 비프
-        squelch(now + 0.45, 0.10, 0.22);                  // 칙- 교신 종료
+        this._squelchFn = squelch;                        // V9.3: 끝 스쿼치는 음성 길이에 맞춰 건다
       }
       if (window.__pushRadio) window.__pushRadio(sender, textKo, priority);
       const hdr = document.getElementById('radio-sender');
       if (hdr) hdr.textContent = sender;
-      if (speak && this.voiceOn && 'speechSynthesis' in window) {
-        try {
-          if (priority) window.speechSynthesis.cancel();
-          if (!window.speechSynthesis.speaking) {
-            const u = new SpeechSynthesisUtterance(textKo);
-            u.lang = 'ko-KR'; u.rate = 1.18; u.pitch = 0.85; u.volume = 1.0;   // V9.2: 또렷하고 빠르게
-            window.speechSynthesis.speak(u);
-          }
-        } catch (_) {}
+      if (!(speak && this.voiceOn)) return 0;
+      // V9.3 — 먼저 상황에 맞는 실제 무전 클립을 찾는다. 없거나 아직 로드 전이면 TTS로 폴백.
+      const clip = radioClipFor(textKo, tag);
+      if (clip && this.radioBufs[clip] && this.ctx) {
+        const t0 = this.ctx.currentTime + 0.22;           // 치직-·비프 뒤, 목소리가 터지는 지점
+        const dur = this.playRadioClip(clip, t0, priority);
+        if (dur > 0) {
+          if (this._squelchFn) { try { this._squelchFn(t0 + dur - 0.03, 0.10, 0.22); } catch (_) {} }  // 칙-
+          return dur;
+        }
+        if (dur < 0) return 0;                            // 앞 음성 재생 중 — 겹치지 않게 생략
+      } else if (clip) {
+        this.loadRadioClip(clip);                         // 아직 안 받았으면 받아두고 이번엔 TTS
       }
+      this._clipMiss = (this._clipMiss || 0) + 1;
+      this.speakFallback(textKo, priority);
+      if (this.ctx && this._squelchFn) { try { this._squelchFn(this.ctx.currentTime + 0.45, 0.10, 0.22); } catch (_) {} }  // 칙-
+      return 0;
+    }
+    // V9.3 — 무전 음성 클립 프리로드/디코드 캐시 (실패해도 게임은 TTS로 계속 돈다)
+    preloadRadio() {
+      if (this._radioPre || !this.ctx || !window.fetch) return;
+      this._radioPre = true;
+      RADIO_CLIPS.forEach(n => this.loadRadioClip(n));
+    }
+    loadRadioClip(name) {
+      if (this.radioBufs[name]) return Promise.resolve(this.radioBufs[name]);
+      if (this.radioPend[name]) return this.radioPend[name];
+      const p = fetch('radio/' + name + '.mp3', { cache: 'force-cache' })
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+        .then(ab => new Promise((res, rej) => this.ctx.decodeAudioData(ab, res, rej)))
+        .then(buf => { this.radioBufs[name] = buf; this.radioReady++; return buf; })
+        .catch(e => { this.radioFail++; console.warn('[radio] clip load failed:', name, e && e.message); return null; });
+      this.radioPend[name] = p;
+      return p;
+    }
+    // 무전기 스피커가 찌그러지는 질감 — 부드러운 tanh 새추레이션
+    radioCurve(drive) {
+      if (this._rc && this._rcDrive === drive) return this._rc;
+      const n = 1024, c = new Float32Array(n), den = Math.tanh(drive) || 1;
+      for (let i = 0; i < n; i++) {
+        const x = (i / (n - 1)) * 2 - 1;
+        c[i] = Math.tanh(x * drive) / den;
+      }
+      this._rc = c; this._rcDrive = drive;
+      return c;
+    }
+    // V9.3 재생 — 1150Hz 협대역 + 새추레이션을 거친 거친 남성 무전 음성
+    //   반환: 재생 길이(초) / 0 = 버퍼 없음 / -1 = 앞 음성 재생 중이라 양보
+    playRadioClip(name, when = 0, priority = false) {
+      const buf = name && this.radioBufs[name];
+      if (!buf || !this.ctx) return 0;
+      const now = this.ctx.currentTime;
+      const t = Math.max(when || now, now + 0.01);
+      if (this.radioSrc && this.radioEnd > now) {
+        if (!priority) return -1;                         // 겹치지 않게 이번 교신은 생략
+        try { this.radioSrc.stop(t); } catch (_) {}       // 우선순위 교신은 끊고 새로 쏜다
+      }
+      const src = this.ctx.createBufferSource(); src.buffer = buf;
+      const hp = this.ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 420; hp.Q.value = 0.7;
+      const band = this.ctx.createBiquadFilter(); band.type = 'bandpass'; band.frequency.value = 1150; band.Q.value = 1.4;
+      const lp = this.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3100; lp.Q.value = 0.8;
+      const shaper = this.ctx.createWaveShaper(); shaper.curve = this.radioCurve(2.4); shaper.oversample = '2x';
+      const out = this.ctx.createGain(); out.gain.value = 1.05;
+      src.connect(hp); hp.connect(band); band.connect(lp); lp.connect(shaper); shaper.connect(out); out.connect(this.sfxBus);
+      src.start(t);
+      this.radioSrc = src; this.radioEnd = t + buf.duration;
+      this._clipN++; this._clipLast = name;
+      this._lastChain = { band: 1150, Q: 1.4, hp: 420, lp: 3100, drive: 2.4, dur: +buf.duration.toFixed(2) };
+      src.onended = () => { if (this.radioSrc === src) this.radioSrc = null; };
+      return buf.duration;
+    }
+    // 폰 기본 TTS 폴백 — 남성 보이스 우선, 낮고 빠르게
+    speakFallback(text, priority = false) {
+      if (!('speechSynthesis' in window)) return false;
+      try {
+        const ss = window.speechSynthesis;
+        let v = null;
+        try {
+          const list = ss.getVoices() || [];
+          const ko = list.filter(x => /^ko([-_]KR)?$/i.test(x.lang));
+          v = ko.find(x => /male|남|injoon|in-joon|junwoo/i.test(x.name) && !/female|여/i.test(x.name))
+            || ko.find(x => !/female|여|yuna|sora|jiwoo|sumi/i.test(x.name))
+            || ko[0] || null;
+        } catch (_) {}
+        if (priority) ss.cancel();
+        if (ss.speaking) return false;
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ko-KR'; u.rate = 1.24; u.pitch = 0.72; u.volume = 1.0;   // V9.3: 낮고 몰아치는 남성 톤
+        if (v) u.voice = v;
+        ss.speak(u);
+        this._ttsN = (this._ttsN || 0) + 1;
+        return true;
+      } catch (_) { return false; }
     }
     // V8.0 주포 사운드 — 4층 합성: 저음 펀치 + 중역 크랙 + 본체 포성 + 원거리 잔향
     play120mm() {
@@ -4385,7 +4505,7 @@
       const last = this.said.get(text);
       if (last && now - last < 40 && !opt.force) return;
       this.said.set(text, now);
-      const item = { sender, text, prio: !!opt.prio, voice: opt.voice !== false };
+      const item = { sender, text, prio: !!opt.prio, voice: opt.voice !== false, tag: opt.tag || null };
       if (this.queue.length > 10) {
         const drop = this.queue.findIndex(m => !m.prio);
         if (drop >= 0) this.queue.splice(drop, 1);
@@ -4414,8 +4534,9 @@
       if (this.timer <= 0 && this.queue.length) {
         const m = this.queue.shift();
         this.timer = m.prio ? 3.4 : 2.6;
-        audio.playRadioChatter(m.sender, m.text, m.prio, m.voice && this.voiceGap <= 0);
-        if (m.voice) this.voiceGap = 3.0;                   // V9.2: 6.5 → 3.0초 (교신 간격 단축)
+        const vd = audio.playRadioChatter(m.sender, m.text, m.prio, m.voice && (this.voiceGap <= 0 || m.prio), m.tag);
+        // V9.3: 재생한 무전 음성 길이 + 0.7초를 쉰다(앞뒤 교신이 붙지 않게)
+        if (m.voice) this.voiceGap = vd > 0 ? Math.min(5.2, vd + 0.7) : 3.0;
       }
       this.ambient -= rdt;
       if (this.ambient <= 0) {
@@ -6426,7 +6547,7 @@
     const R = RANKS[state.rank];
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
     const tag = document.getElementById('hud-mode-tag');
-    if (tag) tag.textContent = `CANON V9.2 · ${R.label} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
+    if (tag) tag.textContent = `CANON V9.3 · ${R.label} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
   }
   function spawnPhase(idx) { V9.spawnStage(idx); }
   function phaseRepair() {
@@ -6445,6 +6566,8 @@
     state.phaseLog.push({ phase: state.phase, t: +state.battleT.toFixed(1), hp: Math.round(state.hp), kills: state.kills });
     V9.onStageClear(state.phase);
     if (state.phase >= 5) {
+      // V9.3 — 마지막 단계 격파: 실제 생성한 남자 무전 음성으로 승리를 외친다
+      try { audio.playRadioChatter('본부', '해냈다! 적 전차대 전멸! 살아남았다!', true, true, 'win'); } catch (_) {}
       if (!state.endQueued) { state.endQueued = true; setTimeout(() => { if (state.running) endBattle(true); }, 2000); }
       return;
     }
@@ -6503,7 +6626,7 @@
     state.ecmActive = 0; state.ecmCd = 0; state.ecmLocks = 0;
     state.jetSpawnTimer = 5.5; state.droneSpawnTimer = 3.5;
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
-    document.getElementById('hud-mode-tag').textContent = `CANON V9.2 · ${R.label} · ${echelon}`;
+    document.getElementById('hud-mode-tag').textContent = `CANON V9.3 · ${R.label} · ${echelon}`;
     document.getElementById('hud-echelon').textContent = echelon + (R.ifv ? ' + 기계화' : '');
     updateDriveUI();
     updateCmdUI();
@@ -7056,13 +7179,13 @@
         state.kills++; state.score += byPlayer ? (cap ? 1500 : 1000) : 300;
         V9.onKill(u, byPlayer);
         if (byPlayer) {
-          comms.say(comms.randomAllyCs(), cap ? '대장님 나이스 샷! 적 전차 무손상 나포 확인!' : '격파 확인! 적 T-90M 포탑 비산!', { prio: state.kills % 3 === 1 });
+          comms.say(comms.randomAllyCs(), cap ? '대장님 나이스 샷! 적 전차 무손상 나포 확인!' : '격파 확인! 적 T-90M 포탑 비산!', { prio: state.kills % 3 === 1, tag: 'kill' });
         } else if (Math.random() < 0.4) {
           comms.say(comms.randomAllyCs(), '협조 사격 격파 확인! 표적 소멸!');
         }
       } else {
         const cs = u.name || '아군 전차';
-        comms.say(cs, '차체 관통! 전투불능!', { prio: true });
+        comms.say(cs, '차체 관통! 전투불능!', { prio: true, tag: 'kill' });
         setTimeout(() => comms.say('본부', '손실 확인. 남은 차량, 대형 유지하고 측면 경계!', { voice: false }), 2000);
       }
     }
@@ -9998,7 +10121,7 @@
   window.__v9 = () => {
     const g = (id) => { const el = document.getElementById(id); if (!el) return null; const r = el.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), shown: getComputedStyle(el).display !== 'none' && r.width > 0 }; };
     return {
-      version: 'V9.2',
+      version: 'V9.3',
       running: !!state.running, phase: state.phase, stageIdx: state.stageIdx,
       hp: +state.hp.toFixed(1), kills: state.kills, score: state.score,
       gold: V9SAVE.gold, runGold: V9RUN.gold, upgrade: { ...V9SAVE.up },
@@ -10024,7 +10147,7 @@
   window.__v9AddGold = (n) => { v9Gold(Number(n) || 0); return V9SAVE.gold; };
   // V9.2 검증 훅 — 비산 포탑의 정지 상태와 신규 오디오/무전 주기를 읽기만 한다
   window.__v92 = () => ({
-    version: 'V9.2',
+    version: 'V9.3',
     turrets: flyingTurrets.map(ft => ({
       settled: !!ft.settled, bounces: ft.bounces || 0,
       y: +ft.mesh.position.y.toFixed(3),
@@ -10118,6 +10241,58 @@
     }
     const total = energy.reduce((a, b) => a + b, 0) || 1;
     const out = { peak: +peak.toFixed(3), windows50ms: win, bands: {} };
+    bands.forEach((b, i) => { out.bands[`${b[0]}-${b[1]}Hz`] = +(100 * energy[i] / total).toFixed(1); });
+    return out;
+  };
+  // V9.3 검증 훅 — 무전 음성 클립 로드 상태·재생 이력·필터 체인을 읽고 직접 호출한다
+  window.__v93 = () => ({
+    version: 'V9.3',
+    clips: {
+      total: RADIO_CLIPS.length, ready: audio.radioReady, fail: audio.radioFail,
+      have: RADIO_CLIPS.filter(n => !!audio.radioBufs[n]),
+      miss: RADIO_CLIPS.filter(n => !audio.radioBufs[n]),
+      dur: RADIO_CLIPS.reduce((o, n) => { if (audio.radioBufs[n]) o[n] = +audio.radioBufs[n].duration.toFixed(2); return o; }, {})
+    },
+    play: { n: audio._clipN || 0, last: audio._clipLast || null, active: !!audio.radioSrc },
+    fallback: { miss: audio._clipMiss || 0, tts: audio._ttsN || 0 },
+    chain: audio._lastChain || null,
+    voiceGap: +comms.voiceGap.toFixed(2), queue: comms.queue.length,
+    radioLog: Array.from(document.querySelectorAll('#radio-log .rl')).length
+  });
+  window.__v93Match = (t) => radioClipFor(t, null);
+  window.__v93Say = (text, tag) => { comms.say('1호차', text, { prio: true, cut: true, tag: tag || null }); return true; };
+  window.__v93Play = (n, prio = true) => audio.playRadioClip(n, 0, prio);
+  // 무전 클립을 같은 필터 체인으로 오프라인 렌더해 피크(클리핑)·대역 집중도를 실측한다
+  window.__v93Probe = async (name = 'spot') => {
+    const buf = audio.radioBufs[name];
+    if (!buf) return { error: 'not loaded', name };
+    const sr = 48000, dur = buf.duration + 0.05;
+    const off = new OfflineAudioContext(1, Math.ceil(sr * dur), sr);
+    const src = off.createBufferSource(); src.buffer = buf;
+    const hp = off.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 420; hp.Q.value = 0.7;
+    const band = off.createBiquadFilter(); band.type = 'bandpass'; band.frequency.value = 1150; band.Q.value = 1.4;
+    const lp = off.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3100; lp.Q.value = 0.8;
+    const sh = off.createWaveShaper(); sh.curve = audio.radioCurve(2.4); sh.oversample = '2x';
+    const g = off.createGain(); g.gain.value = 1.05;
+    src.connect(hp); hp.connect(band); band.connect(lp); lp.connect(sh); sh.connect(g); g.connect(off.destination);
+    src.start(0);
+    const d = (await off.startRendering()).getChannelData(0);
+    let peak = 0, over = 0, sum = 0;
+    for (let i = 0; i < d.length; i++) { const a = Math.abs(d[i]); if (a > peak) peak = a; if (a > 0.999) over++; sum += d[i] * d[i]; }
+    const bands = [[200, 420], [420, 900], [900, 1400], [1400, 1900], [1900, 2600], [2600, 3400], [3400, 4800]];
+    const N = 8192, seg = new Float32Array(N), startAt = Math.floor(d.length * 0.3);
+    for (let i = 0; i < N; i++) seg[i] = (d[startAt + i] || 0) * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / N));
+    const energy = bands.map(() => 0);
+    for (let k = 1; k <= 1100; k++) {
+      const f = k * sr / N;
+      let re = 0, im = 0;
+      for (let i = 0; i < N; i++) { const a = 2 * Math.PI * k * i / N; re += seg[i] * Math.cos(a); im -= seg[i] * Math.sin(a); }
+      const p = re * re + im * im;
+      for (let b = 0; b < bands.length; b++) if (f >= bands[b][0] && f < bands[b][1]) energy[b] += p;
+    }
+    const total = energy.reduce((a, b) => a + b, 0) || 1;
+    const out = { name, dur: +buf.duration.toFixed(2), peak: +peak.toFixed(3), overSamples: over,
+                  rms: +Math.sqrt(sum / d.length).toFixed(4), bands: {} };
     bands.forEach((b, i) => { out.bands[`${b[0]}-${b[1]}Hz`] = +(100 * energy[i] / total).toFixed(1); });
     return out;
   };
