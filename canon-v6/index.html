@@ -3672,14 +3672,14 @@ window.__PORTAL_ADAPTER__ = {
 
     // Front ERA reactive armor bricks (반응장갑 타일 배열)
     const eraM = isEnemy ? matEnemyERA : matERA;
-    for (let i = -3; i <= 3; i++) {
+    for (let i = isPlayer ? 99 : -3; i <= 3; i++) { // K2 glacis: clean sloped plate, no ERA bricks
       const brick = new THREE.Mesh(boxG(0.42, 0.14, 0.55), eraM);
       brick.position.set(i * 0.47, 1.40, -3.44); brick.rotation.x = 0.48;
       hullGrp.add(brick);
     }
     // Spare track links strapped to the glacis
     const spareLinks = new THREE.Mesh(boxG(1.5, 0.09, 0.62), trackMat);
-    spareLinks.position.set(0.62, 1.60, -3.10); spareLinks.rotation.x = 0.48; hullGrp.add(spareLinks);
+    spareLinks.position.set(0.62, isPlayer ? -5 : 1.60, -3.10); spareLinks.rotation.x = 0.48; hullGrp.add(spareLinks);
 
     // Rear engine deck, cooling louvers, twin exhausts
     const deck = new THREE.Mesh(boxG(2.9, 0.14, 2.3), accentMat);
@@ -3716,7 +3716,7 @@ window.__PORTAL_ADAPTER__ = {
     });
 
     // Tracks, armored side skirts & rotating road wheels
-    const wheelCount = isPlayer ? 7 : 6;
+    const wheelCount = 6; // K2: 6 road wheels
     [-1.92, 1.92].forEach(sideX => {
       const trTop = new THREE.Mesh(boxG(0.68, 0.14, 7.6), trackMat);
       trTop.position.set(sideX, 1.00, 0); hullGrp.add(trTop);
@@ -3782,12 +3782,12 @@ window.__PORTAL_ADAPTER__ = {
   // Sloped cheek armor (쐐기형 전면 포탑 장갑)
   [-0.88, 0.88].forEach(cx => {
     const cheek = new THREE.Mesh(boxG(1.45, 0.84, 1.35), pHullMat);
-    cheek.position.set(cx, 0.46, -1.65); cheek.rotation.y = cx > 0 ? -0.36 : 0.36; cheek.castShadow = true;
+    cheek.position.set(cx*0.92, 0.46, -1.42); cheek.rotation.y = cx > 0 ? -0.52 : 0.52; cheek.scale.set(1.12,1,0.82); cheek.castShadow = true;
     playerTurret.add(cheek);
     // turret cheek ERA tiles
     for (let e = 0; e < 3; e++) {
       const brick = new THREE.Mesh(boxG(0.30, 0.52, 0.28), matERA);
-      brick.position.set(cx + (cx > 0 ? 0.52 : -0.52), 0.52, -1.35 - e * 0.42);
+      brick.position.set(cx + (cx > 0 ? 0.30 : -0.30), 0.52, -1.55 - e * 0.30); brick.scale.set(0.7,0.8,0.6);
       brick.rotation.y = cx > 0 ? -0.36 : 0.36; playerTurret.add(brick);
     }
   });
@@ -4021,7 +4021,7 @@ window.__PORTAL_ADAPTER__ = {
     // 입구 차폐벽 + 모래주머니
     const apron = new THREE.Group(); apron.position.set(0, 0, d / 2 + 1.5); grp.add(apron);
     for (let row = 0; row < 3; row++) {
-      for (let i = -3; i <= 3; i++) {
+      for (let i = isPlayer ? 99 : -3; i <= 3; i++) { // K2 glacis: clean sloped plate, no ERA bricks
         queueSandbag(apron, i * 1.4 + (row % 2) * 0.35, 0.21 + row * 0.4, 0,
           1.35, 0.42, 0.82, (Math.random() - 0.5) * 0.16, (i + row) % 2 === 0);
       }
