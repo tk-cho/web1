@@ -2155,38 +2155,38 @@
       const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf;
       const fl = this.ctx.createBiquadFilter(); fl.type = 'lowpass';
       fl.frequency.setValueAtTime(1400, t); fl.frequency.exponentialRampToValueAtTime(58, t + dur);
-      const g = this.ctx.createGain(); g.gain.setValueAtTime(0.8 * A, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      const g = this.ctx.createGain(); g.gain.setValueAtTime(0.62 * A, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
       src.connect(fl); fl.connect(g); g.connect(this.sfxBus); src.start(t); src.stop(t + dur + 0.05);
       // (2) 초저음 서브 — 헤드폰·서브우퍼 전용 감각
       const sub = this.ctx.createOscillator(), sg = this.ctx.createGain();
       sub.type = 'triangle'; sub.frequency.setValueAtTime(big ? 104 : 128, t);
       sub.frequency.exponentialRampToValueAtTime(18, t + dur * 0.86);
-      sg.gain.setValueAtTime(0.66 * A, t); sg.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.9);
+      sg.gain.setValueAtTime(0.44 * A, t); sg.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.9);
       sub.connect(sg); sg.connect(this.sfxBus); sub.start(t); sub.stop(t + dur);
       // (3) 중저음 펀치 420→180Hz — 폰 스피커에서 실제로 들리는 "쿵"
       const p1 = this.ctx.createOscillator(), pg1 = this.ctx.createGain();
       p1.type = 'sine';
       p1.frequency.setValueAtTime(420, t); p1.frequency.exponentialRampToValueAtTime(178, t + 0.17);
-      pg1.gain.setValueAtTime(0.0001, t); pg1.gain.exponentialRampToValueAtTime(0.44 * A, t + 0.008);
+      pg1.gain.setValueAtTime(0.0001, t); pg1.gain.exponentialRampToValueAtTime(0.58 * A, t + 0.008);
       pg1.gain.exponentialRampToValueAtTime(0.001, t + (big ? 0.30 : 0.16));
       p1.connect(pg1); pg1.connect(this.sfxBus); p1.start(t); p1.stop(t + 0.34);
       const p2 = this.ctx.createOscillator(), pg2 = this.ctx.createGain();
       p2.type = 'triangle';
       p2.frequency.setValueAtTime(300, t); p2.frequency.exponentialRampToValueAtTime(186, t + 0.26);
-      pg2.gain.setValueAtTime(0.0001, t); pg2.gain.exponentialRampToValueAtTime(0.30 * A, t + 0.012);
+      pg2.gain.setValueAtTime(0.0001, t); pg2.gain.exponentialRampToValueAtTime(0.40 * A, t + 0.012);
       pg2.gain.exponentialRampToValueAtTime(0.001, t + (big ? 0.46 : 0.20));
       p2.connect(pg2); pg2.connect(this.sfxBus); p2.start(t); p2.stop(t + 0.5);
       // (4) 240~420Hz 몸통 노이즈 — "펑"의 존재감
       const bn = this.ctx.createBufferSource(); bn.buffer = this.noiseBuf;
       const bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.9;
       bp.frequency.setValueAtTime(420, t); bp.frequency.exponentialRampToValueAtTime(180, t + (big ? 0.42 : 0.22));
-      const bg = this.ctx.createGain(); bg.gain.setValueAtTime(0.32 * A, t);
+      const bg = this.ctx.createGain(); bg.gain.setValueAtTime(0.44 * A, t);
       bg.gain.exponentialRampToValueAtTime(0.001, t + (big ? 0.5 : 0.26));
       bn.connect(bp); bp.connect(bg); bg.connect(this.sfxBus); bn.start(t); bn.stop(t + 0.55);
       // (5) 금속 파열 크랙 — 고역 어택
       const cr = this.ctx.createBufferSource(); cr.buffer = this.noiseBuf; cr.playbackRate.value = 1.25;
       const hp = this.ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2600;
-      const cg2 = this.ctx.createGain(); cg2.gain.setValueAtTime(0.30 * A, t);
+      const cg2 = this.ctx.createGain(); cg2.gain.setValueAtTime(0.42 * A, t);
       cg2.gain.exponentialRampToValueAtTime(0.001, t + (big ? 0.26 : 0.12));
       cr.connect(hp); hp.connect(cg2); cg2.connect(this.sfxBus); cr.start(t); cr.stop(t + 0.3);
       // (6) 강판이 찢어지는 공진 링
@@ -2194,7 +2194,7 @@
       mr.type = 'sawtooth';
       mr.frequency.setValueAtTime(1860, t); mr.frequency.exponentialRampToValueAtTime(1180, t + 0.22);
       const mf = this.ctx.createBiquadFilter(); mf.type = 'bandpass'; mf.Q.value = 9; mf.frequency.value = 1650;
-      mg.gain.setValueAtTime(0.15 * A, t); mg.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+      mg.gain.setValueAtTime(0.20 * A, t); mg.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
       mr.connect(mf); mf.connect(mg); mg.connect(this.sfxBus); mr.start(t); mr.stop(t + 0.32);
     }
     // 일반 포탄 명중음 — 격파음과 확실히 구분되는 짧고 날카로운 금속 피격음
@@ -6308,6 +6308,53 @@
     histGuard: !!(history.state && history.state.canonGuard), histLen: history.length
   });
   // V9.1 검증 훅 — 폭발·파티클 상한·가드 상태를 읽기만 한다
+  // V9.1 검증 훅 — 폭발음을 오프라인 렌더해 대역별 에너지와 피크(클리핑)를 실측한다
+  window.__canonAudioProbe = async (burst = 1) => {
+    const sr = 48000, dur = 2.0, N = 4096;
+    const off = new OfflineAudioContext(1, Math.floor(sr * dur), sr);
+    const save = { ctx: audio.ctx, sfx: audio.sfxBus, nb: audio.noiseBuf, expT: audio._expT };
+    const run = async (useLimiter) => {
+      audio.ctx = off;
+      const bus = off.createGain(); bus.gain.value = audio.sfxVol * 0.65;
+      if (useLimiter && off.createDynamicsCompressor) {
+        const mast = off.createGain(); mast.gain.value = 0.72;
+        const comp = off.createDynamicsCompressor();
+        comp.threshold.value = -11; comp.knee.value = 8; comp.ratio.value = 8;
+        comp.attack.value = 0.003; comp.release.value = 0.22;
+        bus.connect(mast); mast.connect(comp); comp.connect(off.destination);
+      } else {
+        bus.connect(off.destination);
+      }
+      audio.sfxBus = bus;
+      const nb = off.createBuffer(1, Math.floor(sr * 2.5), sr);
+      const ch = nb.getChannelData(0);
+      for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+      audio.noiseBuf = nb; audio._expT = [];
+      for (let i = 0; i < burst; i++) audio.playExplosion(true);
+      const buf = await off.startRendering();
+      return buf.getChannelData(0);
+    };
+    const d = await run(true);
+    audio.ctx = save.ctx; audio.sfxBus = save.sfx; audio.noiseBuf = save.nb; audio._expT = save.expT;
+    let peak = 0;
+    for (let i = 0; i < d.length; i++) if (Math.abs(d[i]) > peak) peak = Math.abs(d[i]);
+    // 0~0.25초 구간 Hann 윈도우 DFT → 대역별 에너지
+    const seg = new Float32Array(N);
+    for (let i = 0; i < N; i++) seg[i] = d[i] * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / N));
+    const bands = [[20, 180], [180, 420], [420, 1500], [1500, 2600], [2600, 6000], [6000, 12000]];
+    const energy = bands.map(() => 0);
+    for (let k = 1; k <= 520; k++) {
+      const f = k * sr / N;
+      let re = 0, im = 0;
+      for (let i = 0; i < N; i++) { const a = 2 * Math.PI * k * i / N; re += seg[i] * Math.cos(a); im -= seg[i] * Math.sin(a); }
+      const p = re * re + im * im;
+      for (let b = 0; b < bands.length; b++) if (f >= bands[b][0] && f < bands[b][1]) energy[b] += p;
+    }
+    const total = energy.reduce((a, b) => a + b, 0) || 1;
+    const out = { burst, peak: +peak.toFixed(3), bands: {} };
+    bands.forEach((b, i) => { out.bands[`${b[0]}-${b[1]}Hz`] = +(100 * energy[i] / total).toFixed(1); });
+    return out;
+  };
   window.__canonTestFx = (kind, dist = 40, up = 3, sideOff = null) => {   // 검증용: 카메라 정면 dist m 지점에 명중/격파/유폭 단발 주입
     const d = new THREE.Vector3(); camera.getWorldDirection(d);
     d.y = 0; if (d.lengthSq() < 1e-5) d.set(0, 0, -1);
