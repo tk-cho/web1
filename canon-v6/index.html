@@ -6717,7 +6717,9 @@
     }
     state.phaseGap = 3.6;                    // V9.0: 한 판 2~3분 — 정비 간격을 짧게
     state.artyQueue.length = 0;
-    showBanner(`${state.phase}단계 격파 — ${PHASE_NAMES[state.phase - 1]} 와해!`, '#34d399', 'objective');
+    showBanner(isEN()
+      ? `STAGE ${state.phase} CLEARED — ${stName(state.phase - 1)} broken!`
+      : `${state.phase}단계 격파 — ${PHASE_NAMES[state.phase - 1]} 와해!`, '#34d399', 'objective');
     comms.say('본부', `${state.phase}단계 제압 완료! 정비 후 다음 단계로 진입한다!`, { prio: true });
     phaseRepair();
   }
