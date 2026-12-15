@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>PROJECT CANON V9.0 — 상용 1차 빌드 · 5단계 캠페인 · 원터치 모바일 기갑전 · 연구 4호</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>PROJECT CANON V9.1 — 상용 1차 빌드 · 5단계 캠페인 · 원터치 모바일 기갑전 · 연구 4호</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -854,7 +854,7 @@
   }
 
   /* ============================================================================
-     V9.0 — 상용 1차 빌드
+     V9.1 — 상용 1차 빌드 + 폭발 고도화 + 뒤로가기 이탈 가드
      간소화 HUD(하단 3버튼) · 우상단 전술/설정 드로어 · 캠페인/상점/광고 패널
      ============================================================================ */
 
@@ -881,15 +881,15 @@
   }
   body.v9-mode #mobile-right {
     position: fixed; display: flex; flex-direction: row; align-items: center;
-    right: calc(16px + env(safe-area-inset-right, 0px));
-    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    right: calc(18px + env(safe-area-inset-right, 0px));
+    bottom: calc(30px + env(safe-area-inset-bottom, 0px));
     z-index: 24;
   }
   body.v9-mode #touch-fire { width: clamp(92px, 26vw, 116px); height: clamp(92px, 26vw, 116px); }
   body.v9-mode #touch-fire .fire-txt { font-size: clamp(14px, 4vw, 18px); }
   body.v9-mode #touch-fire .fire-sub { font-size: 9px; }
   body.v9-mode #banner-msg {
-    top: auto !important; bottom: calc(196px + env(safe-area-inset-bottom, 0px)) !important;
+    top: auto !important; bottom: calc(214px + env(safe-area-inset-bottom, 0px)) !important;
     font-size: 14px; max-width: 88vw; line-height: 1.35; padding: 6px 14px;
   }
   body.v9-mode #voice-badge { top: calc(52px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); max-width: 82vw; }
@@ -941,8 +941,8 @@
   /* ---------- 특수기 버튼 (발사 버튼 위) ---------- */
   #touch-special {
     position: fixed; z-index: 25; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    right: calc(34px + env(safe-area-inset-right, 0px));
-    bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+    right: calc(36px + env(safe-area-inset-right, 0px));
+    bottom: calc(146px + env(safe-area-inset-bottom, 0px));
     width: clamp(58px, 16vw, 72px); height: clamp(58px, 16vw, 72px); border-radius: 50%;
     background: radial-gradient(circle at 50% 58%, rgba(26,38,60,0.94) 0%, rgba(8,12,20,0.94) 76%);
     border: 1.5px solid rgba(56,189,248,0.6); color: #bae6fd;
@@ -956,13 +956,13 @@
   #touch-special.cool { opacity: 0.55; }
   #touch-special:active { transform: scale(0.95); }
   @media (max-height: 520px) {
-    #touch-special { bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
+    #touch-special { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
   }
 
   /* ---------- 1줄 플레이 가이드 ---------- */
   #v9-guide {
     position: fixed; left: 50%; transform: translateX(-50%);
-    bottom: calc(152px + env(safe-area-inset-bottom, 0px)); z-index: 23;
+    bottom: calc(176px + env(safe-area-inset-bottom, 0px)); z-index: 23;
     max-width: 88vw; padding: 5px 13px; border-radius: 999px;
     background: rgba(6,12,20,0.74); border: 1px solid rgba(56,189,248,0.38);
     color: #e0f2fe; font-size: 11px; font-weight: 800; letter-spacing: 0.1px;
@@ -971,7 +971,7 @@
     text-shadow: 0 1px 4px rgba(0,0,0,0.9);
   }
   #v9-guide.on { opacity: 1; }
-  @media (max-height: 520px) { #v9-guide { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); font-size: 10.5px; } }
+  @media (max-height: 520px) { #v9-guide { bottom: calc(118px + env(safe-area-inset-bottom, 0px)); font-size: 10.5px; } }
 
   /* ---------- 악천후(야간) 오버레이 ---------- */
   #v9-night {
@@ -1105,6 +1105,13 @@
     border: 1px solid rgba(52,211,153,0.65); color: #a7f3d0; background: rgba(6,78,59,0.35);
   }
   .v9-end-badge.lose { border-color: rgba(251,113,133,0.7); color: #fecdd3; background: rgba(76,5,25,0.45); }
+  /* V9.1 전투 중 뒤로가기 확인 모달 */
+  .v9-end-badge.hold { border-color: rgba(251,191,36,0.7); color: #fde68a; background: rgba(84,56,8,0.45); }
+  #v9-exit .v9-exit-box { max-width: 400px; text-align: center; }
+  #v9-exit .v9-title { font-size: 18.5px; margin: 4px 0 8px; }
+  #v9-exit .v9-subline { font-size: 12px; margin-bottom: 14px; }
+  #v9-exit .v9-go { padding: 15px !important; }
+  #v9-exit .v9-mini-row { margin-top: 8px; }
   .v9-end-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 10px; }
   .v9-end-stats .v9-stat { padding: 6px 5px; text-align: center; }
   .v9-end-stats .v9-stat b { font-size: 13.5px; }
@@ -1625,7 +1632,7 @@
         <button class="dr-btn quit" type="button" onclick="window._v9QuitToTitle()">기지로 복귀</button>
       </div>
     </div>
-    <p class="v9-hint-line">V9.0 상용 1차 빌드 — 5단계 캠페인 · 4종 업그레이드 · 보상형 광고는 판 종료 시에만</p>
+    <p class="v9-hint-line">V9.1 상용 1차 빌드 — 5단계 캠페인 · 4종 업그레이드 · 보상형 광고는 판 종료 시에만</p>
   </div>
 </div>
 
@@ -1633,7 +1640,7 @@
 <div id="overlay" class="modal-bg">
   <div class="modal v9-modal">
     <div id="gift-banner" class="gift-ribbon"></div>
-    <div class="v9-brand">PROJECT CANON <b>V9.0</b></div>
+    <div class="v9-brand">PROJECT CANON <b>V9.1</b></div>
     <h1 class="v9-title">원터치 <span>기갑전</span> · 5단계 캠페인</h1>
     <p class="v9-subline" id="v9-start-sub">조이스틱으로 기동 · 적 전차를 탭하면 자동 조준 · FIRE 로 사격</p>
     <div class="v9-stat-row">
@@ -1649,7 +1656,7 @@
       <button class="v9-mini" type="button" onclick="window._v9ToggleDrawer(true)">전술/설정</button>
       <button class="v9-mini" type="button" onclick="window._openSettings()">사운드</button>
     </div>
-    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V9.0 · 상용 1차 빌드</p>
+    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V9.1 · 상용 1차 빌드</p>
     <p id="modal-result" style="display:none; font-size:14px; font-weight:800;"></p>
   </div>
 </div>
@@ -1699,6 +1706,19 @@
     <div class="cnt" id="v9-ad-count">3</div>
     <div class="st" id="v9-ad-state">스폰서 메시지 재생 중…</div>
     <button class="close" type="button" onclick="window._v9AdAbort()">광고 닫기 (보상 없음)</button>
+  </div>
+</div>
+
+<!-- ============================= 전투 중 뒤로가기 확인 모달 (V9.1) ============================= -->
+<div id="v9-exit" class="modal-bg" style="display:none; z-index:90;">
+  <div class="modal v9-modal v9-exit-box" role="dialog" aria-modal="true" aria-labelledby="v9-exit-title">
+    <div class="v9-end-badge hold">BATTLE IN PROGRESS</div>
+    <h2 class="v9-title" id="v9-exit-title">전투를 종료하고 나가시겠습니까?</h2>
+    <p class="v9-subline">뒤로가기(◀)를 눌러 전투가 중단될 뻔했습니다.<br>계속 싸우면 지금까지의 격파·골드가 그대로 유지됩니다.</p>
+    <button id="v9-exit-stay" class="btn-start v9-go" type="button">계속 싸우기</button>
+    <div class="v9-mini-row">
+      <button id="v9-exit-leave" class="v9-mini" type="button">나가기 (기지로)</button>
+    </div>
   </div>
 </div>
 
@@ -1785,15 +1805,25 @@
     constructor() {
       this.ctx = null; this.master = null; this.bgmBus = null; this.sfxBus = null;
       this.reverb = null; this.noiseBuf = null; this.engOsc = null; this.engGain = null;
-      this.bgmInterval = null; this.barStep = 0;
+      this.bgmInterval = null; this.barStep = 0; this.limiter = null; this._expT = [];
+      this._bigN = 0; this._hitN = 0; this._secN = 0;          // V9.1 검증용 계수
       this.bgmVol = 0.55; this.sfxVol = 0.80; this.voiceOn = true; this.duck = 1;
     }
     init() {
       if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
       const AC = window.AudioContext || window.webkitAudioContext;
       this.ctx = new AC();
+      // V9.1: 마스터 앞단 리미터 — 연속 폭발이 겹쳐도 찢어지거나 귀가 아프지 않게 상한을 건다
       this.master = this.ctx.createGain(); this.master.gain.value = 0.72;
-      this.master.connect(this.ctx.destination);
+      if (this.ctx.createDynamicsCompressor) {
+        const comp = this.ctx.createDynamicsCompressor();
+        comp.threshold.value = -11; comp.knee.value = 8; comp.ratio.value = 8;
+        comp.attack.value = 0.003; comp.release.value = 0.22;
+        this.master.connect(comp); comp.connect(this.ctx.destination);
+        this.limiter = comp;
+      } else {
+        this.master.connect(this.ctx.destination);
+      }
 
       this.bgmBus = this.ctx.createGain(); this.bgmBus.gain.value = this.bgmVol * 0.42;
       this.sfxBus = this.ctx.createGain(); this.sfxBus.gain.value = this.sfxVol * 0.65;
@@ -2049,6 +2079,7 @@
     // 2차 탄약고 유폭 — 낮게 깔리는 이중 폭발
     playWreckSecondary() {
       if (!this.ctx) return;
+      this._secN++;
       const t = this.ctx.currentTime, dur = 1.35;
       const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf;
       const fl = this.ctx.createBiquadFilter(); fl.type = 'lowpass';
@@ -2104,17 +2135,89 @@
       og.gain.setValueAtTime(0.12, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.95);
       o.connect(og); og.connect(this.sfxBus); o.start(t); o.stop(t + 0.98);
     }
+    // V9.1 동시 폭발 음량 상한 — 0.25초 안에 겹치는 폭발은 게인을 자동으로 낮춘다
+    explosionGain() {
+      if (!this.ctx) return 1;
+      const now = this.ctx.currentTime;
+      this._expT = (this._expT || []).filter(t => now - t < 0.25);
+      const n = this._expT.length;
+      this._expT.push(now);
+      return n === 0 ? 1 : (n === 1 ? 0.72 : 0.46);
+    }
+    // 적 전차 격파음 — ① 저역 럼블 ② 초저음 서브 ③ 180~420Hz 중저음 펀치(폰 스피커용)
+    //   ④ 몸통 노이즈 ⑤ 금속 파열 크랙(고역 어택) ⑥ 강판 공진 링
     playExplosion(big = true) {
       if (!this.ctx) return;
-      const t = this.ctx.currentTime, dur = big ? 1.85 : 0.72;
+      this._bigN++;
+      const t = this.ctx.currentTime, dur = big ? 1.55 : 0.66;
+      const A = (big ? 1 : 0.44) * this.explosionGain();      // 동시 폭발 상한
+      // (1) 저역 럼블 — 몸통
       const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf;
-      const fl = this.ctx.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.setValueAtTime(1250, t); fl.frequency.exponentialRampToValueAtTime(42, t + dur);
-      const g = this.ctx.createGain(); g.gain.setValueAtTime(big ? 0.85 : 0.36, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      const fl = this.ctx.createBiquadFilter(); fl.type = 'lowpass';
+      fl.frequency.setValueAtTime(1400, t); fl.frequency.exponentialRampToValueAtTime(58, t + dur);
+      const g = this.ctx.createGain(); g.gain.setValueAtTime(0.8 * A, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
       src.connect(fl); fl.connect(g); g.connect(this.sfxBus); src.start(t); src.stop(t + dur + 0.05);
+      // (2) 초저음 서브 — 헤드폰·서브우퍼 전용 감각
       const sub = this.ctx.createOscillator(), sg = this.ctx.createGain();
-      sub.type = 'triangle'; sub.frequency.setValueAtTime(big ? 98 : 120, t); sub.frequency.exponentialRampToValueAtTime(16, t + dur * 0.88);
-      sg.gain.setValueAtTime(big ? 0.75 : 0.32, t); sg.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.92);
+      sub.type = 'triangle'; sub.frequency.setValueAtTime(big ? 104 : 128, t);
+      sub.frequency.exponentialRampToValueAtTime(18, t + dur * 0.86);
+      sg.gain.setValueAtTime(0.66 * A, t); sg.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.9);
       sub.connect(sg); sg.connect(this.sfxBus); sub.start(t); sub.stop(t + dur);
+      // (3) 중저음 펀치 420→180Hz — 폰 스피커에서 실제로 들리는 "쿵"
+      const p1 = this.ctx.createOscillator(), pg1 = this.ctx.createGain();
+      p1.type = 'sine';
+      p1.frequency.setValueAtTime(420, t); p1.frequency.exponentialRampToValueAtTime(178, t + 0.17);
+      pg1.gain.setValueAtTime(0.0001, t); pg1.gain.exponentialRampToValueAtTime(0.44 * A, t + 0.008);
+      pg1.gain.exponentialRampToValueAtTime(0.001, t + (big ? 0.30 : 0.16));
+      p1.connect(pg1); pg1.connect(this.sfxBus); p1.start(t); p1.stop(t + 0.34);
+      const p2 = this.ctx.createOscillator(), pg2 = this.ctx.createGain();
+      p2.type = 'triangle';
+      p2.frequency.setValueAtTime(300, t); p2.frequency.exponentialRampToValueAtTime(186, t + 0.26);
+      pg2.gain.setValueAtTime(0.0001, t); pg2.gain.exponentialRampToValueAtTime(0.30 * A, t + 0.012);
+      pg2.gain.exponentialRampToValueAtTime(0.001, t + (big ? 0.46 : 0.20));
+      p2.connect(pg2); pg2.connect(this.sfxBus); p2.start(t); p2.stop(t + 0.5);
+      // (4) 240~420Hz 몸통 노이즈 — "펑"의 존재감
+      const bn = this.ctx.createBufferSource(); bn.buffer = this.noiseBuf;
+      const bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.9;
+      bp.frequency.setValueAtTime(420, t); bp.frequency.exponentialRampToValueAtTime(180, t + (big ? 0.42 : 0.22));
+      const bg = this.ctx.createGain(); bg.gain.setValueAtTime(0.32 * A, t);
+      bg.gain.exponentialRampToValueAtTime(0.001, t + (big ? 0.5 : 0.26));
+      bn.connect(bp); bp.connect(bg); bg.connect(this.sfxBus); bn.start(t); bn.stop(t + 0.55);
+      // (5) 금속 파열 크랙 — 고역 어택
+      const cr = this.ctx.createBufferSource(); cr.buffer = this.noiseBuf; cr.playbackRate.value = 1.25;
+      const hp = this.ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2600;
+      const cg2 = this.ctx.createGain(); cg2.gain.setValueAtTime(0.30 * A, t);
+      cg2.gain.exponentialRampToValueAtTime(0.001, t + (big ? 0.26 : 0.12));
+      cr.connect(hp); hp.connect(cg2); cg2.connect(this.sfxBus); cr.start(t); cr.stop(t + 0.3);
+      // (6) 강판이 찢어지는 공진 링
+      const mr = this.ctx.createOscillator(), mg = this.ctx.createGain();
+      mr.type = 'sawtooth';
+      mr.frequency.setValueAtTime(1860, t); mr.frequency.exponentialRampToValueAtTime(1180, t + 0.22);
+      const mf = this.ctx.createBiquadFilter(); mf.type = 'bandpass'; mf.Q.value = 9; mf.frequency.value = 1650;
+      mg.gain.setValueAtTime(0.15 * A, t); mg.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+      mr.connect(mf); mf.connect(mg); mg.connect(this.sfxBus); mr.start(t); mr.stop(t + 0.32);
+    }
+    // 일반 포탄 명중음 — 격파음과 확실히 구분되는 짧고 날카로운 금속 피격음
+    playHitMetal(hard = 1) {
+      if (!this.ctx) return;
+      this._hitN++;
+      const t = this.ctx.currentTime, g0 = Math.min(1, 0.55 + 0.45 * hard);
+      const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf;
+      const bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 2.6;
+      bp.frequency.setValueAtTime(2600, t); bp.frequency.exponentialRampToValueAtTime(1500, t + 0.09);
+      const g = this.ctx.createGain(); g.gain.setValueAtTime(0.40 * g0, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+      src.connect(bp); bp.connect(g); g.connect(this.sfxBus); src.start(t); src.stop(t + 0.14);
+      const o = this.ctx.createOscillator(), og = this.ctx.createGain();
+      o.type = 'square';
+      o.frequency.setValueAtTime(2100, t); o.frequency.exponentialRampToValueAtTime(1250, t + 0.1);
+      og.gain.setValueAtTime(0.11 * g0, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+      o.connect(og); og.connect(this.sfxBus); o.start(t); o.stop(t + 0.15);
+      const th = this.ctx.createOscillator(), tg = this.ctx.createGain();
+      th.type = 'sine';
+      th.frequency.setValueAtTime(220, t); th.frequency.exponentialRampToValueAtTime(150, t + 0.07);
+      tg.gain.setValueAtTime(0.20 * g0, t); tg.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+      th.connect(tg); tg.connect(this.sfxBus); th.start(t); th.stop(t + 0.1);
     }
   }
   const audio = new EpicSymphonyAudio();
@@ -3686,6 +3789,7 @@
   // ============================================================================
   const allies = [], enemies = [], aircrafts = [], drones = [], bombs = [];
   const projectiles = [], particles = [], shockDomes = [], activeFires = [], flyingTurrets = [], laserBeams = [];
+  const blastQueue = [];            // V9.1 탄약고 2차 유폭 예약 큐 (동시 5발 상한)
   const geoShockRing = new THREE.RingGeometry(1, 1.22, 44);
   const geoSphere = new THREE.SphereGeometry(1, 7, 7), geoDebris = new THREE.DodecahedronGeometry(0.22, 0), geoRing = new THREE.TorusGeometry(0.65, 0.085, 8, 20);
 
@@ -3882,62 +3986,104 @@
     const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([p0.clone(), p1.clone()]), new THREE.LineBasicMaterial({ color: col }));
     scene.add(l); laserBeams.push({ line: l, life: 0.14 });
   }
-  function spawnExplosion(pos, big = true) {
-    audio.playExplosion(big);
-    if (pos.distanceTo(playerRoot.position) < 110) state.screenShake = Math.max(state.screenShake, big ? 0.56 : 0.22);
+  // V9.1 폭발 예산 — 0.2초 안에 겹치는 폭발은 파티클 수를 자동으로 줄여 폰 프레임을 지킨다
+  const FXB = { t: [] };
+  // V9.1 검증용 계수기 (읽기 전용 노출)
+  const FXMET = { impact: 0, big: 0, secondary: 0, peakSmoke: 0, peakSpark: 0, peakDebris: 0 };
+  function blastBudget() {
+    const now = performance.now();
+    FXB.t = FXB.t.filter(x => now - x < 200);
+    const n = FXB.t.length;
+    FXB.t.push(now);
+    return n === 0 ? 1 : (n === 1 ? 0.72 : (n === 2 ? 0.48 : 0.30));
+  }
+  // V9.1 일반 포탄 명중 — 작은 스파크·파편 + 짧은 금속 피격음 (격파와 확실히 구분)
+  function spawnImpactHit(pos, s = 1) {
+    FXMET.impact++;
+    audio.playHitMetal(1);
+    if (pos.distanceTo(playerRoot.position) < 90) state.screenShake = Math.max(state.screenShake, 0.14);
     const px = pos.x, py = pos.y, pz = pos.z;
-    // 1) 섬광 (한 프레임짜리 강한 빛무리)
-    emitSpark(px, py + 0.9, pz, 0, 0, 0, 0xfff3d2, big ? 1.7 : 0.9, big ? 2.4 : 1.3, big ? 0.10 : 0.07, 0.85, 0, 0);
-    // 2) 화염: 작은 입자를 촘촘히 뿜어 올려 화구를 만든다 (큰 원반 금지)
-    const nFire = big ? 34 : 14;
+    emitSpark(px, py + 0.5, pz, 0, 0, 0, 0xfff1c8, 0.8, 1.1, 0.06, 0.85, 0, 0);
+    for (let i = 0, n = Math.max(3, Math.round(7 * s)); i < n; i++) {
+      emitSpark(px, py + 0.4, pz, (Math.random() - 0.5) * 14, Math.random() * 10 + 2, (Math.random() - 0.5) * 14,
+        i % 2 ? 0xffd27a : 0xffe9b8, 0.30, 0.10, 0.26 + Math.random() * 0.2, 0.9, -18, 0.4);
+    }
+    for (let i = 0, n = Math.max(2, Math.round(4 * s)); i < n; i++) {
+      emitSmoke(px + (Math.random() - 0.5) * 0.9, py + 0.3, pz + (Math.random() - 0.5) * 0.9,
+        (Math.random() - 0.5) * 3, 0.7 + Math.random(), (Math.random() - 0.5) * 3, 0x9c8d72,
+        0.5, 1.6, 0.45 + Math.random() * 0.2, 0.24, -0.3, 2.0, 1.6);
+    }
+    if (Math.random() < 0.55) {                       // 작은 지면 링 — 화면이 시끄러워지지 않게 절반만
+      const rm = new THREE.MeshBasicMaterial({ color: 0xdfeaf2, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
+      const rg = new THREE.Mesh(geoShockRing, rm);
+      rg.rotation.x = -Math.PI / 2; rg.position.set(px, py + 0.14, pz); scene.add(rg);
+      shockDomes.push({ mesh: rg, life: 0.26, maxLife: 0.26, maxScale: 5 });
+    }
+    for (let i = 0, n = Math.max(1, Math.round(2 * s)); i < n; i++) {
+      spawnParticle(new THREE.Vector3(px, py + 0.6, pz),
+        new THREE.Vector3((Math.random() - 0.5) * 9, Math.random() * 7 + 2, (Math.random() - 0.5) * 9),
+        0x323740, 0.42, 0.7, 0, -22, 1, true);
+    }
+  }
+  function spawnExplosion(pos, big = true) {
+    const s = blastBudget();                          // V9.1 동시 폭발 수 상한
+    if (!big) { spawnImpactHit(pos, s); return; }     // 명중은 가볍게 — 격파와 구분
+    FXMET.big++;
+    audio.playExplosion(true);
+    if (pos.distanceTo(playerRoot.position) < 110) state.screenShake = Math.max(state.screenShake, 0.56);
+    const px = pos.x, py = pos.y, pz = pos.z;
+    // 1) 강한 섬광 (한 프레임짜리 빛무리)
+    emitSpark(px, py + 0.9, pz, 0, 0, 0, 0xfff3d2, 1.7, 2.4, 0.10, 0.85, 0, 0);
+    // 2) 1차 화염구 — 작은 입자를 촘촘히 뿜어 올린다 (큰 원반 금지)
+    const nFire = Math.max(10, Math.round(30 * s));
     for (let i = 0; i < nFire; i++) {
-      const a = Math.random() * 6.283, r = Math.random() * (big ? 2.4 : 1.1);
-      const up = Math.random() * (big ? 8.5 : 4.2) + 2.2;
+      const a = Math.random() * 6.283, r = Math.random() * 2.4;
+      const up = Math.random() * 8.5 + 2.2;
       const hex = i % 4 === 0 ? 0xffd98a : (i % 4 === 1 ? 0xffab4a : (i % 4 === 2 ? 0xf0722a : 0xff8a3a));
       emitSpark(px + Math.cos(a) * r, py + 0.7 + Math.random() * 1.1, pz + Math.sin(a) * r,
         Math.cos(a) * (1.2 + Math.random() * 2.6), up, Math.sin(a) * (1.2 + Math.random() * 2.6),
-        hex, big ? 0.9 + Math.random() * 1.1 : 0.5, big ? 1.9 + Math.random() * 1.4 : 1.0,
-        big ? 0.32 + Math.random() * 0.26 : 0.24, 0.62, 1.8, 1.2);
+        hex, 0.9 + Math.random() * 1.1, 1.9 + Math.random() * 1.4,
+        0.32 + Math.random() * 0.26, 0.62, 1.8, 1.2);
     }
-    // 화구의 무게감 (어두운 주황 덩어리 · 일반 블렌딩)
-    for (let i = 0; i < (big ? 10 : 4); i++) {
-      const a = Math.random() * 6.283, r = Math.random() * (big ? 2.0 : 1.0);
+    // 화구의 무게감 — 불꽃 수명을 0.7초 안으로 묶어 다음 조준 시야를 오래 가리지 않는다
+    for (let i = 0, n = Math.max(4, Math.round(9 * s)); i < n; i++) {
+      const a = Math.random() * 6.283, r = Math.random() * 2.0;
       emitSmoke(px + Math.cos(a) * r, py + 1.0 + Math.random() * 1.6, pz + Math.sin(a) * r,
         Math.cos(a) * 1.2, 2.4 + Math.random() * 2.6, Math.sin(a) * 1.2,
-        0x8a3a12, big ? 1.6 : 0.9, big ? 3.4 : 1.7, big ? 0.55 : 0.34, 0.42, 1.2, 1.1, 1.4);
+        0x8a3a12, 1.6, 3.2, 0.42 + Math.random() * 0.26, 0.40, 1.2, 1.1, 1.5);
     }
-    // 3) 연기 기둥 (검은 연기가 위로 피어오름)
-    const nSmoke = big ? 26 : 10;
+    // 3) 연기 기둥 — 1.4~2.4초로 짧게 (화면을 오래 덮지 않게)
+    const nSmoke = Math.max(7, Math.round(18 * s));
     for (let i = 0; i < nSmoke; i++) {
-      const a = Math.random() * 6.283, r = Math.random() * (big ? 5 : 2);
+      const a = Math.random() * 6.283, r = Math.random() * 4.4;
       emitSmoke(px + Math.cos(a) * r, py + 1.0 + Math.random() * 2.2, pz + Math.sin(a) * r,
-        Math.cos(a) * (0.8 + Math.random() * 2), 2.2 + Math.random() * (big ? 6 : 3), Math.sin(a) * (0.8 + Math.random() * 2),
+        Math.cos(a) * (0.8 + Math.random() * 2), 2.2 + Math.random() * 5.2, Math.sin(a) * (0.8 + Math.random() * 2),
         i % 4 === 0 ? 0x24252a : (i % 4 === 1 ? 0x36363a : 0x2c2c30),
-        big ? 1.8 : 0.9, big ? 6.4 : 2.9, big ? 2.6 + Math.random() * 1.6 : 1.2, 0.50, 0.5, 0.55, 1.4);
+        1.7, 5.4, 1.45 + Math.random() * 0.95, 0.42, 0.5, 0.6, 1.5);
     }
-    // 4) 지면 흙먼지 고리 (충격으로 사방으로 퍼지는 먼지)
-    for (let i = 0; i < (big ? 16 : 7); i++) {
-      const a = (i / (big ? 16 : 7)) * 6.283 + Math.random() * 0.3;
+    // 4) 지면 충격 흙먼지 고리
+    const nDust = Math.max(8, Math.round(16 * Math.max(0.6, s)));
+    for (let i = 0; i < nDust; i++) {
+      const a = (i / nDust) * 6.283 + Math.random() * 0.3;
       emitSmoke(px + Math.cos(a) * 1.2, py + 0.35, pz + Math.sin(a) * 1.2,
-        Math.cos(a) * (big ? 9 : 4.5), 0.5 + Math.random(), Math.sin(a) * (big ? 9 : 4.5),
-        0x9c8d72, big ? 1.5 : 0.8, big ? 4.6 : 2.2, big ? 1.1 : 0.6, 0.34, -0.2, 2.4, 1.8);
+        Math.cos(a) * 9, 0.5 + Math.random(), Math.sin(a) * 9,
+        0x9c8d72, 1.5, 4.4, 1.05, 0.32, -0.2, 2.4, 1.8);
     }
     // 5) 파편 불꽃
-    for (let i = 0; i < (big ? 18 : 7); i++) {
-      emitSpark(px, py + 1.1, pz, (Math.random() - 0.5) * (big ? 26 : 12), Math.random() * (big ? 18 : 9) + 4, (Math.random() - 0.5) * (big ? 26 : 12),
-        i % 2 ? 0xffd27a : 0xffe9b8, big ? 0.45 : 0.25, big ? 0.16 : 0.1, big ? 0.9 + Math.random() * 0.6 : 0.5, 0.95, -18, 0.3);
+    for (let i = 0, n = Math.max(7, Math.round(18 * s)); i < n; i++) {
+      emitSpark(px, py + 1.1, pz, (Math.random() - 0.5) * 26, Math.random() * 18 + 4, (Math.random() - 0.5) * 26,
+        i % 2 ? 0xffd27a : 0xffe9b8, 0.45, 0.16, 0.9 + Math.random() * 0.6, 0.95, -18, 0.3);
     }
     // 6) 충격파 (지면을 타고 퍼지는 얇은 고리)
-    const ringMat = new THREE.MeshBasicMaterial({ color: big ? 0xffd9a0 : 0xdfeaf2, transparent: true, opacity: big ? 0.5 : 0.32, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
-    const ringG = geoShockRing;
-    const ring = new THREE.Mesh(ringG, ringMat);
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
+    const ring = new THREE.Mesh(geoShockRing, ringMat);
     ring.rotation.x = -Math.PI / 2; ring.position.set(px, py + 0.18, pz); scene.add(ring);
-    shockDomes.push({ mesh: ring, life: big ? 0.55 : 0.34, maxLife: big ? 0.55 : 0.34, maxScale: big ? 17 : 7 });
+    shockDomes.push({ mesh: ring, life: 0.55, maxLife: 0.55, maxScale: 17 });
     // 7) 파편 덩어리
-    for (let i = 0; i < (big ? 7 : 3); i++) {
+    for (let i = 0, n = Math.max(3, Math.round(7 * s)); i < n; i++) {
       spawnParticle(new THREE.Vector3(px, py + 1.2, pz),
         new THREE.Vector3((Math.random() - 0.5) * 16, Math.random() * 12 + 4, (Math.random() - 0.5) * 16),
-        0x323740, big ? 0.9 : 0.5, big ? 1.4 : 0.8, 0, -24, 1, true);
+        0x323740, 0.9, 1.4, 0, -24, 1, true);
     }
   }
   function attachFire(anchor, offset, intensity = 1.0) { if (activeFires.length < 28) activeFires.push({ anchor, offset: offset.clone(), timer: 0, intensity }); }
@@ -5983,6 +6129,7 @@
     projectiles.forEach(p => scene.remove(p.mesh)); projectiles.length = 0;
     flyingTurrets.forEach(ft => scene.remove(ft.mesh)); flyingTurrets.length = 0;
     wrecks.length = 0; clearDamageTags(); TrackMarks.reset();
+    blastQueue.length = 0;                     // V9.1 대기 중인 2차 유폭 타이머도 초기화
     artyShells.forEach(s => scene.remove(s.mesh)); artyShells.length = 0;
     casFlights.forEach(c => scene.remove(c.root)); casFlights.length = 0;
     casBombs.forEach(c => scene.remove(c.mesh)); casBombs.length = 0;
@@ -6003,7 +6150,7 @@
     const R = RANKS[state.rank];
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
     const tag = document.getElementById('hud-mode-tag');
-    if (tag) tag.textContent = `CANON V9.0 · ${R.label} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
+    if (tag) tag.textContent = `CANON V9.1 · ${R.label} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
   }
   function spawnPhase(idx) { V9.spawnStage(idx); }
   function phaseRepair() {
@@ -6080,7 +6227,7 @@
     state.ecmActive = 0; state.ecmCd = 0; state.ecmLocks = 0;
     state.jetSpawnTimer = 5.5; state.droneSpawnTimer = 3.5;
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
-    document.getElementById('hud-mode-tag').textContent = `CANON V9.0 · ${R.label} · ${echelon}`;
+    document.getElementById('hud-mode-tag').textContent = `CANON V9.1 · ${R.label} · ${echelon}`;
     document.getElementById('hud-echelon').textContent = echelon + (R.ifv ? ' + 기계화' : '');
     updateDriveUI();
     updateCmdUI();
@@ -6098,7 +6245,99 @@
     return;
   }
 
-  function startBattle() { buildForces(false); }
+  function startBattle() {
+    buildForces(false);
+    exitGuardArm();                     // V9.1 전투 시작 = 뒤로가기 가드 적재
+  }
+
+  // ============================================================================
+  // 7-b. V9.1 안드로이드 뒤로가기(◀) 이탈 가드 — 전투 중에만 동작
+  //   · 출격 시 history 에 안전 상태를 한 장 쌓고 pushState 로 되돌린다
+  //   · popstate 를 가로채 확인 모달을 띄우고, [계속 싸우기] 면 가드를 다시 적재
+  //   · 타이틀·종료 화면(state.running === false) 에서는 막지 않는다
+  // ============================================================================
+  const ExitGuard = { armed: false, modal: false, blocks: 0 };
+  function exitGuardArm() {
+    if (ExitGuard.armed) return true;
+    // 이미 가드 상태가 쌓여 있으면(재출격·부활) 중복 push 없이 재사용
+    if (history.state && history.state.canonGuard) { ExitGuard.armed = true; return true; }
+    try { history.pushState({ canonGuard: 1, t: Date.now() }, ''); } catch (_) { return false; }
+    ExitGuard.armed = true;
+    return true;
+  }
+  function exitGuardHide() {
+    const m = document.getElementById('v9-exit');
+    if (m) m.style.display = 'none';
+    ExitGuard.modal = false;
+  }
+  function exitGuardDisarm() { ExitGuard.armed = false; exitGuardHide(); }
+  function exitGuardShow() {
+    if (ExitGuard.modal) return;
+    ExitGuard.modal = true;
+    ExitGuard.blocks++;
+    const m = document.getElementById('v9-exit');
+    if (m) m.style.display = 'flex';
+  }
+  function exitGuardStay() {
+    exitGuardHide();
+    if (state.running) exitGuardArm();   // 모달을 다시 쌓아 다음 ◀도 막는다
+    else exitGuardDisarm();
+  }
+  function exitGuardLeave() {
+    exitGuardDisarm();
+    state.running = false;
+    try { v9QuitToTitle(); } catch (_) {
+      const ov = document.getElementById('overlay');
+      if (ov) ov.style.display = 'flex';
+      document.body.classList.remove('v9-play');
+    }
+  }
+  window.addEventListener('popstate', () => {
+    if (!state.running) { ExitGuard.armed = false; exitGuardHide(); return; }
+    try { history.pushState({ canonGuard: 1 }, ''); } catch (_) {}
+    ExitGuard.armed = true;
+    exitGuardShow();
+  });
+  // 탭을 닫거나 새로고침할 때만 한 번 더 물어본다 (전투 중에만)
+  window.addEventListener('beforeunload', (e) => {
+    if (!state.running) return;
+    e.preventDefault(); e.returnValue = ''; return '';
+  });
+  window.__canonExit = () => ({
+    running: !!state.running, armed: ExitGuard.armed, modal: ExitGuard.modal, blocks: ExitGuard.blocks,
+    histGuard: !!(history.state && history.state.canonGuard), histLen: history.length
+  });
+  // V9.1 검증 훅 — 폭발·파티클 상한·가드 상태를 읽기만 한다
+  window.__canonTestFx = (kind, dist = 40, up = 3, sideOff = null) => {   // 검증용: 카메라 정면 dist m 지점에 명중/격파/유폭 단발 주입
+    const d = new THREE.Vector3(); camera.getWorldDirection(d);
+    d.y = 0; if (d.lengthSq() < 1e-5) d.set(0, 0, -1);
+    d.normalize();
+    const side = new THREE.Vector3(-d.z, 0, d.x);
+    const off = sideOff == null ? (Math.random() - 0.5) * 18 : sideOff;
+    const p = camera.position.clone().addScaledVector(d, dist).addScaledVector(side, off);
+    p.y = terrainHeight(p.x, p.z) + Math.max(0.4, up);
+    if (kind === 'impact') spawnExplosion(p, false);
+    else if (kind === 'big') spawnExplosion(p, true);
+    else if (kind === 'secondary') scheduleSecondaryBlast(p);
+    else if (kind === 'secNow') secondaryBlast(p);      // 검증용: 타이머 없이 즉시 유폭
+    const ndc = p.clone().project(camera);
+    return { kind, x: +p.x.toFixed(1), y: +p.y.toFixed(1), z: +p.z.toFixed(1),
+             ndc: [+ndc.x.toFixed(2), +ndc.y.toFixed(2)], onScreen: Math.abs(ndc.x) < 1 && Math.abs(ndc.y) < 1 };
+  };
+  window.__canonFX = () => ({
+    impact: FXMET.impact, big: FXMET.big, secondary: FXMET.secondary,
+    smoke: smokeFX.list.length, spark: sparkFX.list.length, debris: particles.length,
+    smokeCap: smokeFX.max, sparkCap: sparkFX.max, debrisCap: 90,
+    peakSmoke: FXMET.peakSmoke, peakSpark: FXMET.peakSpark, peakDebris: FXMET.peakDebris,
+    blastQueue: blastQueue.length, shocks: shockDomes.length, wrecks: wrecks.length,
+    audio: { big: audio._bigN, hit: audio._hitN, secondary: audio._secN, limiter: !!audio.limiter, recentExp: (audio._expT || []).length }
+  });
+  {
+    const stay = document.getElementById('v9-exit-stay');
+    const leave = document.getElementById('v9-exit-leave');
+    if (stay) stay.addEventListener('click', (e) => { e.preventDefault(); exitGuardStay(); });
+    if (leave) leave.addEventListener('click', (e) => { e.preventDefault(); exitGuardLeave(); });
+  }
 
   // ============================================================================
   // 8. AIM, DAMAGE & FIRING
@@ -6264,27 +6503,51 @@
     }
   }
 
-  // 2차 탄약고 유폭 — 격파된 전차에서 한 박자 늦게 터지는 큰 화염 + 충격파
+  // V9.1 2차 유폭 타이머 — setTimeout 대신 프레임 타이머로 돌려 동시 유폭을 최대 3발로 묶는다 (폰 렉 방지)
+  function scheduleSecondaryBlast(p) {
+    if (blastQueue.length >= 5) return;                 // 대기 중인 유폭이 5발 이상이면 새 유폭은 생략 (렉 방지)
+    blastQueue.push({ t: 0.26 + Math.random() * 0.09, pos: p.clone() });   // 0.26~0.35초 뒤
+  }
+  function updateBlastQueue(dt) {
+    for (let i = blastQueue.length - 1; i >= 0; i--) {
+      const b = blastQueue[i];
+      b.t -= dt;
+      if (b.t <= 0) { blastQueue.splice(i, 1); secondaryBlast(b.pos); }
+    }
+  }
+  // 2차 탄약고 유폭 — 위로 치솟는 화염 기둥 + 불티. 1초 안팎으로 끊어 시야를 오래 가리지 않는다
   function secondaryBlast(p) {
+    FXMET.secondary++;
     try { audio.playWreckSecondary(); } catch (_) {}
-    emitSpark(p.x, p.y + 0.7, p.z, 0, 0, 0, 0xfff6de, 2.2, 3.2, 0.10, 0.95, 0, 0);
-    for (let i = 0; i < 26; i++) {
-      const a = Math.random() * 6.283, r = Math.random() * 2.2;
-      const hex = i % 3 === 0 ? 0xffe08a : (i % 3 === 1 ? 0xffa63c : 0xf2691f);
-      emitSpark(p.x + Math.cos(a) * r, p.y + 0.5 + Math.random() * 1.2, p.z + Math.sin(a) * r,
-        Math.cos(a) * (2 + Math.random() * 3.4), 3.2 + Math.random() * 6.5, Math.sin(a) * (2 + Math.random() * 3.4),
-        hex, 1.0 + Math.random() * 0.9, 2.2 + Math.random() * 1.4, 0.34 + Math.random() * 0.22, 0.7, 1.6, 1.1);
+    const s = blastBudget();
+    // 섬광
+    emitSpark(p.x, p.y + 0.8, p.z, 0, 0, 0, 0xfff6de, 2.0, 2.9, 0.10, 0.95, 0, 0);
+    // 위로 치솟는 화염 기둥 — 수명 0.34~0.58초, 위로만 뻗는다
+    for (let i = 0, n = Math.max(8, Math.round(22 * s)); i < n; i++) {
+      const a = Math.random() * 6.283, r = Math.random() * 1.5;
+      emitSpark(p.x + Math.cos(a) * r, p.y + 0.6 + Math.random() * 1.4, p.z + Math.sin(a) * r,
+        Math.cos(a) * (0.6 + Math.random() * 2.2), 7 + Math.random() * 12, Math.sin(a) * (0.6 + Math.random() * 2.2),
+        i % 3 === 0 ? 0xfff0b8 : (i % 3 === 1 ? 0xffab3c : 0xf2691f),
+        0.9 + Math.random() * 0.8, 2.0 + Math.random() * 1.1, 0.34 + Math.random() * 0.24, 0.72, 2.2, 0.9);
     }
-    for (let i = 0; i < 16; i++) {
-      const a = Math.random() * 6.283, r = Math.random() * 3.6;
-      emitSmoke(p.x + Math.cos(a) * r, p.y + 1.4 + Math.random() * 2.4, p.z + Math.sin(a) * r,
-        Math.cos(a) * 1.6, 3.0 + Math.random() * 4.2, Math.sin(a) * 1.6,
-        i % 3 === 0 ? 0x1b1b1d : 0x2c2b29, 1.5, 6.8, 2.4 + Math.random() * 1.6, 0.44, 0.55, 0.75, 1.4);
+    // 짧은 검은 연기 — 0.85~1.3초로 끊어 다음 조준을 가리지 않는다
+    for (let i = 0, n = Math.max(4, Math.round(10 * s)); i < n; i++) {
+      const a = Math.random() * 6.283, r = Math.random() * 2.8;
+      emitSmoke(p.x + Math.cos(a) * r, p.y + 1.4 + Math.random() * 2.0, p.z + Math.sin(a) * r,
+        Math.cos(a) * 1.4, 3.0 + Math.random() * 3.4, Math.sin(a) * 1.4,
+        i % 3 === 0 ? 0x1b1b1d : 0x2c2b29, 1.4, 5.0, 0.85 + Math.random() * 0.45, 0.36, 0.5, 0.8, 1.9);
     }
-    for (let i = 0; i < 20; i++) {
-      emitSpark(p.x, p.y + 1.0, p.z, (Math.random() - 0.5) * 30, Math.random() * 20 + 5, (Math.random() - 0.5) * 30,
-        0xffe6a8, 0.42, 0.14, 1.0 + Math.random() * 0.7, 0.95, -19, 0.28);
+    // 멀리 흩어지는 불티
+    for (let i = 0, n = Math.max(6, Math.round(16 * s)); i < n; i++) {
+      emitSpark(p.x, p.y + 1.0, p.z, (Math.random() - 0.5) * 26, Math.random() * 18 + 5, (Math.random() - 0.5) * 26,
+        0xffe6a8, 0.40, 0.14, 0.7 + Math.random() * 0.5, 0.95, -19, 0.28);
     }
+    // 파편 덩어리
+    for (let i = 0, n = Math.max(2, Math.round(5 * s)); i < n; i++) {
+      spawnParticle(p.clone(), new THREE.Vector3((Math.random() - 0.5) * 20, 9 + Math.random() * 12, (Math.random() - 0.5) * 20),
+        0x2a2a2c, 0.65 + Math.random() * 0.5, 1.5, 0, -26, 1, true);
+    }
+    // 지면 충격파 링
     const ring = new THREE.Mesh(geoShockRing, new THREE.MeshBasicMaterial({
       color: 0xffd9a0, transparent: true, opacity: 0.6, side: THREE.DoubleSide,
       depthWrite: false, blending: THREE.AdditiveBlending
@@ -6292,7 +6555,7 @@
     ring.rotation.x = -Math.PI / 2;
     ring.position.set(p.x, terrainHeight(p.x, p.z) + 0.2, p.z);
     scene.add(ring);
-    shockDomes.push({ mesh: ring, life: 0.52, maxLife: 0.52, maxScale: 23 });
+    shockDomes.push({ mesh: ring, life: 0.52, maxLife: 0.52, maxScale: 21 });
     const d = p.distanceTo(playerRoot.position);
     if (d < 130) state.screenShake = Math.max(state.screenShake, (1 - d / 130) * 0.72 + 0.12);
   }
@@ -6317,15 +6580,8 @@
       rotVel: new THREE.Vector3(Math.random() * 5, Math.random() * 5, Math.random() * 5)
     });
     wrecks.push({ root: u.root, base, t: 0, life: 22 + Math.random() * 10, timer: 0.1 });
-    setTimeout(() => {
-      if (!u.root.parent) return;
-      const p = base.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.4, 1.5, (Math.random() - 0.5) * 1.4));
-      secondaryBlast(p);
-      for (let i = 0; i < 6; i++) {
-        spawnParticle(p.clone(), new THREE.Vector3((Math.random() - 0.5) * 22, 9 + Math.random() * 14, (Math.random() - 0.5) * 22),
-          0x2a2a2c, 0.7 + Math.random() * 0.5, 1.6, 0, -26, 1, true);
-      }
-    }, 210 + Math.random() * 140);
+    // V9.1: 한 박자(0.26~0.35초) 뒤 탄약고 2차 유폭 — 프레임 타이머로 예약(동시 3발 상한)
+    scheduleSecondaryBlast(base.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.4, 1.5, (Math.random() - 0.5) * 1.4)));
     if (byPlayer) {
       showHitMarker('kill', '격파');
       spawnDamageTag(base.clone().add(new THREE.Vector3(0, 3.6, 0)), '격파!', 'kill');
@@ -7918,9 +8174,14 @@
     for (let i = shockDomes.length-1; i >= 0; i--) { const sd=shockDomes[i]; sd.life-=dt; if (sd.life<=0) { scene.remove(sd.mesh); shockDomes.splice(i,1); } else { const p=1-sd.life/sd.maxLife; sd.mesh.scale.setScalar(1+p*sd.maxScale); sd.mesh.material.opacity=(1-p)*0.52; } }
     for (let i = particles.length-1; i >= 0; i--) { const pt=particles[i]; pt.life-=dt; if (pt.life<=0) { scene.remove(pt.mesh); if (pt.mesh.material) pt.mesh.material.dispose(); particles.splice(i,1); } else { pt.vel.y+=pt.grav*dt; pt.mesh.position.addScaledVector(pt.vel, dt); if (pt.mesh.position.y<0.15 && pt.grav<0) { pt.mesh.position.y=0.15; pt.vel.y*=-0.3; } if (pt.rotVel) { pt.mesh.rotation.x += pt.rotVel.x*dt; pt.mesh.rotation.y += pt.rotVel.y*dt; } if (pt.grow) pt.mesh.scale.addScalar(pt.grow*dt); if (pt.mesh.material && pt.mesh.material.opacity !== undefined) pt.mesh.material.opacity=Math.max(0,(pt.life/pt.maxLife)*0.88); } }
     smokeFX.update(dt); sparkFX.update(dt);
+    // V9.1 파티클 상한 실측 (피크 기록)
+    FXMET.peakSmoke = Math.max(FXMET.peakSmoke, smokeFX.list.length);
+    FXMET.peakSpark = Math.max(FXMET.peakSpark, sparkFX.list.length);
+    FXMET.peakDebris = Math.max(FXMET.peakDebris, particles.length);
     TrackMarks.update(dt);
     updateDamageTags(dt);
     updateWrecks(dt);
+    updateBlastQueue(dt);                      // V9.1 예약된 탄약고 2차 유폭
     // 장전 완료 순간 약실 클랭크 (발사 직후 1회)
     {
       const ri = reloadInfo();
@@ -8788,7 +9049,7 @@
   };
 
   // ============================================================================
-  // V9.0 — 상용 1차 빌드
+  // V9.1 — 상용 1차 빌드 + 폭발 고도화 + 뒤로가기 이탈 가드
   //   · 5단계 캠페인(한 판 2~3분) · 전투 골드 · 4종 업그레이드(localStorage)
   //   · 하단 3버튼 간소화 HUD · 우상단 전술/설정 드로어
   //   · 보상형 광고 어댑터(CrazyGames/Poki 자동 감지 → 자체 3초 폴백) · 로컬 지표
@@ -9090,6 +9351,7 @@
   }
   function v9OnEnd(win) {
     state.running = false;
+    exitGuardDisarm();                     // V9.1 종료 화면에서는 뒤로가기를 막지 않는다
     v9Portal('stop'); if (win) v9Portal('happy');
     if (document.pointerLockElement) document.exitPointerLock();
     state.attackOrder = false;
@@ -9152,6 +9414,7 @@
       V9RUN.adReviveUsed = true; V9MET.revives++; V9MET.adRevive++; v9StoreMet();
       v9CloseEnd();
       state.hp = 100; state.v9Invuln = 4.5; state.running = true; state.endQueued = false;
+      exitGuardArm();                      // V9.1 부활로 전투가 다시 시작되면 가드도 재적재
       state.attackOrder = false;
       releaseLock();
       document.body.classList.add('v9-play');
@@ -9177,6 +9440,7 @@
   }
   function v9QuitToTitle() {
     state.running = false;
+    exitGuardDisarm();
     v9CloseEnd(); v9CloseUpgrade(); v9Drawer(false);
     v9Weather(false);
     document.body.classList.remove('v9-play', 'cmd-view');
@@ -9369,7 +9633,7 @@
   window.__v9 = () => {
     const g = (id) => { const el = document.getElementById(id); if (!el) return null; const r = el.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), shown: getComputedStyle(el).display !== 'none' && r.width > 0 }; };
     return {
-      version: 'V9.0',
+      version: 'V9.1',
       running: !!state.running, phase: state.phase, stageIdx: state.stageIdx,
       hp: +state.hp.toFixed(1), kills: state.kills, score: state.score,
       gold: V9SAVE.gold, runGold: V9RUN.gold, upgrade: { ...V9SAVE.up },
