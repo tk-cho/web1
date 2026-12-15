@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>PROJECT CANON V9.3 — 상용 1차 빌드 · 5단계 캠페인 · 원터치 모바일 기갑전 · 연구 4호</title>
+<title>PROJECT CANON V9.4 — 상용 1차 빌드 · 5단계 캠페인 · 원터치 모바일 기갑전 · 연구 4호</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -1632,7 +1632,7 @@
         <button class="dr-btn quit" type="button" onclick="window._v9QuitToTitle()">기지로 복귀</button>
       </div>
     </div>
-    <p class="v9-hint-line">V9.3 상용 1차 빌드 — 5단계 캠페인 · 4종 업그레이드 · 보상형 광고는 판 종료 시에만</p>
+    <p class="v9-hint-line">V9.4 상용 1차 빌드 — 5단계 캠페인 · 4종 업그레이드 · 보상형 광고는 판 종료 시에만</p>
   </div>
 </div>
 
@@ -1640,7 +1640,7 @@
 <div id="overlay" class="modal-bg">
   <div class="modal v9-modal">
     <div id="gift-banner" class="gift-ribbon"></div>
-    <div class="v9-brand">PROJECT CANON <b>V9.3</b></div>
+    <div class="v9-brand">PROJECT CANON <b>V9.4</b></div>
     <h1 class="v9-title">원터치 <span>기갑전</span> · 5단계 캠페인</h1>
     <p class="v9-subline" id="v9-start-sub">조이스틱으로 기동 · 적 전차를 탭하면 자동 조준 · FIRE 로 사격</p>
     <div class="v9-stat-row">
@@ -1656,7 +1656,7 @@
       <button class="v9-mini" type="button" onclick="window._v9ToggleDrawer(true)">전술/설정</button>
       <button class="v9-mini" type="button" onclick="window._openSettings()">사운드</button>
     </div>
-    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V9.3 · 상용 1차 빌드</p>
+    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V9.4 · 무전 반복 제거 · 상용 1차 빌드</p>
     <p id="modal-result" style="display:none; font-size:14px; font-weight:800;"></p>
   </div>
 </div>
@@ -1801,10 +1801,29 @@
   // ============================================================================
   // 1. EPIC SYMPHONY ORCHESTRA BGM + CONVOLUTION REVERB + MILITARY RADIO COMMS
   // ============================================================================
-  // V9.3 — 실제 생성한 남자 군인 무전 음성 클립 (radio/*.mp3). 폰 기본 speechSynthesis 의
+  // V9.4 — 실제 생성한 남자 군인 무전 음성 클립(radio/*.mp3). 폰 기본 speechSynthesis 의
   //   평온한 낭독 대신, 숨가쁘게 끊어치는 전장 교신을 WebAudio 무전기 필터로 내보낸다.
-  const RADIO_CLIPS = ['start', 'spot', 'reload', 'kill', 'strafe', 'air', 'drone',
-                       'lowhp', 'arty', 'dodge', 'charge', 'win', 'boss', 'bounce'];
+  //   V9.3 은 상황당 클립이 1개(14종)뿐이라 같은 태그의 교신이 계속 같은 음성으로 반복됐다.
+  //   V9.4 는 상황별로 서로 다른 대사·억양을 2~4개씩 가진 '풀'로 늘려(38종) 반복감을 없앤다.
+  const RADIO_POOL = {
+    kill:   ['kill_1', 'kill_2', 'kill_3', 'kill_4'],          // 예 "명중! 날아갔다! 다음!"
+    spot:   ['spot_1', 'spot_2', 'spot_3', 'spot_4'],
+    reload: ['reload_1', 'reload_2', 'reload_3'],
+    bounce: ['bounce_1', 'bounce_2', 'bounce_3'],
+    dodge:  ['dodge_1', 'dodge_2', 'dodge_3'],
+    strafe: ['strafe_1', 'strafe_2', 'strafe_3'],
+    lowhp:  ['lowhp_1', 'lowhp_2', 'lowhp_3'],
+    charge: ['charge_1', 'charge_2', 'charge_3'],
+    arty:   ['arty_1', 'arty_2'],
+    air:    ['air_1', 'air_2'],
+    drone:  ['drone_1', 'drone_2'],
+    start:  ['start_1', 'start_2'],
+    boss:   ['boss_1', 'boss_2'],
+    win:    ['win_1', 'win_2'],
+  };
+  const RADIO_CLIPS = Object.keys(RADIO_POOL).reduce((a, k) => a.concat(RADIO_POOL[k]), []);
+  const RADIO_COOLDOWN = 35;    // 한 번 쓴 클립은 35초 동안 다시 쓰지 않는다
+  const RADIO_RECENT = 6;       // 최근에 쓴 6개(풀이 작으면 풀-1개)도 제외한다
   // 상황 키워드 → 클립. 구체적인 상황을 앞에 둔다(먼저 맞는 것이 이긴다).
   const RADIO_RULES = [
     ['win',    ['전멸', '승리', '해냈', '완전 제압']],
@@ -1822,8 +1841,9 @@
     ['spot',   ['전차다', '조준', '적 전차', '접촉', '방향', '표적', '포진', '기갑', '열상', '능선']],
     ['start',  ['개시', '출격', '몰려', '전 부대']],
   ];
-  function radioClipFor(text, tag) {
-    if (tag && RADIO_CLIPS.indexOf(tag) >= 0) return tag;      // 상황 태그가 있으면 그대로
+  // V9.4 — 반환값은 '클립 이름'이 아니라 '상황 태그'(=풀 키). 실제 클립은 pickRadioClip 이 고른다.
+  function radioTagFor(text, tag) {
+    if (tag && RADIO_POOL[tag]) return tag;                     // 상황 태그가 있으면 그대로
     const s = String(text || '').toLowerCase().replace(/\s+/g, ' ');
     for (let i = 0; i < RADIO_RULES.length; i++) {
       const keys = RADIO_RULES[i][1];
@@ -1837,10 +1857,11 @@
       this.reverb = null; this.noiseBuf = null; this.engOsc = null; this.engGain = null;
       this.bgmInterval = null; this.barStep = 0; this.limiter = null; this._expT = [];
       this._bigN = 0; this._hitN = 0; this._secN = 0;          // V9.1 검증용 계수
-      // V9.3 무전 음성 클립 상태
+      // V9.3 무전 음성 클립 상태 / V9.4 반복 방지 이력
       this.radioBufs = {}; this.radioPend = {}; this.radioReady = 0; this.radioFail = 0;
       this.radioSrc = null; this.radioEnd = 0; this._clipN = 0; this._clipLast = null;
-      this._clipMiss = 0; this._ttsN = 0;
+      this._clipMiss = 0; this._ttsN = 0; this._clipSkip = 0;
+      this.clipHist = []; this.clipAt = new Map();          // V9.4 최근 재생 이력·클립별 마지막 재생 시각
       this.bgmVol = 0.55; this.sfxVol = 0.80; this.voiceOn = true; this.duck = 1;
     }
     init() {
@@ -1986,6 +2007,16 @@
     }
     playRadioChatter(sender, textKo, priority = false, speak = true, tag = null) {
       let squelch = null;
+      const wantVoice = speak && this.voiceOn;
+      // V9.4 — 상황 태그의 클립 풀에서 '최근 재생 이력 + 35초 쿨다운'을 피해 하나를 고른다.
+      //   보스·승리·개시(한 판에 1~3번뿐인 1회성 교신)는 풀이 다 쿨다운이어도 가장 오래된 클립으로 낸다.
+      //   kill/spot/reload 처럼 자주 터지는 태그는 쿨다운이 차면 이번 교신을 통째로 생략한다(반복 체감 제거).
+      const tagKey = radioTagFor(textKo, tag);
+      //   풀이 2개뿐인 태그(air·drone·arty·start·boss·win)는 LRU 교대라 연속 중복이 생기지 않으므로
+      //   쿨다운이 차도 가장 오래된 클립으로 계속 낸다(중요 경보가 묻히지 않게).
+      const keepVoice = !!(tagKey && RADIO_POOL[tagKey].length <= 2);
+      const clip = (wantVoice && tagKey) ? this.pickRadioClip(tagKey, keepVoice) : null;
+      const muted = !!(wantVoice && tagKey && !clip);       // 풀 전체가 쿨다운 → 음성·비프 없이 텍스트 로그만
       if (this.ctx) {
         this._radioN = (this._radioN || 0) + 1;                 // V9.2 검증용 계수
         const now = this.ctx.currentTime;
@@ -2036,28 +2067,31 @@
           g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
           o.connect(bp); bp.connect(g); g.connect(this.sfxBus); o.start(t0); o.stop(t0 + dur + 0.02);
         };
-        pttClick(now);                                    // 딸깍
-        squelch(now + 0.02, 0.14, 0.28);                  // 치직-
-        pttTone(now + 0.05, 0.22);                        // 무전 변조음
-        rogerBeep(now + 0.17, 1480, 1980);                // 띠딩- 2단 로저 비프
-        this._squelchFn = squelch;                        // V9.3: 끝 스쿼치는 음성 길이에 맞춰 건다
+        if (!muted) {
+          pttClick(now);                                  // 딸깍
+          squelch(now + 0.02, 0.14, 0.28);                // 치직-
+          pttTone(now + 0.05, 0.22);                      // 무전 변조음
+          rogerBeep(now + 0.17, 1480, 1980);              // 띠딩- 2단 로저 비프
+          this._squelchFn = squelch;                      // V9.3: 끝 스쿼치는 음성 길이에 맞춰 건다
+        }
       }
       if (window.__pushRadio) window.__pushRadio(sender, textKo, priority);
       const hdr = document.getElementById('radio-sender');
       if (hdr) hdr.textContent = sender;
-      if (!(speak && this.voiceOn)) return 0;
-      // V9.3 — 먼저 상황에 맞는 실제 무전 클립을 찾는다. 없거나 아직 로드 전이면 TTS로 폴백.
-      const clip = radioClipFor(textKo, tag);
+      if (!wantVoice) return 0;
       if (clip && this.radioBufs[clip] && this.ctx) {
-        const t0 = this.ctx.currentTime + 0.22;           // 치직-·비프 뒤, 목소리가 터지는 지점
+        const t0 = this.ctx.currentTime + 0.22;            // 치직-·비프 뒤, 목소리가 터지는 지점
         const dur = this.playRadioClip(clip, t0, priority);
         if (dur > 0) {
           if (this._squelchFn) { try { this._squelchFn(t0 + dur - 0.03, 0.10, 0.22); } catch (_) {} }  // 칙-
           return dur;
         }
-        if (dur < 0) return 0;                            // 앞 음성 재생 중 — 겹치지 않게 생략
+        if (dur < 0) return 0;                             // 앞 음성 재생 중 — 겹치지 않게 생략
       } else if (clip) {
-        this.loadRadioClip(clip);                         // 아직 안 받았으면 받아두고 이번엔 TTS
+        this.loadRadioClip(clip);                          // 아직 안 받았으면 받아두고 이번엔 TTS
+      } else if (tagKey) {
+        this._clipSkip = (this._clipSkip || 0) + 1;        // 풀 전체 쿨다운 — 음성·비프 없이 텍스트 로그만
+        return 0;
       }
       this._clipMiss = (this._clipMiss || 0) + 1;
       this.speakFallback(textKo, priority);
@@ -2092,6 +2126,28 @@
       this._rc = c; this._rcDrive = drive;
       return c;
     }
+    // V9.4 — 상황 태그의 풀에서 '최근 재생 이력 + 35초 쿨다운'을 피해 클립 하나를 고른다.
+    //   반환: 클립 이름 / null = 이번 교신은 음성 없이(쿨다운 전부 걸림)
+    //   allowLru=true(보스·승리·개시 같은 1회성 교신)면 전부 쿨다운이어도 가장 오래전 클립으로 낸다.
+    pickRadioClip(tag, allowLru = false, now = null, hist = null, at = null) {
+      const pool = RADIO_POOL[tag];
+      if (!pool || !pool.length) return null;
+      const t = now == null ? (this.ctx ? this.ctx.currentTime : 0) : now;
+      const A = at || this.clipAt;
+      const H = (hist || this.clipHist).filter(n => pool.indexOf(n) >= 0);
+      const skipN = Math.min(RADIO_RECENT, Math.max(1, pool.length - 1));   // 풀이 작으면 풀-1개만 제외
+      const recent = H.slice(-skipN);
+      const ok = n => recent.indexOf(n) < 0 && !(A.has(n) && t - A.get(n) < RADIO_COOLDOWN);
+      let cands = pool.filter(n => ok(n) && this.radioBufs[n]);              // 받아둔 클립 우선
+      if (!cands.length) cands = pool.filter(n => ok(n));
+      if (!cands.length) {
+        if (!allowLru) return null;
+        let best = null, bestT = Infinity;
+        pool.forEach(n => { const p = A.has(n) ? A.get(n) : -1e9; if (p < bestT) { bestT = p; best = n; } });
+        return best;
+      }
+      return cands[Math.floor(Math.random() * cands.length)];
+    }
     // V9.3 재생 — 1150Hz 협대역 + 새추레이션을 거친 거친 남성 무전 음성
     //   반환: 재생 길이(초) / 0 = 버퍼 없음 / -1 = 앞 음성 재생 중이라 양보
     playRadioClip(name, when = 0, priority = false) {
@@ -2104,6 +2160,8 @@
         try { this.radioSrc.stop(t); } catch (_) {}       // 우선순위 교신은 끊고 새로 쏜다
       }
       const src = this.ctx.createBufferSource(); src.buffer = buf;
+      const rate = 0.97 + Math.random() * 0.06;            // V9.4: 같은 클립도 매번 억양이 조금씩 달라진다
+      src.playbackRate.value = rate;
       const hp = this.ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 420; hp.Q.value = 0.7;
       const band = this.ctx.createBiquadFilter(); band.type = 'bandpass'; band.frequency.value = 1150; band.Q.value = 1.4;
       const lp = this.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3100; lp.Q.value = 0.8;
@@ -2111,11 +2169,14 @@
       const out = this.ctx.createGain(); out.gain.value = 1.05;
       src.connect(hp); hp.connect(band); band.connect(lp); lp.connect(shaper); shaper.connect(out); out.connect(this.sfxBus);
       src.start(t);
-      this.radioSrc = src; this.radioEnd = t + buf.duration;
+      this.radioSrc = src; this.radioEnd = t + buf.duration / rate;
       this._clipN++; this._clipLast = name;
-      this._lastChain = { band: 1150, Q: 1.4, hp: 420, lp: 3100, drive: 2.4, dur: +buf.duration.toFixed(2) };
+      // V9.4: 재생한 클립을 이력에 남긴다 — 이 태그의 다음 교신은 이 클립을 피해 다른 대사를 쓴다
+      this.clipHist.push(name); if (this.clipHist.length > 16) this.clipHist.shift();
+      this.clipAt.set(name, t);
+      this._lastChain = { band: 1150, Q: 1.4, hp: 420, lp: 3100, drive: 2.4, dur: +(buf.duration / rate).toFixed(2), rate: +rate.toFixed(3) };
       src.onended = () => { if (this.radioSrc === src) this.radioSrc = null; };
-      return buf.duration;
+      return buf.duration / rate;
     }
     // 폰 기본 TTS 폴백 — 남성 보이스 우선, 낮고 빠르게
     speakFallback(text, priority = false) {
@@ -4535,12 +4596,14 @@
         const m = this.queue.shift();
         this.timer = m.prio ? 3.4 : 2.6;
         const vd = audio.playRadioChatter(m.sender, m.text, m.prio, m.voice && (this.voiceGap <= 0 || m.prio), m.tag);
-        // V9.3: 재생한 무전 음성 길이 + 0.7초를 쉰다(앞뒤 교신이 붙지 않게)
-        if (m.voice) this.voiceGap = vd > 0 ? Math.min(5.2, vd + 0.7) : 3.0;
+        // V9.4: 재생 길이 + 4.5~7.0초를 쉰다(교신 사이에 실제 침묵이 생겨 반복감이 준다).
+        //   보스/승리/피격 등 priority 교신은 위 조건에서 voiceGap 을 무시하고 즉시 통과한다.
+        if (m.voice) this.voiceGap = vd > 0 ? vd + 4.5 + Math.random() * 2.5 : 4.5;
       }
       this.ambient -= rdt;
       if (this.ambient <= 0) {
-        this.ambient = 7 + Math.random() * 5;               // V9.2: 16~30 → 7~12초
+        this.ambient = 18 + Math.random() * 10;             // V9.4: 7~12초 → 18~28초(일상 잡담 과다 억제)
+        this._ambientSet = +this.ambient.toFixed(2);        // V9.4 검증용: 마지막으로 잡은 잡담 주기
         if (state.running && enemies.filter(e => e.state === 'active').length > 0) {
           const hot = [
             ['본부', '적 포구 섬광! 회피 기동!'],
@@ -4551,7 +4614,11 @@
             ['본부', '적 기갑 접근! 포탑 전방 고정, 사격 준비!'],
             ['정비반', '피격 경고! 장갑 손상, 엄폐 기동!'],
             ['1호차', '좌측 능선에 적 포진! 관통탄 장전!'],
-            ['본부', '전 부대, 화력 집중! 지금이다, 쏴라!']
+            ['본부', '전 부대, 화력 집중! 지금이다, 쏴라!'],
+            ['2호차', '적 포탑 회전! 조준 중, 먼저 쏴!'],
+            ['포수', '장전 완료! 원호 조준, 언제든 쏨다!'],
+            ['3호차', '적 후면 교란! 측면을 돌린다!'],
+            ['본부', '각 차량, 사격 자유. 속도 줄이지 마라!']
           ];
           const calm = [
             ['본부', '전 부대, 적 포성 뜸하다. 재장전 중으로 판단, 기동 기회 확보.'],
@@ -4561,12 +4628,17 @@
             ['3호차', '본부, 시야 확보. 현재 표적 없음.'],
             ['정비반', '전차대, 궤도 장력 정상. 이상 무.'],
             ['1호차', '본부, 좌측 능선에 적 기갑 열상 접촉. 계속 감시 중.'],
-            ['본부', '전 부대, 아군 전차 손실 최소화. 엄폐 기동 유지.']
+            ['본부', '전 부대, 아군 전차 손실 최소화. 엄폐 기동 유지.'],
+            ['3호차', '탄약 60%, 연료 정상. 지속 교전 가능.'],
+            ['본부', '전 부대, 지금은 조용하다. 정비·재장전 기회로 쓴다.'],
+            ['항공정찰', '본부, 상공 정찰 이상 무. 적 항공기 신규 편성 없음.'],
+            ['정비반', '엔진 온도 정상. 과열 없음.']
           ];
           // 교전 중이므로 긴박한 무전 대사 비율을 높인다 (약 65%)
           const src = Math.random() < 0.65 ? hot : calm;
           const pick = src[Math.floor(Math.random() * src.length)];
-          this.say(pick[0], pick[1]);
+          // V9.4: 일상 잡담은 35%만 음성 — 나머지는 텍스트 로그 + 짧은 무전 비프만
+          this.say(pick[0], pick[1], { voice: Math.random() < 0.35 });
         }
       }
       // V9.2 원거리 전장 포성 — 전투 중 9~15초 간격으로 저 멀리서 울린다
@@ -6547,7 +6619,7 @@
     const R = RANKS[state.rank];
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
     const tag = document.getElementById('hud-mode-tag');
-    if (tag) tag.textContent = `CANON V9.3 · ${R.label} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
+    if (tag) tag.textContent = `CANON V9.4 · ${R.label} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
   }
   function spawnPhase(idx) { V9.spawnStage(idx); }
   function phaseRepair() {
@@ -6626,7 +6698,7 @@
     state.ecmActive = 0; state.ecmCd = 0; state.ecmLocks = 0;
     state.jetSpawnTimer = 5.5; state.droneSpawnTimer = 3.5;
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
-    document.getElementById('hud-mode-tag').textContent = `CANON V9.3 · ${R.label} · ${echelon}`;
+    document.getElementById('hud-mode-tag').textContent = `CANON V9.4 · ${R.label} · ${echelon}`;
     document.getElementById('hud-echelon').textContent = echelon + (R.ifv ? ' + 기계화' : '');
     updateDriveUI();
     updateCmdUI();
@@ -10121,7 +10193,7 @@
   window.__v9 = () => {
     const g = (id) => { const el = document.getElementById(id); if (!el) return null; const r = el.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), shown: getComputedStyle(el).display !== 'none' && r.width > 0 }; };
     return {
-      version: 'V9.3',
+      version: 'V9.4',
       running: !!state.running, phase: state.phase, stageIdx: state.stageIdx,
       hp: +state.hp.toFixed(1), kills: state.kills, score: state.score,
       gold: V9SAVE.gold, runGold: V9RUN.gold, upgrade: { ...V9SAVE.up },
@@ -10147,7 +10219,7 @@
   window.__v9AddGold = (n) => { v9Gold(Number(n) || 0); return V9SAVE.gold; };
   // V9.2 검증 훅 — 비산 포탑의 정지 상태와 신규 오디오/무전 주기를 읽기만 한다
   window.__v92 = () => ({
-    version: 'V9.3',
+    version: 'V9.4',
     turrets: flyingTurrets.map(ft => ({
       settled: !!ft.settled, bounces: ft.bounces || 0,
       y: +ft.mesh.position.y.toFixed(3),
@@ -10244,9 +10316,9 @@
     bands.forEach((b, i) => { out.bands[`${b[0]}-${b[1]}Hz`] = +(100 * energy[i] / total).toFixed(1); });
     return out;
   };
-  // V9.3 검증 훅 — 무전 음성 클립 로드 상태·재생 이력·필터 체인을 읽고 직접 호출한다
+  // V9.3 검증 훅 — 무전 음성 클립 로드 상태·재생 이력·필터 체인을 읽고 직접 호출한다 (V9.4 호환)
   window.__v93 = () => ({
-    version: 'V9.3',
+    version: 'V9.4',
     clips: {
       total: RADIO_CLIPS.length, ready: audio.radioReady, fail: audio.radioFail,
       have: RADIO_CLIPS.filter(n => !!audio.radioBufs[n]),
@@ -10259,7 +10331,54 @@
     voiceGap: +comms.voiceGap.toFixed(2), queue: comms.queue.length,
     radioLog: Array.from(document.querySelectorAll('#radio-log .rl')).length
   });
-  window.__v93Match = (t) => radioClipFor(t, null);
+  window.__v93Match = (t) => radioTagFor(t, null);
+  // V9.4 검증 훅 — 상황별 클립 풀·반복 방지 이력·교신 호흡을 읽는다
+  window.__v94 = () => ({
+    version: 'V9.4',
+    pool: Object.keys(RADIO_POOL).reduce((o, k) => { o[k] = RADIO_POOL[k].slice(); return o; }, {}),
+    poolSizes: Object.keys(RADIO_POOL).reduce((o, k) => { o[k] = RADIO_POOL[k].length; return o; }, {}),
+    total: RADIO_CLIPS.length,
+    clips: { ready: audio.radioReady, fail: audio.radioFail,
+             have: RADIO_CLIPS.filter(n => !!audio.radioBufs[n]).length,
+             miss: RADIO_CLIPS.filter(n => !audio.radioBufs[n]),
+             dur: RADIO_CLIPS.reduce((o, n) => { if (audio.radioBufs[n]) o[n] = +audio.radioBufs[n].duration.toFixed(2); return o; }, {}) },
+    hist: audio.clipHist.slice(),
+    cooldown: RADIO_COOLDOWN, recent: RADIO_RECENT,
+    age: (() => { const o = {}; const now = audio.ctx ? audio.ctx.currentTime : 0; audio.clipAt.forEach((v, k) => { o[k] = +(now - v).toFixed(1); }); return o; })(),
+    play: { n: audio._clipN || 0, last: audio._clipLast || null, skip: audio._clipSkip || 0, active: !!audio.radioSrc },
+    fallback: { miss: audio._clipMiss || 0, tts: audio._ttsN || 0 },
+    chain: audio._lastChain || null,
+    comms: { voiceGap: +comms.voiceGap.toFixed(2), ambient: +comms.ambient.toFixed(2),
+             ambientSet: comms._ambientSet == null ? null : +comms._ambientSet.toFixed(2),
+             timer: +comms.timer.toFixed(2), queue: comms.queue.length },
+    radioLog: Array.from(document.querySelectorAll('#radio-log .rl')).length
+  });
+  window.__v94Match = (t) => radioTagFor(t, null);
+  window.__v94Say = (text, tag) => { comms.say('1호차', text, { prio: true, cut: true, tag: tag || null }); return true; };
+  window.__v94Play = (n, prio = true) => audio.playRadioClip(n, 0, prio);
+  // V9.4 검증용 — 실제 선택 알고리즘(pickRadioClip)을 그대로 돌려 연속·35초 내 중복이 나오는지 실측
+  window.__v94Seq = (tag = 'kill', n = 40, step = 6.0, lru = false) => {
+    const pool = RADIO_POOL[tag] || [];
+    const hist = [], at = new Map();
+    let now = 1000 + Math.random() * 100;
+    const seq = [];
+    for (let i = 0; i < n; i++) {
+      now += step;
+      const pick = audio.pickRadioClip(tag, lru, now, hist, at);
+      seq.push(pick);
+      if (pick) { hist.push(pick); if (hist.length > 16) hist.shift(); at.set(pick, now); }
+    }
+    const badAdj = [], bad35 = [];
+    for (let i = 1; i < seq.length; i++) if (seq[i] && seq[i] === seq[i - 1]) badAdj.push(i);
+    for (let i = 1; i < seq.length; i++) {
+      if (!seq[i]) continue;
+      const prev = seq.lastIndexOf(seq[i], i - 1);
+      if (prev >= 0 && (i - prev) * step < RADIO_COOLDOWN) bad35.push({ i, clip: seq[i], gapSec: +((i - prev) * step).toFixed(1) });
+    }
+    const cnt = {}; seq.forEach(x => { if (x) cnt[x] = (cnt[x] || 0) + 1; });
+    return { tag, n, step, pool: pool.length, seq, distinct: Object.keys(cnt).length, counts: cnt,
+             skips: seq.filter(x => !x).length, badAdj, bad35 };
+  };
   window.__v93Say = (text, tag) => { comms.say('1호차', text, { prio: true, cut: true, tag: tag || null }); return true; };
   window.__v93Play = (n, prio = true) => audio.playRadioClip(n, 0, prio);
   // 무전 클립을 같은 필터 체인으로 오프라인 렌더해 피크(클리핑)·대역 집중도를 실측한다
