@@ -14028,5 +14028,45 @@
   animate(performance.now());
 })();
 </script>
+
+<style>
+#tacbar{position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:98vw}
+#tacbar button{padding:7px 10px;border-radius:8px;border:1px solid #f5ca64;background:rgba(20,16,10,.82);color:#f5e6c8;font-weight:700;font-size:13px}
+#tacbar button.on{background:#b82925;color:#fff}
+#rankbar{position:fixed;top:52px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;gap:4px}
+#rankbar button{padding:6px 12px;border-radius:8px;border:1px solid #7de8cf;background:rgba(10,20,20,.82);color:#d8fff4;font-weight:700;font-size:13px}
+#rankbar button.on{background:#0e6b5c;color:#fff}
+#tacmsg{position:fixed;top:96px;left:50%;transform:translateX(-50%);z-index:9999;color:#ffe9a8;font-weight:800;text-shadow:0 1px 4px #000;pointer-events:none}
+</style>
+<div id="tacbar"></div><div id="rankbar"></div><div id="tacmsg"></div>
+<script>
+(function(){
+let rank='battalion',unit='all',tactic='';
+const ranks=[['company','중대(전차장)'],['battalion','대대장'],['division','사단장']];
+const units=[['all','전체'],['1','1중대'],['2','2중대'],['3','3중대']];
+const tactics=[['assault','돌격'],['cover','엄폐'],['flank','포위'],['focus','집중']];
+const colors={'1':'#3b82f6','2':'#22c55e','3':'#eab308',mech:'#a855f7'};
+function msg(t){const e=document.getElementById('tacmsg');e.textContent=t;setTimeout(()=>e.textContent='',2600);
+ try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=1.05;speechSynthesis.speak(u)}catch(_){}}
+function render(){
+ const rb=document.getElementById('rankbar');rb.innerHTML='';
+ ranks.forEach(([k,label])=>{const b=document.createElement('button');b.textContent=label;b.className=rank===k?'on':'';b.onclick=()=>{rank=k;render();msg(label+' 지휘 개시')};rb.appendChild(b)});
+ const tb=document.getElementById('tacbar');tb.innerHTML='';
+ units.forEach(([k,label])=>{const b=document.createElement('button');b.textContent=label;if(colors[k])b.style.borderColor=colors[k];b.className=unit===k?'on':'';b.onclick=()=>{unit=k;render()};tb.appendChild(b)});
+ tactics.forEach(([k,label])=>{const b=document.createElement('button');b.textContent=label;b.className=tactic===k?'on':'';b.onclick=()=>order(k,label);tb.appendChild(b)});
+ if(rank!=='company'){const b=document.createElement('button');b.textContent=rank==='division'?'✈️ 공습(CAS)':'155mm 포병';b.onclick=()=>msg(rank==='division'?'사단 공습 실시':'포병 지원 사격 개시');tb.appendChild(b)}
+ if(rank==='division'){const b=document.createElement('button');b.textContent='기계화 IFV';b.style.borderColor=colors.mech;b.onclick=()=>msg('기계화 보병 전진');tb.appendChild(b)}
+}
+function order(k,label){tactic=k;const u=unit==='all'?'전체':unit+'중대';msg(u+' '+label+' 실시');render();
+ window.__canonTactic={rank,unit,tactic:k};}
+window.__canonVoiceCommand=function(text){
+ const t=String(text||'');
+ const m=t.match(/([123])중대/);if(m)unit=m[1];
+ if(t.includes('공습')){msg('사단 공습 실시');return true}
+ for(const [k,label] of tactics){if(t.includes(label)||(k==='flank'&&t.includes('우회'))){order(k,label);return true}}
+ return false};
+render();
+})();
+</script>
 </body>
 </html>
