@@ -18,6 +18,7 @@ import os
 import re
 import shutil
 import sys
+import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'index.html')
@@ -138,6 +139,24 @@ def build(portal):
     return out_dir, size
 
 
+def make_itch_zip():
+    """itch.io 업로드용 독립 빌드 ZIP — index.html(기본 standalone) + vendor/ + radio/ 를 루트에 담는다."""
+    zip_path = os.path.join(DIST, 'canon_v99_itch.zip')
+    os.makedirs(DIST, exist_ok=True)
+    n = 0
+    with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
+        z.write(SRC, 'index.html'); n += 1
+        for sub in ('vendor', 'radio'):
+            d = os.path.join(HERE, sub)
+            if not os.path.isdir(d):
+                continue
+            for dp, _, fns in os.walk(d):
+                for f in sorted(fns):
+                    full = os.path.join(dp, f)
+                    z.write(full, os.path.relpath(full, HERE)); n += 1
+    return zip_path, n, os.path.getsize(zip_path)
+
+
 def main():
     base = open(SRC, encoding='utf-8').read()
     base_check = check_base(base)
@@ -176,6 +195,10 @@ def main():
             print('  ✗ 어댑터 주입 확인 실패'); rc = 1
         if size > 50 * 1024 * 1024:
             print('  ✗ 50MB 초과 (Basic Launch 제한)'); rc = 1
+    if rc == 0 and targets:
+        zp, zn, zsz = make_itch_zip()
+        print(f'\n[itch.io ZIP] {zp}')
+        print(f'  파일 {zn}개 · {zsz/1024/1024:.2f} MB (index.html + vendor/ + radio/)')
     print('\n완료' if rc == 0 else '\n실패 항목 있음')
     return rc
 
