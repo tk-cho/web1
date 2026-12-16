@@ -1633,11 +1633,11 @@
           <div class="tm-order-hint" id="tm-order-hint"><b>빈 지점 탭</b> = 선택 제대 이동<br><b>적 전차 탭</b> = 선택 제대 집중 공격</div>
         </div>
         <div class="tm-sec tm-rank-sec">
-          <div class="tm-sec-t">지휘 계급</div>
+          <div class="tm-sec-t">전술 규모</div>
           <div class="tm-row">
-            <button class="cb cb-rank" data-rank="tank" onclick="window._setRank('tank')"><svg class="ic sm"><use href="#i-rank"/></svg>전차장</button>
-            <button class="cb cb-rank active" data-rank="battalion" onclick="window._setRank('battalion')"><svg class="ic sm"><use href="#i-rank"/></svg>대대장</button>
-            <button class="cb cb-rank" data-rank="division" onclick="window._setRank('division')"><svg class="ic sm"><use href="#i-rank"/></svg>사단장</button>
+            <button class="cb cb-rank" data-rank="tank" onclick="window._setRank('tank')"><svg class="ic sm"><use href="#i-rank"/></svg>소대전술</button>
+            <button class="cb cb-rank active" data-rank="battalion" onclick="window._setRank('battalion')"><svg class="ic sm"><use href="#i-rank"/></svg>대대전술</button>
+            <button class="cb cb-rank" data-rank="division" onclick="window._setRank('division')"><svg class="ic sm"><use href="#i-rank"/></svg>사단전술</button>
           </div>
         </div>
         <div class="tm-sec tm-stance-sec">
@@ -1680,7 +1680,7 @@
 <div id="hud">
   <!-- 1. Unit status -->
   <div id="hud-status" class="panel">
-    <div class="tag" id="hud-mode-tag">CANON V10.0 · 대대장 · 3개 중대</div>
+    <div class="tag" id="hud-mode-tag">CANON V10.0 · 대대전술 · 3개 중대</div>
     <div class="row">
       <span>아군 <strong id="hud-allies" class="cyan">0</strong></span>
       <span>적전차 <strong id="hud-etanks" class="red">0</strong></span>
@@ -1737,16 +1737,16 @@
   <!-- 3-b. Commander tactical bar: rank / stance / attack orders -->
   <div id="cmd-bar" class="panel">
     <div class="cmd-head">
-      <span class="cmd-title"><svg class="ic"><use href="#i-rank"/></svg> <b id="cmd-rank-name">대대장</b> 지휘소</span>
+      <span class="cmd-title"><svg class="ic"><use href="#i-rank"/></svg> <b id="cmd-rank-name">대대전술</b> 지휘소</span>
       <span class="cmd-stance" id="cmd-stance-name"><svg class="ic sm"><use href="#i-wedge"/></svg> 쐐기 돌파</span>
       <span class="cmd-obj" id="cmd-obj-info"><svg class="ic sm"><use href="#i-objective"/></svg> 목표 미지정</span>
       <button class="cmd-fold" id="cmd-fold-btn" onclick="window._toggleCmdBar()">▾</button>
     </div>
     <div class="cmd-body">
       <div class="cmd-row" id="cmd-ranks">
-        <button class="cb cb-rank" data-rank="tank" onclick="window._setRank('tank')"><svg class="ic sm"><use href="#i-rank"/></svg>전차장</button>
-        <button class="cb cb-rank active" data-rank="battalion" onclick="window._setRank('battalion')"><svg class="ic sm"><use href="#i-rank"/></svg>대대장</button>
-        <button class="cb cb-rank" data-rank="division" onclick="window._setRank('division')"><svg class="ic sm"><use href="#i-rank"/></svg>사단장</button>
+        <button class="cb cb-rank" data-rank="tank" onclick="window._setRank('tank')"><svg class="ic sm"><use href="#i-rank"/></svg>소대전술</button>
+        <button class="cb cb-rank active" data-rank="battalion" onclick="window._setRank('battalion')"><svg class="ic sm"><use href="#i-rank"/></svg>대대전술</button>
+        <button class="cb cb-rank" data-rank="division" onclick="window._setRank('division')"><svg class="ic sm"><use href="#i-rank"/></svg>사단전술</button>
       </div>
       <div class="cmd-row" id="cmd-stances">
         <button class="cb cb-stance active" data-stance="wedge" onclick="window._setStance('wedge')"><svg class="ic sm"><use href="#i-wedge"/></svg>쐐기 돌파</button>
@@ -1783,7 +1783,7 @@
   <div id="target-panel" class="panel" style="min-width:290px;">
     <div class="tag">TARGET &amp; COMMS TELEMETRY</div>
     <div id="target-info" style="font-size:12px; margin-top:4px; line-height:1.5;">
-      지휘 계급과 전장 규모를 선택하고 출격하십시오!
+      전솔 규모와 전장을 선택하고 출격하십시오!
     </div>
   </div>
 
@@ -1826,8 +1826,8 @@
     • <kbd>1</kbd>철갑 · <kbd>2</kbd>고폭 · <kbd>3</kbd>유도 · <kbd>4</kbd>기관 · <kbd>C</kbd> APS 요격 · <kbd>I</kbd> ECM 교란 · <kbd>L</kbd> 연막수리<br>
     • <b>지휘</b> <kbd>Z</kbd> 쐐기 · <kbd>X</kbd> 횡대 · <kbd>B</kbd> 측면 · <kbd>N</kbd> 집중 · <kbd>H</kbd> 공격 · <kbd>J</kbd> 포격 · <kbd>K</kbd> CAS<br>
     • 지휘소에서 <b>제대(전체·1·2·3·자주포) 선택 → 세부 명령</b> · 지도 <kbd>M</kbd>에서 제대 탭 = 해당 제대만 이동/집중 공격<br>
-    • <b>음성</b> <kbd>O</kbd> 음성지시 ON — "발사" · "1중대 우측 우회" · "전체 집중 화력" · "사단 공습" · "대대장 전환" · "3인칭"<br>
-    • <b>전술 바</b> 화면 좌상단 지휘 바에서 <b>제대 선택 → 돌격·엄폐·우회·집중</b> 1탭, 사단장은 <b>공습</b>까지<br>
+    • <b>음성</b> <kbd>O</kbd> 음성지시 ON — "발사" · "1중대 우측 우회" · "전체 집중 화력" · "사단 공습" · "대대전술 전환" · "3인칭"<br>
+    • <b>전술 바</b> 화면 좌상단 지휘 바에서 <b>제대 선택 → 돌격·엄폐·우회·집중</b> 1탭, 사단전술은 <b>공습</b>까지<br>
     • <b>음성 피드백</b> 배지에 듣고 있는 말이 그대로 표시됩니다 — "발싸"·"철감"·"일중대"·"두중대"·"카스" 같은 유사발음도 인식
   </div>
 
@@ -1986,13 +1986,13 @@
     </div>
     <h1 class="v9-title">원터치 <span>기갑전</span> · 5단계 캠페인</h1>
     <p class="v9-subline" id="v9-start-sub">조이스틱으로 기동 · 적 전차를 탭하면 자동 조준 · FIRE 로 사격</p>
-    <!-- V10.0 지휘 규모(계급) 선택 — 전투 중에도 [전술] 드로어에서 바꿀 수 있다 -->
+    <!-- V10.0 전술 규모 선택 — 전투 중에도 [전술] 드로어에서 바꿀 수 있다 -->
     <div class="v10-rank-sec">
-      <div class="v10-rank-h">지휘 규모 · ECHELON</div>
-      <div class="v10-rank-row" id="v10-rank-row" role="group" aria-label="지휘 규모">
-        <button class="v10-rank" type="button" data-rank="tank" onclick="window._v10Rank('tank')">중대(전차장)<small>1개 소대</small></button>
-        <button class="v10-rank on" type="button" data-rank="battalion" onclick="window._v10Rank('battalion')">대대장<small>3개 중대 + 포병</small></button>
-        <button class="v10-rank" type="button" data-rank="division" onclick="window._v10Rank('division')">사단장<small>기계화 + CAS</small></button>
+      <div class="v10-rank-h">전술 규모 · ECHELON</div>
+      <div class="v10-rank-row" id="v10-rank-row" role="group" aria-label="전술 규모">
+        <button class="v10-rank" type="button" data-rank="tank" onclick="window._v10Rank('tank')">소대전술<small>1개 소대</small></button>
+        <button class="v10-rank on" type="button" data-rank="battalion" onclick="window._v10Rank('battalion')">대대전술<small>3개 중대 + 포병</small></button>
+        <button class="v10-rank" type="button" data-rank="division" onclick="window._v10Rank('division')">사단전술<small>기계화 + CAS</small></button>
       </div>
       <p class="v10-rank-desc" id="v10-rank-desc">3개 전차중대 + 포병지원 — 중대별로 다른 전술을 내릴 수 있습니다</p>
     </div>
@@ -6025,7 +6025,7 @@
   // ---------------------------------------------------------------------------
   const RANKS = {
     tank: {
-      key: 'tank', label: '전차장', labelEn: 'Tank CO', companies: 1, tanks: 2, ifv: 0, arty: 0,
+      key: 'tank', label: '전차장', labelEn: 'Tank CO', tac: '소대전술', tacEn: 'Platoon Tactics', companies: 1, tanks: 2, ifv: 0, arty: 0,
       minEnemy: 5, waves: 0, artyCd: 75, casCd: 0, cas: false, artyShots: 2, artySpread: 9,
       viewH: 120, desc: '지휘전차 1개 소대 — 직접 기동·사격',
       descEn: 'One command platoon — you drive and shoot',
@@ -6033,7 +6033,7 @@
       phases: [{ n: 3 }, { n: 3 }, { boss: 1, esc: 1 }]
     },
     battalion: {
-      key: 'battalion', label: '대대장', labelEn: 'Battalion CO', companies: 3, tanks: 8, ifv: 0, arty: 3,
+      key: 'battalion', label: '대대장', labelEn: 'Battalion CO', tac: '대대전술', tacEn: 'Battalion Tactics', companies: 3, tanks: 8, ifv: 0, arty: 3,
       minEnemy: 12, waves: 1, artyCd: 26, casCd: 0, cas: false, artyShots: 4, artySpread: 14,
       viewH: 152, desc: '3개 전차중대 + 포병지원 — 다중 제대 지휘',
       descEn: '3 tank companies + artillery — multi-echelon command',
@@ -6041,7 +6041,7 @@
       phases: [{ n: 5 }, { n: 6 }, { boss: 1, esc: 3 }]
     },
     division: {
-      key: 'division', label: '사단장', labelEn: 'Division CO', companies: 3, tanks: 11, ifv: 3, arty: 4,
+      key: 'division', label: '사단장', labelEn: 'Division CO', tac: '사단전술', tacEn: 'Division Tactics', companies: 3, tanks: 11, ifv: 3, arty: 4,
       minEnemy: 18, waves: 2, artyCd: 19, casCd: 28, cas: true, artyShots: 5, artySpread: 21,
       viewH: 195, desc: '전차대대 + 기계화지원 + 포병대대 + 항공 CAS',
       descEn: 'Tank battalion + mechanized + artillery group + air CAS',
@@ -6388,14 +6388,14 @@
     state.rank = key;
     const R = RANKS[key];
     updateCmdUI();
-    showBanner(`지휘 계급 전환 — ${R.label} · ${R.desc}`, '#fbbf24', 'rank');
+    showBanner(T(`전술 규모 전환 — ${R.tac} · ${R.desc}`, `Tactics — ${R.tacEn} · ${R.descEn}`), '#fbbf24', 'rank');
     if (state.running) {
       buildForces(true);
       setTimeout(() => comms.say('본부', `${R.label} 취임 확인. 예하 제대 편성 및 지휘망 재구성 완료!`, { prio: true }), 700);
       if (key === 'battalion') setTimeout(() => comms.say('대대 포병지원반', '대대장 지휘 계통 접속. 155mm 화력 지원 대기.', { prio: true }), 2200);
       if (key === 'division') setTimeout(() => comms.say('사단 포병대대', '사단장 지휘 계통 접속. 포병대대·기계화·CAS 전력 배속 완료.', { prio: true }), 2200);
     } else {
-      document.getElementById('hud-mode-tag').textContent = `CANON V10.0 · ${R.label} 지휘`;
+      document.getElementById('hud-mode-tag').textContent = `CANON V10.0 · ${isEN() ? R.tacEn : R.tac}`;
     }
     try { v10SyncRank(); v10SyncBar(true); } catch (_) {}
   };
@@ -6501,7 +6501,7 @@
     // ---- 자주포대: 기동 불가, 화력 지원 임무만 수용 ----
     if (tgtKey === 'arty') {
       if (state.rank === 'tank') {
-        showBanner('자주포 지원은 대대장 이상 지휘 계급에서 요청할 수 있습니다.', '#fb7185', 'warn');
+        showBanner(T('자주포 지원은 대대전술 이상에서 요청할 수 있습니다.', 'Artillery support needs Battalion tactics or above.'), '#fb7185', 'warn');
         comms.say('본부', '포병 지원 요청 권한 없음. 대대장 이상 지휘관 승인 필요!', { prio: true, force: true });
         return;
       }
@@ -6531,7 +6531,7 @@
     keys = keys.filter(k => allies.some(a => a.state === 'active' && companyKeyOf(a) === k));
     if (!keys.length) {
       const want = tgtKey === 'all' ? '예하 제대' : companyLabelOf(tgtKey);
-      showBanner(`${want} 편성이 없습니다 — ${R.label} 지휘 계급`, '#fb7185', 'warn');
+      showBanner(`${want} 편성이 없습니다 — ${R.tac}`, '#fb7185', 'warn');
       comms.say('본부', `${want} 편성 없음. 지휘 계급을 확인하십시오.`, { prio: true, force: true });
       return;
     }
@@ -6576,7 +6576,7 @@
     if (!state.running) return;
     const R = RANKS[state.rank];
     if (state.rank === 'tank') {
-      showBanner('집중 포격은 대대장 이상 지휘 계급에서 요청할 수 있습니다.', '#fb7185', 'warn');
+      showBanner(T('집중 포격은 대대전술 이상에서 요청할 수 있습니다.', 'Barrage needs Battalion tactics or above.'), '#fb7185', 'warn');
       comms.say('본부', '포병 지원 요청 권한 없음. 대대장 이상 지휘관 승인 필요!', { prio: true });
       return;
     }
@@ -6595,7 +6595,7 @@
     if (!state.running) return;
     const R = RANKS[state.rank];
     if (!R.cas) {
-      showBanner('항공 근접지원(CAS)은 사단장 전용 전력입니다.', '#fb7185', 'warn');
+      showBanner(T('항공 근접지원(CAS)은 사단전술 전용 전력입니다.', 'Close air support is Division tactics only.'), '#fb7185', 'warn');
       comms.say('항공지원', 'CAS 소티 요청 권한 없음. 사단장 승인 필요!', { prio: true });
       return;
     }
@@ -6695,7 +6695,7 @@
     if (cas) {
       const locked = !R.cas;
       const cool = !locked && state.casCd > 0.05;
-      const txt = locked ? T('공습(사단)', 'CAS (DIV)') : (cool ? `${T('공습', 'CAS')} ${Math.ceil(state.casCd)}s` : T('공습', 'CAS'));
+      const txt = locked ? T('사단공습', 'DIV CAS') : (cool ? `${T('공습', 'CAS')} ${Math.ceil(state.casCd)}s` : T('공습', 'CAS'));
       if (force || V10.cache.cas !== txt) {
         V10.cache.cas = txt;
         cas.textContent = txt;
@@ -6721,34 +6721,34 @@
       b.classList.toggle('active', on);
     });
     document.querySelectorAll('.js-arty').forEach(el => {
-      if (artyLocked) { el.innerHTML = `${ICO('artillery','ic sm')}포격(대대장↑)`; el.classList.add('locked'); el.disabled = false; }
+      if (artyLocked) { v100Html(el, `${ICO('artillery','ic sm')}포격(대대급↑)`); el.classList.add('locked'); el.disabled = false; }
       else {
         el.classList.remove('locked');
         el.disabled = state.artyCd > 0.05;
-        el.innerHTML = `${ICO('artillery','ic sm')}${state.artyCd > 0.05 ? (isEN() ? `BAR ${Math.ceil(state.artyCd)}s` : `포격 ${Math.ceil(state.artyCd)}s`) : T('집중 포격', 'Barrage')}`;
+        v100Html(el, `${ICO('artillery','ic sm')}${state.artyCd > 0.05 ? (isEN() ? `BAR ${Math.ceil(state.artyCd)}s` : `포격 ${Math.ceil(state.artyCd)}s`) : T('집중 포격', 'Barrage')}`);
       }
     });
     document.querySelectorAll('.js-cas').forEach(el => {
-      if (!R.cas) { el.innerHTML = `${ICO('cas','ic sm')}${T('CAS(사단장)', 'CAS (Division CO)')}`; el.classList.add('locked'); el.disabled = false; }
+      if (!R.cas) { v100Html(el, `${ICO('cas','ic sm')}${T('사단공습', 'DIV CAS')}`); el.classList.add('locked'); el.disabled = false; }
       else {
         el.classList.remove('locked');
         el.disabled = state.casCd > 0.05;
-        el.innerHTML = `${ICO('cas','ic sm')}${state.casCd > 0.05 ? `CAS ${Math.ceil(state.casCd)}s` : T('항공 지원', 'Air support')}`;
+        v100Html(el, `${ICO('cas','ic sm')}${state.casCd > 0.05 ? `CAS ${Math.ceil(state.casCd)}s` : T('항공 지원', 'Air support')}`);
       }
     });
     document.querySelectorAll('.js-attack').forEach(el => el.classList.toggle('active', state.attackOrder && state.attackTimer > 0));
     const oi = document.getElementById('cmd-obj-info');
-    if (oi) oi.innerHTML = state.objective
+    v100Html(oi, state.objective
       ? `${ICO('objective','ic sm')}${isEN() ? 'OBJ' : '목표'} ${Math.round(state.objective.x)} / ${Math.round(state.objective.z)}`
-      : `${ICO('objective','ic sm')}${T('목표 미지정', 'No objective')}`;
+      : `${ICO('objective','ic sm')}${T('목표 미지정', 'No objective')}`);
     // 전술 지도 사이드 상태
     const ts = document.getElementById('tm-status');
     if (ts) {
       const aN = allies.filter(a => a.state === 'active').length + 1;
       const eN = enemies.filter(e => e.state === 'active').length;
-      ts.innerHTML = `제대 <b>${R.label}</b> · 아군 <b>${aN}</b>대 / 적 <b>${eN}</b>대<br>`
+      v100Html(ts, `제대 <b>${R.tac}</b> · 아군 <b>${aN}</b>대 / 적 <b>${eN}</b>대<br>`
         + `태세 <b>${STANCES[state.stance].label}</b> · 목표 <b>${state.objective ? `${Math.round(state.objective.x)} / ${Math.round(state.objective.z)}` : '미지정'}</b><br>`
-        + `포격 <b>${state.artyCd > 0.05 ? state.artyCd.toFixed(0) + 's' : '준비'}</b> · CAS <b>${R.cas ? (state.casCd > 0.05 ? state.casCd.toFixed(0) + 's' : '준비') : '권한없음'}</b>`;
+        + `포격 <b>${state.artyCd > 0.05 ? state.artyCd.toFixed(0) + 's' : '준비'}</b> · CAS <b>${R.cas ? (state.casCd > 0.05 ? state.casCd.toFixed(0) + 's' : '준비') : '권한없음'}</b>`);
     }
     const ec = document.getElementById('tm-echelons');
     if (ec) {
@@ -6766,21 +6766,21 @@
         html += `<div class="ec"><i style="background:#a78bfa"></i><span>기계화</span><div class="bar"><u style="width:${Math.round(alive.length / sup.length * 100)}%"></u></div><b>${alive.length}/${sup.length}</b></div>`;
       }
       if (state.rank !== 'tank') html += `<div class="ec"><i style="background:#fbbf24"></i><span>자주포</span><div class="bar"><u style="width:${state.artyCd > 0.05 ? Math.round((1 - state.artyCd / R.artyCd) * 100) : 100}%"></u></div><b>${state.artyCd > 0.05 ? Math.ceil(state.artyCd) + 's' : '준비'}</b></div>`;
-      ec.innerHTML = html;
+      v100Html(ec, html);
     }
     tickEW();
     try { v10SyncBar(false); } catch (_) {}   // V10.0 전술 바 상태 동기화
   }
   function updateCmdUI() {
     const R = RANKS[state.rank];
-    document.getElementById('cmd-rank-name').textContent = isEN() ? (R.labelEn || R.label) : R.label;
+    document.getElementById('cmd-rank-name').textContent = isEN() ? (R.tacEn || R.labelEn || R.label) : R.tac;
     const S = STANCES[state.stance];
     document.getElementById('cmd-stance-name').innerHTML = `${ICO(S.icon, 'ic sm')}${isEN() ? (S.labelEn || S.label) : S.label}`;
     document.querySelectorAll('.cb-rank').forEach(b => b.classList.toggle('active', b.dataset.rank === state.rank));
     document.querySelectorAll('.cb-stance').forEach(b => b.classList.toggle('active', b.dataset.stance === state.stance));
     document.querySelectorAll('.js-mark').forEach(b => {
       b.classList.toggle('active', state.markMode);
-      b.innerHTML = `${ICO('mark','ic sm')}${state.markMode ? T('전장 탭…', 'Tap field…') : T('목표 지정', 'Mark target')}`;
+      v100Html(b, `${ICO('mark','ic sm')}${state.markMode ? T('전장 탭…', 'Tap field…') : T('목표 지정', 'Mark target')}`);
     });
     tickCmdUI();
   }
@@ -7508,7 +7508,7 @@
     const R = RANKS[state.rank];
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
     const tag = document.getElementById('hud-mode-tag');
-    if (tag) tag.textContent = `CANON V10.0 · ${R.label} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
+    if (tag) tag.textContent = `CANON V10.0 · ${isEN() ? R.tacEn : R.tac} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
   }
   function spawnPhase(idx) { V9.spawnStage(idx); }
   function phaseRepair() {
@@ -7589,7 +7589,7 @@
     state.ecmActive = 0; state.ecmCd = 0; state.ecmLocks = 0;
     state.jetSpawnTimer = 5.5; state.droneSpawnTimer = 3.5;
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
-    document.getElementById('hud-mode-tag').textContent = `CANON V10.0 · ${R.label} · ${echelon}`;
+    document.getElementById('hud-mode-tag').textContent = `CANON V10.0 · ${isEN() ? R.tacEn : R.tac} · ${echelon}`;
     document.getElementById('hud-echelon').textContent = echelon + (R.ifv ? ' + 기계화' : '');
     updateDriveUI();
     updateCmdUI();
@@ -8895,7 +8895,7 @@
           : 0;
       }
 
-      document.getElementById('hud-spd').textContent = Math.round(Math.abs(state.hullSpeed) * 3.1);
+      v100Text(document.getElementById('hud-spd'), Math.round(Math.abs(state.hullSpeed) * 3.1));
       audio.setEngineSpeed(Math.abs(state.hullSpeed));
 
       // --- 포탑(TURRET) 독립 선회: Q/E 선회 · R/F 고저 (월드 방위각 유지) ---
@@ -9037,7 +9037,7 @@
         if (state.apsBadgeT <= 0) { const b = document.getElementById('aps-badge'); if (b) b.classList.remove('on'); }
       }
       const apsBar = document.getElementById('aps-bar');
-      if (apsBar) apsBar.style.width = `${state.apsAmmo / V72.aps.max * 100}%`;
+      if (apsBar) v100Style(apsBar, 'width', `${state.apsAmmo / V72.aps.max * 100}%`);
 
       // ---- V7.2 ECM 교란전파: 전파 링 확산 + 지속시간 ----
       state.ecmCd = Math.max(0, state.ecmCd - dt);
@@ -10091,9 +10091,9 @@
     if (/(탑뷰|탑시점|톱뷰|위에서본|상공시점|부감)/.test(t)) return V74R('탑뷰', 'cam-top', () => window._setCameraMode('top'));
     if (/(전술지도|전장지도|지도|맵)/.test(t)) return V74R('전술 지도 열기', 'map', () => window._toggleBigMap(true));
     // 2) 지휘 계급
-    if (/사단장/.test(t)) return V74R('사단장 계급 전환', 'rank-division', () => window._setRank('division'));
-    if (/대대장/.test(t)) return V74R('대대장 계급 전환', 'rank-battalion', () => window._setRank('battalion'));
-    if (/전차장/.test(t)) return V74R('전차장 계급 전환', 'rank-tank', () => window._setRank('tank'));
+    if (/(사단전술|사단 전술|사단장)/.test(t)) return V74R('사단전술 전환', 'rank-division', () => window._setRank('division'));
+    if (/(대대전술|대대 전술|대대장)/.test(t)) return V74R('대대전술 전환', 'rank-battalion', () => window._setRank('battalion'));
+    if (/(소대전술|소대 전술|전차장)/.test(t)) return V74R('소대전술 전환', 'rank-tank', () => window._setRank('tank'));
     // 3) 전술 태세
     if (/(쐐기|쇄기)/.test(t)) return V74R('전술 태세 · 쐐기 돌파', 'stance-wedge', () => window._setStance('wedge'));
     if (/횡대/.test(t)) return V74R('전술 태세 · 횡대 방어', 'stance-line', () => window._setStance('line'));
@@ -10650,13 +10650,45 @@
   }
 
   // ---------------------------------------------------------------- HUD
+  // V10.0.1 — 160ms 주기 갱신에서 "값이 바뀌지 않았는데 DOM을 덮어쓰는" 동작을 없앤다.
+  //   (상단 레벨·스테이지 표시창 깜빡임의 원인: 같은 문자열을 160ms마다 textContent로
+  //    재작성 → 텍스트 노드 교체·리페인트. 이제 값이 실제로 바뀔 때만 기록한다.)
+  function v100Text(el, val) {
+    if (!el) return false;
+    const s = String(val);
+    if (el.textContent === s) return false;
+    el.textContent = s; return true;
+  }
+  function v100Html(el, html) {
+    if (!el) return false;
+    const s = String(html);
+    if (el.__v100h === s) return false;
+    el.__v100h = s; el.innerHTML = s; return true;
+  }
+  function v100Style(el, prop, val) {
+    if (!el) return false;
+    if (el.style[prop] === String(val)) return false;
+    el.style[prop] = val; return true;
+  }
+  function v100Attr(el, name, val) {
+    if (!el) return false;
+    if (el.getAttribute(name) === String(val)) return false;
+    el.setAttribute(name, val); return true;
+  }
+  function v100Class(el, cls, on) {
+    if (!el) return false;
+    if (el.classList.contains(cls) === !!on) return false;
+    el.classList.toggle(cls, !!on); return true;
+  }
+  // 레벨 칩은 한 곳에서만 만든다(v9Chip·업그레이드 라벨이 서로 다른 값을 덮어써 깜빡이던 원인 제거)
+  function v9UpgLabel() { return 'Lv.' + (V9SAVE.up.fire | 0); }
   function v9Chip() {
-    const g = document.getElementById('v9-gold'); if (g) g.textContent = V9SAVE.gold.toLocaleString();
-    const sg = document.getElementById('v9-start-gold'); if (sg) sg.textContent = V9SAVE.gold.toLocaleString();
-    const sb = document.getElementById('v9-start-best'); if (sb) sb.textContent = V9SAVE.best.toLocaleString();
-    const su = document.getElementById('v9-start-up'); if (su) su.textContent = 'Lv.' + V9SAVE.up.fire;
-    const sk = document.getElementById('v9-start-kills'); if (sk) sk.textContent = (V9SAVE.totalKills | 0).toLocaleString();
-    const dg = document.getElementById('dr-gold'); if (dg) dg.textContent = V9SAVE.gold.toLocaleString() + ' G';
+    v100Text(document.getElementById('v9-gold'), V9SAVE.gold.toLocaleString());
+    v100Text(document.getElementById('v9-start-gold'), V9SAVE.gold.toLocaleString());
+    v100Text(document.getElementById('v9-start-best'), V9SAVE.best.toLocaleString());
+    v100Text(document.getElementById('v9-start-up'), v9UpgLabel());
+    v100Text(document.getElementById('v9-start-kills'), (V9SAVE.totalKills | 0).toLocaleString());
+    v100Text(document.getElementById('dr-gold'), V9SAVE.gold.toLocaleString() + ' G');
   }
   function v9Guide(text, ms) {
     const el = document.getElementById('v9-guide'); if (!el) return;
@@ -10670,19 +10702,18 @@
     V9SAVE.gold += n; V9RUN.gold += n; V9MET.goldTotal += n;
     v9Store(); v9StoreMet(); v9Chip();
   }
-  function v9Tick() {
-    const hp = document.getElementById('v9-hp-fill');
-    if (hp) hp.style.width = Math.max(0, Math.min(100, state.hp)) + '%';
-    const hpt = document.getElementById('v9-hp-txt');
-    if (hpt) hpt.textContent = Math.max(0, Math.round(state.hp)) + '%';
-    const sn = document.getElementById('v9-stage-name');
-    if (sn) {
+  // skipStage: 무한웨이브·대전 모드 래퍼가 스테이지명을 따로 쓸 때 기본 틱이 건드리지 않게 한다
+  function v9Tick(skipStage) {
+    v100Style(document.getElementById('v9-hp-fill'), 'width', Math.max(0, Math.min(100, state.hp)) + '%');
+    v100Text(document.getElementById('v9-hp-txt'), Math.max(0, Math.round(state.hp)) + '%');
+    if (!skipStage) {
       const p = Math.max(1, Math.min(5, state.phase || 1));
-      sn.textContent = state.running ? `STAGE ${p}/5 · ${stName(p - 1)}` : `STAGE ${V9SAVE.stageSel}/5 · ${stName(V9SAVE.stageSel - 1)}`;
+      v100Text(document.getElementById('v9-stage-name'), state.running
+        ? `STAGE ${p}/5 · ${stName(p - 1)}`
+        : `STAGE ${V9SAVE.stageSel}/5 · ${stName(V9SAVE.stageSel - 1)}`);
     }
-    const kl = document.getElementById('v9-kill');
-    if (kl) kl.textContent = (isEN() ? 'Kills ' : '격파 ') + state.kills;
-    document.body.classList.toggle('v9-play', !!state.running);
+    v100Text(document.getElementById('v9-kill'), (isEN() ? 'Kills ' : '격파 ') + state.kills);
+    v100Class(document.body, 'v9-play', !!state.running);
     state.v9Invuln = Math.max(0, (state.v9Invuln || 0) - 0.16);
     // 특수기 버튼 상태
     const btn = document.getElementById('touch-special');
@@ -10692,12 +10723,11 @@
       if (k === 'arty') { cd = state.artyCd; max = RANKS[state.rank].artyCd; }
       else if (k === 'aps') { cd = state.apsCd; max = V72.aps.cd; }
       else { cd = state.smokeCd; max = 11; }
-      const lb = document.getElementById('ts-label');
       const ready = cd <= 0.05;
-      btn.classList.toggle('ready', ready);
-      btn.classList.toggle('cool', !ready);
-      if (lb) lb.textContent = ready ? (isEN() ? V9SP_EN[k] : V9SP[k].label) : Math.ceil(cd) + 's';
-      const u = btn.querySelector('use'); if (u) u.setAttribute('href', '#i-' + V9SP[k].icon);
+      v100Class(btn, 'ready', ready);
+      v100Class(btn, 'cool', !ready);
+      v100Text(document.getElementById('ts-label'), ready ? (isEN() ? V9SP_EN[k] : V9SP[k].label) : Math.ceil(cd) + 's');
+      const u = btn.querySelector('use'); if (u) v100Attr(u, 'href', '#i-' + V9SP[k].icon);
     }
     v9Chip();
   }
@@ -11614,13 +11644,13 @@
     '전자전 · APS / ECM 모니터': 'EW · APS / ECM MONITOR', 'DATALINK · 정상': 'DATALINK · NOMINAL',
     'APS 요격탄': 'APS rounds', 'ECM 교란': 'ECM jam', '무장': 'WEAPON', '요격': 'INTERCEPT',
     'CH-01 전술 무전망': 'CH-01 TACTICAL NET', '듣는 중…': 'LISTENING…',
-    '지휘 계급과 전장 규모를 선택하고 출격하십시오!': 'Pick a command rank and battle scale, then deploy!',
+    '전솔 규모와 전장을 선택하고 출격하십시오!': 'Pick a tactics scale and battle size, then deploy!',
     // 온보딩
     '왼쪽 스틱: 이동': 'LEFT STICK: MOVE', '오른쪽 버튼: 발사': 'RIGHT BUTTON: FIRE',
     '적 전차를 탭하면 자동 조준': 'Tap an enemy tank to auto-lock',
     '잠김': 'LOCKED', '미해금': 'LOCKED', '전술 및 설정': 'Tactics & settings',
     '적 전차': 'ENEMY TANK', '대형': 'FORMATION', '준비': 'READY', '대기': 'STANDBY',
-    '권한없음': 'NO AUTHORITY', 'CAS(사단장)': 'CAS (Division CO)',
+    '권한없음': 'NO AUTHORITY', 'CAS(사단전술)': 'CAS (Div tactics)', 'CAS(사단장)': 'CAS (Division CO)',
     '120mm 철갑(APFSDS)': '120mm APFSDS', '120mm 고폭(HEAT)': '120mm HEAT',
     'ATGM 유도탄': 'ATGM missile', '30mm 기관포': '30mm autocannon',
     'V10.0 판매용 완전판 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 보상형 광고는 판 종료 시에만':
@@ -11670,10 +11700,10 @@
     'ECM 전개 — 적 사통 정확도 저하': 'ECM active — enemy accuracy degraded',
     '지도 또는 전장을 탭해 목표를 지정하십시오': 'Tap the map or battlefield to set an objective',
     '공격 개시 — 제대 전개, 지정 목표로 진격': 'Attack — units advancing on objective',
-    '자주포 지원은 대대장 이상 지휘 계급에서 요청할 수 있습니다.': 'Artillery support needs a Battalion CO or above.',
+    '자주포 지원은 대대전술 이상에서 요청할 수 있습니다.': 'Artillery support needs Battalion tactics or above.',
     '자주포대는 기동 불가 — 화력 집중(집중 포격)만 지시할 수 있습니다.': 'Artillery cannot maneuver — only fire missions.',
-    '집중 포격은 대대장 이상 지휘 계급에서 요청할 수 있습니다.': 'Barrage needs a Battalion CO or above.',
-    '항공 근접지원(CAS)은 사단장 전용 전력입니다.': 'Close air support is Division CO only.',
+    '집중 포격은 대대전술 이상에서 요청할 수 있습니다.': 'Barrage needs Battalion tactics or above.',
+    '항공 근접지원(CAS)은 사단전술 전용 전력입니다.': 'Close air support is Division tactics only.',
     'CAS 편대 출격 — 목표 상공 폭격 진입': 'CAS flight inbound — bombing run',
     '적 포병 관측 — 낙하 예고! 산개·엄폐 기동': 'Enemy FO spotting — incoming! Spread out and take cover',
     '도탄! 정면 장갑이 막아냈다': 'Ricochet! Frontal armor held',
@@ -11686,6 +11716,7 @@
     '부활 완료 — 측면을 노려 지휘전차를 끝내라': 'Revived — flank the command tank and finish it',
     '마이크 권한이 필요합니다 — 주소창 자물쇠에서 마이크를 허용한 뒤 [음성]을 다시 눌러 주십시오': 'Microphone permission needed — allow the mic and press [Voice] again',
     '음성 인식이 지원되지 않거나 마이크 권한이 필요합니다': 'Speech recognition unavailable or mic permission needed',
+    '전술 규모와 전장을 선택하고 출격하십시오!': 'Pick a tactics scale and battle size, then deploy!',
     '지휘 계급과 전장 규모를 선택하고 출격하십시오!': 'Pick a command rank and battle scale, then deploy!'
   };
 
@@ -11712,7 +11743,12 @@
     [/^광고 보고 골드 2배 \(\+(\d+)\)$/, 'Watch ad · double gold (+\$$1)'],
     [/^다시 도전 \((\d+)단계\)$/, 'RETRY (stage $1)'],
     [/^한 번 더 출격 \(1단계부터\)$/, 'REDEPLOY (from stage 1)'],
-    [/^(\d+)단계 (.+)부터 시작합니다$/, 'Starting at stage $1 · $2']
+    [/^(\d+)단계 (.+)부터 시작합니다$/, 'Starting at stage $1 · $2'],
+    [/^웨이브 (\d+) — 적 (\d+)대 접촉$/, 'WAVE $1 — $2 enemies'],
+    [/^보스 웨이브 (\d+) — 지휘전차 출현!$/, 'BOSS WAVE $1 — command tank!'],
+    [/^무한 웨이브 (\d+) · 정비$/, 'ENDLESS WAVE $1 · RESUPPLY'],
+    [/^무한 웨이브 (\d+)$/, 'ENDLESS WAVE $1'],
+    [/^무한 웨이브 · 최고 (\d+)$/, 'ENDLESS · BEST $1']
   ];
 
   function tr(s) {
@@ -12116,9 +12152,8 @@
 
   // ---------------------------------------------------------------- 언어 적용
   let CTRL_KO_HTML = null;
-  // ---------------------------------------------------------------- V10.0 전술 규모(계급) · 전술 지휘 바
+  // ---------------------------------------------------------------- V10.0 전술 규모 · 전술 지휘 바
   Object.assign(I18N, {
-    '지휘 규모 · ECHELON': 'ECHELON', '중대(전차장)': 'Company (Tank CO)',
     '1개 소대': '1 platoon', '3개 중대 + 포병': '3 companies + arty', '기계화 + CAS': 'Mech + CAS',
     '지휘전차 1개 소대 — 직접 기동·사격': 'One command platoon — you drive and shoot',
     '3개 전차중대 + 포병지원 — 다중 제대 지휘': '3 tank companies + artillery — multi-echelon command',
@@ -12127,8 +12162,11 @@
     '정예 소대 — 재장전 -14% · 기동 +8%': 'Elite platoon — reload -14% · mobility +8%',
     '3개 중대 분할 명령 + 155mm 탄막 4발': 'Split orders for 3 companies + 4-round 155mm barrage',
     'IFV 기계화 + 포병대대 5발 + CAS 2기 편대': 'IFVs + 5-round artillery group + 2-ship CAS flight',
-    '전장 전술 지휘 바': 'Tactical command bar', '지휘 규모': 'Echelon',
-    '돌격': 'CHARGE', '엄폐': 'COVER', '우회': 'FLANK', '집중': 'FOCUS', '공습': 'CAS', '공습(사단)': 'CAS (DIV)',
+    '전장 전술 지휘 바': 'Tactical command bar', '전술 규모': 'Tactics',
+    '지휘 규모 · ECHELON': 'ECHELON', '전술 규모 · ECHELON': 'TACTICS · ECHELON',
+    '소대전술': 'Platoon Tactics', '대대전술': 'Battalion Tactics', '사단전술': 'Division Tactics',
+    '중대(전차장)': 'Company (Tank CO)',
+    '돌격': 'CHARGE', '엄폐': 'COVER', '우회': 'FLANK', '집중': 'FOCUS', '공습': 'CAS', '공습(사단)': 'CAS (DIV)', '사단공습': 'DIV CAS',
     '기계화': 'MECH',
     '출격 후 항공 근접지원을 요청할 수 있습니다': 'Air support is available after deploy',
     '출격 후 제대에 전술 명령을 내릴 수 있습니다': 'Squad orders are available after deploy',
@@ -12618,10 +12656,10 @@
     const box = document.getElementById('v98-wave');
     if (!box) return;
     const on = V98.endless.on && state.running;
-    box.classList.toggle('on', !!on);
+    v100Class(box, 'on', !!on);
     if (!on) return;
     const alive = enemies.filter(e => e.state === 'active').length;
-    box.innerHTML = T('웨이브', 'WAVE') + ` <b>${V98.endless.wave}</b>` + (alive ? ` · ${alive}` : '');
+    v100Html(box, T('웨이브', 'WAVE') + ` <b>${V98.endless.wave}</b>` + (alive ? ` · ${alive}` : ''));
   }
 
   // ---------------------------------------------------------------- 초대 패널
@@ -13156,28 +13194,28 @@
     return r;
   };
   function v98ChipUpgLabel() {
-    const su = document.getElementById('v9-start-up');
-    if (su) su.textContent = 'Lv.' + (V9SAVE.up.fire | 0) + '/' + (V9SAVE.up.tactical | 0);
+    // V10.0.1 — v9Chip()와 완전히 같은 문자열을 쓴다(서로 다른 값을 덮어써 칩이 깜박이던 원인)
+    v100Text(document.getElementById('v9-start-up'), v9UpgLabel());
   }
   v98WrapCd('_callArtillery', 'artyCd');
   v98WrapCd('_triggerAPS', 'apsCd');
   v98WrapCd('_triggerSmoke', 'smokeCd');
-  // (6) HUD 무한 웨이브 표기
+  // (6) HUD 무한 웨이브 표기 — V10.0.1: 예전에는 기본 틱이 'STAGE p/5'를 쓴 뒤 이 래퍼가 다시
+  //     'ENDLESS'로 덮어써 160ms마다 DOM을 2번 건드렸다(표시창 깜빡임). 이제 기본 틱은
+  //     스테이지명을 건드리지 않고, 모드 표기는 이 래퍼가 값이 바뀔 때만 한 번 기록한다.
   const _v98Tick = v9Tick;
   v9Tick = function () {
-    _v98Tick();
-    if (V98.mode === 'endless' || V98.mode === 'coop') {
-      const sn = document.getElementById('v9-stage-name');
-      if (sn) {
-        const E = V98.endless;
-        sn.textContent = state.running
-          ? T(`무한 웨이브 ${E.wave}${E.waiting ? ' · 정비' : ''}`, `ENDLESS WAVE ${E.wave}${E.waiting ? ' · RESUPPLY' : ''}`)
-          : T(`무한 웨이브 · 최고 ${E.best}`, `ENDLESS · BEST ${E.best}`);
-      }
+    const mode = (V98.mode === 'endless' || V98.mode === 'coop') ? 'endless'
+      : (V98.mode === 'pvp' ? 'pvp' : '');
+    _v98Tick(!!mode);
+    if (mode === 'endless') {
+      const E = V98.endless;
+      v100Text(document.getElementById('v9-stage-name'), state.running
+        ? T(`무한 웨이브 ${E.wave}${E.waiting ? ' · 정비' : ''}`, `ENDLESS WAVE ${E.wave}${E.waiting ? ' · RESUPPLY' : ''}`)
+        : T(`무한 웨이브 · 최고 ${E.best}`, `ENDLESS · BEST ${E.best}`));
       v98WaveBadge();
-    } else if (V98.mode === 'pvp') {
-      const sn = document.getElementById('v9-stage-name');
-      if (sn) sn.textContent = T('1:1 대전 — 지인과 맞대결', '1V1 DUEL');
+    } else if (mode === 'pvp') {
+      v100Text(document.getElementById('v9-stage-name'), T('1:1 대전 — 지인과 맞대결', '1V1 DUEL'));
     }
   };
 
@@ -13356,9 +13394,9 @@
       else if (d && (d.hours === 9 || d.hours === 10)) flankSide = 'left';
       else if (d && (d.hours === 3 || d.hours === 2)) flankSide = 'right';
     }
-    if (/(대대장|대대급|battalion)/.test(compact) && /(전환|교대|계급|취임|지휘권|switch|takeover)/.test(compact)) rankSw = 'battalion';
-    else if (/(사단장|사단급|division)/.test(compact) && /(전환|교대|계급|취임|지휘권|switch|takeover)/.test(compact)) rankSw = 'division';
-    else if (/(전차장|중대장|소대장|tankco)/.test(compact) && /(전환|교대|계급|취임|지휘권|switch|takeover)/.test(compact)) rankSw = 'tank';
+    if (/(대대전술|대대 전술|대대장|대대급|battalion)/.test(compact) && /(전환|교대|계급|전술|취임|지휘권|switch|takeover)/.test(compact)) rankSw = 'battalion';
+    else if (/(사단전술|사단 전술|사단장|사단급|division)/.test(compact) && /(전환|교대|계급|전술|취임|지휘권|switch|takeover)/.test(compact)) rankSw = 'division';
+    else if (/(소대전술|소대 전술|전차장|중대장|소대장|tankco)/.test(compact) && /(전환|교대|계급|전술|취임|지휘권|switch|takeover)/.test(compact)) rankSw = 'tank';
     const casReq = /(공습|항공지원|항공근접|에어서포트|air support|airsupport|airstrike)/.test(compact);
     const ap = /(철갑탄|철갑|철감탄|철감|철강탄|날탄|날개안정분리철갑탄|apfsds)/.test(compact)
       || /(^|[^a-z])ap([^a-z]|$)/.test(spaced);
@@ -13475,7 +13513,7 @@
         parts.push(`${who} ${t}!`);
       } else parts.push(en ? `${who} selected` : `${who} 지시`);
     }
-    if (cmd.rankSw) parts.push(en ? `${(RANKS[cmd.rankSw] || {}).labelEn || ''} in command` : `${(RANKS[cmd.rankSw] || {}).label} 지휘권 접수`);
+    if (cmd.rankSw) parts.push(en ? `${(RANKS[cmd.rankSw] || {}).tacEn || ''} in command` : `${(RANKS[cmd.rankSw] || {}).tac} 전환`);
     if (cmd.cas) parts.push(en ? 'CAS flight inbound!' : '항공 근접지원 출격!');
     return parts.join(' · ');
   }
