@@ -818,6 +818,14 @@ body {
   }
 }
 
+
+/* phone polish */
+#hud-top{padding:8px 10px;gap:8px}
+button{touch-action:manipulation}
+@media (max-width:900px){
+  .touch-btn{width:72px!important;height:72px!important;font-size:15px!important}
+  #hud-top{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -2349,12 +2357,16 @@ function drawShadow(x, y, rx, ry) {
 }
 
 function drawPlayer(p) {
-  const bob = Math.sin(p.stride) * 5;
-  const lungeX = p.attackTimer > 0 ? 28 : 0;
+  const gallop = Math.sin(p.stride);
+  const bob = gallop * 9;
+  const pitch = Math.cos(p.stride) * 0.045;
+  const atk = p.attackTimer > 0 ? Math.sin((0.24 - p.attackTimer) / 0.24 * Math.PI) : 0;
+  const lungeX = atk * 46;
   drawShadow(p.x + lungeX, p.y, 78, 18);
 
   ctx.save();
   ctx.translate(p.x + lungeX, p.y + bob);
+  ctx.rotate(pitch - atk * 0.06);
   if (p.dashTimer > 0) {
     ctx.shadowColor = '#f5ca64';
     ctx.shadowBlur = 24;
@@ -2373,6 +2385,21 @@ function drawPlayer(p) {
   }
   ctx.restore();
 
+  if (atk > 0.05) {
+    ctx.save();
+    ctx.globalAlpha = atk;
+    ctx.strokeStyle = '#fff3c4'; ctx.lineWidth = 7; ctx.lineCap='round';
+    ctx.shadowColor = '#f5ca64'; ctx.shadowBlur = 16;
+    ctx.beginPath();
+    ctx.moveTo(p.x + 40, p.y - 78);
+    ctx.lineTo(p.x + 40 + atk * 190, p.y - 88);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(245,202,100,0.55)'; ctx.lineWidth = 18;
+    ctx.beginPath();
+    ctx.arc(p.x + 70, p.y - 60, 60 + atk * 90, -0.7, 0.35);
+    ctx.stroke();
+    ctx.restore();
+  }
   // Parry golden iron shield ring
   if (p.parryTimer > 0) {
     ctx.save();
