@@ -1382,6 +1382,7 @@
     font-size: 12.5px; font-weight: 900; letter-spacing: 0.2px;
   }
   .v10-rank small { display: block; margin-top: 2px; font-size: 8.5px; font-weight: 800; color: #7f9bb2; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 380px) { .v10-rank { font-size: 11px; } }
   .v10-rank.on {
     border-color: #fbbf24; color: #fde68a;
     background: linear-gradient(180deg, rgba(251,191,36,0.22), rgba(251,191,36,0.04));
@@ -1989,7 +1990,7 @@
     <div class="v10-rank-sec">
       <div class="v10-rank-h">지휘 규모 · ECHELON</div>
       <div class="v10-rank-row" id="v10-rank-row" role="group" aria-label="지휘 규모">
-        <button class="v10-rank" type="button" data-rank="tank" onclick="window._v10Rank('tank')">전차장<small>1개 소대</small></button>
+        <button class="v10-rank" type="button" data-rank="tank" onclick="window._v10Rank('tank')">중대(전차장)<small>1개 소대</small></button>
         <button class="v10-rank on" type="button" data-rank="battalion" onclick="window._v10Rank('battalion')">대대장<small>3개 중대 + 포병</small></button>
         <button class="v10-rank" type="button" data-rank="division" onclick="window._v10Rank('division')">사단장<small>기계화 + CAS</small></button>
       </div>
@@ -12117,7 +12118,7 @@
   let CTRL_KO_HTML = null;
   // ---------------------------------------------------------------- V10.0 전술 규모(계급) · 전술 지휘 바
   Object.assign(I18N, {
-    '지휘 규모 · ECHELON': 'ECHELON',
+    '지휘 규모 · ECHELON': 'ECHELON', '중대(전차장)': 'Company (Tank CO)',
     '1개 소대': '1 platoon', '3개 중대 + 포병': '3 companies + arty', '기계화 + CAS': 'Mech + CAS',
     '지휘전차 1개 소대 — 직접 기동·사격': 'One command platoon — you drive and shoot',
     '3개 전차중대 + 포병지원 — 다중 제대 지휘': '3 tank companies + artillery — multi-echelon command',
