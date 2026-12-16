@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""canon-v6 포털 제출용 분리 빌드 생성기 (V10.0)
+"""canon-v6 포털 제출용 분리 빌드 생성기 (V10.1)
 
 기본 canon-v6/index.html 은 어떤 포털 SDK 문자열도 담지 않는 순수 독립(Standalone) 빌드다
 (GitHub Pages 라이브 · CrazyGames Basic Launch 무SDK 제출용).
@@ -128,8 +128,8 @@ def build(portal):
     if os.path.isdir(out_dir):
         shutil.rmtree(out_dir)
     os.makedirs(out_dir, exist_ok=True)
-    # three.js 번들과 무전 클립을 함께 복사 — 포털 업로드 zip 이 자체 완결이 되게
-    for sub in ('vendor', 'radio'):
+    # three.js 번들·무전 클립·실사 효과음(sfx)을 함께 복사 — 포털 업로드 zip 이 자체 완결이 되게
+    for sub in ('vendor', 'radio', 'sfx'):
         src = os.path.join(HERE, sub)
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(out_dir, sub))
@@ -140,13 +140,13 @@ def build(portal):
 
 
 def make_itch_zip():
-    """itch.io 업로드용 독립 빌드 ZIP — index.html(기본 standalone) + vendor/ + radio/ 를 루트에 담는다."""
-    zip_path = os.path.join(DIST, 'canon_v100_itch.zip')
+    """itch.io 업로드용 독립 빌드 ZIP — index.html(기본 standalone) + vendor/ + radio/ + sfx/ 를 루트에 담는다."""
+    zip_path = os.path.join(DIST, 'canon_v101_itch.zip')
     os.makedirs(DIST, exist_ok=True)
     n = 0
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
         z.write(SRC, 'index.html'); n += 1
-        for sub in ('vendor', 'radio'):
+        for sub in ('vendor', 'radio', 'sfx'):
             d = os.path.join(HERE, sub)
             if not os.path.isdir(d):
                 continue
@@ -198,7 +198,7 @@ def main():
     if rc == 0 and targets:
         zp, zn, zsz = make_itch_zip()
         print(f'\n[itch.io ZIP] {zp}')
-        print(f'  파일 {zn}개 · {zsz/1024/1024:.2f} MB (index.html + vendor/ + radio/)')
+        print(f'  파일 {zn}개 · {zsz/1024/1024:.2f} MB (index.html + vendor/ + radio/ + sfx/)')
     print('\n완료' if rc == 0 else '\n실패 항목 있음')
     return rc
 
