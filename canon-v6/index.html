@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<link rel="icon" href="data:,"><!-- V9.9: favicon 요청 404 제거 (콘솔 오류 0) -->
-<title>PROJECT CANON V9.9 — K2 흑표 실전 3D 전차전 · 5단계 캠페인 · 연구 4호</title>
+<link rel="icon" href="data:,"><!-- V10.0: favicon 요청 404 제거 (콘솔 오류 0) -->
+<title>PROJECT CANON V10.0 — K2 흑표 실전 3D 전차전 · 5단계 캠페인 · 연구 4호</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -118,7 +118,7 @@
   }
 
   #fps-vignette { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.2s; background: radial-gradient(circle at 50% 48%, transparent 58%, rgba(0, 12, 24, 0.62) 100%); }
-  /* V9.9 전차장 해치 시점 — 포탑 상단 해치 테두리만 남기고 전방 시야는 가리지 않는다 */
+  /* V10.0 전차장 해치 시점 — 포탑 상단 해치 테두리만 남기고 전방 시야는 가리지 않는다 */
   #hatch-frame { position: fixed; inset: 0; pointer-events: none; opacity: 0; z-index: 5; transition: opacity 0.16s; }
   body.cam-fps #hatch-frame { opacity: 1; }
   #hatch-frame .roof { position: absolute; left: 50%; bottom: -5%; transform: translateX(-50%); width: 124%; height: 16%;
@@ -166,7 +166,7 @@
     .dmg-tag { font-size: 15px; } .dmg-tag.crit { font-size: 19px; } .dmg-tag.kill { font-size: 18px; }
   }
 
-  /* ---------- V9.9 터치 락온 표시 — 탭으로 잡은 적 위에 궤도 브래킷 + 이름/거리 ---------- */
+  /* ---------- V10.0 터치 락온 표시 — 탭으로 잡은 적 위에 궤도 브래킷 + 이름/거리 ---------- */
   #lock-hud {
     position: fixed; left: 0; top: 0; width: 104px; height: 104px;
     transform: translate(-50%,-50%); transform-origin: 50% 50%;
@@ -1124,7 +1124,7 @@
   #v9-exit .v9-subline { font-size: 12px; margin-bottom: 14px; }
   #v9-exit .v9-go { padding: 15px !important; }
   #v9-exit .v9-mini-row { margin-top: 8px; }
-  /* V9.9 자동 일시정지 모달 */
+  /* V10.0 자동 일시정지 모달 */
   #v9-pause .v9-title { font-size: 18.5px; margin: 4px 0 8px; }
   #v9-pause .v9-subline { font-size: 12px; margin-bottom: 14px; }
   #v9-pause .v9-go { padding: 15px !important; }
@@ -1173,7 +1173,7 @@
   .v9-adbox .st { font-size: 11.5px; color: #9fd0ec; font-weight: 800; }
   .v9-adbox .close { margin-top: 12px; width: 100%; padding: 10px; border-radius: 8px;
     background: rgba(12,24,40,0.9); border: 1px solid rgba(96,178,226,0.42); color: #cfe6ff; font-size: 12px; font-weight: 800; }
-  /* ===================== V9.9 판매용 완전판 ===================== */
+  /* ===================== V10.0 판매용 완전판 ===================== */
   /* 한/영 전환 토글 */
   .v9-lang { display: inline-flex; margin: 7px 0 8px; border: 1px solid rgba(56,189,248,0.45);
     border-radius: 999px; overflow: hidden; background: rgba(8,16,26,0.86); }
@@ -1223,7 +1223,7 @@
   #v9-onboard small { font-size: 10.5px; color: #93b4cc; font-weight: 800; text-align: center; }
   body.lang-en #radio-log:empty::before { content: 'STANDBY — CH-01 TACTICAL NET'; }
 
-/* ===== V9.9 ===== */
+/* ===== V10.0 ===== */
   .v98-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 4px 0 9px; }
   .v98-mode { appearance: none; border: 1px solid rgba(96,178,226,.38); background: rgba(9,20,32,.72);
     color: #cfe6f7; border-radius: 10px; padding: 8px 8px 7px; text-align: left; font-family: inherit;
@@ -1285,7 +1285,7 @@
     transition: opacity .12s, transform .18s; }
   #v98-combo.on { opacity: 1; transform: translate(-50%,-50%) scale(1); }
   #v98-combo small { display: block; font-size: 10.5px; letter-spacing: 1.6px; color: #fca5a5; margin-top: 2px; }
-  /* 조작 가이드가 특수기 버튼을 덮지 않게 좁은 화면에서는 조금 위로 (V9.9) */
+  /* 조작 가이드가 특수기 버튼을 덮지 않게 좁은 화면에서는 조금 위로 (V10.0) */
   @media (max-width: 980px) {
     body.v9-mode #v9-guide { bottom: calc(236px + env(safe-area-inset-bottom, 0px)); max-width: 72vw; }
   }
@@ -1301,7 +1301,7 @@
   #v98-rank-body td, #v98-end-rank td { padding: 5px 6px; border-top: 1px solid rgba(96,178,226,.16); color: #d7ecfa; }
   #v98-rank-body tr.me td, #v98-end-rank tr.me td { color: #fde68a; }
 
-  /* ===================== V9.9 음성 전차장 지휘 (VOICE COMMANDER) ===================== */
+  /* ===================== V10.0 음성 전차장 지휘 (VOICE COMMANDER) ===================== */
   /* 오른손 엄지 위 🎙️ 무전 버튼 — 발사·포격 버튼 및 조이스틱과 겹침 0px */
   #v99-voice {
     position: fixed; z-index: 26; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
@@ -1361,6 +1361,105 @@
     #v99-banner .v99-heard { font-size: 11px; }
     #v99-banner .v99-reply { font-size: 12.5px; }
   }
+
+  /* ============================================================================
+     V10.0 — 중대·대대·사단 전술 지휘
+     · 타이틀 계급(전술 규모) 선택 3칩
+     · 모바일 원터치 전술 지휘 바 (상단 좌측 여백 — 상태바·미니맵·조이스틱·발사·포격·무전과 겹침 0px)
+     ============================================================================ */
+  /* ---------- 타이틀: 지휘 규모 선택 ---------- */
+  .v10-rank-sec { margin: 0 0 11px; }
+  .v10-rank-h {
+    display: flex; align-items: center; gap: 7px; margin: 0 0 5px;
+    font-size: 9.5px; font-weight: 900; letter-spacing: 1.4px; color: #7dd3fc;
+  }
+  .v10-rank-h::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(56,189,248,0.5), rgba(56,189,248,0)); }
+  .v10-rank-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .v10-rank {
+    appearance: none; font-family: inherit; cursor: pointer; text-align: center; line-height: 1.15;
+    padding: 7px 3px 6px; border-radius: 10px; transition: 0.15s;
+    border: 1px solid rgba(96,178,226,0.38); background: rgba(9,20,32,0.8); color: #cfe6f7;
+    font-size: 12.5px; font-weight: 900; letter-spacing: 0.2px;
+  }
+  .v10-rank small { display: block; margin-top: 2px; font-size: 8.5px; font-weight: 800; color: #7f9bb2; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .v10-rank.on {
+    border-color: #fbbf24; color: #fde68a;
+    background: linear-gradient(180deg, rgba(251,191,36,0.22), rgba(251,191,36,0.04));
+    box-shadow: 0 0 14px rgba(251,191,36,0.24);
+  }
+  .v10-rank.on small { color: #fcd34d; }
+  .v10-rank:active { transform: scale(0.97); }
+  .v10-rank-desc { margin: 6px 0 0; font-size: 10.5px; font-weight: 800; color: #9fc4dc; text-align: center; line-height: 1.4; }
+  .v10-rank-desc b { color: #fde68a; }
+  body.lang-en .v10-rank { font-size: 11.5px; }
+  /* 가로(낮은 화면)에서는 계급 줄을 최소 높이로 줄여 타이틀 카드 스크롤을 줄인다 */
+  @media (max-height: 520px) and (orientation: landscape) {
+    .v10-rank-sec { margin-bottom: 7px; }
+    .v10-rank-h { margin-bottom: 3px; font-size: 9px; }
+    .v10-rank { padding: 4px 3px; font-size: 11.5px; }
+    .v10-rank small { display: none; }
+    .v10-rank-desc { margin-top: 3px; font-size: 9.5px; line-height: 1.25; }
+  }
+
+  /* ---------- 전장 전술 지휘 바 ---------- */
+  #v10-tac-bar {
+    position: fixed; z-index: 22; display: none; flex-direction: column; gap: 4px;
+    left: calc(6px + env(safe-area-inset-left, 0px));
+    top: calc(52px + env(safe-area-inset-top, 0px));
+    width: min(calc(100vw - 96px), 430px);
+    padding: 5px 6px 6px; border-radius: 12px;
+    background: linear-gradient(180deg, rgba(6,14,24,0.74), rgba(6,14,24,0.46));
+    border: 1px solid rgba(56,189,248,0.26);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.34);
+    pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  }
+  body.v9-play #v10-tac-bar { display: flex; }
+  #v10-tac-bar .vt-row { display: flex; gap: 4px; }
+  #v10-tac-bar .vt-row[hidden] { display: none; }
+  #v10-tac-bar .vt-chip {
+    flex: 1 1 0; min-width: 0; height: 21px; padding: 0 2px; border-radius: 6px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    border: 1px solid rgba(96,178,226,0.34); background: rgba(8,18,30,0.84); color: #a9c6dd;
+    font-family: inherit; font-size: 9.5px; font-weight: 900; letter-spacing: -0.2px; line-height: 1;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #v10-tac-bar .vt-chip i { width: 5px; height: 5px; border-radius: 50%; background: #64748b; flex: none; }
+  #v10-tac-bar .vt-chip[hidden] { display: none; }
+  #v10-tac-bar .vt-chip.on { border-color: #fbbf24; background: rgba(84,56,8,0.64); color: #fde68a; box-shadow: 0 0 10px rgba(251,191,36,0.25); }
+  #v10-tac-bar .vt-chip.on i { box-shadow: 0 0 7px currentColor; }
+  #v10-tac-bar .vt-btn {
+    flex: 1 1 0; min-width: 0; height: 29px; border-radius: 7px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    border: 1px solid rgba(56,189,248,0.42); color: #dbeefe;
+    background: linear-gradient(180deg, rgba(20,50,74,0.74), rgba(8,18,30,0.8));
+    font-family: inherit; font-size: 10.5px; font-weight: 900; letter-spacing: -0.2px;
+    white-space: nowrap; overflow: hidden;
+  }
+  #v10-tac-bar .vt-btn .vt-k { font-size: 8.5px; font-weight: 800; color: #7dd3fc; letter-spacing: 0.2px; }
+  #v10-tac-bar .vt-btn.on {
+    border-color: #fb923c; color: #fed7aa;
+    background: linear-gradient(180deg, rgba(124,58,10,0.66), rgba(40,20,6,0.72));
+    box-shadow: 0 0 10px rgba(251,146,60,0.34);
+  }
+  #v10-tac-bar .vt-btn:active { transform: scale(0.96); }
+  #v10-tac-bar .vt-btn.vt-cas { border-color: rgba(125,211,252,0.6); }
+  #v10-tac-bar .vt-btn.vt-cas.locked { opacity: 0.52; border-style: dashed; }
+  #v10-tac-bar .vt-btn.vt-cas.cool { opacity: 0.62; }
+  @media (max-width: 400px) {
+    #v10-tac-bar { width: min(calc(100vw - 90px), 430px); padding: 4px 5px 5px; gap: 3px; }
+    #v10-tac-bar .vt-chip { height: 20px; font-size: 9px; }
+    #v10-tac-bar .vt-btn { height: 27px; font-size: 10px; }
+  }
+  /* V10.0: 음성 복창 배너를 지휘 바 아래로 내려 서로 가리지 않게 한다 */
+  body.v9-play #v99-banner { top: calc(124px + env(safe-area-inset-top, 0px)); }
+  @media (max-height: 520px) and (orientation: landscape) {
+    body.v9-play #v99-banner {
+      top: calc(122px + env(safe-area-inset-top, 0px));
+      left: calc(6px + env(safe-area-inset-left, 0px)); transform: none;
+      align-items: flex-start; text-align: left; max-width: min(60vw, 300px);
+    }
+    body.v9-play #v99-banner.on { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -1414,7 +1513,7 @@
 <div id="canvas-wrap"></div>
 <div id="hud-frame" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
 <div id="fps-vignette"></div>
-<!-- V9.9 전차장 해치 시점 프레임 (CSS 전용 — 캔버스 렌더링은 가리지 않는다) -->
+<!-- V10.0 전차장 해치 시점 프레임 (CSS 전용 — 캔버스 렌더링은 가리지 않는다) -->
 <div id="hatch-frame"><div class="roof"></div><div class="rim"></div><div class="tag"></div></div>
 <div id="aps-vignette"></div>
 <div id="ecm-vignette"></div>
@@ -1437,7 +1536,7 @@
     <path d="M0 -104 l-9 15 h18 z" fill="#fb7185"/>
   </svg>
 </div>
-<!-- V9.9 터치 락온 표시 -->
+<!-- V10.0 터치 락온 표시 -->
 <div id="lock-hud" aria-hidden="true">
   <div class="lk-frame">
     <svg viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -1580,7 +1679,7 @@
 <div id="hud">
   <!-- 1. Unit status -->
   <div id="hud-status" class="panel">
-    <div class="tag" id="hud-mode-tag">CANON V9.9 · 대대장 · 3개 중대</div>
+    <div class="tag" id="hud-mode-tag">CANON V10.0 · 대대장 · 3개 중대</div>
     <div class="row">
       <span>아군 <strong id="hud-allies" class="cyan">0</strong></span>
       <span>적전차 <strong id="hud-etanks" class="red">0</strong></span>
@@ -1720,13 +1819,14 @@
 
   <!-- 7. Keyboard hints -->
   <div id="hud-controls" class="panel controls">
-    <div class="tag" style="margin-bottom:3px;">V9.9 모바일 터치 조준·자동추적 — 탭 락온 · 엄지 조이스틱 · PBR 금속 반사 · 히트마커 · 유폭 연출</div>
+    <div class="tag" style="margin-bottom:3px;">V10.0 모바일 터치 조준·자동추적 — 탭 락온 · 엄지 조이스틱 · PBR 금속 반사 · 히트마커 · 유폭 연출</div>
     • <b>차체</b> <kbd>W/A/S/D</kbd>·<kbd>↑←↓→</kbd> 주행·선회 · <kbd>Y</kbd> 터보 · <kbd>P</kbd> 자율기동<br>
     • <b>포탑</b> 마우스 이동(락온 후) 또는 드래그 · <kbd>Q</kbd><kbd>E</kbd> 선회 · <kbd>R</kbd><kbd>F</kbd> 고저 · <kbd>U</kbd> 안정화 · <kbd>Tab</kbd> 락온<br>
     • <kbd>1</kbd>철갑 · <kbd>2</kbd>고폭 · <kbd>3</kbd>유도 · <kbd>4</kbd>기관 · <kbd>C</kbd> APS 요격 · <kbd>I</kbd> ECM 교란 · <kbd>L</kbd> 연막수리<br>
     • <b>지휘</b> <kbd>Z</kbd> 쐐기 · <kbd>X</kbd> 횡대 · <kbd>B</kbd> 측면 · <kbd>N</kbd> 집중 · <kbd>H</kbd> 공격 · <kbd>J</kbd> 포격 · <kbd>K</kbd> CAS<br>
     • 지휘소에서 <b>제대(전체·1·2·3·자주포) 선택 → 세부 명령</b> · 지도 <kbd>M</kbd>에서 제대 탭 = 해당 제대만 이동/집중 공격<br>
-    • <b>음성</b> <kbd>O</kbd> 음성지시 ON — "발사" · "교란 전파" · "1중대 우측 우회" · "포격" · "3인칭"<br>
+    • <b>음성</b> <kbd>O</kbd> 음성지시 ON — "발사" · "1중대 우측 우회" · "전체 집중 화력" · "사단 공습" · "대대장 전환" · "3인칭"<br>
+    • <b>전술 바</b> 화면 좌상단 지휘 바에서 <b>제대 선택 → 돌격·엄폐·우회·집중</b> 1탭, 사단장은 <b>공습</b>까지<br>
     • <b>음성 피드백</b> 배지에 듣고 있는 말이 그대로 표시됩니다 — "발싸"·"철감"·"일중대"·"두중대"·"카스" 같은 유사발음도 인식
   </div>
 
@@ -1787,6 +1887,23 @@
   </div>
 </div>
 <div id="v9-guide"></div>
+<!-- V10.0 모바일 원터치 전술 지휘 바 — 상단 좌측 여백(상태바·미니맵·조이스틱·발사·포격·무전과 겹침 0px) -->
+<div id="v10-tac-bar" role="toolbar" aria-label="전술 지휘 바">
+  <div class="vt-row vt-ech" id="v10-ech-row">
+    <button class="vt-chip on" type="button" data-ech="all" onclick="window._v10Ech('all')"><i style="background:#e2f1ff"></i>전체</button>
+    <button class="vt-chip" type="button" data-ech="1" onclick="window._v10Ech('1')"><i style="background:#60a5fa"></i>1중대</button>
+    <button class="vt-chip" type="button" data-ech="2" onclick="window._v10Ech('2')"><i style="background:#34d399"></i>2중대</button>
+    <button class="vt-chip" type="button" data-ech="3" onclick="window._v10Ech('3')"><i style="background:#fbbf24"></i>3중대</button>
+    <button class="vt-chip" type="button" data-ech="sup" onclick="window._v10Ech('sup')"><i style="background:#a78bfa"></i>기계화</button>
+  </div>
+  <div class="vt-row vt-ord">
+    <button class="vt-btn" type="button" data-ord="assault" onclick="window._v10Tac('assault')">돌격</button>
+    <button class="vt-btn" type="button" data-ord="overwatch" onclick="window._v10Tac('overwatch')">엄폐</button>
+    <button class="vt-btn" type="button" data-ord="flank" onclick="window._v10Tac('flank')">우회</button>
+    <button class="vt-btn" type="button" data-ord="focus" onclick="window._v10Tac('focus')">집중</button>
+    <button class="vt-btn vt-cas" type="button" id="v10-cas" onclick="window._v10Tac('cas')">공습</button>
+  </div>
+</div>
 <div id="v98-combo"></div>
 <div id="v9-onboard" aria-hidden="true">
   <div class="ob-card">
@@ -1853,7 +1970,7 @@
         <button class="dr-btn quit" type="button" onclick="window._v9QuitToTitle()">기지로 복귀</button>
       </div>
     </div>
-    <p class="v9-hint-line">V9.9 판매용 완전판 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 보상형 광고는 판 종료 시에만</p>
+    <p class="v9-hint-line">V10.0 판매용 완전판 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 보상형 광고는 판 종료 시에만</p>
   </div>
 </div>
 
@@ -1861,13 +1978,23 @@
 <div id="overlay" class="modal-bg">
   <div class="modal v9-modal">
     <div id="gift-banner" class="gift-ribbon"></div>
-    <div class="v9-brand">PROJECT CANON <b>V9.9</b></div>
+    <div class="v9-brand">PROJECT CANON <b>V10.0</b></div>
     <div class="v9-lang" id="v9-lang-title" role="group" aria-label="Language">
       <button type="button" data-lang="ko" onclick="window._v9Lang('ko')">KO</button>
       <button type="button" data-lang="en" onclick="window._v9Lang('en')">EN</button>
     </div>
     <h1 class="v9-title">원터치 <span>기갑전</span> · 5단계 캠페인</h1>
     <p class="v9-subline" id="v9-start-sub">조이스틱으로 기동 · 적 전차를 탭하면 자동 조준 · FIRE 로 사격</p>
+    <!-- V10.0 지휘 규모(계급) 선택 — 전투 중에도 [전술] 드로어에서 바꿀 수 있다 -->
+    <div class="v10-rank-sec">
+      <div class="v10-rank-h">지휘 규모 · ECHELON</div>
+      <div class="v10-rank-row" id="v10-rank-row" role="group" aria-label="지휘 규모">
+        <button class="v10-rank" type="button" data-rank="tank" onclick="window._v10Rank('tank')">전차장<small>1개 소대</small></button>
+        <button class="v10-rank on" type="button" data-rank="battalion" onclick="window._v10Rank('battalion')">대대장<small>3개 중대 + 포병</small></button>
+        <button class="v10-rank" type="button" data-rank="division" onclick="window._v10Rank('division')">사단장<small>기계화 + CAS</small></button>
+      </div>
+      <p class="v10-rank-desc" id="v10-rank-desc">3개 전차중대 + 포병지원 — 중대별로 다른 전술을 내릴 수 있습니다</p>
+    </div>
     <div class="v9-stat-row four">
       <div class="v9-stat"><i>보유 골드</i><b id="v9-start-gold">0</b></div>
       <div class="v9-stat"><i>최고 점수</i><b id="v9-start-best">0</b></div>
@@ -1889,7 +2016,7 @@
       <button class="v9-mini" type="button" onclick="window._v98OpenRank()">랭킹</button>
       <button class="v9-mini" type="button" onclick="window._openSettings()">사운드</button>
     </div>
-    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V9.9 · 지인 초대 협동·1:1 · 무한 웨이브 · 한/영</p>
+    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V10.0 · 지인 초대 협동·1:1 · 무한 웨이브 · 한/영</p>
     <p id="modal-result" style="display:none; font-size:14px; font-weight:800;"></p>
   </div>
 </div>
@@ -1958,7 +2085,7 @@
   </div>
 </div>
 
-<!-- V9.9 자동 일시정지 — 탭 전환·화면 잠금·창 비활성 감지 -->
+<!-- V10.0 자동 일시정지 — 탭 전환·화면 잠금·창 비활성 감지 -->
 <div id="v9-pause" class="modal-bg" style="display:none; z-index:96;">
   <div class="modal v9-modal" style="max-width:390px; text-align:center;" role="dialog" aria-modal="true" aria-labelledby="v9-pause-title">
     <div class="v9-end-badge hold">PAUSED</div>
@@ -1968,7 +2095,7 @@
   </div>
 </div>
 
-<!-- ============================= V9.9 지인 초대 (협동 · 1:1 대전) ============================= -->
+<!-- ============================= V10.0 지인 초대 (협동 · 1:1 대전) ============================= -->
 <div id="v98-invite">
   <div class="v98-box" role="dialog" aria-modal="true" aria-label="지인 초대">
     <div class="tag">FRIEND LINK · 2P</div>
@@ -1992,7 +2119,7 @@
   </div>
 </div>
 
-<!-- ============================= V9.9 무한 웨이브 · 대전 결과 ============================= -->
+<!-- ============================= V10.0 무한 웨이브 · 대전 결과 ============================= -->
 <div id="v98-end">
   <div class="v98-box" role="dialog" aria-modal="true">
     <div class="v9-end-badge" id="v98-end-badge">MISSION REPORT</div>
@@ -2008,7 +2135,7 @@
   </div>
 </div>
 
-<!-- ============================= V9.9 전장 랭킹 ============================= -->
+<!-- ============================= V10.0 전장 랭킹 ============================= -->
 <div id="v98-rank">
   <div class="v98-box" role="dialog" aria-modal="true" aria-label="전장 랭킹">
     <div class="tag">BATTLE RANKING</div>
@@ -2037,21 +2164,21 @@
 <div id="gift-modal" class="modal-bg" style="display:none; z-index:75;">
   <div class="modal" style="max-width:520px;">
     <div class="tag">GIFT PACKAGING ENGINE · 1-FILE STANDALONE</div>
-    <h2 style="margin:6px 0 8px;"><svg class="ic lg"><use href="#i-gift"/></svg> V9.9 선물용 맞춤 게임 만들기</h2>
-    <p style="font-size:12.5px; color:#cbd5e1;">받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V9.9 전체가 담긴 단일 HTML 파일이 생성됩니다.</p>
+    <h2 style="margin:6px 0 8px;"><svg class="ic lg"><use href="#i-gift"/></svg> V10.0 선물용 맞춤 게임 만들기</h2>
+    <p style="font-size:12.5px; color:#cbd5e1;">받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V10.0 전체가 담긴 단일 HTML 파일이 생성됩니다.</p>
     <label style="font-size:12px; color:#94a3b8;">보내는 사람</label>
     <input id="gift-from" class="inp" value="대장님">
     <label style="font-size:12px; color:#94a3b8;">받는 사람</label>
     <input id="gift-to" class="inp" placeholder="받는 분 성함 또는 애칭">
     <label style="font-size:12px; color:#94a3b8;">선물 메시지</label>
-    <input id="gift-msg" class="inp" value="직접 기획·업그레이드한 연구 4호 V9.9 PBR 전장 전차 게임 선물합니다.">
+    <input id="gift-msg" class="inp" value="직접 기획·업그레이드한 연구 4호 V10.0 PBR 전장 전차 게임 선물합니다.">
     <button class="btn-start" onclick="window._downloadGiftFile()"><svg class="ic"><use href="#i-gift"/></svg> 맞춤 선물 게임 파일 (.html) 생성</button>
     <button class="hud-btn" style="width:100%; margin-top:8px; padding:9px;" onclick="document.getElementById('gift-modal').style.display='none'">닫기</button>
   </div>
 </div>
 
 <script id="gift-meta" type="application/json">{"from":"","to":"","msg":""}</script>
-<!-- V9.9: 외부 CDN 제거 — Three.js r158 UMD 빌드를 저장소에 번들(./vendor/three.min.js) -->
+<!-- V10.0: 외부 CDN 제거 — Three.js r158 UMD 빌드를 저장소에 번들(./vendor/three.min.js) -->
 <script src="./vendor/three.min.js"></script>
 <script>
 (() => {
@@ -2093,7 +2220,7 @@
     a.click();
     URL.revokeObjectURL(a.href);
     document.getElementById('gift-modal').style.display = 'none';
-    showBanner(`'${meta.to}'님 전용 V9.9 선물 게임 HTML 다운로드 완료`, '#f472b6', 'gift');
+    showBanner(`'${meta.to}'님 전용 V10.0 선물 게임 HTML 다운로드 완료`, '#f472b6', 'gift');
   };
 
   // ============================================================================
@@ -2161,7 +2288,7 @@
       this._clipMiss = 0; this._ttsN = 0; this._clipSkip = 0;
       this.clipHist = []; this.clipAt = new Map();          // V9.4 최근 재생 이력·클립별 마지막 재생 시각
       this.bgmVol = 0.55; this.sfxVol = 0.80; this.voiceOn = true; this.duck = 1; this.duckBgm = 1;
-      this.masterBase = 0.72;                                  // V9.9: 일시정지 복구 기준값
+      this.masterBase = 0.72;                                  // V10.0: 일시정지 복구 기준값
     }
     init() {
       if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
@@ -2307,7 +2434,7 @@
       this.engGain.gain.setTargetAtTime(0.04 + Math.min(0.06, s * 0.0025), this.ctx.currentTime, 0.1);
     }
     playRadioChatter(sender, textKo, priority = false, speak = true, tag = null) {
-      if (state.paused || state.adBreak) return;   // V9.9: 일시정지·전면광고 중에는 무전을 내보내지 않는다
+      if (state.paused || state.adBreak) return;   // V10.0: 일시정지·전면광고 중에는 무전을 내보내지 않는다
       let squelch = null;
       const wantVoice = speak && this.voiceOn;
       // V9.4 — 상황 태그의 클립 풀에서 '최근 재생 이력 + 35초 쿨다운'을 피해 하나를 고른다.
@@ -2499,7 +2626,7 @@
         if (priority) ss.cancel();
         if (ss.speaking) return false;
         const u = new SpeechSynthesisUtterance(en ? trRadio(text) : text);
-        u.lang = en ? 'en-US' : 'ko-KR'; u.rate = en ? 1.12 : 1.24; u.pitch = en ? 0.78 : 0.72; u.volume = 1.0;   // V9.9: EN 은 영어 남성 톤
+        u.lang = en ? 'en-US' : 'ko-KR'; u.rate = en ? 1.12 : 1.24; u.pitch = en ? 0.78 : 0.72; u.volume = 1.0;   // V10.0: EN 은 영어 남성 톤
         if (v) u.voice = v;
         ss.speak(u);
         this._ttsN = (this._ttsN || 0) + 1;
@@ -2595,7 +2722,7 @@
       sg.gain.setValueAtTime(crit ? 0.40 : 0.20, t); sg.gain.exponentialRampToValueAtTime(0.001, t + dur);
       sub.connect(sg); sg.connect(this.sfxBus); sub.start(t); sub.stop(t + dur + 0.02);
     }
-    // V9.9 락온 UI 음 — 사통장치가 표적을 물었을 때의 2단 상승 비프
+    // V10.0 락온 UI 음 — 사통장치가 표적을 물었을 때의 2단 상승 비프
     playLock() {
       if (!this.ctx) return;
       const t = this.ctx.currentTime;
@@ -3947,7 +4074,7 @@
   }
 
   // ============================================================================
-  // 4. PLAYER COMMAND TANK — K2 흑표(Black Panther) 정식 형상 (V9.9)
+  // 4. PLAYER COMMAND TANK — K2 흑표(Black Panther) 정식 형상 (V10.0)
   //   · 차체: 전면 상부 경사장갑(32°)·하부 경사판·스폰슨 펜더·사이드 스커트 6분할
   //   · 주행장치: 보기륜 6 · 전방 유도륜 · 후방 기동륜 · 지지륜 3 · 궤도 벨트
   //   · 포탑: 비대칭 쐐기형 복합장갑 · 포방패 · 120mm L/55(배연기·포구제퇴기·MRS)
@@ -5315,6 +5442,17 @@
     return t;
   }
   const _tagCache = new Map();
+  // V10.0 중대별 식별 색 (미니맵 점·3D 링 마커 공통) — 1중대 파랑 / 2중대 초록 / 3중대 노랑 / 기계화 보라
+  const V10_ALLY_COL = { '1': 0x60a5fa, '2': 0x34d399, '3': 0xfbbf24, sup: 0xa78bfa };
+  const v10AllyHex = (company, isSupport) => isSupport ? V10_ALLY_COL.sup : (V10_ALLY_COL[String(company || 1)] || V10_ALLY_COL['1']);
+  function v10CompanyRing(root, hex, radius, y, opacity) {
+    const geo = new THREE.RingGeometry(Math.max(0.2, radius - 0.62), radius, 28);
+    const mat = new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: opacity, side: THREE.DoubleSide, depthWrite: false });
+    const ring = new THREE.Mesh(geo, mat);
+    ring.rotation.x = -Math.PI / 2; ring.position.y = y;
+    root.add(ring);
+    return ring;
+  }
   function tacticalTag(text, hex, kind, scale) {
     const key = text + '|' + hex + '|' + kind;
     let tex = _tagCache.get(key);
@@ -5341,8 +5479,14 @@
 
     // IFF 소형 전술 식별 태그 (아군 청록 · 적 암적)
     const tagName = isAlly ? (cfg.name || '아군') : (cfg.isBoss ? '지휘' : '적');
-    const beacon = tacticalTag(tagName, isAlly ? 0x7de3c8 : (cfg.isBoss ? 0xffb347 : 0xff7f7f), isAlly ? 'ally' : 'enemy', isAlly ? 1.0 : 0.86);
+    // V10.0 아군은 중대 색으로 식별 — 이동·교전 중에도 어느 중대인지 바로 보인다
+    const allyHex = isAlly ? v10AllyHex(cfg.company, false) : 0;
+    const beacon = tacticalTag(tagName, isAlly ? allyHex : (cfg.isBoss ? 0xffb347 : 0xff7f7f), isAlly ? 'ally' : 'enemy', isAlly ? 1.0 : 0.86);
     beacon.position.set(0, 4.15 * (cfg.isBoss ? 1.1 : 1), 0); root.add(beacon);
+    if (isAlly) {
+      v10CompanyRing(root, allyHex, 3.05, 0.12, 0.78);    // 하단(지면) 중대 색 링
+      v10CompanyRing(root, allyHex, 1.25, 3.55, 0.55);    // 상단 링 (IFF 태그 아래)
+    }
 
     const turretGrp = new THREE.Group();
     turretGrp.position.set(0, 1.64 * scl, 0.15);
@@ -5525,8 +5669,10 @@
     const atgm = new THREE.Mesh(cylG(0.09, 0.09, 0.9, 6), matGunMetal);
     atgm.rotation.x = Math.PI / 2; atgm.position.set(-0.62, 0.66, -0.4); turretGrp.add(atgm);
     const muzzleTip = new THREE.Object3D(); muzzleTip.position.set(0, 0.36, -3.9); gunGrp.add(muzzleTip);
-    const beacon = tacticalTag(cfg.name || '기계화', 0x8fe6a8, 'ally', 0.82);
+    const beacon = tacticalTag(cfg.name || '기계화', V10_ALLY_COL.sup, 'ally', 0.82);
     beacon.position.set(0, 3.6, 0); root.add(beacon);
+    v10CompanyRing(root, V10_ALLY_COL.sup, 2.85, 0.12, 0.78);   // V10.0 기계화 = 보라 링
+    v10CompanyRing(root, V10_ALLY_COL.sup, 1.2, 3.05, 0.55);
     const antennas = [];
     const ant = new THREE.Mesh(cylG(0.014, 0.026, 1.9, 5), matSteel);
     ant.position.set(1.0, 2.5, 1.7); turretGrp.add(ant); antennas.push(ant);
@@ -5881,18 +6027,24 @@
       key: 'tank', label: '전차장', labelEn: 'Tank CO', companies: 1, tanks: 2, ifv: 0, arty: 0,
       minEnemy: 5, waves: 0, artyCd: 75, casCd: 0, cas: false, artyShots: 2, artySpread: 9,
       viewH: 120, desc: '지휘전차 1개 소대 — 직접 기동·사격',
+      descEn: 'One command platoon — you drive and shoot',
+      bonus: '정예 소대 — 재장전 -14% · 기동 +8%', bonusEn: 'Elite platoon — reload -14% · mobility +8%',
       phases: [{ n: 3 }, { n: 3 }, { boss: 1, esc: 1 }]
     },
     battalion: {
       key: 'battalion', label: '대대장', labelEn: 'Battalion CO', companies: 3, tanks: 8, ifv: 0, arty: 3,
-      minEnemy: 12, waves: 1, artyCd: 26, casCd: 0, cas: false, artyShots: 3, artySpread: 14,
+      minEnemy: 12, waves: 1, artyCd: 26, casCd: 0, cas: false, artyShots: 4, artySpread: 14,
       viewH: 152, desc: '3개 전차중대 + 포병지원 — 다중 제대 지휘',
+      descEn: '3 tank companies + artillery — multi-echelon command',
+      bonus: '3개 중대 분할 명령 + 155mm 탄막 4발', bonusEn: 'Split orders for 3 companies + 4-round 155mm barrage',
       phases: [{ n: 5 }, { n: 6 }, { boss: 1, esc: 3 }]
     },
     division: {
       key: 'division', label: '사단장', labelEn: 'Division CO', companies: 3, tanks: 11, ifv: 3, arty: 4,
       minEnemy: 18, waves: 2, artyCd: 19, casCd: 28, cas: true, artyShots: 5, artySpread: 21,
       viewH: 195, desc: '전차대대 + 기계화지원 + 포병대대 + 항공 CAS',
+      descEn: 'Tank battalion + mechanized + artillery group + air CAS',
+      bonus: 'IFV 기계화 + 포병대대 5발 + CAS 2기 편대', bonusEn: 'IFVs + 5-round artillery group + 2-ship CAS flight',
       phases: [{ n: 9 }, { n: 12 }, { boss: 1, esc: 5 }]
     },
   };
@@ -5952,13 +6104,34 @@
   const companyLabelOf = (k) => (k === 'sup' ? '기계화대' : `${k}중대`);
   const companyColorOf = (k) => COMPANY_MARK[k] || '#60a5fa';
 
+  // ---------------------------------------------------------------------------
+  // V10.0 중대·대대·사단 전술 지휘 — 전술 바·제대 선택·계급 보너스
+  //   · 전술 바 명령은 기존 SQUAD_ORDERS / _issueSquadOrder 체계를 그대로 쓴다(회귀 0)
+  //   · 계급별 보너스는 재장전·기동·포병 탄수·CAS 편대 수로 실제 전투에 반영된다
+  // ---------------------------------------------------------------------------
+  const V10 = {
+    version: 'V10.0',
+    flankSide: 'left',          // 우회 버튼은 누를 때마다 좌/우를 번갈아 낸다
+    lastFlankSide: 'left',
+    lastOrder: '', lastEch: 'all', taps: 0,
+    cache: { ech: '', ord: '', cas: '', rows: '' }
+  };
+  const V10_ORD = {
+    assault:   { key: 'assault',   stance: 'wedge', ord: 'assault',   label: '돌격', labelEn: 'CHARGE' },
+    overwatch: { key: 'overwatch', stance: 'line',  ord: 'overwatch', label: '엄폐', labelEn: 'COVER' },
+    flank:     { key: 'flank',     stance: 'flank', ord: 'left',      label: '우회', labelEn: 'FLANK' },
+    focus:     { key: 'focus',     stance: 'focus', ord: 'focus',     label: '집중', labelEn: 'FOCUS' }
+  };
+  const v10ReloadMul = () => (state.rank === 'tank' ? 0.86 : 1);
+  const v10SpeedMul = () => (state.rank === 'tank' ? 1.08 : 1);
+
   // V6.4 밀리터리 SVG 아이콘 헬퍼 (이모지 대체) — <defs> 스프라이트를 참조한다.
   const ICO = (name, cls = 'ic') => `<svg class="${cls}"><use href="#i-${name}"/></svg>`;
   const deg = (r) => Math.round(((r * 180 / Math.PI) % 360 + 360) % 360);
   const fmtDeg = (d) => String(d).padStart(3, '0');
   const state = {
     running: false, scaleKey: 'company',
-    paused: false, pauseReason: null, adBreak: false,   // V9.9: 일시정지·포털 전면광고 중 시뮬레이션 정지
+    paused: false, pauseReason: null, adBreak: false,   // V10.0: 일시정지·포털 전면광고 중 시뮬레이션 정지
     score: 0, kills: 0, intercepted: 0, hp: 100,
     camMode: 'tps', weapon: 'ap', autoDefense: true, autoDrive: true, cmdTarget: 'all', squad: {},
     ciwsCd: 0, allyCharge: false, bigMapOpen: false,
@@ -5992,7 +6165,7 @@
     const cyc = document.getElementById('btn-cam-cycle');
     if (cyc) cyc.innerHTML = ICO({ tps: 'cam-tps', fps: 'cam-fps', top: 'cam-top', cmd: 'cam-cmd' }[m] || 'cam-tps');
     document.getElementById('fps-vignette').style.opacity = m==='fps'?'1':'0';
-    document.body.classList.toggle('cam-fps', m==='fps');       // V9.9 전차장 해치 시점 프레임
+    document.body.classList.toggle('cam-fps', m==='fps');       // V10.0 전차장 해치 시점 프레임
     document.body.classList.toggle('cmd-view', m==='cmd');
     if (m === 'cmd' && document.pointerLockElement) document.exitPointerLock();
   };
@@ -6221,8 +6394,9 @@
       if (key === 'battalion') setTimeout(() => comms.say('대대 포병지원반', '대대장 지휘 계통 접속. 155mm 화력 지원 대기.', { prio: true }), 2200);
       if (key === 'division') setTimeout(() => comms.say('사단 포병대대', '사단장 지휘 계통 접속. 포병대대·기계화·CAS 전력 배속 완료.', { prio: true }), 2200);
     } else {
-      document.getElementById('hud-mode-tag').textContent = `CANON V9.9 · ${R.label} 지휘`;
+      document.getElementById('hud-mode-tag').textContent = `CANON V10.0 · ${R.label} 지휘`;
     }
+    try { v10SyncRank(); v10SyncBar(true); } catch (_) {}
   };
 
   window._setStance = (key) => {
@@ -6428,12 +6602,107 @@
     state.casCd = R.casCd;
     const target = currentTargetPoint();
     launchCAS(target);
-    showBanner('CAS 편대 출격 — 목표 상공 폭격 진입', '#38bdf8', 'cas');
+    // V10.0 사단장 계급 보너스 — CAS 2기 편대(두 번째 기는 1.4초 뒤 다른 축으로 진입)
+    if (state.rank === 'division') {
+      setTimeout(() => { try { launchCAS(new THREE.Vector3(target.x + 16, 0, target.z + 13)); } catch (_) {} }, 1400);
+    }
+    showBanner(state.rank === 'division' ? 'CAS 2기 편대 출격 — 목표 상공 폭격 진입' : 'CAS 편대 출격 — 목표 상공 폭격 진입', '#38bdf8', 'cas');
     comms.say('항공지원', 'CAS 편대, 목표 상공 진입. 폭장 투하 준비!', { prio: true });
     setTimeout(() => comms.say('항공지원', '폭장 투하! 목표 초토화!', { prio: true }), 2600);
     setTimeout(() => comms.say('본부', '항공 지원 확인. 지상 제대, 폭격 후 돌격하라!', { prio: true }), 4400);
     state.attackOrder = true; state.attackTimer = 24;
   };
+
+  // ---------------------------------------------------------------------------
+  // V10.0 전술 지휘 바 · 계급 선택 — 기존 _setCmdTarget / _issueSquadOrder / _callCAS 를 그대로 호출한다
+  // ---------------------------------------------------------------------------
+  function v10SyncRank() {
+    document.querySelectorAll('#v10-rank-row .v10-rank').forEach(b => b.classList.toggle('on', b.dataset.rank === state.rank));
+    const d = document.getElementById('v10-rank-desc');
+    if (d) {
+      const R = RANKS[state.rank] || RANKS.battalion;
+      d.innerHTML = `${T(R.desc, R.descEn)}<br><b>${T(R.bonus, R.bonusEn)}</b>`;
+    }
+  }
+  window._v10Rank = (key) => {
+    if (!RANKS[key]) return;
+    V10.taps++;
+    if (state.rank !== key) window._setRank(key);
+    v10SyncRank();
+    v10SyncBar(true);
+    return state.rank;
+  };
+  window._v10Ech = (k) => {
+    if (!['all', '1', '2', '3', 'sup'].includes(k)) return false;
+    V10.taps++;
+    window._setCmdTarget(k);
+    V10.lastEch = k;
+    v10SyncBar(true);
+    return true;
+  };
+  window._v10Tac = (key, side) => {
+    V10.taps++;
+    if (key === 'cas') {
+      if (!state.running) { showBanner(T('출격 후 항공 근접지원을 요청할 수 있습니다', 'Air support is available after deploy'), '#fb7185', 'warn'); return false; }
+      window._callCAS();
+      v10SyncBar(true);
+      return true;
+    }
+    const O = V10_ORD[key];
+    if (!O) return false;
+    if (!state.running) { showBanner(T('출격 후 제대에 전술 명령을 내릴 수 있습니다', 'Squad orders are available after deploy'), '#fb7185', 'warn'); return false; }
+    let ord = O.ord;
+    if (key === 'flank') {
+      ord = (side === 'left' || side === 'right') ? side : V10.flankSide;
+      V10.flankSide = ord === 'left' ? 'right' : 'left';
+      V10.lastFlankSide = ord;
+    }
+    state.stance = O.stance;                 // 진형·사거리도 함께 맞춘다(추가 무전 없이 조용히)
+    V10.lastOrder = key;
+    window._issueSquadOrder(ord);            // 본부 하달 + 해당 중대장 복명 + 전술 배너(기존 체계)
+    try { updateCmdUI(); } catch (_) {}
+    v10SyncBar(true);
+    return true;
+  };
+  function v10SyncBar(force) {
+    const bar = document.getElementById('v10-tac-bar');
+    if (!bar) return;
+    const R = RANKS[state.rank] || RANKS.battalion;
+    const rowsKey = `${state.rank}|${state.cmdTarget}`;
+    if (force || V10.cache.rows !== rowsKey) {
+      V10.cache.rows = rowsKey;
+      const echRow = document.getElementById('v10-ech-row');
+      if (echRow) echRow.hidden = R.companies <= 1;         // 전차장(1소대) = 제대 선택 없이 소대 전술만
+      const supChip = echRow ? echRow.querySelector('[data-ech="sup"]') : null;
+      if (supChip) supChip.hidden = !(state.rank === 'division' || allies.some(a => a.state === 'active' && a.isSupport));
+      document.querySelectorAll('#v10-tac-bar .vt-chip').forEach(b => b.classList.toggle('on', b.dataset.ech === state.cmdTarget));
+    }
+    const cur = state.cmdTarget === 'all'
+      ? ['1', '2', '3', 'sup'].filter(k => state.squad[k]).map(k => state.squad[k].order)
+      : [state.squad[state.cmdTarget] ? state.squad[state.cmdTarget].order : ''];
+    const same = cur.length ? (cur.every(o => o && o === cur[0]) ? cur[0] : '') : '';
+    const ordKey = (same === 'left' || same === 'right') ? 'flank' : same;
+    const ordSig = `${ordKey}|${state.rank}`;
+    if (force || V10.cache.ord !== ordSig) {
+      V10.cache.ord = ordSig;
+      document.querySelectorAll('#v10-tac-bar .vt-btn').forEach(b => {
+        if (b.dataset.ord === 'cas') return;
+        b.classList.toggle('on', !!ordKey && b.dataset.ord === ordKey);
+      });
+    }
+    const cas = document.getElementById('v10-cas');
+    if (cas) {
+      const locked = !R.cas;
+      const cool = !locked && state.casCd > 0.05;
+      const txt = locked ? T('공습(사단)', 'CAS (DIV)') : (cool ? `${T('공습', 'CAS')} ${Math.ceil(state.casCd)}s` : T('공습', 'CAS'));
+      if (force || V10.cache.cas !== txt) {
+        V10.cache.cas = txt;
+        cas.textContent = txt;
+        cas.classList.toggle('locked', locked);
+        cas.classList.toggle('cool', cool);
+      }
+    }
+  }
 
   function tickCmdUI() {
     const R = RANKS[state.rank];
@@ -6499,6 +6768,7 @@
       ec.innerHTML = html;
     }
     tickEW();
+    try { v10SyncBar(false); } catch (_) {}   // V10.0 전술 바 상태 동기화
   }
   function updateCmdUI() {
     const R = RANKS[state.rank];
@@ -6717,7 +6987,7 @@
       ctx.fillStyle = 'rgba(6,14,24,0.94)'; ctx.fillRect(12, state.tacH - 32, tw, 24);
       ctx.strokeStyle = 'rgba(56,189,248,0.32)'; ctx.strokeRect(12, state.tacH - 32, tw, 24);
       ctx.fillStyle = '#7dd3fc'; ctx.font = '800 9.5px Consolas, monospace'; ctx.textAlign = 'left';
-      ctx.fillText('PROJECT CANON V9.9 · 작전구역 380×350m · GRID 50m · 등고 0.75m', 19, state.tacH - 16);
+      ctx.fillText('PROJECT CANON V10.0 · 작전구역 380×350m · GRID 50m · 등고 0.75m', 19, state.tacH - 16);
     }
     ctx.restore();
     // 아군 포병 사거리 / CAS 범위
@@ -7066,7 +7336,7 @@
     const order = ['tps', 'fps', 'top', 'cmd'];
     window._setCameraMode(order[(order.indexOf(state.camMode) + 1) % order.length]);
   };
-  // ---- V9.9 검증용 시점 훅 — 임의 각도에서 차체를 고정 촬영한다 (__canonView(null) 로 해제) ----
+  // ---- V10.0 검증용 시점 훅 — 임의 각도에서 차체를 고정 촬영한다 (__canonView(null) 로 해제) ----
   window.__canonView = (setup) => {
     if (!setup) { state.__orbit = null; return null; }
     if (setup.freeze !== false) { state.autoDrive = false; state.hullSpeed = 0; state.moveX = 0; state.moveY = 0; }
@@ -7092,7 +7362,7 @@
   // ---------------------------------------------------------------------------
   const padEl = document.getElementById('touch-pad');
   const knobEl = document.getElementById('stick-knob');
-  // ---- V9.9: 커진 패드에 맞춘 조이스틱 반경 · 중앙 데드존 · 살짝 벗어난 터치도 부드럽게 ----
+  // ---- V10.0: 커진 패드에 맞춘 조이스틱 반경 · 중앙 데드존 · 살짝 벗어난 터치도 부드럽게 ----
   const stick = { active: false, pointerId: null, maxR: 52, dead: 8, baseX: 0, baseY: 0 };
   function stickMetrics() {
     if (!padEl) return;
@@ -7237,7 +7507,7 @@
     const R = RANKS[state.rank];
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
     const tag = document.getElementById('hud-mode-tag');
-    if (tag) tag.textContent = `CANON V9.9 · ${R.label} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
+    if (tag) tag.textContent = `CANON V10.0 · ${R.label} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
   }
   function spawnPhase(idx) { V9.spawnStage(idx); }
   function phaseRepair() {
@@ -7318,7 +7588,7 @@
     state.ecmActive = 0; state.ecmCd = 0; state.ecmLocks = 0;
     state.jetSpawnTimer = 5.5; state.droneSpawnTimer = 3.5;
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
-    document.getElementById('hud-mode-tag').textContent = `CANON V9.9 · ${R.label} · ${echelon}`;
+    document.getElementById('hud-mode-tag').textContent = `CANON V10.0 · ${R.label} · ${echelon}`;
     document.getElementById('hud-echelon').textContent = echelon + (R.ifv ? ' + 기계화' : '');
     updateDriveUI();
     updateCmdUI();
@@ -7906,7 +8176,7 @@
     const { origin, dir, pts, locked } = getAim();
     if (state.weapon === 'mg') {
       if (state.mgCd > 0) return;
-      state.mgCd = V71.reload.mg;
+      state.mgCd = V71.reload.mg * v10ReloadMul();
       const end = pts[1];
       spawnLaser(origin, end, 0xa3e635);
       spawnMuzzleFlash(origin, dir, 0.45);
@@ -7921,7 +8191,7 @@
     }
     if (state.weapon === 'missile') {
       if (state.missileCd > 0) return;
-      state.missileCd = V71.reload.missile;
+      state.missileCd = V71.reload.missile * v10ReloadMul();
       const tgt = locked ? locked.obj : (aircrafts.find(a=>a.state==='active') || drones.find(d=>d.state==='active') || enemies.find(e=>e.state==='active'));
       showBeat('기동 지대지/지대공 유도미사일 3연발', 'gold');
       for (let m = 0; m < 3; m++) {
@@ -7941,7 +8211,7 @@
     if (state.weapon === 'heat') {
       // 2. 120mm 고폭(HEAT) — 성형작약, 도탄 없음 + 폭발 파편 피해
       if (state.heatCd > 0) return;
-      state.heatCd = V71.reload.heat;
+      state.heatCd = V71.reload.heat * v10ReloadMul();
       state.recoil = 0.74; state.hullPitch += 0.062; state.screenShake = Math.max(state.screenShake, 0.36);
       muzzleLight.intensity = 34; muzzleLight.distance = 68; muzzleCone.material.opacity = 0.9;
       spawnMainGunBlast(origin, dir, 1.06);
@@ -7954,7 +8224,7 @@
     }
     // 1. 120mm 철갑(APFSDS) — 기본 주력 무장, 고속 관통탄
     if (state.apCd > 0) return;
-    state.apCd = V71.reload.ap;
+    state.apCd = V71.reload.ap * v10ReloadMul();
     state.recoil = 0.70; state.hullPitch += 0.055; state.screenShake = Math.max(state.screenShake, 0.34);
     muzzleLight.intensity = 30; muzzleLight.distance = 64; muzzleCone.material.opacity = 0.85;
     spawnMainGunBlast(origin, dir, 1.0);
@@ -7970,7 +8240,7 @@
   // ============================================================================
   // V9.0: [출격하기] 한 번 = 즉시 전투 시작 (선택한 단계부터)
   document.getElementById('btn-start').addEventListener('click', () => {
-    if (window._v98StartClick && window._v98StartClick()) return;   // V9.9 무한 웨이브·지인 초대·1:1
+    if (window._v98StartClick && window._v98StartClick()) return;   // V10.0 무한 웨이브·지인 초대·1:1
     V9.startRun();
   });
 
@@ -8005,7 +8275,7 @@
   renderer.domElement.addEventListener('pointerdown', (e) => {
     if (!state.running || state.bigMapOpen) return;
     if (e.pointerType === 'mouse') return;   // 마우스는 mousedown/mousemove 조준 경로 사용
-    // V9.9: 터치 탭은 "조준"이다 — 브라우저가 뒤따라 보내는 마우스 호환 이벤트(발포·포인터락)를 막는다
+    // V10.0: 터치 탭은 "조준"이다 — 브라우저가 뒤따라 보내는 마우스 호환 이벤트(발포·포인터락)를 막는다
     if (e.cancelable) e.preventDefault();
     if (aimPtr.id !== null) return;
     aimPtr.id = e.pointerId; aimPtr.lastX = aimPtr.startX = e.clientX; aimPtr.lastY = aimPtr.startY = e.clientY; aimPtr.moved = 0;
@@ -8027,7 +8297,7 @@
     aimPtr.moved += Math.abs(dx) + Math.abs(dy);
     aimPtr.lastX = e.clientX; aimPtr.lastY = e.clientY;
     state.lastAimInput = performance.now();
-    // V9.9: 손가락으로 직접 돌리면 수동 입력이 우선 — 락온·탭 조준 목표는 양보한다
+    // V10.0: 손가락으로 직접 돌리면 수동 입력이 우선 — 락온·탭 조준 목표는 양보한다
     if (aimPtr.moved > 8) {
       if (state.lockedTarget) releaseLock();
       V81.tapYaw = null; V81.tapPitch = null;
@@ -8039,13 +8309,13 @@
     aimPtr.id = null;
     if (!state.running || !tap) return;
     if (state.camMode === 'cmd' || state.markMode) { screenToObjective(e.clientX, e.clientY); return; }
-    tapAim(e.clientX, e.clientY);   // V9.9 화면 터치 조준 · 락온
+    tapAim(e.clientX, e.clientY);   // V10.0 화면 터치 조준 · 락온
   }
   renderer.domElement.addEventListener('pointerup', aimPointerEnd);
   renderer.domElement.addEventListener('pointercancel', (e) => { if (e.pointerId === aimPtr.id) aimPtr.id = null; });
 
   // ============================================================================
-  // V9.9 모바일 조작 — 화면을 톡 치면 적 락온(자동 추적) / 빈 곳이면 지형 방향으로 선회
+  // V10.0 모바일 조작 — 화면을 톡 치면 적 락온(자동 추적) / 빈 곳이면 지형 방향으로 선회
   //   · 탭 반경 안에서 화면상 가장 잘 맞는 적 전차를 lockedTarget 으로 지정
   //   · 락온 표시(궤도 브래킷 + 이름/거리)로 "이 놈을 잡았다"를 눈으로 확인
   //   · 표적 이동을 예측(탄도 보정)해 포탑·포신이 부드럽고 빠르게 따라간다
@@ -8175,7 +8445,7 @@
   window.addEventListener('keydown', (e) => {
     state.keys[e.code] = true;
     if (!state.running) return;
-    if (state.paused || state.adBreak) { state.keys[e.code] = false; return; }   // V9.9: 일시정지·전면광고 중 입력 차단
+    if (state.paused || state.adBreak) { state.keys[e.code] = false; return; }   // V10.0: 일시정지·전면광고 중 입력 차단
     const hullKeys = ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
     if (hullKeys.includes(e.code) && state.autoDrive) {
       state.autoDrive = false; updateDriveUI();
@@ -8480,7 +8750,7 @@
   function animate(now) {
     requestAnimationFrame(animate);
     const rawDt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
-    const dt = (state.paused || state.adBreak) ? 0 : rawDt;   // V9.9: 탭 전환·화면 잠금·전면광고 중에는 시간을 멈춘다
+    const dt = (state.paused || state.adBreak) ? 0 : rawDt;   // V10.0: 탭 전환·화면 잠금·전면광고 중에는 시간을 멈춘다
     const tSec = now / 1000;
     // Adaptive resolution: if the device cannot hold ~30fps, step the render scale down
     perfFrames++;
@@ -8509,7 +8779,7 @@
       turn  = Math.max(-1, Math.min(1, turn));
       const boost = (state.keys['KeyY'] || state.boost) ? 1.55 : 1.0;
 
-      // ---- V9.9 음성 기동 보조: 조이스틱·키 입력이 들어오면 즉시 수동 우선 ----
+      // ---- V10.0 음성 기동 보조: 조이스틱·키 입력이 들어오면 즉시 수동 우선 ----
       if (V99.drive) {
         const manual = stick.active || Math.abs(state.moveX) > 0.02 || Math.abs(state.moveY) > 0.02
           || K['KeyW'] || K['KeyS'] || K['KeyA'] || K['KeyD'] || K['ArrowUp'] || K['ArrowDown'] || K['ArrowLeft'] || K['ArrowRight'];
@@ -8634,7 +8904,7 @@
       if (state.keys['KeyF']) state.gunPitch = Math.max(-0.18, state.gunPitch - 0.85 * dt);
       if (state.keys['KeyQ'] || state.keys['KeyE'] || state.keys['KeyR'] || state.keys['KeyF']) state.lastAimInput = performance.now();
 
-      // ---- V9.9 포탑 자동 추적: 락온 표적 우선 · 손가락 드래그 중에는 수동이 우선 ----
+      // ---- V10.0 포탑 자동 추적: 락온 표적 우선 · 손가락 드래그 중에는 수동이 우선 ----
       {
         const nowMs = performance.now();
         const draggingAim = aimPtr.id !== null || state.dragging;
@@ -8679,7 +8949,7 @@
           }
         }
       }
-      // ---- V9.9 음성 전차장 지향: 시계 방향 표적을 포탑만 독립 추적 (조이스틱 기동과 무관) ----
+      // ---- V10.0 음성 전차장 지향: 시계 방향 표적을 포탑만 독립 추적 (조이스틱 기동과 무관) ----
       if (V99.target || V99.aimYaw !== null) {
         if (state.lockedTarget && V99.target && state.lockedTarget !== V99.target) {
           V99.target = null; V99.aimYaw = null; V99.dirHours = null;   // 수동 락온이 우선
@@ -8801,7 +9071,7 @@
         camera.position.lerp(twp.clone().addScaledVector(aimD, -rig.d).add(new THREE.Vector3(0, rig.h, 0)), Math.min(1, dt*14));
         camera.lookAt(twp.clone().addScaledVector(aimD, 75).add(new THREE.Vector3(0, 1.0, 0)));
       } else if (state.camMode === 'fps') {
-        // V9.9 전차장 해치 시점 — 큐폴라 위 눈높이에서 주포 축으로 조준선을 맞춘다
+        // V10.0 전차장 해치 시점 — 큐폴라 위 눈높이에서 주포 축으로 조준선을 맞춘다
         const eye = new THREE.Vector3(); hatchEye.getWorldPosition(eye);
         camera.position.lerp(eye, Math.min(1, dt * 18));
         const gpv = new THREE.Vector3(); gunPivot.getWorldPosition(gpv);
@@ -9047,7 +9317,7 @@
         let spd = 0, moveDir = null;
         if (dSlot > holdDist) {
           moveDir = toSlot.clone().normalize();
-          spd = (al.maxSpeed || st.speed) * spdMul;
+          spd = (al.maxSpeed || st.speed) * spdMul * v10SpeedMul();
         }
         let face = null;
         if (moveDir && spd > 0.1) face = Math.atan2(-moveDir.x, -moveDir.z);
@@ -9608,7 +9878,7 @@
   window.__v80 = () => {
     const gl = renderer.getContext();
     return {
-      version: 'V9.9',
+      version: 'V10.0',
       toneMapping: renderer.toneMapping === THREE.ACESFilmicToneMapping,
       toneMappingExposure: +renderer.toneMappingExposure.toFixed(3),
       shadowMapOn: renderer.shadowMap.enabled,
@@ -9712,7 +9982,7 @@
   };
   window.__v80Render = () => { renderer.render(scene, camera); return true; };
 
-  // ---- V9.9 읽기 전용 검증 훅 — 모바일 터치 조준·락온·자동추적·조이스틱 상태 ----
+  // ---- V10.0 읽기 전용 검증 훅 — 모바일 터치 조준·락온·자동추적·조이스틱 상태 ----
   window.__v81 = () => {
     const pad = document.getElementById('touch-pad');
     const fire = document.getElementById('touch-fire');
@@ -9721,7 +9991,7 @@
     const lt = state.lockedTarget;
     const sol = (lt && lt.state === 'active') ? v81AimSolution(lt) : null;
     return {
-      version: 'V9.9',
+      version: 'V10.0',
       running: state.running, camMode: state.camMode, touchUI: document.body.classList.contains('touch-ui'),
       locked: lt ? lt.name : null,
       lockedHp: lt ? Math.round(lt.hp) : null,
@@ -10365,7 +10635,7 @@
   // ---------------------------------------------------------------- 성능 배율
   const v9DmgMul = () => (1 + 0.09 * V9SAVE.up.fire) * (V9SAVE.skin === 'desert' ? 1.08 : 1);
   const v9ArmorMul = () => (1 - 0.06 * V9SAVE.up.armor) * (V9SAVE.skin === 'gold' ? 0.85 : 1);
-  const v9SpeedMul = () => (1 + 0.07 * V9SAVE.up.speed) * (V9SAVE.skin === 'stealth' ? 1.10 : 1);
+  const v9SpeedMul = () => (1 + 0.07 * V9SAVE.up.speed) * (V9SAVE.skin === 'stealth' ? 1.10 : 1) * v10SpeedMul();
   function v9ApplyStats() {
     const rl = 1 - 0.06 * V9SAVE.up.reload;
     V71.reload.ap = +(1.9 * rl).toFixed(3);
@@ -10549,7 +10819,7 @@
     const n = Math.max(1, Math.min(5, phase | 0));
     V9MET.stageClear[n - 1] = (V9MET.stageClear[n - 1] | 0) + 1;
     if (n + 1 > V9SAVE.stage) V9SAVE.stage = Math.min(5, n + 1);   // 다음 단계 해금
-    // V9.9 별점 — 남은 체력 80%↑ 3성 / 50%↑ 2성 / 그 외 1성, 최고 기록만 갱신
+    // V10.0 별점 — 남은 체력 80%↑ 3성 / 50%↑ 2성 / 그 외 1성, 최고 기록만 갱신
     const stars = v9StarsOf(n);
     if (!Array.isArray(V9SAVE.stars)) V9SAVE.stars = [0, 0, 0, 0, 0];
     if (stars > (V9SAVE.stars[n - 1] | 0)) V9SAVE.stars[n - 1] = stars;
@@ -10559,7 +10829,7 @@
     const beat = () => showBeat(n < 5
       ? T(`단계 클리어 +${bonus} 골드 · ${n + 1}단계 해금 · ${star}`, `Stage clear +${bonus} gold · stage ${n + 1} unlocked · ${star}`)
       : T(`캠페인 완주 · ${star}`, `Campaign complete · ${star}`), 'gold');
-    // V9.9: 스테이지 사이 전면 광고 — 포털 분리 빌드에 어댑터가 있을 때만. 없으면 즉시 통과
+    // V10.0: 스테이지 사이 전면 광고 — 포털 분리 빌드에 어댑터가 있을 때만. 없으면 즉시 통과
     if (V9ADS.interstitial(`stage${n}`, beat)) return stars;
     beat();
     return stars;
@@ -10580,7 +10850,7 @@
     V9SAVE.runs++; V9MET.start++; v9SaveBoth();
     v9CloseEnd(); v9CloseUpgrade(); v9Drawer(false);
     audio.init();
-    v9AudioRestore();                     // V9.9: 타이틀에서 탭 전환으로 멈춘 오디오를 새 판 시작과 함께 되살린다
+    v9AudioRestore();                     // V10.0: 타이틀에서 탭 전환으로 멈춘 오디오를 새 판 시작과 함께 되살린다
     document.getElementById('overlay').style.display = 'none';
     state.stageIdx = idx;
     state.v9Invuln = 0;
@@ -10606,7 +10876,7 @@
     if (state.camMode === 'cmd') window._setCameraMode('tps');
     document.body.classList.add('v9-play');
     v9Portal('start');
-    v9OnboardShow();                        // V9.9 첫 출격 3.5초 조작 가이드
+    v9OnboardShow();                        // V10.0 첫 출격 3.5초 조작 가이드
     v9ApplySkin(V9SAVE.skin || 'k2');
     v9Tick();
   }
@@ -10682,7 +10952,7 @@
       v9CloseEnd();
       state.hp = 100; state.v9Invuln = 4.5; state.running = true; state.endQueued = false;
       exitGuardArm();                      // V9.1 부활로 전투가 다시 시작되면 가드도 재적재
-      v9AudioRestore();                    // V9.9: 광고·탭 전환으로 멈춘 오디오 복구
+      v9AudioRestore();                    // V10.0: 광고·탭 전환으로 멈춘 오디오 복구
       state.attackOrder = false;
       releaseLock();
       document.body.classList.add('v9-play');
@@ -10715,9 +10985,10 @@
     if (document.pointerLockElement) document.exitPointerLock();
     document.getElementById('overlay').style.display = 'flex';
     v9RenderChips(); v9Chip();
+    try { v10SyncRank(); v10SyncBar(true); } catch (_) {}
   }
 
-  // ---------------------------------------------------------------- V9.9 자동 일시정지
+  // ---------------------------------------------------------------- V10.0 자동 일시정지
   // 탭 전환·화면 잠금·창 비활성(visibilitychange / pagehide / blur)에서 전투를 즉시 멈추고
   // AudioContext 를 suspend + 마스터·버스 게인 0 으로 음소거한다(포털 심사 필수 요건).
   // 복귀하면 자동 재개하지 않고, [전투 재개] 버튼(사용자 조작)으로만 시간을 다시 흘린다.
@@ -10875,7 +11146,7 @@
   }
 
   // ---------------------------------------------------------------- 광고 어댑터
-  // V9.9 — 포털 SDK 분리: 이 단일 빌드(live / Basic Launch)는 어떤 포털 SDK 스크립트도
+  // V10.0 — 포털 SDK 분리: 이 단일 빌드(live / Basic Launch)는 어떤 포털 SDK 스크립트도
   //   직접 넣거나 이름으로 부르지 않는다. 포털 제출용 빌드(build_portals.py)가 <script> 로 미리 넣어 두는
   //   window.__PORTAL_ADAPTER__ 만 본다. 어댑터 규격(모두 선택):
   //     { kind, init(), showRewarded(reason, finish), portal(ev), interstitial(reason, done) }
@@ -11012,7 +11283,7 @@
   window.__v9 = () => {
     const g = (id) => { const el = document.getElementById(id); if (!el) return null; const r = el.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), shown: getComputedStyle(el).display !== 'none' && r.width > 0 }; };
     return {
-      version: 'V9.9',
+      version: 'V10.0',
       paused: !!state.paused, pauseReason: state.pauseReason, adBreak: !!state.adBreak,
       running: !!state.running, phase: state.phase, stageIdx: state.stageIdx,
       hp: +state.hp.toFixed(1), kills: state.kills, score: state.score,
@@ -11039,7 +11310,7 @@
   window.__v9AddGold = (n) => { v9Gold(Number(n) || 0); return V9SAVE.gold; };
   // V9.2 검증 훅 — 비산 포탑의 정지 상태와 신규 오디오/무전 주기를 읽기만 한다
   window.__v92 = () => ({
-    version: 'V9.9',
+    version: 'V10.0',
     turrets: flyingTurrets.map(ft => ({
       settled: !!ft.settled, bounces: ft.bounces || 0,
       y: +ft.mesh.position.y.toFixed(3),
@@ -11138,7 +11409,7 @@
   };
   // V9.3 검증 훅 — 무전 음성 클립 로드 상태·재생 이력·필터 체인을 읽고 직접 호출한다 (V9.4 호환)
   window.__v93 = () => ({
-    version: 'V9.9',
+    version: 'V10.0',
     clips: {
       total: RADIO_CLIPS.length, ready: audio.radioReady, fail: audio.radioFail,
       have: RADIO_CLIPS.filter(n => !!audio.radioBufs[n]),
@@ -11154,7 +11425,7 @@
   window.__v93Match = (t) => radioTagFor(t, null);
   // V9.4 검증 훅 — 상황별 클립 풀·반복 방지 이력·교신 호흡을 읽는다
   window.__v94 = () => ({
-    version: 'V9.9',
+    version: 'V10.0',
     pool: Object.keys(RADIO_POOL).reduce((o, k) => { o[k] = RADIO_POOL[k].slice(); return o; }, {}),
     poolSizes: Object.keys(RADIO_POOL).reduce((o, k) => { o[k] = RADIO_POOL[k].length; return o; }, {}),
     total: RADIO_CLIPS.length,
@@ -11266,7 +11537,7 @@
 
 
   // ============================================================================
-  // V9.9 — 판매용 완전판: 한/영 전환 · 영문 무전 클립 · 전차 스킨/별점 · 3초 온보딩
+  // V10.0 — 판매용 완전판: 한/영 전환 · 영문 무전 클립 · 전차 스킨/별점 · 3초 온보딩
   //   포털 정책(미르 #643): 이 빌드는 순수 독립(Standalone) 단일 빌드다.
   //   포털 SDK <script> 를 섞지 않는다 — window.__PORTAL_ADAPTER__ 주입 슬롯과
   //   어댑터(V9ADS)만 두고, 포털 제출용 SDK 연동은 포털별 분리 빌드(build_portals.py)에서 한다.
@@ -11285,7 +11556,7 @@
 
   // ---------------------------------------------------------------- 사전 (KO → EN)
   const I18N = {
-    // V9.9 자동 일시정지
+    // V10.0 자동 일시정지
     '전투 일시정지': 'BATTLE PAUSED',
     '탭 전환이나 화면 잠금을 감지해 전투와 소리를 멈췄습니다.': 'The battle and sound paused because the tab or screen changed.',
     '아래 버튼을 누르면 그 자리에서 이어집니다.': 'Tap the button below to continue where you left off.',
@@ -11296,9 +11567,9 @@
     '보유 골드': 'GOLD', '최고 점수': 'BEST SCORE', '주포 화력': 'MAIN GUN', '주포 관통력': 'GUN PENETRATION', '누적 격파': 'TOTAL KILLS',
     '클리어한 단계부터 바로 시작할 수 있습니다': 'Cleared stages can be started directly',
     '출격하기': 'DEPLOY', '업그레이드': 'UPGRADE', '전술/설정': 'TACTICS', '사운드': 'AUDIO',
-    '연구 4호 V9.4 · 무전 반복 제거 · 상용 1차 빌드': 'PROJECT CANON V9.9 · KO/EN · 4 tank skins · star records',
-    '연구 4호 V9.9 · 한/영 · 스킨 · 별점 기록': 'PROJECT CANON V9.9 · KO/EN · 4 tank skins · star records',
-    '연구 4호 V9.9 · 지인 초대 협동·1:1 · 무한 웨이브 · 한/영': 'PROJECT CANON V9.9 · friend co-op & 1v1 · endless waves · KO/EN',
+    '연구 4호 V9.4 · 무전 반복 제거 · 상용 1차 빌드': 'PROJECT CANON V10.0 · KO/EN · 4 tank skins · star records',
+    '연구 4호 V10.0 · 한/영 · 스킨 · 별점 기록': 'PROJECT CANON V10.0 · KO/EN · 4 tank skins · star records',
+    '연구 4호 V10.0 · 지인 초대 협동·1:1 · 무한 웨이브 · 한/영': 'PROJECT CANON V10.0 · friend co-op & 1v1 · endless waves · KO/EN',
     // HUD
     '전술': 'TACTICS', '포격': 'ARTY', '요격': 'APS', '연막': 'SMOKE', '발사': 'FIRE',
     'APS 요격!': 'APS INTERCEPT!', 'APS 요격': 'APS intercept',
@@ -11319,7 +11590,7 @@
     '· 대규모 기갑 기동 대서사': '· large-scale armor offensive',
     '적': 'Enemy', '5~8대': '5–8 tanks', '11~14대': '11–14 tanks', '20대': '20 tanks',
     'V9.4 상용 1차 빌드 — 5단계 캠페인 · 4종 업그레이드 · 보상형 광고는 판 종료 시에만':
-      'V9.9 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
+      'V10.0 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
     // 조작 버튼 (드로어로 이동)
     '3인칭 [V]': '3rd person [V]', '1인칭': '1st person', '탑뷰': 'Top view', '지휘 부감': 'Command view',
     '시점': 'CAM', '자율기동 ON [P]': 'Auto-drive ON [P]', '자율기동 OFF [P]': 'Auto-drive OFF [P]', '자율': 'AUTO', '자동방어 ON [T]': 'Auto-defense ON [T]',
@@ -11351,8 +11622,8 @@
     '권한없음': 'NO AUTHORITY', 'CAS(사단장)': 'CAS (Division CO)',
     '120mm 철갑(APFSDS)': '120mm APFSDS', '120mm 고폭(HEAT)': '120mm HEAT',
     'ATGM 유도탄': 'ATGM missile', '30mm 기관포': '30mm autocannon',
-    'V9.9 판매용 완전판 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 보상형 광고는 판 종료 시에만':
-      'V9.9 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
+    'V10.0 판매용 완전판 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 보상형 광고는 판 종료 시에만':
+      'V10.0 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
     // 상점
     '내 전차 업그레이드': 'TANK UPGRADES', '전차 기종 · 스킨': 'TANK MODEL · SKIN', '닫기': 'CLOSE',
     '최대': 'MAX', '장착': 'EQUIP', '장착됨': 'EQUIPPED', '해금': 'UNLOCK',
@@ -11383,9 +11654,9 @@
     '마우스 포탑 조준 감도': 'Turret aim sensitivity', '화면 터치 조이스틱 표시': 'Show touch joystick',
     '설정 저장 및 전투 복귀': 'SAVE & RETURN',
     // 선물
-    'V9.9 선물용 맞춤 게임 만들기': 'Make a gift build', '보내는 사람': 'From', '받는 사람': 'To',
+    'V10.0 선물용 맞춤 게임 만들기': 'Make a gift build', '보내는 사람': 'From', '받는 사람': 'To',
     '선물 메시지': 'Message', '맞춤 선물 게임 파일 (.html) 생성': 'CREATE GIFT FILE (.html)',
-    '받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V9.9 전체가 담긴 단일 HTML 파일이 생성됩니다.':
+    '받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V10.0 전체가 담긴 단일 HTML 파일이 생성됩니다.':
       'Enter a name and message to generate a single self-contained HTML file.',
     // 전투 토스트 (자주 뜨는 것)
     '전 부대 기동 총돌격 명령 하달': 'All units — full charge ordered', '전 부대 전술 방어 기동 전환': 'All units — defensive maneuver',
@@ -11533,13 +11804,14 @@
 
   // 영문 조작 안내 패널
   const CTRL_EN_HTML = ''
-    + '<div class="tag" style="margin-bottom:3px;">V9.9 MOBILE TOUCH AIM &amp; AUTO-TRACK — tap to lock · thumb stick · PBR metal · hit markers · blast chain</div>'
+    + '<div class="tag" style="margin-bottom:3px;">V10.0 MOBILE TOUCH AIM &amp; AUTO-TRACK — tap to lock · thumb stick · PBR metal · hit markers · blast chain</div>'
     + '• <b>Hull</b> <kbd>W/A/S/D</kbd>·<kbd>↑←↓→</kbd> drive / turn · <kbd>Y</kbd> turbo · <kbd>P</kbd> auto-drive<br>'
     + '• <b>Turret</b> mouse look (after lock) or drag · <kbd>Q</kbd><kbd>E</kbd> traverse · <kbd>R</kbd><kbd>F</kbd> elevate · <kbd>U</kbd> stabilizer · <kbd>Tab</kbd> lock-on<br>'
     + '• <kbd>1</kbd> AP · <kbd>2</kbd> HEAT · <kbd>3</kbd> ATGM · <kbd>4</kbd> autocannon · <kbd>C</kbd> APS · <kbd>I</kbd> ECM jam · <kbd>L</kbd> smoke repair<br>'
     + '• <b>Command</b> <kbd>Z</kbd> wedge · <kbd>X</kbd> line · <kbd>B</kbd> flank · <kbd>N</kbd> focus · <kbd>H</kbd> attack · <kbd>J</kbd> barrage · <kbd>K</kbd> CAS<br>'
     + '• In the command post, <b>pick a squad (all / 1 / 2 / 3 / arty) → detail order</b> · on the map <kbd>M</kbd>, tap a squad to move/focus only that squad<br>'
-    + '• <b>Voice</b> <kbd>O</kbd> voice command ON — "fire" · "jam" · "first company flank right" · "barrage" · "third person"<br>'
+    + '• <b>Voice</b> <kbd>O</kbd> voice command ON — "fire" · "first company flank right" · "all units focus fire" · "division airstrike" · "third person"<br>'
+    + '• <b>Tactical bar</b> top-left: pick an echelon → CHARGE / COVER / FLANK / FOCUS in one tap (Division CO also gets CAS)<br>'
     + '• <b>Voice feedback</b> shows the heard phrase on the badge';
 
   // ---------------------------------------------------------------- 무전(영문 클립)
@@ -11665,7 +11937,7 @@
     if (tag && RADIO_EN_LINES[tag]) return RADIO_EN_LINES[tag];
     const m = t.match(/^(\d)호차$/);
     if (m) return 'Tank ' + m[1];
-    // V9.9 — 변수 삽입형 교신(번호·잔탄 수)도 영문화
+    // V10.0 — 변수 삽입형 교신(번호·잔탄 수)도 영문화
     const r1 = t.match(/^확인\. (.+) 후퇴 엄호, 인접 차량 지원 사격!$/);
     if (r1) return 'Roger. ' + trSender(r1[1]) + ' covering the withdrawal!';
     const r2 = t.match(/요격탄 발사 — 탄두 공중 폭파! 잔탄 (\d+)발\.$/);
@@ -11843,14 +12115,32 @@
 
   // ---------------------------------------------------------------- 언어 적용
   let CTRL_KO_HTML = null;
+  // ---------------------------------------------------------------- V10.0 전술 규모(계급) · 전술 지휘 바
+  Object.assign(I18N, {
+    '지휘 규모 · ECHELON': 'ECHELON',
+    '1개 소대': '1 platoon', '3개 중대 + 포병': '3 companies + arty', '기계화 + CAS': 'Mech + CAS',
+    '지휘전차 1개 소대 — 직접 기동·사격': 'One command platoon — you drive and shoot',
+    '3개 전차중대 + 포병지원 — 다중 제대 지휘': '3 tank companies + artillery — multi-echelon command',
+    '3개 전차중대 + 포병지원 — 중대별로 다른 전술을 내릴 수 있습니다': '3 tank companies + artillery — give each company its own tactic',
+    '전차대대 + 기계화지원 + 포병대대 + 항공 CAS': 'Tank battalion + mechanized + artillery group + air CAS',
+    '정예 소대 — 재장전 -14% · 기동 +8%': 'Elite platoon — reload -14% · mobility +8%',
+    '3개 중대 분할 명령 + 155mm 탄막 4발': 'Split orders for 3 companies + 4-round 155mm barrage',
+    'IFV 기계화 + 포병대대 5발 + CAS 2기 편대': 'IFVs + 5-round artillery group + 2-ship CAS flight',
+    '전장 전술 지휘 바': 'Tactical command bar', '지휘 규모': 'Echelon',
+    '돌격': 'CHARGE', '엄폐': 'COVER', '우회': 'FLANK', '집중': 'FOCUS', '공습': 'CAS', '공습(사단)': 'CAS (DIV)',
+    '기계화': 'MECH',
+    '출격 후 항공 근접지원을 요청할 수 있습니다': 'Air support is available after deploy',
+    '출격 후 제대에 전술 명령을 내릴 수 있습니다': 'Squad orders are available after deploy',
+    'CAS 2기 편대 출격 — 목표 상공 폭격 진입': 'CAS 2-ship flight — entering target airspace'
+  });
   function applyLang(lang, silent) {
     CANON_LANG = lang === 'en' ? 'en' : 'ko';
     try { localStorage.setItem('canon_lang', CANON_LANG); } catch (_) {}
     document.documentElement.setAttribute('lang', CANON_LANG);
-    // V9.9: 글로벌 포털 심사 대응 — 브라우저 탭 제목도 언어에 맞춰 바꾼다
+    // V10.0: 글로벌 포털 심사 대응 — 브라우저 탭 제목도 언어에 맞춰 바꾼다
     document.title = isEN()
-      ? 'PROJECT CANON V9.9 — 3D Tank Combat'
-      : 'PROJECT CANON V9.9 — K2 흑표 실전 3D 전차전';
+      ? 'PROJECT CANON V10.0 — 3D Tank Combat'
+      : 'PROJECT CANON V10.0 — K2 흑표 실전 3D 전차전';
     document.body.classList.toggle('lang-en', isEN());
     const ctl = document.getElementById('hud-controls');
     if (ctl) {
@@ -11858,7 +12148,7 @@
       ctl.innerHTML = isEN() ? CTRL_EN_HTML : (CTRL_KO_HTML != null ? CTRL_KO_HTML : ctl.innerHTML);
     }
     translateDOM(document.body);
-    // V9.9 시점 버튼은 계급명(전차장=Tank CO)과 뜻이 달라 개별 번역한다
+    // V10.0 시점 버튼은 계급명(전차장=Tank CO)과 뜻이 달라 개별 번역한다
     const camFpsLbl = document.querySelector('#btn-cam-fps .lbl');
     if (camFpsLbl) camFpsLbl.textContent = isEN() ? 'CMDR' : '전차장';
     document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === CANON_LANG));
@@ -11866,6 +12156,7 @@
     const tip = document.getElementById('v9-lang-btn'); if (tip) tip.title = T('언어: 한국어 (누르면 EN)', 'Language: English (tap for KO)');
     try { v9ApplySkin(V9SAVE.skin || 'k2'); } catch (_) {}
     try { v9Chip(); v9RenderChips(); v9RenderUpg(); v9SyncSpecial(); v9Tick(); } catch (_) {}
+    try { v10SyncRank(); v10SyncBar(true); } catch (_) {}
     try { v9RefreshRadioLog(); } catch (_) {}
     try { audio.preloadRadio(); } catch (_) {}
     startTrObserver();
@@ -11879,7 +12170,7 @@
   window._v9ToggleLang = () => applyLang(isEN() ? 'ko' : 'en');
   window._v9SetLang = (l) => applyLang(l, true);
   window.__v95 = () => ({
-    version: 'V9.9', lang: CANON_LANG, savedLang: (() => { try { return localStorage.getItem('canon_lang'); } catch (_) { return null; } })(),
+    version: 'V10.0', lang: CANON_LANG, savedLang: (() => { try { return localStorage.getItem('canon_lang'); } catch (_) { return null; } })(),
     skin: V9SAVE.skin, ownedSkins: (V9SAVE.ownedSkins || []).slice(),
     stars: (V9SAVE.stars || []).slice(), totalKills: V9SAVE.totalKills | 0,
     onboarded: (() => { try { return localStorage.getItem('canon_onboarded') === '1'; } catch (_) { return false; } })(),
@@ -11893,7 +12184,7 @@
   });
 
   // ============================================================================
-  // V9.9 — 지인 초대 멀티플레이(협동·1:1 대전) · 무한 웨이브 · 콤보 피버 · 부품 강화 · 랭킹
+  // V10.0 — 지인 초대 멀티플레이(협동·1:1 대전) · 무한 웨이브 · 콤보 피버 · 부품 강화 · 랭킹
   //   서버: canon-coop (Cloudflare Worker + Durable Object + D1, 서버비 0원)
   //     · https://canon-coop.pages.dev   (폰 통신사 workers.dev 차단 대비 주소)
   //     · https://canon-coop.tk-cho6902.workers.dev (원본)
@@ -11901,7 +12192,7 @@
   //         서버는 순수 중계만 하고, 규칙·피해 판정은 각 클라이언트가 한다.
   // ============================================================================
   const V98 = {
-    version: 'V9.9',
+    version: 'V10.0',
     mode: 'campaign',                        // campaign | endless | coop | pvp
     bases: ['https://canon-coop.pages.dev', 'https://canon-coop.tk-cho6902.workers.dev'],
     net: {
@@ -12856,7 +13147,7 @@
       return r;
     };
   }
-  // (7) 언어 전환 뒤 V9.9 UI 문구도 함께 다시 그린다(EN 잔존 한글 0)
+  // (7) 언어 전환 뒤 V10.0 UI 문구도 함께 다시 그린다(EN 잔존 한글 0)
   const _v98ApplyLang = applyLang;
   applyLang = function (lang, silent) {
     const r = _v98ApplyLang(lang, silent);
@@ -12992,14 +13283,14 @@
   v98Boot();
 
   // ============================================================================
-  // V9.9 — 음성 전차장 지휘 (VOICE COMMANDER)
+  // V10.0 — 음성 전차장 지휘 (VOICE COMMANDER)
   //   · 오른손 엄지 위 🎙️ 무전 버튼: 짧게 탭 = 1회 듣기(PTT) / 길게 누름 = 연속 듣기 토글
   //   · 인식 시작 시 BGM·효과음 28% 더킹 → 인식 종료 즉시 복구 (하울링 방지)
   //   · Web Speech API 미지원·마이크 권한 거부에도 콘솔 오류 0 — 완전 선택 기능
   //   · 명령: 시계 방향 타겟팅(차체 정면 12시) · 철갑탄/발사 · 집중 포격 · 해치 시점 · 기동 보조
   // ============================================================================
   const V99 = {
-    version: 'V9.9',
+    version: 'V10.0',
     on: false, listening: false, continuous: false, ptt: false, rec: null,
     denied: false, lastHeard: '', lastReply: '', lastCmd: null, lastAt: 0,
     target: null, aimYaw: null, dirHours: null, slewFast: 0, drive: null,
@@ -13042,15 +13333,39 @@
     const raw = String(text || '').trim();
     const compact = v99Compact(raw);
     const spaced = v99Spaced(raw);
-    const out = { ok: false, raw, hours: null, dirLabel: '', ap: false, fire: false, artillery: false, view: null, drive: null };
+    const out = { ok: false, raw, hours: null, dirLabel: '', ap: false, fire: false, artillery: false, view: null, drive: null,
+                  ech: null, tac: null, flankSide: null, rankSw: null, cas: false };
     if (!compact) return out;
     const d = v99ParseDir(spaced, compact);
     if (d) { out.hours = d.hours; out.dirLabel = d.label; }
+    // ---- V10.0 제대 · 전술 · 계급 명령 (무전 한 버튼에서 기존 사격 명령과 함께 동작) ----
+    let ech = null, tac = null, flankSide = null, rankSw = null;
+    if (/(전체|전제대|전부대|모든중대|allunits|allcompanies)/.test(compact)) ech = 'all';
+    else if (/(1중대|일중대|하나중대|첫째중대|첫중대|1소대|일소대|acompany|firstcompany)/.test(compact)) ech = '1';
+    else if (/(2중대|이중대|둘째중대|두중대|2소대|이소대|bcompany|secondcompany)/.test(compact)) ech = '2';
+    else if (/(3중대|삼중대|셋째중대|세중대|3소대|삼소대|ccompany|thirdcompany)/.test(compact)) ech = '3';
+    else if (/(기계화|기계화대|보병중대|ifv|mechanized)/.test(compact)) ech = 'sup';
+    if (/(돌격|총돌격|총공격|공격개시|정면돌파|밀어붙|charge|assault)/.test(compact)) tac = 'assault';
+    else if (/(엄폐|사격태세|방어태세|방어로|고수|hold|cover|overwatch)/.test(compact)) tac = 'overwatch';
+    else if (/(우회|측면기동|측면|포위|flank|encircle)/.test(compact)) tac = 'flank';
+    else if (/(집중화력|집중사격|화력집중|집중공격|focus|concentrate)/.test(compact)) tac = 'focus';
+    if (tac === 'flank') {
+      if (/(좌측|왼쪽|좌로|좌현|left)/.test(compact)) flankSide = 'left';
+      else if (/(우측|오른쪽|우로|우현|right)/.test(compact)) flankSide = 'right';
+      else if (d && (d.hours === 9 || d.hours === 10)) flankSide = 'left';
+      else if (d && (d.hours === 3 || d.hours === 2)) flankSide = 'right';
+    }
+    if (/(대대장|대대급|battalion)/.test(compact) && /(전환|교대|계급|취임|지휘권|switch|takeover)/.test(compact)) rankSw = 'battalion';
+    else if (/(사단장|사단급|division)/.test(compact) && /(전환|교대|계급|취임|지휘권|switch|takeover)/.test(compact)) rankSw = 'division';
+    else if (/(전차장|중대장|소대장|tankco)/.test(compact) && /(전환|교대|계급|취임|지휘권|switch|takeover)/.test(compact)) rankSw = 'tank';
+    const casReq = /(공습|항공지원|항공근접|에어서포트|air support|airsupport|airstrike)/.test(compact);
     const ap = /(철갑탄|철갑|철감탄|철감|철강탄|날탄|날개안정분리철갑탄|apfsds)/.test(compact)
       || /(^|[^a-z])ap([^a-z]|$)/.test(spaced);
     let fire = ap || /(발사|발싸|빨사|쏴|쏘아|쏘라|사격|격발|발포)/.test(compact) || /\b(fire|shoot)\b/.test(spaced);
-    const artillery = /(집중포격|포격|고폭탄|고폭|공습|폭격|화력지원|지원사격|지원)/.test(compact)
+    let artillery = /(집중포격|포격|고폭탄|고폭|공습|폭격|화력지원|지원사격|지원)/.test(compact)
       || /\b(artillery|barrage|airstrike)\b/.test(spaced) || /\bair\s*strike\b/.test(spaced);
+    const cas = casReq;
+    if (cas) artillery = false;                        // "공습" = 항공 근접지원(사단장)으로 우선 처리
     let view = null;
     if (/(전차장|해치|커맨더)/.test(compact) || /\bcommander\b/.test(spaced)) view = 'hatch';
     else if (/(3인칭|삼인칭|쓰리인칭)/.test(compact) || /\b(third\s*person|3rd\s*person)\b/.test(spaced)) view = 'third';
@@ -13060,8 +13375,12 @@
     else if (/(전진|포워드)/.test(compact) || /\bforward\b/.test(spaced)) drive = 'forward';
     // '포격/고폭탄/지원/공습' 은 화력 지원(집중 포격)으로 우선 처리 — 같은 문장의 '발사'로 주포를 쏘지 않는다
     if (artillery && !ap) fire = false;
+    if (tac) fire = fire && /(철갑|발사|발싸|쏴|격발|fire|shoot)/.test(compact);   // 전술 명령은 주포를 쏘지 않는다
     out.ap = ap; out.fire = fire; out.artillery = artillery; out.view = view; out.drive = drive;
-    out.ok = !!(out.hours != null || out.fire || out.artillery || out.view || out.drive);
+    out.ech = ech; out.tac = tac; out.flankSide = flankSide; out.rankSw = rankSw; out.cas = cas;
+    if (tac) out.hours = null;                        // "1중대 좌측 우회" 의 좌측은 포탑 방위가 아니다
+    out.ok = !!(out.hours != null || out.fire || out.artillery || out.view || out.drive
+             || out.ech || out.tac || out.rankSw || out.cas);
     return out;
   }
 
@@ -13140,6 +13459,23 @@
     }
     if (cmd.drive) parts.push(cmd.drive === 'forward' ? (en ? 'Forward assist!' : '전진 기동!')
       : cmd.drive === 'reverse' ? (en ? 'Reverse assist!' : '후퇴 기동!') : (en ? 'Stop!' : '정지!'));
+    // V10.0 제대 · 전술 · 계급 복창
+    if (cmd.ech || cmd.tac) {
+      const who = cmd.ech == null ? (en ? 'Selected squad' : '선택 제대')
+        : cmd.ech === 'all' ? (en ? 'All units' : '전 제대')
+        : cmd.ech === 'sup' ? (en ? 'Mech' : '기계화대')
+        : (en ? cmd.ech + ' CO' : cmd.ech + '중대');
+      if (cmd.tac) {
+        const side = res.flankSide || cmd.flankSide || 'left';
+        const t = cmd.tac === 'flank' ? (en ? (side === 'right' ? 'flank right' : 'flank left') : (side === 'right' ? '우측 우회' : '좌측 우회'))
+          : cmd.tac === 'assault' ? (en ? 'charge' : '돌격')
+          : cmd.tac === 'overwatch' ? (en ? 'cover' : '엄폐')
+          : (en ? 'focus fire' : '화력 집중');
+        parts.push(`${who} ${t}!`);
+      } else parts.push(en ? `${who} selected` : `${who} 지시`);
+    }
+    if (cmd.rankSw) parts.push(en ? `${(RANKS[cmd.rankSw] || {}).labelEn || ''} in command` : `${(RANKS[cmd.rankSw] || {}).label} 지휘권 접수`);
+    if (cmd.cas) parts.push(en ? 'CAS flight inbound!' : '항공 근접지원 출격!');
     return parts.join(' · ');
   }
 
@@ -13201,7 +13537,17 @@
       if (V99.history.length > 30) V99.history.shift();
       return { ok: false, cmd };
     }
-    const res = { cmd, target: null, fired: false, artillery: false, view: null, drive: null };
+    const res = { cmd, target: null, fired: false, artillery: false, view: null, drive: null,
+                  ech: null, tac: null, flankSide: null, rankSw: null, cas: false };
+    // 0) V10.0 계급 전환 · 제대 선택 · 전술 명령 (기존 시계 방위·철갑탄 명령과 한 버튼에서 함께 동작)
+    if (cmd.rankSw) { try { window._setRank(cmd.rankSw); res.rankSw = state.rank; } catch (_) {} }
+    if (cmd.ech) { try { window._setCmdTarget(cmd.ech); res.ech = cmd.ech; } catch (_) {} }
+    if (cmd.tac) {
+      try {
+        window._v10Tac(cmd.tac, cmd.flankSide || undefined);
+        res.tac = cmd.tac; res.flankSide = V10.lastFlankSide;
+      } catch (_) {}
+    }
     // 1) 시계/상대 방향 → 우선 타겟 지정
     if (cmd.hours != null) {
       const a = v99Acquire(cmd.hours);
@@ -13218,7 +13564,8 @@
     }
     // 4) 기동 보조
     if (cmd.drive) { v99SetDrive(cmd.drive); res.drive = cmd.drive; }
-    // 5) 화력 지원 — 집중 포격
+    // 5) 화력 지원 — 사단장 항공 근접지원(CAS) / 집중 포격
+    if (cmd.cas) { try { window._callCAS(); res.cas = true; } catch (_) {} }
     if (cmd.artillery) { try { window._callArtillery(); res.artillery = true; } catch (_) {} }
     // 6) 발사 — 방향 표적이 있으면 해법으로 즉시 정렬 후 발사
     if (cmd.fire) {
@@ -13552,6 +13899,50 @@
       history: V99.history.slice(-12)
     };
   };
+  // ---- V10.0 검증 훅 (읽기 전용 + 테스트 주입) ----
+  window.__v10 = () => {
+    const bar = document.getElementById('v10-tac-bar');
+    const br = bar ? bar.getBoundingClientRect() : null;
+    const desc = document.getElementById('v10-rank-desc');
+    const ech = document.getElementById('v10-ech-row');
+    return {
+      version: V10.version, rank: state.rank, cmdTarget: state.cmdTarget,
+      rankLabel: RANKS[state.rank].label, rankBonus: RANKS[state.rank].bonus,
+      artyShots: RANKS[state.rank].artyShots, canCas: !!RANKS[state.rank].cas,
+      squads: Object.keys(state.squad).reduce((o, k) => { o[k] = state.squad[k].order; return o; }, {}),
+      stance: state.stance, flankNext: V10.flankSide, lastFlankSide: V10.lastFlankSide,
+      reloadMul: v10ReloadMul(), speedMul: v10SpeedMul(), taps: V10.taps,
+      bar: br ? { shown: getComputedStyle(bar).display !== 'none', x: +br.x.toFixed(1), y: +br.y.toFixed(1), w: +br.width.toFixed(1), h: +br.height.toFixed(1) } : null,
+      echRowHidden: !!(ech && ech.hidden),
+      echChips: Array.from(document.querySelectorAll('#v10-tac-bar .vt-chip')).map(b => ({ k: b.dataset.ech, on: b.classList.contains('on'), hidden: !!b.hidden })),
+      ordBtns: Array.from(document.querySelectorAll('#v10-tac-bar .vt-btn')).map(b => ({ k: b.dataset.ord, on: b.classList.contains('on'), cls: b.className, text: (b.textContent || '').trim() })),
+      casText: (document.getElementById('v10-cas') || {}).textContent || '',
+      casCd: +state.casCd.toFixed(2), artyCd: +state.artyCd.toFixed(2),
+      rankChips: Array.from(document.querySelectorAll('#v10-rank-row .v10-rank.on')).map(b => b.dataset.rank),
+      rankDesc: desc ? desc.textContent.replace(/\s+/g, ' ').trim() : '',
+      companyMarks: (() => {
+        const out = { companies: {}, beacon: 'sprite', rings: 0 };
+        try {
+          allies.filter(a => a.state === 'active').forEach(a => {
+            const k = a.isSupport ? 'sup' : String(a.company || 1);
+            out.companies[k] = (out.companies[k] || 0) + 1;
+            out.rings += a.root.children.filter(c => c.geometry && c.geometry.type === 'RingGeometry').length;
+          });
+        } catch (_) {}
+        return out;
+      })(),
+      voice: { lastHeard: V99.lastHeard, lastReply: V99.lastReply },
+      combat: {
+        running: !!state.running, phase: state.phase,
+        enemies: (typeof enemies !== 'undefined' ? enemies.filter(e => e.state === 'active').length : -1),
+        allies: (typeof allies !== 'undefined' ? allies.filter(a => a.state === 'active').length : -1),
+        playerHp: Math.round(state.playerHp != null ? state.playerHp : -1)
+      }
+    };
+  };
+  window.__v10Say = (text) => v99HandleText(text, []);
+  window.__v10Parse = (text) => v99Parse(text);
+  window.__v10Cool = () => { state.artyCd = 0; state.casCd = 0; return { artyCd: state.artyCd, casCd: state.casCd }; };
   window.__v99Parse = (text) => v99Parse(text);
   window.__v99Say = (text) => v99HandleText(text, []);
   window.__v99Start = (mode) => (mode === 'cont' || mode === 'continuous') ? v99StartContinuous() : v99StartPTT();
@@ -13611,7 +14002,7 @@
     }
     const fb = document.getElementById('touch-fire');
     if (fb) fb.addEventListener('pointerdown', v9AutoLock, true);
-    // V9.9 — 저장된 언어 적용 + 온보딩 해제 리스너
+    // V10.0 — 저장된 언어 적용 + 온보딩 해제 리스너
     applyLang(CANON_LANG, true);
     ['touch-pad', 'touch-fire', 'touch-special'].forEach(id => {
       const el = document.getElementById(id);
@@ -13621,7 +14012,7 @@
       if (e.code === 'Escape') v9Drawer(false);
       if (e.code === 'KeyN' && state.running) { v9SpecialFire(); }
     }, true);
-    // V9.9 — 탭 전환·화면 잠금·창 비활성 시 자동 일시정지 + 음소거, 복귀 후 [전투 재개]로만 재개
+    // V10.0 — 탭 전환·화면 잠금·창 비활성 시 자동 일시정지 + 음소거, 복귀 후 [전투 재개]로만 재개
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') v9Pause('hidden');
       else if (state.paused) { const el = document.getElementById('v9-pause'); if (el) el.style.display = 'flex'; }

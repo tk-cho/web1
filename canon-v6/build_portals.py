@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""canon-v6 포털 제출용 분리 빌드 생성기 (V9.6)
+"""canon-v6 포털 제출용 분리 빌드 생성기 (V10.0)
 
 기본 canon-v6/index.html 은 어떤 포털 SDK 문자열도 담지 않는 순수 독립(Standalone) 빌드다
 (GitHub Pages 라이브 · CrazyGames Basic Launch 무SDK 제출용).
@@ -141,7 +141,7 @@ def build(portal):
 
 def make_itch_zip():
     """itch.io 업로드용 독립 빌드 ZIP — index.html(기본 standalone) + vendor/ + radio/ 를 루트에 담는다."""
-    zip_path = os.path.join(DIST, 'canon_v99_itch.zip')
+    zip_path = os.path.join(DIST, 'canon_v100_itch.zip')
     os.makedirs(DIST, exist_ok=True)
     n = 0
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
