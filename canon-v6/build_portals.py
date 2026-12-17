@@ -129,10 +129,11 @@ def build(portal):
         shutil.rmtree(out_dir)
     os.makedirs(out_dir, exist_ok=True)
     # three.js 번들·무전 클립·실사 효과음(sfx)을 함께 복사 — 포털 업로드 zip 이 자체 완결이 되게
+    #   `_raw/`·`_src/`(원음 테이프 85MB)·`.tmp_wav/` 는 빌드에서 제외한다(배포본에는 불필요)
     for sub in ('vendor', 'radio', 'sfx'):
         src = os.path.join(HERE, sub)
         if os.path.isdir(src):
-            shutil.copytree(src, os.path.join(out_dir, sub))
+            shutil.copytree(src, os.path.join(out_dir, sub), ignore=shutil.ignore_patterns('_*', '.*'))
     open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8').write(out_html)
     size = sum(os.path.getsize(os.path.join(dp, f))
                for dp, _, fns in os.walk(out_dir) for f in fns)
@@ -150,8 +151,11 @@ def make_itch_zip():
             d = os.path.join(HERE, sub)
             if not os.path.isdir(d):
                 continue
-            for dp, _, fns in os.walk(d):
+            for dp, dns, fns in os.walk(d):
+                dns[:] = [x for x in dns if not x.startswith('_') and not x.startswith('.')]
                 for f in sorted(fns):
+                    if f.startswith('.') or not f.lower().endswith(('.mp3', '.js')):
+                        continue                      # 원음(_raw/_src)·생성 스크립트·임시 wav 는 ZIP 에 넣지 않는다
                     full = os.path.join(dp, f)
                     z.write(full, os.path.relpath(full, HERE)); n += 1
     return zip_path, n, os.path.getsize(zip_path)

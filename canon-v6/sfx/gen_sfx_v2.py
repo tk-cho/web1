@@ -345,8 +345,9 @@ def metal_ring(seed, f=1250, dur=0.5, gain=1.0):
 CANNON_CURVE = [8, 9, 3, 0, -2, -8, -14, -22]
 EXPLOSION_CURVE = [8, 5, 0, 0, -2, -6, -8, -12]
 PEN_CURVE = [-2, 6, 6, 0, 4, 8, 6, -4]
-RICO_CURVE = [-12, -10, 2, 0, 8, 14, 10, 0]
-HIT_CURVE = [-8, -6, 8, 0, 0, 10, 12, 4]
+RICO_CURVE = [-10, -5, 0, 0, 0, 0, -1, -6]
+HIT_CURVE = [-10, -5, 1, 0, 0, 0, 1, -4]
+ARMOR_CURVE = [-10, -4, 1, 0, 0, 0, 0, -6]
 COOK_CURVE = [7, 7, 0, 0, -2, -5, -6, -10]
 
 
@@ -413,39 +414,164 @@ def penetration(seed, src, pitch):
     return finish(soft(out, 1.15), rms=0.089, curve=PEN_CURVE)
 
 
-def ricochet(seed, src, pitch, f0=2600, f1=620):
-    """도탄 — 실사 금속 타격 + 꺾여 사라지는 금속 휘파람."""
-    base = fit(pitch_shift(load_src(src), pitch), 0.55, tail_fade=0.25)
-    out = np.zeros(n_of(1.05))
-    place(out, hp(base, 1500) * 1.15, 0.0, 1.0)
-    place(out, metal_ring(seed, 3050, 0.28, 0.18), 0.0, 1.0)
-    d = 0.62
-    ph = sweep(f0, f1, d, 1.15)
-    wh = np.sin(ph) * env_exp(d, 0.004, 2.0, seed + 3)
-    place(out, bp(wh, f1 * 0.8, f0 * 1.2) * 0.55, 0.012, 1.0)
-    place(out, body_thump(seed + 5, 240, 520, 0.10, 0.35), 0.0, 1.0)
-    place(out, zing(seed + 7, 3400, 0.20, 0.45), 0.0, 1.0)
-    place(out, hp(noise(0.05, seed + 8), 3200) * env_exp(0.05, 0.0008, 3.4) * 0.35, 0.0, 1.0)
-    place(out, reverb(bp(base, 1200, 8000), rt=0.45, wet=0.22, seed=seed + 6), 0.0, 1.0)
-    out = mb_compress(out[:n_of(1.05)], thresh=0.16)
-    out = eq3(out, 0.7, 1.15, 2.1)
-    return finish(soft(out, 1.08), rms=0.112, curve=RICO_CURVE)
+# ------------------------------------------------ 음향 V3 도탄 — 장갑 강타 + 리코셰
+def fade_lowpass(x, fc_end=2600.0, power=1.5):
+    """멀어지는 탄두의 공기 흡수 — 후반으로 갈수록 고역이 빠진다(도플러 거리감).
+
+    고역을 빼는 방식(x - hp)은 차단 주파수 근처에 딥을 만들어 휘파람 기본음을 깎으므로,
+    원음과 저역통과 사본을 시간에 따라 교차 페이드한다(딥 없이 부드럽게 멀어진다).
+    """
+    low = lp(x, fc_end)
+    k = np.linspace(0, 1, len(x)) ** power
+    return x * (1 - k) + low * k
+
+
+def armor_hit(seed, src, pitch, ring=1.0, dur=0.60, body_len=0.55, body_dev=0.075):
+    """두꺼운 강철 장갑 피탄 — 실사 금속 타격 테이프 + 장갑판 공진 모드 + 서브 압력.
+
+    0~40ms  '캉' 저중역 펀치(180~600Hz) + 1.5~4kHz 강철 어택,
+    40ms~   판재가 짧게 울리는 금속 공진(비조화 모드) + 튕기며 긁는 마찰.
+    """
+    base = fit(pitch_shift(load_src(src), pitch), body_len, tail_fade=0.25)
+    thud = blast_shape(base, 0.004, body_dev)          # 지속형 테이프를 '한 방'으로
+    out = np.zeros(n_of(dur))
+    place(out, lp(thud, 1700) * 1.30, 0.0, 1.0)        # 실사 저중역 몸통
+    place(out, hp(thud, 1900) * 1.00, 0.0, 1.0)        # 실사 고역 파열
+    # 판재 전체가 '캉' 하고 답하는 중저역 — 넓은 대역 타격 + 내려앉는 공진 글라이드
+    place(out, bp(noise(0.11, seed + 30), 240, 1500) * env_exp(0.11, 0.0018, 2.8) * 0.95, 0.0, 1.0)
+    ph = sweep(1150, 470, 0.075, 0.7)
+    qg = np.sin(ph) * env_exp(0.075, 0.0012, 2.2, seed + 31)
+    place(out, bp(qg, 380, 1400) * 0.75, 0.0, 1.0)
+    for f, d, g in ((312, 0.30, 0.95), (468, 0.26, 0.80), (704, 0.20, 0.55),
+                    (1160, 0.13, 0.20), (1840, 0.09, 0.08), (2590, 0.06, 0.04)):
+        place(out, metal_ring(seed + int(f), f, d, g * ring), 0.0, 1.0)
+    place(out, sub_punch(seed + 1, 92, 38, 0.42, 0.44, curve=1.4), 0.0, 1.0)
+    place(out, body_thump(seed + 2, 185, 600, 0.15, 0.95), 0.0, 1.0)
+    # 강철 어택 — 아주 짧은 파열(6ms) + 날카로운 금속 파열
+    place(out, bp(noise(0.007, seed + 3), 2000, 7000) * env_exp(0.007, 0.0004, 2.6) * 0.70, 0.0, 1.0)
+    place(out, zing(seed + 4, 3400, 0.15, 0.40), 0.0, 1.0)
+    place(out, zing(seed + 5, 5000, 0.10, 0.18), 0.001, 1.0)
+    # 튕겨 나가며 장갑을 긁는 마찰 — 1.2~3kHz 를 빠르게 떠는 소리
+    sc = bp(noise(0.15, seed + 6), 1200, 3300) * env_exp(0.15, 0.004, 2.2)
+    sc *= 1.0 + 0.55 * np.sin(2 * np.pi * 118 * np.arange(len(sc)) / SR)
+    place(out, sc * 0.28, 0.010, 1.0)
+    return out
+
+
+def missile_whine(seed, f0, f1, dur=0.62, flutter=72.0, tape=0.26, gain=0.42):
+    """튕겨 나간 탄두의 리코셰 휘파람 — 음조 글라이드 + 좁은 공명 잡음 + 테이프 실녹음."""
+    n = n_of(dur)
+    t = np.arange(n) / SR
+    ph = sweep(f0, f1, dur, 0.85)
+    vib = 1.2 * np.sin(2 * np.pi * 6.2 * t) + 0.35 * np.sin(2 * np.pi * 13.7 * t + 1.1)
+    tone = np.sin(ph + vib) + 0.12 * np.sin(2 * ph + 0.7) + 0.04 * np.sin(3 * ph + 2.0)
+    tone += 0.55 * np.sin(ph * 1.011 + 0.9)                    # 살짝 어긋난 두 번째 음 — 맥놀이
+    # 좁은 공명 잡음 — 휘파람에 붙는 '쉬익' 기운
+    x = rng(seed).standard_normal(n)
+    nz = np.zeros(n)
+    steps = 20
+    for i in range(steps):
+        a, b = i / steps, (i + 1) / steps
+        fc = f0 * (f1 / f0) ** ((a + b) / 2)
+        band = bp(bp(x, fc * 0.93, fc * 1.08, 2), fc * 0.96, fc * 1.04, 2)
+        i0, i1 = int(a * n), int(b * n)
+        nz[i0:i1] = band[:i1 - i0]
+    nz = nz / (np.abs(nz).max() + 1e-9)
+    core = tone / (np.abs(tone).max() + 1e-9) + 0.26 * nz
+    # 테이프에 실녹음된 포탄 휘파람 — 배음 덩어리(1~4kHz)를 앞쪽에만 깔아 금속감을 준다
+    if tape:
+        tp = fit(pitch_shift(load_src('whine_09'), 0.86), dur, tail_fade=0.12)
+        tp = hp(tp, 850)
+        tp = tp / (np.abs(tp).max() + 1e-9) * (1 - t / dur) ** 0.9
+        core = core + tp * tape
+    fl = 0.62 + 0.38 * np.sin(2 * np.pi * flutter * t + 0.4) ** 2      # 탄두의 떨림 '끼이잉'
+    env = np.exp(-t / (dur * 0.85)) * (1 - np.exp(-t / 0.050))
+    na = n_of(0.14)
+    env[-na:] *= np.linspace(1, 0, na) ** 1.5
+    return fade_lowpass(core * fl * env, 2600, 1.5) * gain
+
+
+def air_whoosh(dur=0.50, f0=1500.0, f1=420.0, seed=11, gain=1.0):
+    """탄이 지나간 자리에 남는 '쓩' — 휘파람보다 낮게 내려가는 바람 소리."""
+    n = n_of(dur)
+    t = np.arange(n) / SR
+    x = rng(seed).standard_normal(n)
+    out = np.zeros(n)
+    steps = 20
+    for i in range(steps):
+        a, b = i / steps, (i + 1) / steps
+        fc = f0 * (f1 / f0) ** ((a + b) / 2)
+        band = bp(x, fc * 0.55, fc * 1.5, order=2)
+        i0, i1 = int(a * n), int(b * n)
+        out[i0:i1] = band[:i1 - i0]
+    env = np.exp(-t / (dur * 0.35)) * (1 - np.exp(-t / 0.015))
+    return out / (np.abs(out).max() + 1e-9) * env * gain
+
+
+def ricochet(seed, src, pitch, f0=3300, f1=1150, tape=0.26):
+    """도탄 — ①장갑 강타(0~40ms) ②튕겨 회전하며 사라지는 리코셰 휘파람(20~620ms) ③야외 반사."""
+    dur = 1.10
+    out = np.zeros(n_of(dur))
+    hit = armor_hit(seed, src, pitch)
+    place(out, hit, 0.0, 1.0)
+    place(out, missile_whine(seed + 10, f0, f1, 0.62, 72.0, tape, 0.62), 0.026, 1.0)
+    place(out, air_whoosh(0.50, 1500, 420, seed + 12, 0.26), 0.028, 1.0)
+    # 멀리 떨어진 탄이 땅에 닿는 작은 소리 — 거리감
+    place(out, body_thump(seed + 20, 150, 420, 0.08, 0.05), 0.78, 1.0)
+    # 야외 반사 — 흙둑·산자락에 되돌아오는 짧은 잔향
+    place(out, reverb(bp(out, 900, 7000), rt=0.55, wet=0.24, seed=seed + 6), 0.0, 1.0)
+    out = out[:n_of(dur)]
+    out = mb_compress(out, thresh=0.20, ratio=2.6)
+    out = eq3(out, 1.10, 1.15, 1.20, 220, 2400)
+    out = peaking(out, 620, 3.0, 0.9)          # 폰 스피커의 '캉' 대역
+    out = peaking(out, 1000, -2.5, 1.0)        # 판재 몸통이 1kHz 를 덮지 않게
+    out = peaking(out, 1800, 3.0, 0.9)         # 금속이 쨍 하고 갈라지는 자리
+    out = peaking(out, 4200, 3.5, 0.8)         # 리코셰 휘파람 자리
+    out = peaking(out, 8200, -1.5, 0.8)        # 쇠소리의 '칫' 하는 찬 기운을 조금 덜어낸다
+    out = peaking(out, 2400, -1.5, 1.0)        # 휘파람이 날카롭지 않게
+    # 주의: 곡선 자동보정(match_curve)은 파일 전체 에너지로 밴드를 맞추므로,
+    #  0.6초나 이어지는 휘파람 대역을 20dB 깎아 버린다. 톤은 위 EQ 로 직접 설계한다.
+    return finish(soft(out, 1.12), rms=0.100, peak=0.82)
+
+
+def hitarmor(seed, src, pitch):
+    """우리 차체에 30mm 가 맞는 소리 — 바로 옆에서 나는 무거운 장갑 강타 + 짧은 도탄."""
+    dur = 0.55
+    out = np.zeros(n_of(dur))
+    place(out, armor_hit(seed, src, pitch, ring=1.25, dur=dur, body_len=0.45, body_dev=0.055), 0.0, 1.0)
+    place(out, missile_whine(seed + 10, 2600, 1150, 0.30, 95.0, 0.16, 0.24), 0.010, 1.0)
+    place(out, reverb(bp(out, 1000, 7000), rt=0.35, wet=0.18, seed=seed + 6), 0.0, 1.0)
+    out = out[:n_of(dur)]
+    out = mb_compress(out, thresh=0.18, ratio=2.4)
+    out = eq3(out, 1.12, 1.12, 1.20, 220, 2400)
+    out = peaking(out, 620, 3.0, 0.9)
+    out = peaking(out, 2600, 3.0, 0.8)
+    out = peaking(out, 4600, 3.0, 0.8)
+    out = peaking(out, 8200, -1.5, 0.8)
+    return finish(soft(out, 1.10), rms=0.078, peak=0.80)
 
 
 def hitmetal(seed, src, pitch):
-    """일반 피탄 — 짧고 단단한 금속 타격."""
+    """일반 피탄 — 짧고 단단한 금속 타격(격파음과 구분되는 '탕')."""
     base = fit(pitch_shift(load_src(src), pitch), 0.30, tail_fade=0.20)
     out = np.zeros(n_of(0.50))
     place(out, hp(base, 1800) * 1.6, 0.0, 1.0)
-    place(out, metal_ring(seed, 2820, 0.30, 0.22), 0.0, 1.0)
-    place(out, metal_ring(seed + 1, 4300, 0.20, 0.12), 0.0, 1.0)
-    place(out, zing(seed + 5, 3300, 0.18, 0.55), 0.0, 1.0)
-    place(out, zing(seed + 6, 5100, 0.12, 0.28), 0.0, 1.0)
-    place(out, body_thump(seed + 2, 210, 480, 0.09, 0.55), 0.0, 1.0)
+    place(out, metal_ring(seed, 2820, 0.30, 0.14), 0.0, 1.0)
+    place(out, metal_ring(seed + 1, 4300, 0.20, 0.07), 0.0, 1.0)
+    place(out, zing(seed + 5, 3300, 0.16, 0.34), 0.0, 1.0)
+    place(out, zing(seed + 6, 5100, 0.10, 0.14), 0.0, 1.0)
+    # V3: 얇은 판이 아니라 두꺼운 장갑에 맞은 무게 — 저중역 몸통을 세운다
+    place(out, bp(noise(0.08, seed + 30), 240, 1500) * env_exp(0.08, 0.0018, 2.8) * 0.80, 0.0, 1.0)
+    place(out, metal_ring(seed + 7, 430, 0.16, 0.42), 0.0, 1.0)
+    place(out, metal_ring(seed + 8, 700, 0.11, 0.24), 0.0, 1.0)
+    place(out, body_thump(seed + 2, 200, 560, 0.10, 0.90), 0.0, 1.0)
     place(out, reverb(hp(base, 1500), rt=0.30, wet=0.18, seed=seed + 4), 0.0, 1.0)
     out = mb_compress(out[:n_of(0.50)], thresh=0.14)
-    out = eq3(out, 0.8, 1.1, 1.9)
-    return finish(soft(out, 1.10), rms=0.063, curve=HIT_CURVE)
+    out = eq3(out, 0.9, 1.1, 1.55)
+    out = peaking(out, 520, 3.0, 0.9)
+    out = peaking(out, 4200, 3.0, 0.8)
+    out = peaking(out, 8200, -1.0, 0.8)
+    return finish(soft(out, 1.10), rms=0.066)
 
 
 def cookoff(seed, src, pitch, dur):
@@ -498,8 +624,10 @@ SPECS = [
     ('explosion_c', lambda: explosion(23, 'can_koot', 0.66, 2.70, (134, 27), 1.00, 0.75, 1.50, tau=0.55, debris_src='exp_16_3')),
     ('penetration_a', lambda: penetration(31, 'can_37mm', 0.76)),
     ('penetration_b', lambda: penetration(32, 'can_19_19', 0.86)),
-    ('ricochet_a', lambda: ricochet(41, 'exp_16_9', 1.00, 2700, 640)),
-    ('ricochet_b', lambda: ricochet(42, 'exp_16_9', 0.92, 2350, 520)),
+    ('ricochet_a', lambda: ricochet(41, 'exp_16_9', 1.00, 3300, 1150)),
+    ('ricochet_b', lambda: ricochet(42, 'exp_16_3', 1.08, 2950, 980)),
+    ('ricochet_c', lambda: ricochet(43, 'can_19_19', 1.02, 3750, 1290)),
+    ('hitarmor', lambda: hitarmor(52, 'can_19_2', 0.95)),
     ('hitmetal', lambda: hitmetal(51, 'exp_16_3', 1.00)),
     ('cookoff', lambda: cookoff(61, 'exp_18_1', 0.72, 2.10)),
 ]

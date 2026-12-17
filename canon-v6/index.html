@@ -2777,12 +2777,13 @@
       if (eject) { clank(t0 + 0.15, 2500, 0.14); metal(t0 + 0.18, 980, 0.13, 0.06); }
     }
     // V10.2 도탄 — 실사 샘플 + 기존 합성 배음
+    // V3(도탄 실감): 샘플이 장갑 강타+리코셰 휘파람을 모두 담으므로 합성은 0.12 로만 남겨 겹침을 막는다.
     playRicochet(pos = null) {
       if (!this.ctx) return;
-      const sp = this.spatial(pos, 0.88);
+      const sp = this.spatial(pos, 0.95);
       const played = this.playSample(this.sfxAlt('ricochet'),
-        { gain: sp.gain, pan: sp.pan, cutoff: sp.cutoff, dist: sp.dist, rate: 0.96 + Math.random() * 0.10 });
-      this.playRicochetSynth(played ? 0.26 : 1);
+        { gain: sp.gain, pan: sp.pan, cutoff: sp.cutoff, dist: sp.dist, rate: 0.94 + Math.random() * 0.12 });
+      this.playRicochetSynth(played ? 0.12 : 1);
     }
     // 도탄 — 쨍! 금속이 튕겨 나가는 배음
     playRicochetSynth(k = 1) {
@@ -2923,11 +2924,14 @@
       o.connect(og); og.connect(this.sfxBus); o.start(t); o.stop(t + 0.98);
     }
     // V9.2 장갑 도탄·피격음 — 30mm 기관포 세례를 맞는 "탕-챙! 따다닥!"
+    // V3: 내 차체에 맞는 소리는 바로 옆의 무거운 장갑 강타(hitarmor)로 따로 낸다 —
+    //     멀리서 튕기는 리코셰 휘파람(ricochet)과 섞이지 않게. 샘플이 없으면 예전처럼 ricochet.
     playArmorRicochet(pos = null) {
       if (!this.ctx) return;
       this._ricN = (this._ricN || 0) + 1;
-      const sp = this.spatial(pos, 0.62);
-      this.playSample(this.sfxAlt('ricochet'), { gain: sp.gain, pan: sp.pan, cutoff: sp.cutoff, dist: sp.dist, rate: 0.92 + Math.random() * 0.10 });
+      const sp = this.spatial(pos, 0.70);
+      const clip = this.sampleBufs['hitarmor'] ? 'hitarmor' : this.sfxAlt('ricochet');
+      this.playSample(clip, { gain: sp.gain, pan: sp.pan, cutoff: sp.cutoff, dist: sp.dist, rate: 0.94 + Math.random() * 0.10 });
       const t = this.ctx.currentTime;
       // (1) 장갑판 금속 공진 — 짧게 내려앉는 고역 "탕-챙" (3개 성분 합성)
       [[2480, 0.28, 0.0], [3260, 0.18, 0.012], [1760, 0.15, 0.032]].forEach(([f, g0, off], i) => {
@@ -3187,8 +3191,8 @@
   // V10.2 샘플 목록 — sfx/ 폴더(CC0, gen_sfx.py 로 합성)
   const V101_SFX = ['cannon_a', 'cannon_b', 'cannon_c',
                     'explosion_a', 'explosion_b', 'explosion_c',
-                    'penetration_a', 'penetration_b', 'ricochet_a', 'ricochet_b',
-                    'hitmetal', 'cookoff'];
+                    'penetration_a', 'penetration_b', 'ricochet_a', 'ricochet_b', 'ricochet_c',
+                    'hitarmor', 'hitmetal', 'cookoff'];
   const _sfxFwd = new THREE.Vector3(), _sfxRight = new THREE.Vector3();
   const audio = new EpicSymphonyAudio();
 

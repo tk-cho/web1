@@ -30,6 +30,7 @@ TRACKS = {
         'G33-18-Explosion with Debris.flac',
         'G33-21-Medium Explosion with Debris.flac',
         'G33-16-Explosion with Metallic Debris.flac',
+        'G33-09-Explosion with Shell Whine.flac',
     ],
     'GOLD_TAPE_43_Seismic_Effects': [
         'G43-14-25 Distant Explosions.flac',
@@ -50,11 +51,14 @@ CUTS = [
     ('can_37mm_8', 'G33-02_37mm Anti-Tank Gun.flac', 8.12, 1.00),
     ('can_19_2', 'G33-19-Booming Gun and Debris.flac', 2.80, 1.60),
     ('can_19_19', 'G33-19-Booming Gun and Debris.flac', 19.32, 1.50),
+    ('can_19_2', 'G33-19-Booming Gun and Debris.flac', 2.80, 1.60),
     ('exp_21_1', 'G33-21-Medium Explosion with Debris.flac', 1.45, 2.30),
     ('exp_18_23', 'G33-18-Explosion with Debris.flac', 23.64, 2.30),
     ('exp_18_1', 'G33-18-Explosion with Debris.flac', 1.84, 1.90),
     ('exp_16_3', 'G33-16-Explosion with Metallic Debris.flac', 3.15, 2.10),
     ('exp_16_9', 'G33-16-Explosion with Metallic Debris.flac', 9.37, 0.60),
+    # V3 도탄 — 테이프에 실녹음된 포탄 휘파람(1~4kHz 금속 배음 덩어리). 9.37s 는 금속 파편 타격.
+    ('whine_09', 'G33-09-Explosion with Shell Whine.flac', 0.66, 0.50),
     ('distant_43', 'G43-14-25 Distant Explosions.flac', 6.00, 8.00),
     ('eng_light', 'G15-21-Light Tank.flac', 8.00, 8.00),
     ('eng_close', 'G15-26-Tanks Close Up.flac', 60.00, 8.00),

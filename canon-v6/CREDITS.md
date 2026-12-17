@@ -1,21 +1,22 @@
-# PROJECT CANON — 사운드·그래픽 저작권 (V10.2 · 음향 V2)
+# PROJECT CANON — 사운드·그래픽 저작권 (V10.2 · 음향 V3)
 
-## sfx/*.mp3 — 주포·폭발·관통·도탄 (음향 V2 · 2026-12-18 교체)
+## sfx/*.mp3 — 주포·폭발·관통·도탄 (음향 V2 · 2026-12-18 교체, 음향 V3 에서 도탄 보강)
 
 | 파일 | 길이 | 뼈대로 쓴 실사 녹음 | 가공 |
 |---|---|---|---|
 | cannon_a/b/c.mp3 | 2.35~2.53초 | 대형 포성(G33-05 Large Gun Firing), 네덜란드 사격장 포성(radio aporee Kootwijk) | 피치 다운(0.72~0.86배)·서브 압력파 27~30Hz·포구 크랙·야외 잔향 |
 | explosion_a/b/c.mp3 | 2.74~3.13초 | 폭발음(Wikimedia `Explosion 10.ogg`), 사격장 폭발(Kootwijk), 금속 파편 폭발(G33-16) | 서브 럼블·파편 크랙클·잔향, 지속형 원음은 단발로 감쇠 성형 |
 | penetration_a/b.mp3 | 1.10초 | 37mm 대전차포·포성 테이프(G33-02, G33-19) | 장갑 파열 고역(2.5~8kHz) 레이어·금속 공진 |
-| ricochet_a/b.mp3 | 1.10초 | 금속 파편 폭발 테이프(G33-16) | 도탄 휘파람(2.7k→0.64kHz)·고역 타격 |
-| hitmetal.mp3 | 0.55초 | 금속 파편 폭발 테이프(G33-16) | 짧은 금속 타격 + 3.3k/5.1k 금속음 |
+| **ricochet_a/b/c.mp3** | 1.10초 | 금속 파편 타격(G33-16), 대형 포성 강타(G33-19), 포탄 휘파람(G33-09 `Shell Whine`) | 음향 V3 신규 설계 — ①0~40ms 장갑 강타(실사 테이프 타격을 단발로 감쇠 성형 + 비조화 판재 공진 312/468/704/1160/1840/2590Hz + 서브 압력 + 6ms 강철 어택) ②26~640ms 튕겨 회전하는 리코셰 휘파람(3.3k→1.15kHz 등 음조 글라이드 + 좁은 공명 잡음 + 링버퍼 플러터 + 테이프에 실녹음된 포탄 휘파람 배음 + 공기 흡수 저역화) ③야외 반사 잔향 |
+| **hitarmor.mp3** | 0.55초 | 대형 포성 강타(G33-19) | 음향 V3 신규 — 우리 차체에 30mm 가 맞을 때의 근거리 장갑 강타. 같은 장갑 공진 + 짧은 도탄(0.3초) |
+| hitmetal.mp3 | 0.50초 | 금속 파편 폭발 테이프(G33-16) | 짧은 금속 타격 + 3.3k/5.1k 금속음, 음향 V3 에서 두꺼운 장갑의 저중역 몸통(240~1500Hz·430Hz) 보강 |
 | cookoff.mp3 | 2.14초 | 폭발 테이프(G33-18) | 화염 휘몰이·잔열 크랙클·낮은 폭음 |
 
 ### 원음 출처 (모두 CC0 1.0 / 퍼블릭 도메인 — 저작권 제약 없음)
 
 | 출처 | 라이선스 | 링크 |
 |---|---|---|
-| USC Cinema / Sunset Editorial Collection 사운드 테이프 33 (Explosions and War) | CC0 1.0 | https://archive.org/details/GOLD_TAPE_33_Explosions_and_War |
+| USC Cinema / Sunset Editorial Collection 사운드 테이프 33 (Explosions and War — 도탄 V3 부터 `G33-09 Explosion with Shell Whine`·`G33-19 Booming Gun and Debris` 추가 사용) | CC0 1.0 | https://archive.org/details/GOLD_TAPE_33_Explosions_and_War |
 | 〃 43 (Seismic Effects — 25 Distant Explosions) | CC0 1.0 | https://archive.org/details/GOLD_TAPE_43_Seismic_Effects |
 | 〃 15 (Tanks Bulldozers) | CC0 1.0 | https://archive.org/details/GOLD_TAPE_15_Tanks_Bulldozers |
 | 〃 08~11 (Aircraft Jets) | CC0 1.0 | https://archive.org/details/GOLD_TAPE_08_09_10_11_Aircraft-Jets |
@@ -25,10 +26,10 @@
 - **재생성**: `python3 fetch_src.py` (원음 내려받아 `_src/` 로 컷) → `python3 gen_sfx_v2.py` (mp3 생성).
   `_raw/`·`_src/` 는 용량 때문에 저장소에 넣지 않는다(.gitignore).
 - **2차 저작물 라이선스**: 원음이 CC0/PD 이므로 가공 결과도 **CC0 1.0** 으로 배포한다.
-- 총 용량 453KB (12종). 이전 합성본(456KB)과 같은 파일명·mp3 160kbps 모노라
-  `index.html` 의 오디오 로딩은 수정 없이 호환된다.
+- 총 용량 490KB (14종). mp3 160kbps 모노·같은 파일명 규칙이라 `index.html` 의 오디오 로딩은 그대로 호환된다.
 - 게임 코드는 실사 샘플 위에 기존 WebAudio 합성을 얹는 하이브리드인데, 이번에 합성 비중을
-  0.52→0.30(주포)·0.55→0.32(폭발) 등으로 낮춰 합성음 티를 줄였다.
+  0.52→0.30(주포)·0.55→0.32(폭발) 등으로 낮춰 합성음 티를 줄였다. 도탄은 음향 V3 에서 샘플이
+  강타·휘파람을 모두 담게 되어 합성 비중을 0.26→0.12 로 더 낮췄다.
 
 ### 참고: 이전 세대(V10.1) 합성음
 
