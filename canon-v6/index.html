@@ -2719,7 +2719,7 @@
       const sp = this.spatial(pos, opt.gain == null ? 0.92 : opt.gain);
       const played = this.playSample(this.sfxAlt('cannon'),
         { gain: sp.gain, pan: sp.pan, cutoff: sp.cutoff, dist: sp.dist, rate: 0.95 + Math.random() * 0.10 });
-      this.play120mmSynth(played ? 0.52 : 1);                 // 샘플이 있으면 합성은 뒤로 물러난다
+      this.play120mmSynth(played ? 0.30 : 1);                 // 샘플이 있으면 합성은 뒤로 물러난다
     }
     // V8.0 주포 사운드 — 4층 합성: 저음 펀치 + 중역 크랙 + 본체 포성 + 원거리 잔향
     play120mmSynth(k = 1) {
@@ -2782,7 +2782,7 @@
       const sp = this.spatial(pos, 0.88);
       const played = this.playSample(this.sfxAlt('ricochet'),
         { gain: sp.gain, pan: sp.pan, cutoff: sp.cutoff, dist: sp.dist, rate: 0.96 + Math.random() * 0.10 });
-      this.playRicochetSynth(played ? 0.42 : 1);
+      this.playRicochetSynth(played ? 0.26 : 1);
     }
     // 도탄 — 쨍! 금속이 튕겨 나가는 배음
     playRicochetSynth(k = 1) {
@@ -2809,7 +2809,7 @@
       const sp = this.spatial(pos, crit ? 0.95 : 0.72);
       const played = this.playSample(this.sfxAlt('penetration'),
         { gain: sp.gain, pan: sp.pan, cutoff: sp.cutoff, dist: sp.dist, rate: crit ? 0.90 + Math.random() * 0.06 : 1.04 + Math.random() * 0.08 });
-      this.playImpactSynth(crit, played ? 0.48 : 1);
+      this.playImpactSynth(crit, played ? 0.28 : 1);
     }
     // 관통 명중 — 장갑이 찢어지는 둔탁한 타격
     playImpactSynth(crit = false, k = 1) {
@@ -3020,7 +3020,7 @@
       const sp = this.spatial(pos, big ? 0.95 : 0.55);
       const played = this.playSample(this.sfxAlt(big ? 'explosion' : 'penetration'),
         { gain: sp.gain, pan: sp.pan, cutoff: sp.cutoff, dist: sp.dist, rate: 0.93 + Math.random() * 0.11 });
-      this.playExplosionSynth(big, played ? 0.55 : 1);
+      this.playExplosionSynth(big, played ? 0.32 : 1);
     }
     playExplosionSynth(big = true, k = 1) {
       if (!this.ctx) return;
@@ -3080,7 +3080,7 @@
       const played = this.playSample('hitmetal',
         { gain: sp.gain, pan: sp.pan, cutoff: sp.cutoff, dist: sp.dist, rate: 0.97 + Math.random() * 0.08 });
       if (!played) { /* 샘플 준비 전 — 합성만으로 재생한다 */ }
-      this.playHitMetalSynth(hard, played ? 0.55 : 1);
+      this.playHitMetalSynth(hard, played ? 0.32 : 1);
     }
     // 일반 포탄 명중음 — 격파음과 확실히 구분되는 짧고 날카로운 금속 피격음
     playHitMetalSynth(hard = 1, k = 1) {

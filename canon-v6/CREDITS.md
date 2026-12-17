@@ -1,25 +1,47 @@
-# PROJECT CANON — 사운드·그래픽 저작권 (V10.2)
+# PROJECT CANON — 사운드·그래픽 저작권 (V10.2 · 음향 V2)
 
-## sfx/*.mp3 — 주포·폭발·관통·도탄 (V10.2 기준 · V10.1 신규)
+## sfx/*.mp3 — 주포·폭발·관통·도탄 (음향 V2 · 2026-12-18 교체)
 
-| 파일 | 내용 | 길이 |
+| 파일 | 길이 | 뼈대로 쓴 실사 녹음 | 가공 |
+|---|---|---|---|
+| cannon_a/b/c.mp3 | 2.35~2.53초 | 대형 포성(G33-05 Large Gun Firing), 네덜란드 사격장 포성(radio aporee Kootwijk) | 피치 다운(0.72~0.86배)·서브 압력파 27~30Hz·포구 크랙·야외 잔향 |
+| explosion_a/b/c.mp3 | 2.74~3.13초 | 폭발음(Wikimedia `Explosion 10.ogg`), 사격장 폭발(Kootwijk), 금속 파편 폭발(G33-16) | 서브 럼블·파편 크랙클·잔향, 지속형 원음은 단발로 감쇠 성형 |
+| penetration_a/b.mp3 | 1.10초 | 37mm 대전차포·포성 테이프(G33-02, G33-19) | 장갑 파열 고역(2.5~8kHz) 레이어·금속 공진 |
+| ricochet_a/b.mp3 | 1.10초 | 금속 파편 폭발 테이프(G33-16) | 도탄 휘파람(2.7k→0.64kHz)·고역 타격 |
+| hitmetal.mp3 | 0.55초 | 금속 파편 폭발 테이프(G33-16) | 짧은 금속 타격 + 3.3k/5.1k 금속음 |
+| cookoff.mp3 | 2.14초 | 폭발 테이프(G33-18) | 화염 휘몰이·잔열 크랙클·낮은 폭음 |
+
+### 원음 출처 (모두 CC0 1.0 / 퍼블릭 도메인 — 저작권 제약 없음)
+
+| 출처 | 라이선스 | 링크 |
 |---|---|---|
-| cannon_a/b/c.mp3 | 120mm 활강포 발사 (80~250Hz 펀치 + 포구 크랙 + 금속 링 + 원거리 잔향) | 2.25~2.5초 |
-| explosion_a/b/c.mp3 | 적 전차 격파 유폭 (저역 럼블 + 180~420Hz 펀치 + 금속 파쇄 + 파편 잔열) | 2.7~3.1초 |
-| penetration_a/b.mp3 | 관통 — 장갑 파열(3.2k→700Hz) + 스폴 파편 + 둔탁한 저역 | 1.05초 |
-| ricochet_a/b.mp3 | 도탄 — 금속 클랭크 + 꺾여 사라지는 휘파람(2.9k→780Hz) | 1.15초 |
-| hitmetal.mp3 | 일반 피탄 — 짧고 날카로운 금속 타격 | 0.52초 |
-| cookoff.mp3 | 유폭 화염 기둥 휘몰이 + 낮은 폭음 + 타닥거리는 잔열 | 2.1초 |
+| USC Cinema / Sunset Editorial Collection 사운드 테이프 33 (Explosions and War) | CC0 1.0 | https://archive.org/details/GOLD_TAPE_33_Explosions_and_War |
+| 〃 43 (Seismic Effects — 25 Distant Explosions) | CC0 1.0 | https://archive.org/details/GOLD_TAPE_43_Seismic_Effects |
+| 〃 15 (Tanks Bulldozers) | CC0 1.0 | https://archive.org/details/GOLD_TAPE_15_Tanks_Bulldozers |
+| 〃 08~11 (Aircraft Jets) | CC0 1.0 | https://archive.org/details/GOLD_TAPE_08_09_10_11_Aircraft-Jets |
+| radio aporee — Gunfire at Kootwijk (2004, 사격장 실녹음) | Public domain | https://archive.org/details/aporee_66300_76660 |
+| Wikimedia Commons — `Explosion 10.ogg` | Public domain | https://commons.wikimedia.org/wiki/File:Explosion_10.ogg |
 
-- **출처**: 외부 음원을 받아 쓰지 않고 `sfx/gen_sfx.py`(numpy/scipy 합성)로 직접 생성했다.
-  다시 만들려면 `python3 sfx/gen_sfx.py` (44.1kHz mono, MP3 160kbps).
-- **라이선스**: 자체 제작 · **CC0 1.0 (Public Domain)** 으로 배포한다 — 이 게임과 함께 자유롭게
-  사용·수정·재배포할 수 있고 저작자 표시 의무가 없다.
-- 총 용량 456KB (V10.1 추가분, 계획 상한 700KB 이내).
+- **재생성**: `python3 fetch_src.py` (원음 내려받아 `_src/` 로 컷) → `python3 gen_sfx_v2.py` (mp3 생성).
+  `_raw/`·`_src/` 는 용량 때문에 저장소에 넣지 않는다(.gitignore).
+- **2차 저작물 라이선스**: 원음이 CC0/PD 이므로 가공 결과도 **CC0 1.0** 으로 배포한다.
+- 총 용량 453KB (12종). 이전 합성본(456KB)과 같은 파일명·mp3 160kbps 모노라
+  `index.html` 의 오디오 로딩은 수정 없이 호환된다.
+- 게임 코드는 실사 샘플 위에 기존 WebAudio 합성을 얹는 하이브리드인데, 이번에 합성 비중을
+  0.52→0.30(주포)·0.55→0.32(폭발) 등으로 낮춰 합성음 티를 줄였다.
+
+### 참고: 이전 세대(V10.1) 합성음
+
+`gen_sfx.py` 는 V10.1 의 순수 합성(CC0 자체 제작) 생성기다. 지금은 쓰지 않고 기록용으로 남긴다.
 
 ## radio/*.mp3 — 무전 음성 (V9.3~V9.4)
 
 가상의 아군 콜사인 대사 38종(한글) + 14종(영문). 제니스가 합성 음성으로 제작했고 CC0 로 취급한다.
+
+## 영상용 베드 (게임 배포본에는 없음)
+
+`work/promo_div01/beds/` — engine_idle·engine_drive(GOLD TAPE 15 탱크 주행), bed_distant(GOLD TAPE 43),
+jet_pass(GOLD TAPE 08~11). 같은 CC0 원음에서 만들었고 홍보 영상 믹싱에만 쓴다.
 
 ## 그래픽·코드
 
