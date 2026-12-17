@@ -4705,7 +4705,8 @@
 
   const muzzleTip = new THREE.Object3D(); muzzleTip.position.set(0, 0, -5.46); gunPivot.add(muzzleTip);
   const muzzleLight = new THREE.PointLight(0xffb14a, 0, 52, 2); muzzleTip.add(muzzleLight);
-  const muzzleCone = new THREE.Mesh(new THREE.ConeGeometry(0.95, 2.8, 10), new THREE.MeshBasicMaterial({ color: 0xffcc55, transparent: true, opacity: 0 }));
+  // V10.2 다듬기: 총구 화염을 납작한 다각형 판 대신 부드러운 가산 발광으로 (옆에서 봐도 각진 판이 보이지 않게)
+  const muzzleCone = new THREE.Mesh(new THREE.ConeGeometry(0.62, 1.9, 12), new THREE.MeshBasicMaterial({ color: 0xffd08a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
   muzzleCone.rotation.x = -Math.PI / 2; muzzleCone.position.set(0, 0, -1.3); muzzleTip.add(muzzleCone);
 
   // ---- 전차장 해치 시점 기준점 (전차장 눈높이) ----
@@ -4795,7 +4796,8 @@
     }
     return texOf(c, { srgb: true });
   })();
-  const matCamoNet = new THREE.MeshStandardMaterial({ map: camoNetTex, transparent: true, alphaTest: 0.12, side: THREE.DoubleSide, roughness: 1, metalness: 0, color: 0xa8b08e });
+  // V10.2 다듬기: 위장막이 반투명 유리덮개처럼 보이던 문제 — 컷아웃(alphaTest)만 남기고 색을 야전 위장색으로
+  const matCamoNet = new THREE.MeshStandardMaterial({ map: camoNetTex, transparent: false, alphaTest: 0.55, side: THREE.DoubleSide, roughness: 1, metalness: 0, color: 0x707a55 });
   // 기갑 위장 재질 (알베도 + 범프 + 러프니스 + 금속 반사)
   function armorMaterial(arm) {
     // V8.0: 도장 강철 — 러프니스맵 대비를 살리고 환경 반사를 올려 플라스틱 느낌 제거
@@ -5231,9 +5233,11 @@
     if (isDeb) {
       // 파편 덩어리 (물리 메쉬)
       if (particles.length > 90) return;
-      const mesh = new THREE.Mesh(geoDebris, new THREE.MeshStandardMaterial({ color: 0x3a3733, roughness: 0.85, metalness: 0.35, envMapIntensity: 0.4 }));
-      mesh.position.copy(pos); mesh.scale.setScalar(size * 1.6); mesh.castShadow = true; scene.add(mesh);
-      particles.push({ mesh, vel: vel.clone(), life, maxLife: life, grow, grav, rotVel: new THREE.Vector3(Math.random()*9, Math.random()*9, Math.random()*9) });
+      const mesh = new THREE.Mesh(geoDebris, new THREE.MeshStandardMaterial({ color: 0x35322e, roughness: 0.92, metalness: 0.22, envMapIntensity: 0.26 }));
+      // V10.2 다듬기: 공중에 큰 각진 덩어리가 떠 보이지 않게 — 실제 강판 파편 크기로 줄이고 수명도 짧게 끊는다
+      mesh.position.copy(pos); mesh.scale.setScalar(Math.min(0.58, size * 0.5)); mesh.castShadow = true; scene.add(mesh);
+      const dl = Math.min(life, 0.85);
+      particles.push({ mesh, vel: vel.clone(), life: dl, maxLife: dl, grow, grav: Math.min(grav, -18), rotVel: new THREE.Vector3(Math.random()*9, Math.random()*9, Math.random()*9) });
       return;
     }
     if (kind === 'spark' || kind === 'fire') {
@@ -5281,7 +5285,7 @@
       const rm = new THREE.MeshBasicMaterial({ color: 0xdfeaf2, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
       const rg = new THREE.Mesh(geoShockRing, rm);
       rg.rotation.x = -Math.PI / 2; rg.position.set(px, py + 0.14, pz); scene.add(rg);
-      shockDomes.push({ mesh: rg, life: 0.26, maxLife: 0.26, maxScale: 5 });
+      shockDomes.push({ mesh: rg, life: 0.24, maxLife: 0.24, maxScale: 2.6 });
     }
     for (let i = 0, n = Math.max(1, Math.round(2 * s)); i < n; i++) {
       spawnParticle(new THREE.Vector3(px, py + 0.6, pz),
@@ -5298,7 +5302,7 @@
     if (pos.distanceTo(playerRoot.position) < 110) state.screenShake = Math.max(state.screenShake, 0.56);
     const px = pos.x, py = pos.y, pz = pos.z;
     // 1) 강한 섬광 (한 프레임짜리 빛무리)
-    emitSpark(px, py + 0.9, pz, 0, 0, 0, 0xfff3d2, 1.7, 2.4, 0.10, 0.85, 0, 0);
+    emitSpark(px, py + 0.9, pz, 0, 0, 0, 0xfff3d2, 1.5, 2.1, 0.09, 0.62, 0, 0);
     // 2) 1차 화염구 — 작은 입자를 촘촘히 뿜어 올린다 (큰 원반 금지)
     const nFire = Math.max(10, Math.round(30 * s));
     for (let i = 0; i < nFire; i++) {
@@ -5323,7 +5327,7 @@
       const a = Math.random() * 6.283, r = Math.random() * 4.4;
       emitSmoke(px + Math.cos(a) * r, py + 1.0 + Math.random() * 2.2, pz + Math.sin(a) * r,
         Math.cos(a) * (0.8 + Math.random() * 2), 2.2 + Math.random() * 5.2, Math.sin(a) * (0.8 + Math.random() * 2),
-        i % 4 === 0 ? 0x24252a : (i % 4 === 1 ? 0x36363a : 0x2c2c30),
+        i % 4 === 0 ? 0x303136 : (i % 4 === 1 ? 0x424349 : 0x38393e),
         1.7, 5.4, 1.45 + Math.random() * 0.95, 0.42, 0.5, 0.6, 1.5);
     }
     // 4) 지면 충격 흙먼지 고리
@@ -5340,12 +5344,12 @@
         i % 2 ? 0xffd27a : 0xffe9b8, 0.45, 0.16, 0.9 + Math.random() * 0.6, 0.95, -18, 0.3);
     }
     // 6) 충격파 (지면을 타고 퍼지는 얇은 고리)
-    const ringMat = new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
     const ring = new THREE.Mesh(geoShockRing, ringMat);
     ring.rotation.x = -Math.PI / 2; ring.position.set(px, py + 0.18, pz); scene.add(ring);
-    shockDomes.push({ mesh: ring, life: 0.55, maxLife: 0.55, maxScale: 17 });
+    shockDomes.push({ mesh: ring, life: 0.44, maxLife: 0.44, maxScale: 6.2 });   // V10.2 다듬기: 화면을 덮던 거대한 흰 반구 링을 절반 이하로
     // 7) 파편 덩어리
-    for (let i = 0, n = Math.max(3, Math.round(7 * s)); i < n; i++) {
+    for (let i = 0, n = Math.max(3, Math.round(4 * s)); i < n; i++) {
       spawnParticle(new THREE.Vector3(px, py + 1.2, pz),
         new THREE.Vector3((Math.random() - 0.5) * 16, Math.random() * 12 + 4, (Math.random() - 0.5) * 16),
         0x323740, 0.9, 1.4, 0, -24, 1, true);
@@ -5479,7 +5483,7 @@
     ring.rotation.x = -Math.PI / 2;
     ring.position.set(p.x, gy + 0.22, p.z);
     scene.add(ring);
-    shockDomes.push({ mesh: ring, life: 0.42, maxLife: 0.42, maxScale: 9 });
+    shockDomes.push({ mesh: ring, life: 0.38, maxLife: 0.38, maxScale: 4.2 });
   }
   function updateFlameJets(dt) {
     for (let i = 0; i < FLAME_JETS.length; i++) {
@@ -5803,8 +5807,8 @@
     const beacon = tacticalTag(tagName, isAlly ? allyHex : (cfg.isBoss ? 0xffb347 : 0xff7f7f), isAlly ? 'ally' : 'enemy', isAlly ? 1.0 : 0.86);
     beacon.position.set(0, 4.15 * (cfg.isBoss ? 1.1 : 1), 0); root.add(beacon);
     if (isAlly) {
-      v10CompanyRing(root, allyHex, 3.05, 0.12, 0.78);    // 하단(지면) 중대 색 링
-      v10CompanyRing(root, allyHex, 1.25, 3.55, 0.55);    // 상단 링 (IFF 태그 아래)
+      v10CompanyRing(root, allyHex, 3.05, 0.12, 0.26);    // 하단(지면) 중대 색 링 — V10.2 다듬기 바닥에 색이 고인 듯 보이지 않게 낮춤
+      v10CompanyRing(root, allyHex, 1.25, 3.55, 0.14);    // 상단 링 (IFF 태그 아래)
     }
 
     const turretGrp = new THREE.Group();
@@ -5990,8 +5994,8 @@
     const muzzleTip = new THREE.Object3D(); muzzleTip.position.set(0, 0.36, -3.9); gunGrp.add(muzzleTip);
     const beacon = tacticalTag(cfg.name || '기계화', V10_ALLY_COL.sup, 'ally', 0.82);
     beacon.position.set(0, 3.6, 0); root.add(beacon);
-    v10CompanyRing(root, V10_ALLY_COL.sup, 2.85, 0.12, 0.78);   // V10.2 기계화 = 보라 링
-    v10CompanyRing(root, V10_ALLY_COL.sup, 1.2, 3.05, 0.55);
+    v10CompanyRing(root, V10_ALLY_COL.sup, 2.85, 0.12, 0.26);   // V10.2 기계화 = 보라 링 (V10.2 다듬기 톤 다운)
+    v10CompanyRing(root, V10_ALLY_COL.sup, 1.2, 3.05, 0.14);
     const antennas = [];
     const ant = new THREE.Mesh(cylG(0.014, 0.026, 1.9, 5), matSteel);
     ant.position.set(1.0, 2.5, 1.7); turretGrp.add(ant); antennas.push(ant);
@@ -8382,19 +8386,19 @@
         0xffe6a8, 0.40, 0.14, 0.7 + Math.random() * 0.5, 0.95, -19, 0.28);
     }
     // 파편 덩어리
-    for (let i = 0, n = Math.max(2, Math.round(5 * s)); i < n; i++) {
+    for (let i = 0, n = Math.max(2, Math.round(3 * s)); i < n; i++) {
       spawnParticle(p.clone(), new THREE.Vector3((Math.random() - 0.5) * 20, 9 + Math.random() * 12, (Math.random() - 0.5) * 20),
         0x2a2a2c, 0.65 + Math.random() * 0.5, 1.5, 0, -26, 1, true);
     }
     // 지면 충격파 링
     const ring = new THREE.Mesh(geoShockRing, new THREE.MeshBasicMaterial({
-      color: 0xffd9a0, transparent: true, opacity: 0.6, side: THREE.DoubleSide,
+      color: 0xffd9a0, transparent: true, opacity: 0.18, side: THREE.DoubleSide,
       depthWrite: false, blending: THREE.AdditiveBlending
     }));
     ring.rotation.x = -Math.PI / 2;
     ring.position.set(p.x, terrainHeight(p.x, p.z) + 0.2, p.z);
     scene.add(ring);
-    shockDomes.push({ mesh: ring, life: 0.52, maxLife: 0.52, maxScale: 21 });
+    shockDomes.push({ mesh: ring, life: 0.44, maxLife: 0.44, maxScale: 7.0 });   // V10.2 다듬기: 거대 흰 링 축소
     const d = p.distanceTo(playerRoot.position);
     if (d < 130) state.screenShake = Math.max(state.screenShake, (1 - d / 130) * 0.72 + 0.12);
   }
@@ -8402,10 +8406,10 @@
   // 격파 연출 — 그을린 잔해 + 포탑 비산 + 검은 연기 기둥 + 2차 유폭
   function wreckSequence(u, byPlayer) {
     const base = u.root.position.clone();
-    u.armorMat.color.setHex(0x141312);
-    u.armorMat.roughness = 0.98;
-    u.armorMat.metalness = 0.22;
-    u.armorMat.envMapIntensity = 0.16;
+    u.armorMat.color.setHex(0x3a3630);
+    u.armorMat.roughness = 0.97;
+    u.armorMat.metalness = 0.2;
+    u.armorMat.envMapIntensity = 0.34;
     spawnExplosion(base.clone().add(new THREE.Vector3(0, 1.6, 0)), true);
     attachFire(u.root, new THREE.Vector3(0, 1.9, 0), 1.35);
     const wt = new THREE.Vector3();
@@ -8415,8 +8419,8 @@
     scene.add(u.turretGrp);
     flyingTurrets.push({
       mesh: u.turretGrp,
-      vel: new THREE.Vector3((Math.random() - 0.5) * 12, 15 + Math.random() * 7, (Math.random() - 0.5) * 12),
-      rotVel: new THREE.Vector3(Math.random() * 5, Math.random() * 5, Math.random() * 5),
+      vel: new THREE.Vector3((Math.random() - 0.5) * 10, 11 + Math.random() * 5, (Math.random() - 0.5) * 10),
+      rotVel: new THREE.Vector3(Math.random() * 4, Math.random() * 4, Math.random() * 4),
       bounces: 0, settled: false,            // V9.2: 착지 판정·정지 상태
       born: SIMT.t,                          // V9.2 검증용: 비산 시각(시뮬레이션 초) → 정지까지 걸린 시간
       settledAt: 0
@@ -8644,7 +8648,7 @@
       if (state.heatCd > 0) return;
       state.heatCd = V71.reload.heat * v10ReloadMul();
       state.recoil = 0.74; state.hullPitch += 0.062; state.screenShake = Math.max(state.screenShake, 0.36);
-      muzzleLight.intensity = 34; muzzleLight.distance = 68; muzzleCone.material.opacity = 0.9;
+      muzzleLight.intensity = 34; muzzleLight.distance = 68; muzzleCone.material.opacity = 0.55;
       spawnMainGunBlast(origin, dir, 1.06);
       setTimeout(() => { muzzleLight.intensity = 0; muzzleCone.material.opacity = 0; }, 105);
       audio.play120mm(origin); audio.playBreech(true);
@@ -8657,7 +8661,7 @@
     if (state.apCd > 0) return;
     state.apCd = V71.reload.ap * v10ReloadMul();
     state.recoil = 0.70; state.hullPitch += 0.055; state.screenShake = Math.max(state.screenShake, 0.34);
-    muzzleLight.intensity = 30; muzzleLight.distance = 64; muzzleCone.material.opacity = 0.85;
+    muzzleLight.intensity = 30; muzzleLight.distance = 64; muzzleCone.material.opacity = 0.5;
     spawnMainGunBlast(origin, dir, 1.0);
     setTimeout(() => { muzzleLight.intensity = 0; muzzleCone.material.opacity = 0; }, 95);
     audio.play120mm(origin); audio.playBreech(true);
