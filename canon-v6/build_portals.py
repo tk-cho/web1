@@ -142,7 +142,7 @@ def build(portal):
 
 def make_itch_zip():
     """itch.io 업로드용 독립 빌드 ZIP — index.html(기본 standalone) + vendor/ + radio/ + sfx/ 를 루트에 담는다."""
-    zip_path = os.path.join(DIST, 'canon_v104_itch.zip')
+    zip_path = os.path.join(DIST, 'canon_v105_itch.zip')
     os.makedirs(DIST, exist_ok=True)
     n = 0
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
