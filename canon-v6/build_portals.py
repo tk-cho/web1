@@ -128,9 +128,9 @@ def build(portal):
     if os.path.isdir(out_dir):
         shutil.rmtree(out_dir)
     os.makedirs(out_dir, exist_ok=True)
-    # three.js 번들·무전 클립·실사 효과음(sfx)을 함께 복사 — 포털 업로드 zip 이 자체 완결이 되게
-    #   `_raw/`·`_src/`(원음 테이프 85MB)·`.tmp_wav/` 는 빌드에서 제외한다(배포본에는 불필요)
-    for sub in ('vendor', 'radio', 'sfx', 'tex'):
+    # three.js 번들·무전 클립·실사 효과음(sfx)·생성 텍스처(tex)·인트로 컷씬(video)을 함께 복사
+    #   — 포털 업로드 zip 이 자체 완결이 되게. `_raw/`·`_src/`(원음 테이프 85MB)·`.tmp_wav/` 는 제외한다
+    for sub in ('vendor', 'radio', 'sfx', 'tex', 'video'):
         src = os.path.join(HERE, sub)
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(out_dir, sub), ignore=shutil.ignore_patterns('_*', '.*'))
@@ -141,21 +141,21 @@ def build(portal):
 
 
 def make_itch_zip():
-    """itch.io 업로드용 독립 빌드 ZIP — index.html(기본 standalone) + vendor/ + radio/ + sfx/ 를 루트에 담는다."""
-    zip_path = os.path.join(DIST, 'canon_v105_itch.zip')
+    """itch.io 업로드용 독립 빌드 ZIP — index.html(기본 standalone) + vendor/ + radio/ + sfx/ + tex/ (+ video/) 를 루트에 담는다."""
+    zip_path = os.path.join(DIST, 'canon_v106_itch.zip')
     os.makedirs(DIST, exist_ok=True)
     n = 0
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
         z.write(SRC, 'index.html'); n += 1
-        for sub in ('vendor', 'radio', 'sfx', 'tex'):
+        for sub in ('vendor', 'radio', 'sfx', 'tex', 'video'):
             d = os.path.join(HERE, sub)
             if not os.path.isdir(d):
                 continue
             for dp, dns, fns in os.walk(d):
                 dns[:] = [x for x in dns if not x.startswith('_') and not x.startswith('.')]
                 for f in sorted(fns):
-                    if f.startswith('.') or not f.lower().endswith(('.mp3', '.js', '.webp', '.png')):
-                        continue                      # 원음(_raw/_src)·생성 스크립트·임시 wav 는 ZIP 에 넣지 않는다
+                    if f.startswith('.') or not f.lower().endswith(('.mp3', '.js', '.webp', '.png', '.mp4', '.webm')):
+                        continue                      # 원음(_raw/_src)·생성 스크립트·임시 wav 는 ZIP 에 넣지 않는다 (V10.6: .mp4/.webm 인터록 예고편 허용)
                     full = os.path.join(dp, f)
                     z.write(full, os.path.relpath(full, HERE)); n += 1
     return zip_path, n, os.path.getsize(zip_path)
@@ -202,7 +202,7 @@ def main():
     if rc == 0 and targets:
         zp, zn, zsz = make_itch_zip()
         print(f'\n[itch.io ZIP] {zp}')
-        print(f'  파일 {zn}개 · {zsz/1024/1024:.2f} MB (index.html + vendor/ + radio/ + sfx/ + tex/)')
+        print(f'  파일 {zn}개 · {zsz/1024/1024:.2f} MB (index.html + vendor/ + radio/ + sfx/ + tex/ + video/)')
     print('\n완료' if rc == 0 else '\n실패 항목 있음')
     return rc
 
