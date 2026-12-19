@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="icon" href="data:,"><!-- V10.5: favicon 요청 404 제거 (콘솔 오류 0) -->
-<title>PROJECT CANON V10.6 — K2 흑표 실전 3D 전차전 · 5단계 캠페인 · 연구 4호</title>
+<title>PROJECT CANON V11.0 — K2 흑표 실전 3D 전차전 · 5단계 캠페인 · 연구 4호</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -1076,7 +1076,7 @@
   /* ---------- 타이틀 / 종료 / 상점 패널 ---------- */
   .v9-modal { max-width: 480px; padding: 18px 18px 16px; }
   /* V10.5: 제목 대비·가독성 — 배경/히어로 위에서도 묻히지 않게 진한 그림자와 고대비 색 */
-  /* V10.6: 타이포 — 영상 엔딩 타이틀처럼 각을 세운 흰 글자 + 따뜻한 노을 글로우 */
+  /* V11.0: 타이포 — 영상 엔딩 타이틀처럼 각을 세운 흰 글자 + 따뜻한 노을 글로우 */
   .v9-brand { font-size: 10.5px; letter-spacing: 3.4px; font-weight: 900; color: #b6e4ff; text-shadow: 0 1px 4px rgba(0,0,0,0.92); }
   .v9-brand b { color: #ffc83d; text-shadow: 0 0 10px rgba(251,191,36,0.45); }
   .v9-title { font-size: 21px; font-weight: 900; letter-spacing: -0.9px; margin: 3px 0 10px; color: #ffffff; line-height: 1.16;
@@ -1176,7 +1176,7 @@
   .v9-adbox .st { font-size: 11.5px; color: #9fd0ec; font-weight: 800; }
   .v9-adbox .close { margin-top: 12px; width: 100%; padding: 10px; border-radius: 8px;
     background: rgba(12,24,40,0.9); border: 1px solid rgba(96,178,226,0.42); color: #cfe6ff; font-size: 12px; font-weight: 800; }
-  /* ===================== V10.6 판매용 완전판 ===================== */
+  /* ===================== V11.0 판매용 완전판 ===================== */
   /* 한/영 전환 토글 */
   .v9-lang { display: inline-flex; margin: 7px 0 8px; border: 1px solid rgba(56,189,248,0.45);
     border-radius: 999px; overflow: hidden; background: rgba(8,16,26,0.86); }
@@ -1230,8 +1230,13 @@
   .v103-hero { position: relative; width: 100%; aspect-ratio: 16 / 4.8; min-height: 88px; max-height: 26vh;
     border-radius: 10px; overflow: hidden; margin: 0 0 4px;
     border: 1px solid rgba(56,189,248,0.55);
-    background: radial-gradient(circle at 50% 42%, #24313e, #070b10 76%);
+    background: url('./tex/keyart_cover_16x9.webp') center 44% / cover no-repeat,
+                radial-gradient(circle at 50% 42%, #24313e, #070b10 76%);
     box-shadow: inset 0 0 34px rgba(0,0,0,0.72), 0 0 22px rgba(14,165,233,0.18); }
+  /* V11.0: 타이틀 히어로 키아트 스틸 — 7.5초 주기로 3D K2 히어로와 크로스페이드 */
+  .v103-hero-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%;
+    opacity: 0; transition: opacity 900ms ease; pointer-events: none; }
+  .v103-hero-art.on { opacity: 1; }
   .v103-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .v103-hero::after { content: ''; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(180deg, rgba(4,8,16,0) 52%, rgba(4,8,16,0.80) 100%),
@@ -1521,7 +1526,7 @@
   /* V10.5: 음성 복창 배너를 지휘 바 아래로 내려 서로 가리지 않게 한다 */
   body.v9-play #v99-banner { top: calc(148px + env(safe-area-inset-top, 0px)); }
 
-  /* ===================== V10.6 출격 인트로 컷씬 플레이어 ===================== */
+  /* ===================== V11.0 출격 인트로 컷씬 플레이어 ===================== */
   /*  미르 영상(「K2 전차장 지금 출격」) 클린 컷을 출격 직후 5초 재생한다.
       영상이 없으면(자산 플래그 꺼짐) 이 레이어는 display:none 그대로 — 요청도 404도 없다. */
   #v110-intro {
@@ -1530,12 +1535,15 @@
   }
   #v110-intro.on { display: flex; }
   #v110-intro.fade-out { opacity: 0; transition: opacity 420ms ease; }
-  #v110-intro video { width: 100%; height: 100%; object-fit: contain; display: block; background: #04060a; }
+  #v110-intro video { width: 100%; height: 100%; object-fit: contain; display: block; background: transparent; }
   /* 
 가세로 폰은 화면을 가득 채우고(좌우 약간 잘림), 가로는 원본 비율을 그대로 두고 양옆에 검은 레터박스 */
   @media (orientation: portrait) {
     #v110-intro video { object-fit: cover; }
   }
+  /* V11.0: 컷씬 로딩 중·재생 폴백 포스터 — keyart_01_intro(영상과 같은 9:16 구도) */
+  #v110-intro.on { background: #04060a url('./tex/keyart_01_intro.webp') center / cover no-repeat; }
+  @media (orientation: landscape) { #v110-intro.on { background-size: auto 100%; } }
   /* 레터박스 — 영상 비율과 화면 비율이 달라도 극장 프레임처럼 보이게 */
   #v110-intro .v110-bar-t, #v110-intro .v110-bar-b {
     position: absolute; left: 0; right: 0; height: clamp(18px, 4.2vh, 46px); background: #04060a; pointer-events: none;
@@ -1803,7 +1811,7 @@
 <div id="hud">
   <!-- 1. Unit status -->
   <div id="hud-status" class="panel">
-    <div class="tag" id="hud-mode-tag">CANON V10.6 · 대대전술 · 3개 중대</div>
+    <div class="tag" id="hud-mode-tag">CANON V11.0 · 대대전술 · 3개 중대</div>
     <div class="row">
       <span>아군 <strong id="hud-allies" class="cyan">0</strong></span>
       <span>적전차 <strong id="hud-etanks" class="red">0</strong></span>
@@ -1943,7 +1951,7 @@
 
   <!-- 7. Keyboard hints -->
   <div id="hud-controls" class="panel controls">
-    <div class="tag" style="margin-bottom:3px;">V10.6 모바일 터치 조준·자동추적 — 탭 락온 · 엄지 조이스틱 · PBR 금속 반사 · 히트마커 · 유폭 연출</div>
+    <div class="tag" style="margin-bottom:3px;">V11.0 모바일 터치 조준·자동추적 — 탭 락온 · 엄지 조이스틱 · PBR 금속 반사 · 히트마커 · 유폭 연출</div>
     • <b>차체</b> <kbd>W/A/S/D</kbd>·<kbd>↑←↓→</kbd> 주행·선회 · <kbd>Y</kbd> 터보 · <kbd>P</kbd> 자율기동<br>
     • <b>포탑</b> 마우스 이동(락온 후) 또는 드래그 · <kbd>Q</kbd><kbd>E</kbd> 선회 · <kbd>R</kbd><kbd>F</kbd> 고저 · <kbd>U</kbd> 안정화 · <kbd>Tab</kbd> 락온<br>
     • <kbd>1</kbd>철갑 · <kbd>2</kbd>고폭 · <kbd>3</kbd>유도 · <kbd>4</kbd>기관 · <kbd>C</kbd> APS 요격 · <kbd>I</kbd> ECM 교란 · <kbd>L</kbd> 연막수리<br>
@@ -2103,7 +2111,7 @@
         <button class="dr-btn quit" type="button" onclick="window._v9QuitToTitle()">기지로 복귀</button>
       </div>
     </div>
-    <p class="v9-hint-line">V10.6 판매용 완전판 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 보상형 광고는 판 종료 시에만</p>
+    <p class="v9-hint-line">V11.0 판매용 완전판 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 보상형 광고는 판 종료 시에만</p>
   </div>
 </div>
 
@@ -2114,9 +2122,10 @@
     <!-- V10.5 타이틀 시네마틱 히어로 — 실시간 3D K2 흑표 클로즈업 (뒤 WebGL 장면을 복사해 보여 준다) -->
     <div class="v103-hero" id="v103-hero-box">
       <canvas id="v103-hero-canvas" width="720" height="240"></canvas>
+      <img id="v103-hero-art" class="v103-hero-art" alt="" decoding="async">
       <div class="v103-hero-cap"><b>K2 흑표</b><span>120mm L/55 · 실전 투입</span></div>
     </div>
-    <div class="v9-brand">PROJECT CANON <b>V10.6</b></div>
+    <div class="v9-brand">PROJECT CANON <b>V11.0</b></div>
     <div class="v9-lang" id="v9-lang-title" role="group" aria-label="Language">
       <button type="button" data-lang="ko" onclick="window._v9Lang('ko')">KO</button>
       <button type="button" data-lang="en" onclick="window._v9Lang('en')">EN</button>
@@ -2155,12 +2164,12 @@
       <button class="v9-mini" type="button" onclick="window._v98OpenRank()">랭킹</button>
       <button class="v9-mini" type="button" onclick="window._openSettings()">사운드</button>
     </div>
-    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V10.6 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영</p>
+    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V11.0 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영</p>
     <p id="modal-result" style="display:none; font-size:14px; font-weight:800;"></p>
   </div>
 </div>
 
-<!-- ======================= V10.6 출격 인트로 컷씬 (미르 영상 클린 컷) ======================= -->
+<!-- ======================= V11.0 출격 인트로 컷씬 (미르 영상 클린 컷) ======================= -->
 <!--  자산 플래그(V110_ASSETS.introVideo)가 켜지기 전에는 display:none 그대로 — 네트워크 요청·404 없음 -->
 <div id="v110-intro" aria-hidden="true" data-i18n-skip>
   <video id="v110-intro-video" playsinline webkit-playsinline muted preload="auto"></video>
@@ -2320,14 +2329,14 @@
 <div id="gift-modal" class="modal-bg" style="display:none; z-index:75;">
   <div class="modal" style="max-width:520px;">
     <div class="tag">GIFT PACKAGING ENGINE · 1-FILE STANDALONE</div>
-    <h2 style="margin:6px 0 8px;"><svg class="ic lg"><use href="#i-gift"/></svg> V10.6 선물용 맞춤 게임 만들기</h2>
-    <p style="font-size:12.5px; color:#cbd5e1;">받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V10.6 전체가 담긴 단일 HTML 파일이 생성됩니다.</p>
+    <h2 style="margin:6px 0 8px;"><svg class="ic lg"><use href="#i-gift"/></svg> V11.0 선물용 맞춤 게임 만들기</h2>
+    <p style="font-size:12.5px; color:#cbd5e1;">받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V11.0 전체가 담긴 단일 HTML 파일이 생성됩니다.</p>
     <label style="font-size:12px; color:#94a3b8;">보내는 사람</label>
     <input id="gift-from" class="inp" value="대장님">
     <label style="font-size:12px; color:#94a3b8;">받는 사람</label>
     <input id="gift-to" class="inp" placeholder="받는 분 성함 또는 애칭">
     <label style="font-size:12px; color:#94a3b8;">선물 메시지</label>
-    <input id="gift-msg" class="inp" value="직접 기획·업그레이드한 연구 4호 V10.6 PBR 전장 전차 게임 선물합니다.">
+    <input id="gift-msg" class="inp" value="직접 기획·업그레이드한 연구 4호 V11.0 PBR 전장 전차 게임 선물합니다.">
     <button class="btn-start" onclick="window._downloadGiftFile()"><svg class="ic"><use href="#i-gift"/></svg> 맞춤 선물 게임 파일 (.html) 생성</button>
     <button class="hud-btn" style="width:100%; margin-top:8px; padding:9px;" onclick="document.getElementById('gift-modal').style.display='none'">닫기</button>
   </div>
@@ -2376,7 +2385,7 @@
     a.click();
     URL.revokeObjectURL(a.href);
     document.getElementById('gift-modal').style.display = 'none';
-    showBanner(`'${meta.to}'님 전용 V10.6 선물 게임 HTML 다운로드 완료`, '#f472b6', 'gift');
+    showBanner(`'${meta.to}'님 전용 V11.0 선물 게임 HTML 다운로드 완료`, '#f472b6', 'gift');
   };
 
   // ============================================================================
@@ -3315,7 +3324,7 @@
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x9fb6c8);
   // V10.5: 하늘 하단 노을 안개와 같은 색의 지수 안개(FogExp2) — 먼 산·숲이 지평선의 따뜻한 헤이즈에 자연스럽게 녹는다
-  // V10.6: 미르 영상 톤 — 지평선 황혼 헤이즈를 주황빛(0xc98a52 계열)으로 올리고 밀도를 조금 높였다
+  // V11.0: 미르 영상 톤 — 지평선 황혼 헤이즈를 주황빛(0xc98a52 계열)으로 올리고 밀도를 조금 높였다
   scene.fog = new THREE.FogExp2(0xc98a52, 0.00118);
 
   const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.2, 1400);
@@ -3333,7 +3342,7 @@
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.30;   // V10.6: 1.23→1.30 — 영상의 뜨거운 노을 하이라이트와 그림자 계조를 함께 살린다
+  renderer.toneMappingExposure = 1.30;   // V11.0: 1.23→1.30 — 영상의 뜨거운 노을 하이라이트와 그림자 계조를 함께 살린다
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   wrap.appendChild(renderer.domElement);
 
@@ -3417,7 +3426,7 @@
     new THREE.SphereGeometry(760, 48, 32),
     new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false, depthWrite: false })
   );
-  skyDome.material.color.setHex(0xfff1e2);                                  // V10.6: 노을 톤 — 찬 하늘을 살짝 따뜻하게 감는다
+  skyDome.material.color.setHex(0xfff1e2);                                  // V11.0: 노을 톤 — 찬 하늘을 살짝 따뜻하게 감는다
   scene.add(skyDome);
   scene.background = null;
   // V8.0 절차적 스카이 + 지형 기반 환경맵(IBL)
@@ -3791,21 +3800,25 @@
   //   경량 자산: sky 16KB · ground 352KB · camo 42KB×2 · tree/bush/smoke PNG
   // ============================================================================
   // ============================================================================
-  // V10.6 자산 플래그 — 미르가 만든 영상·스프라이트가 Drive 로 도착해 `video/`·`tex/` 에 커밋되면
+  // V11.0 자산 플래그 — 미르가 만든 영상·스프라이트가 Drive 로 도착해 `video/`·`tex/` 에 커밋되면
   //   해당 항목만 true 로 켠다. 꺼져 있으면 파일 요청 자체를 하지 않으므로 404·콘솔 오류가 0건이고,
   //   켜져 있는데 재생·디코드가 실패하면 각 기능이 기존 방식(3.6초 시네마틱·절차적 FIRE_TEX)으로 폴백한다.
   //   (2026-12-19 주니어 선행 구현 시점: 세 자산 모두 미도착 → 전부 false)
   // ============================================================================
   const V110_ASSETS = {
-    introVideo: false,     // video/canon_v110_intro_5s.mp4   — 출격 인트로 컷씬 (4~6초)
-    fireAtlas: false,      // tex/fx_fire_atlas_4x4.png       — 4×4(16프레임) 화염 아틀라스
-    skySunset: false       // tex/sky_v110_sunset.webp        — 2048×1024 노을 하늘 파노라마
+    introVideo: true,      // video/canon_v110_intro_5s.mp4 · canon_v110_intro_5s_mute.mp4 — 출격 인트로 컷씬 (5초)
+    fireAtlas: true,       // tex/fx_fire_atlas_4x4.png       — 4×4(16프레임) 화염 아틀라스
+    skySunset: true,       // tex/sky_v110_sunset.webp        — 2048×1024 노을 하늘 파노라마 (V11.0 가로 seamless 보정)
+    fxSmoke: true,         // tex/fx_smoke_dark.png · fx_dust_sand.png — 연기·먼지 파티클 텍스처
+    keyart: true           // tex/keyart_*.webp               — 타이틀 히어로·인트로 포스터 키아트
   };
   const V105 = {
     loaded: {}, smoke: [], treeMat: null, bushMat: null, groundTex: null,
-    sunU: 0.2354,        // sky_v105.webp 에서 가장 밝은 태양 광원 열(u) — 지평선 밝기 최대 지점
-    skySpanDeg: 130,     // 1024px 파노라마가 덮는 가로 시야 — 전방 130° 구간에 매핑(폰 화면 3배 선명)
-    skyCenterU: 0.86     // 정면(-Z)에 보여 줄 파노라마 중심 열 — 반 바퀴 롤(1-c) 보정 후 0.36+0.5. 좌측 노을빛 + 청회색 구름
+    // V11.0: sky_v110_sunset.webp(2048×1024)로 교체하며 재측정 — 가로 160px 겹침 블렌드(seamless) 보정 후
+    //   태양 코어 열 u=0.4478 · 지평선 능선 v≈0.93(아래끝 v=1.0 기준 고도 매핑) · 태양 고도 ≈4.2°
+    sunU: 0.4478,        // 태양 코어 열(u) — 가장 밝은 노을 광원
+    skySpanDeg: 120,     // SKY_TILES=3 → 2048px 파노라마가 덮는 가로 시야 120°(약 17px/도)
+    skyCenterU: 0.3811   // 정면(-Z)에 보여 줄 중심 열 → az = -(0.4478-0.3811)*120 = -8.0° (좌측 전방에 태양)
   };
   const _v105Loader = new THREE.TextureLoader();
   function v105Load(file, onLoad) {
@@ -3842,12 +3855,15 @@
     t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
     // V10.5: 가로 타일 수를 정수 3(120° 구간)으로 맞춰 sphere uv 이음매(남쪽 하늘)에서 위상이 끊기지 않게 한다
     const SKY_TILES = 3;
-    const u0 = 0.75 - V105.skyCenterU / SKY_TILES;       // 0.75 = 정면(-Z), 파노라마 왼쪽 끝이 놓이는 world u (0.63)
-    // 세로: 지평선(uv 0.5)~고도 22° 구간에 파노라마의 하늘 부분(텍스처 v 0.5~1.0 = 구름~지평선)을 매핑
-    //   → 카메라가 살짝 내려다보는 TPS에서도 화면 상단이 구름층으로 덮인다. 천정은 가장자리 색으로 클램프
+    const u0 = 0.75 - V105.skyCenterU / SKY_TILES;       // 0.75 = 정면(-Z), 파노라마 왼쪽 끝이 놓이는 world u
+    // 세로: 카메라가 살짝 내려다보는 TPS에서도 화면 상단이 구름층으로 덮이게 지평선(uv 0.5)~고도 18° 구간에 파노라마를 매핑
+    //   · V11.0 노을 사진(skySunset)은 하늘·능선이 사진 세로 전체에 꽉 차 있다 → 사진 아래끝(tex v 0)=고도 0°,
+    //     사진 위끝(tex v 1)=고도 18° (repeatY=10, offsetY=-5).  능선은 v 0.91~1.0 → 고도 0~1.6° 원경 산맥
+    //   · 기존 V10.5 sky_v105 는 위 절반만 하늘·아래 절반은 단색 지면 → 지평선=tex v 0.5 (repeatY=5, offsetY=-2)
     const SKY_ELEV_DEG = 18;
-    V105.skyRepeatY = 90 / SKY_ELEV_DEG;                 // 5.0 : 18° 에 텍스처 v 0.5 를 매핑
-    V105.skyOffsetY = 0.5 - 0.5 * V105.skyRepeatY;       // -1.545 : 지평선 uv 0.5 → 텍스처 v 0.5
+    const SUNSET_SKY = !!V110_ASSETS.skySunset;
+    V105.skyRepeatY = (SUNSET_SKY ? 180 : 90) / SKY_ELEV_DEG;                           // 10.0 노을 / 5.0 구 하늘
+    V105.skyOffsetY = SUNSET_SKY ? -0.5 * V105.skyRepeatY : 0.5 - 0.5 * V105.skyRepeatY;   // -5.0 / -2.0
     t.repeat.set(SKY_TILES, V105.skyRepeatY);
     t.offset.set(V105.skyCenterU - 0.75 * SKY_TILES, V105.skyOffsetY);
     t.needsUpdate = true;
@@ -5876,6 +5892,22 @@
   const smokeFX = new PointPool(340, false, PUFF_TEX);
   const sparkFX = new PointPool(240, true, SPARK_TEX);
   const _fxCol = new THREE.Color();
+  // V11.0 연기·먼지 텍스처 파티클 풀 — fx_smoke_dark.png(짙은 잿빛 연기) · fx_dust_sand.png(황토 모래 먼지).
+  //   두 스프라이트는 자체 RGB 색을 갖고 있어 vC=흰색(1,1,1)으로 넣어 t.rgb 그대로 그린다.
+  //   스프라이트가 프레임의 ~66%만 채우므로 크기를 1.5배로 환산해 기존 절차적 PUFF_TEX 와 같은 체감 크기를 낸다.
+  const V110FX = { darkPool: null, dustPool: null, darkTex: null, dustTex: null, SPRITE_K: 1.5 };
+  function v110LoadFxTex(file, onLoad) {
+    if (!V110_ASSETS.fxSmoke) return;                         // 자산 미도착 → 요청·404 없음
+    try {
+      new THREE.TextureLoader().load('./tex/' + file, (t) => {
+        t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter;
+        t.generateMipmaps = false; t.needsUpdate = true;
+        try { onLoad(t); } catch (e) {}
+      }, undefined, () => {});
+    } catch (_) {}
+  }
+  v110LoadFxTex('fx_smoke_dark.png', (t) => { V110FX.darkTex = t; V110FX.darkPool = new PointPool(120, false, t); });
+  v110LoadFxTex('fx_dust_sand.png',  (t) => { V110FX.dustTex = t; V110FX.dustPool = new PointPool(150, false, t); });
 
   function emitSmoke(x, y, z, vx, vy, vz, hex, s0, s1, life, a0, grav, drag, fade) {
     // 카메라 바로 앞(5m 이내)에서 생기는 입자는 화면을 크게 가리므로 버린다
@@ -5892,6 +5924,25 @@
       s0, s1, life, maxLife: life, a0: a0 === undefined ? 0.9 : a0,
       grav: grav === undefined ? -6 : grav, drag: drag === undefined ? 0.6 : drag, fade: 1.3 });
   }
+  // V11.0 텍스처 연기·먼지 — 텍스처가 아직 없거나 플래그가 꺼져 있으면 기존 emitSmoke 로 폴백한다
+  function emitTexPuff(pool, fbHex, x, y, z, vx, vy, vz, s0, s1, life, a0, grav, drag, fade, tint) {
+    if (!pool) return false;
+    if (Math.abs(x - camera.position.x) < 5 && Math.abs(y - camera.position.y) < 5 && Math.abs(z - camera.position.z) < 5) return true;
+    _fxCol.setHex(tint == null ? 0xffffff : tint);
+    const k = V110FX.SPRITE_K;
+    pool.spawn({ x, y, z, vx, vy, vz, r: _fxCol.r, g: _fxCol.g, b: _fxCol.b,
+      s0: s0 * k, s1: s1 * k, life, maxLife: life, a0: a0 === undefined ? 0.4 : a0,
+      grav: grav === undefined ? 0.5 : grav, drag: drag === undefined ? 0.8 : drag, fade: fade === undefined ? 1.5 : fade });
+    return true;
+  }
+  function emitDarkSmoke(x, y, z, vx, vy, vz, s0, s1, life, a0, grav, drag, fade, tint) {
+    if (!emitTexPuff(V110FX.darkPool, 0x33343a, x, y, z, vx, vy, vz, s0, s1, life, a0, grav, drag, fade, tint))
+      emitSmoke(x, y, z, vx, vy, vz, 0x33343a, s0, s1, life, a0, grav, drag, fade);
+  }
+  function emitSandDust(x, y, z, vx, vy, vz, s0, s1, life, a0, grav, drag, fade, tint) {
+    if (!emitTexPuff(V110FX.dustPool, 0x9c8d72, x, y, z, vx, vy, vz, s0, s1, life, a0, grav, drag, fade, tint))
+      emitSmoke(x, y, z, vx, vy, vz, 0x9c8d72, s0, s1, life, a0, grav, drag, fade);
+  }
 
   // ---- 주행 흙먼지 (궤도 뒤에서 피어오르는 부드러운 먼지 기둥) ----
   function fxTrackDust(x, y, z, fwdX, fwdZ, power) {
@@ -5902,10 +5953,9 @@
     for (let k = 0; k < 2; k++) {
       const ox = -fwdX * (1.5 + Math.random() * 1.6) + (Math.random() - 0.5) * 1.6;
       const oz = -fwdZ * (1.5 + Math.random() * 1.6) + (Math.random() - 0.5) * 1.6;
-      emitSmoke(x + ox, y + 0.25 + Math.random() * 0.25, z + oz,
+      emitSandDust(x + ox, y + 0.25 + Math.random() * 0.25, z + oz,
         (Math.random() - 0.5) * 1.4 - fwdX * 1.2, 0.5 + Math.random() * 0.9, (Math.random() - 0.5) * 1.4 - fwdZ * 1.2,
-        Math.random() > 0.5 ? 0x8d8067 : 0x9a8d73,
-        0.42 * p, 1.75 * p, 0.8 + Math.random() * 0.55, 0.26, -0.15, 1.6, 1.7);
+        0.42 * p, 1.75 * p, 0.8 + Math.random() * 0.55, 0.22, -0.15, 1.6, 1.7);
     }
   }
   // ---- 배기 가스 (엔진 데크 뒤) ----
@@ -5965,10 +6015,12 @@
     // V10.5 피탄 연출 — 검은 흑연(장갑이 긁힌 가루) + 옅은 흙먼지
     for (let i = 0, n = Math.max(3, Math.round(5 * s)); i < n; i++) {
       const graphite = i % 3 !== 2;
-      emitSmoke(px + (Math.random() - 0.5) * 0.9, py + 0.3, pz + (Math.random() - 0.5) * 0.9,
+      if (graphite) emitDarkSmoke(px + (Math.random() - 0.5) * 0.9, py + 0.3, pz + (Math.random() - 0.5) * 0.9,
         (Math.random() - 0.5) * 3, 0.7 + Math.random(), (Math.random() - 0.5) * 3,
-        graphite ? (i % 2 ? 0x15161a : 0x24252a) : 0x9c8d72,
-        0.5, graphite ? 2.0 : 1.6, 0.45 + Math.random() * 0.2, graphite ? 0.30 : 0.22, -0.3, 2.0, 1.6);
+        0.5, 2.0, 0.45 + Math.random() * 0.2, 0.26, -0.3, 2.0, 1.6, i % 2 ? 0xd8d4d0 : 0xffffff);
+      else emitSandDust(px + (Math.random() - 0.5) * 0.9, py + 0.3, pz + (Math.random() - 0.5) * 0.9,
+        (Math.random() - 0.5) * 3, 0.7 + Math.random(), (Math.random() - 0.5) * 3,
+        0.5, 1.6, 0.45 + Math.random() * 0.2, 0.20, -0.3, 2.0, 1.6);
     }
     if (Math.random() < 0.55) {                       // 작은 지면 링 — 화면이 시끄러워지지 않게 절반만
       const rm = new THREE.MeshBasicMaterial({ color: 0xdfeaf2, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -6024,25 +6076,24 @@
     const nSmoke = Math.max(7, Math.round(18 * s));
     for (let i = 0; i < nSmoke; i++) {
       const a = Math.random() * 6.283, r = Math.random() * 4.4;
-      emitSmoke(px + Math.cos(a) * r, py + 1.0 + Math.random() * 2.2, pz + Math.sin(a) * r,
+      emitDarkSmoke(px + Math.cos(a) * r, py + 1.0 + Math.random() * 2.2, pz + Math.sin(a) * r,
         Math.cos(a) * (0.8 + Math.random() * 2), 2.2 + Math.random() * 5.2, Math.sin(a) * (0.8 + Math.random() * 2),
-        i % 4 === 0 ? 0x303136 : (i % 4 === 1 ? 0x424349 : 0x38393e),
-        1.7, 5.4, 1.45 + Math.random() * 0.95, 0.42, 0.5, 0.6, 1.5);
+        1.7, 5.4, 1.45 + Math.random() * 0.95, 0.34, 0.5, 0.6, 1.5, i % 4 === 0 ? 0xd9d4cf : 0xffffff);
     }
     // 4) 지면 충격 흙먼지 고리
     const nDust = Math.max(8, Math.round(16 * Math.max(0.6, s)));
     for (let i = 0; i < nDust; i++) {
       const a = (i / nDust) * 6.283 + Math.random() * 0.3;
-      emitSmoke(px + Math.cos(a) * 1.2, py + 0.35, pz + Math.sin(a) * 1.2,
+      emitSandDust(px + Math.cos(a) * 1.2, py + 0.35, pz + Math.sin(a) * 1.2,
         Math.cos(a) * 9, 0.5 + Math.random(), Math.sin(a) * 9,
-        0x9c8d72, 1.5, 4.4, 1.05, 0.32, -0.2, 2.4, 1.8);
+        1.5, 4.4, 1.05, 0.28, -0.2, 2.4, 1.8);
     }
     // 4-b) V10.5 2차 지면 먼지 링 — 충격파가 지면을 타고 더 넓게 퍼진다
     for (let i = 0, n2 = Math.max(6, Math.round(10 * Math.max(0.6, s))); i < n2; i++) {
       const a = (i / n2) * 6.283 + Math.random() * 0.25;
-      emitSmoke(px + Math.cos(a) * 2.2, py + 0.22, pz + Math.sin(a) * 2.2,
+      emitSandDust(px + Math.cos(a) * 2.2, py + 0.22, pz + Math.sin(a) * 2.2,
         Math.cos(a) * 14, 0.25 + Math.random() * 0.5, Math.sin(a) * 14,
-        0xb0a184, 1.1, 4.8, 1.25, 0.24, -0.1, 2.2, 1.9);
+        1.1, 4.8, 1.25, 0.20, -0.1, 2.2, 1.9, 0xf2e6d2);
     }
     // 5) 파편 불꽃 — V10.5 고속 금속 스파크(밝은 백황·주황 2종)
     for (let i = 0, n = Math.max(10, Math.round(26 * s)); i < n; i++) {
@@ -6223,9 +6274,9 @@
     // (3) 검은 흑연 연기 기둥
     const nK = Math.round(8 * Math.max(0.6, Math.min(1.4, sc)));
     for (let i = 0; i < nK; i++) {
-      emitSmoke(p.x + (Math.random() - 0.5) * 2.6, p.y + 1.6 + Math.random() * 2.4, p.z + (Math.random() - 0.5) * 2.6,
+      emitDarkSmoke(p.x + (Math.random() - 0.5) * 2.6, p.y + 1.6 + Math.random() * 2.4, p.z + (Math.random() - 0.5) * 2.6,
         (Math.random() - 0.5) * 1.6, 4.0 + Math.random() * 4.0, (Math.random() - 0.5) * 1.6,
-        i % 3 === 0 ? 0x171719 : 0x26262a, 1.2, 4.6, 1.1 + Math.random() * 0.6, 0.34, 0.5, 0.8, 1.7);
+        1.2, 4.6, 1.1 + Math.random() * 0.6, 0.30, 0.5, 0.8, 1.7, i % 3 === 0 ? 0xcfcac6 : 0xffffff);
     }
     // (4) 지면이 순간 주황으로 물든다
     const ring = new THREE.Mesh(geoShockRing, new THREE.MeshBasicMaterial({
@@ -6281,7 +6332,7 @@
     return j;
   }
   // ============================================================================
-  // V10.6 — 미르 영상(「K2 전차장 지금 출격」) 톤을 게임 코드로 옮기는 선행 구현
+  // V11.0 — 미르 영상(「K2 전차장 지금 출격」) 톤을 게임 코드로 옮기는 선행 구현
   //   ① 4×4 폭발 아틀라스 애니메이션   ② 출격 인트로 컷씬(<video>)   ③ 태양 렌즈플레어
   //   자산이 없으면(V110_ASSETS false) 파일 요청조차 하지 않고 기존 절차적 방식으로 동작한다.
   // ============================================================================
@@ -6339,10 +6390,11 @@
     V110FLARE.grp = g;
   }
   const _v110Sun = new THREE.Vector3();
-  // 하늘 파노라마(sky_v105.webp)의 태양 열 = 텍스처 u 0.735 → 스카이돔 월드 방위 +15°(정면 -Z 기준 우측).
+  // V11.0: sky_v110_sunset.webp 의 태양 코어 = 텍스처 u 0.4478(가로 seamless 보정 후) → skyCenterU 0.3811 기준
+  //   방위 az = -(0.4478 - 0.3811) * 360/3 = -8.0° (정면 -Z 기준 좌측), 고도 el = (1 - 0.7686) * 18° = 4.2° (능선 위)
   //   조명(sun)은 그림자용으로 30° 높이에 있지만, 화면에 보이는 노을 태양은 지평선에 붙어 있다.
-  //   그래서 플레어는 '하늘에 그려진 태양 자리'에 맞춘다. (skySunset 자산으로 바꿔 달면 이 값도 같이 측정해 고친다)
-  const V110_SUN_AZ_DEG = 15, V110_SUN_EL_DEG = 4;
+  //   그래서 플레어는 '하늘에 그려진 태양 자리'에 맞춘다.
+  const V110_SUN_AZ_DEG = -8, V110_SUN_EL_DEG = 4.2;
   function updateLensFlare() {
     const F = V110FLARE;
     if (!F.grp) return;
@@ -6437,14 +6489,17 @@
     if (V110.sub) { V110.sub.textContent = ''; V110.sub.classList.remove('on'); }
     if (V110.barFill) V110.barFill.style.width = '0%';
     v110SkipLabel();
-    v.muted = !v110IntroSound();
+    const withSound = v110IntroSound();
+    v.muted = !withSound;
     v.volume = 0.85; v.loop = false; v.playsInline = true; v.preload = 'auto';
     v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
     v.addEventListener('ended', v110Finish, { once: true });
     v.addEventListener('error', v110Abort, { once: true });
     if (!v.__v110tick) { v.__v110tick = true; v.addEventListener('timeupdate', v110Tick); }
     try { v.currentTime = 0; } catch (_) {}
-    if (!v.getAttribute('src')) v.setAttribute('src', './video/canon_v110_intro_5s.mp4');
+    // V11.0: 효과음이 꺼져 있으면 무음본(가볍고 완전 무음), 켜져 있으면 사운드 포함본을 쓴다
+    const cutSrc = withSound ? './video/canon_v110_intro_5s.mp4' : './video/canon_v110_intro_5s_mute.mp4';
+    if (v.getAttribute('src') !== cutSrc) v.setAttribute('src', cutSrc);
     try { v.load(); } catch (_) {}
     const p = v.play();
     if (p && p.catch) p.catch(() => {                                    // 소리 때문에 막혔으면 음소거로 한 번 더
@@ -6539,7 +6594,7 @@
   })();
 
   function updateFireballs(dt) {
-    updateFireAtlas(dt);                    // V10.6: 4×4 아틀라스가 켜져 있으면 모든 화염구 UV 를 한꺼번에 넘긴다
+    updateFireAtlas(dt);                    // V11.0: 4×4 아틀라스가 켜져 있으면 모든 화염구 UV 를 한꺼번에 넘긴다
     for (let i = 0; i < FIREBALLS.length; i++) {
       const j = FIREBALLS[i];
       if (j.life <= 0) continue;
@@ -6569,7 +6624,7 @@
       m.position.copy(pos).addScaledVector(dir, 1.8);
       m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
     } else if (kind === 'streakH') {
-      // V10.6 아나모픽 가로 빛줄기 — 포구 앞에 카메라 정면으로 가로로 길게 번지는 렌즈 플레어
+      // V11.0 아나모픽 가로 빛줄기 — 포구 앞에 카메라 정면으로 가로로 길게 번지는 렌즈 플레어
       m.position.copy(pos).addScaledVector(dir, 1.1);
       m.quaternion.copy(camera.quaternion);
     } else {
@@ -6579,7 +6634,7 @@
     m.scale.set(sx, sy, sz);
     m.renderOrder = 5;
     scene.add(m);
-    if (kind === 'streakH') FXMET.streakH = (FXMET.streakH || 0) + 1;   // V10.6 아나모폭 빛줄기 발사 횟수
+    if (kind === 'streakH') FXMET.streakH = (FXMET.streakH || 0) + 1;   // V11.0 아나모폭 빛줄기 발사 횟수
     muzzleFlashes.push({ mesh: m, life, maxLife: life, base: new THREE.Vector3(sx, sy, sz), kind });
   }
   function spawnMainGunBlast(pos, dir, scale = 1) {
@@ -6600,7 +6655,7 @@
       dir.x * 12, dir.y * 12, dir.z * 12);
     // (4) 충격파 링 — 사격축과 수직으로 퍼진다
     addBlastPart(geoBlastRing, 0xfff2ce, 0.75, 0.20, pos, dir, 0.85 * s, 0.85 * s, 1, 'ring');
-    // (4-b) V10.6 아나모픽 가로 빛줄기 — 영상의 렌즈 플레어처럼 화면을 가로지르는 주황·청백 두 궤
+    // (4-b) V11.0 아나모픽 가로 빛줄기 — 영상의 렌즈 플레어처럼 화면을 가로지르는 주황·청백 두 궤
     addBlastPart(geoGlowPlane, 0xffcf9a, 0.50, 0.15, pos, dir, 15.0 * s, 0.52 * s, 1, 'streakH');
     addBlastPart(geoGlowPlane, 0x9fd8ff, 0.26, 0.21, pos, dir, 24.0 * s, 0.34 * s, 1, 'streakH');
     // (5) 포구 연기 — 사격 방향으로 밀려나며 부풀어 오른다
@@ -7603,7 +7658,7 @@
   //   · 계급별 보너스는 재장전·기동·포병 탄수·CAS 편대 수로 실제 전투에 반영된다
   // ---------------------------------------------------------------------------
   const V10 = {
-    version: 'V10.6',
+    version: 'V11.0',
     flankSide: 'left',          // 우회 버튼은 누를 때마다 좌/우를 번갈아 낸다
     lastFlankSide: 'left',
     lastOrder: '', lastEch: 'all', taps: 0,
@@ -7889,7 +7944,7 @@
       if (key === 'battalion') setTimeout(() => comms.say('대대 포병지원반', '대대장 지휘 계통 접속. 155mm 화력 지원 대기.', { prio: true }), 2200);
       if (key === 'division') setTimeout(() => comms.say('사단 포병대대', '사단장 지휘 계통 접속. 포병대대·기계화·CAS 전력 배속 완료.', { prio: true }), 2200);
     } else {
-      document.getElementById('hud-mode-tag').textContent = `CANON V10.6 · ${isEN() ? R.tacEn : R.tac}`;
+      document.getElementById('hud-mode-tag').textContent = `CANON V11.0 · ${isEN() ? R.tacEn : R.tac}`;
     }
     try { v10SyncRank(); v10SyncBar(true); } catch (_) {}
   };
@@ -8493,7 +8548,7 @@
       ctx.fillStyle = 'rgba(6,14,24,0.94)'; ctx.fillRect(12, state.tacH - 32, tw, 24);
       ctx.strokeStyle = 'rgba(56,189,248,0.32)'; ctx.strokeRect(12, state.tacH - 32, tw, 24);
       ctx.fillStyle = '#7dd3fc'; ctx.font = '800 9.5px Consolas, monospace'; ctx.textAlign = 'left';
-      ctx.fillText('PROJECT CANON V10.6 · 작전구역 380×350m · GRID 50m · 등고 0.75m', 19, state.tacH - 16);
+      ctx.fillText('PROJECT CANON V11.0 · 작전구역 380×350m · GRID 50m · 등고 0.75m', 19, state.tacH - 16);
     }
     ctx.restore();
     // 아군 포병 사거리 / CAS 범위
@@ -9030,7 +9085,7 @@
     casFlights.forEach(c => scene.remove(c.root)); casFlights.length = 0;
     casBombs.forEach(c => scene.remove(c.mesh)); casBombs.length = 0;
     activeFires.length = 0;
-    smokeFX.clear(); sparkFX.clear();
+    smokeFX.clear(); sparkFX.clear(); if (V110FX.darkPool) V110FX.darkPool.clear(); if (V110FX.dustPool) V110FX.dustPool.clear();
     clearObjective();
     state.attackOrder = false; state.attackTimer = 0; state.endQueued = false;
     state.lockedTarget = null;
@@ -9046,7 +9101,7 @@
     const R = RANKS[state.rank];
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
     const tag = document.getElementById('hud-mode-tag');
-    if (tag) tag.textContent = `CANON V10.6 · ${isEN() ? R.tacEn : R.tac} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
+    if (tag) tag.textContent = `CANON V11.0 · ${isEN() ? R.tacEn : R.tac} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
   }
   function spawnPhase(idx) { V9.spawnStage(idx); }
   function phaseRepair() {
@@ -9127,7 +9182,7 @@
     state.ecmActive = 0; state.ecmCd = 0; state.ecmLocks = 0;
     state.jetSpawnTimer = 5.5; state.droneSpawnTimer = 3.5;
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
-    document.getElementById('hud-mode-tag').textContent = `CANON V10.6 · ${isEN() ? R.tacEn : R.tac} · ${echelon}`;
+    document.getElementById('hud-mode-tag').textContent = `CANON V11.0 · ${isEN() ? R.tacEn : R.tac} · ${echelon}`;
     document.getElementById('hud-echelon').textContent = echelon + (R.ifv ? ' + 기계화' : '');
     updateDriveUI();
     updateCmdUI();
@@ -9863,7 +9918,7 @@
   // V9.0: [출격하기] 한 번 = 즉시 전투 시작 (선택한 단계부터)
   document.getElementById('btn-start').addEventListener('click', () => {
     if (window._v98StartClick && window._v98StartClick()) return;   // V10.5 무한 웨이브·지인 초대·1:1
-    // V10.6: 인트로 컷씬 영상이 준비돼 있으면 컷씬이 먼저 재생되고, 없으면 기존 3.6초 시네마틱으로 간다
+    // V11.0: 인트로 컷씬 영상이 준비돼 있으면 컷씬이 먼저 재생되고, 없으면 기존 3.6초 시네마틱으로 간다
     if (v110StartWithCutscene()) return;
     V9.startRun();
   });
@@ -10393,7 +10448,7 @@
     // V10.5 타이틀 어트랙트 — 모달 뒤에서 K2 히어로 샷·원거리 포격·먼지가 살아 움직인다
     if (!state.running) updateTitleAttract(rawDt, tSec);
     v105UpdateAmbient(tSec);   // V10.5: 원거리 전장 연기 기둥 미세 흔들림
-    updateLensFlare();         // V10.6: 태양 방향 렌즈플레어(코어·아나모폭·고스트) — 카메라 시선에 맞춰 매 프레임
+    updateLensFlare();         // V11.0: 태양 방향 렌즈플레어(코어·아나모폭·고스트) — 카메라 시선에 맞춰 매 프레임
 
     if (state.running && !state.paused && !state.adBreak) {
       const cfg = SCALES[state.scaleKey];
@@ -11322,6 +11377,7 @@
     for (let i = shockDomes.length-1; i >= 0; i--) { const sd=shockDomes[i]; sd.life-=dt; if (sd.life<=0) { scene.remove(sd.mesh); shockDomes.splice(i,1); } else { const p=1-sd.life/sd.maxLife; sd.mesh.scale.setScalar(1+p*sd.maxScale); sd.mesh.material.opacity=(1-p)*(sd.op != null ? sd.op : 0.52); } }
     for (let i = particles.length-1; i >= 0; i--) { const pt=particles[i]; pt.life-=dt; if (pt.life<=0) { scene.remove(pt.mesh); if (pt.mesh.material) pt.mesh.material.dispose(); particles.splice(i,1); } else { pt.vel.y+=pt.grav*dt; pt.mesh.position.addScaledVector(pt.vel, dt); if (pt.mesh.position.y<0.15 && pt.grav<0) { pt.mesh.position.y=0.15; pt.vel.y*=-0.3; } if (pt.rotVel) { pt.mesh.rotation.x += pt.rotVel.x*dt; pt.mesh.rotation.y += pt.rotVel.y*dt; } if (pt.grow) pt.mesh.scale.addScalar(pt.grow*dt); if (pt.mesh.material && pt.mesh.material.opacity !== undefined) pt.mesh.material.opacity=Math.max(0,(pt.life/pt.maxLife)*0.88); } }
     smokeFX.update(dt); sparkFX.update(dt);
+    if (V110FX.darkPool) V110FX.darkPool.update(dt); if (V110FX.dustPool) V110FX.dustPool.update(dt);
     updateBlastLight(dt); updateFlameJets(dt); updateFireballs(dt);              // 화염광·화염 기둥·화염구 풀
     // V9.1 파티클 상한 실측 (피크 기록)
     FXMET.peakSmoke = Math.max(FXMET.peakSmoke, smokeFX.list.length);
@@ -11533,7 +11589,7 @@
   window.__v80 = () => {
     const gl = renderer.getContext();
     return {
-      version: 'V10.6',
+      version: 'V11.0',
       toneMapping: renderer.toneMapping === THREE.ACESFilmicToneMapping,
       toneMappingExposure: +renderer.toneMappingExposure.toFixed(3),
       shadowMapOn: renderer.shadowMap.enabled,
@@ -11646,7 +11702,7 @@
     const lt = state.lockedTarget;
     const sol = (lt && lt.state === 'active') ? v81AimSolution(lt) : null;
     return {
-      version: 'V10.6',
+      version: 'V11.0',
       running: state.running, camMode: state.camMode, touchUI: document.body.classList.contains('touch-ui'),
       locked: lt ? lt.name : null,
       lockedHp: lt ? Math.round(lt.hp) : null,
@@ -12459,7 +12515,7 @@
         if (hemiLight) hemiLight.intensity = b.hemi;
         if (tankRim) tankRim.intensity = b.rim;
         if (tankFill) tankFill.intensity = b.fill;
-        if (skyDome && skyDome.material) skyDome.material.color.setHex(0xfff1e2);   // V10.6: 낮 복귀 시에도 노을 웜톤 유지
+        if (skyDome && skyDome.material) skyDome.material.color.setHex(0xfff1e2);   // V11.0: 낮 복귀 시에도 노을 웜톤 유지
       }
     } catch (_) {}
     const n = document.getElementById('v9-night'); if (n) n.classList.toggle('on', !!night);
@@ -12572,7 +12628,7 @@
     if (state.camMode === 'cmd') window._setCameraMode('tps');
     document.body.classList.add('v9-play');
     v9Portal('start');
-    // V10.6: 출격 인트로 — 컷씬 영상이 준비돼 있으면 그 영상이 3.6초 시네마틱을 대신한다
+    // V11.0: 출격 인트로 — 컷씬 영상이 준비돼 있으면 그 영상이 3.6초 시네마틱을 대신한다
     if (V110.arm) v110IntroBegin();
     else v103BeginIntro();                // V10.5 출격 시네마틱 3.6초 — 끝나면 v9OnboardShow() 로 3.5초 조작 가이드
     v9ApplySkin(V9SAVE.skin || 'k2');
@@ -12735,7 +12791,7 @@
     } catch (_) {}
   }
   function v9Pause(reason) {
-    // V10.6: 출격 인트로 컷씬 중에는 전투 일시정지 모달을 올리지 않는다 — 영상만 잠깐 멈췄다가 돌아오면 이어진다
+    // V11.0: 출격 인트로 컷씬 중에는 전투 일시정지 모달을 올리지 않는다 — 영상만 잠깐 멈췄다가 돌아오면 이어진다
     if (V110.playing) {
       try { V110.video.pause(); V110.pausedByAway = true; } catch (_) {}
       return false;
@@ -12986,7 +13042,7 @@
   window.__v9 = () => {
     const g = (id) => { const el = document.getElementById(id); if (!el) return null; const r = el.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), shown: getComputedStyle(el).display !== 'none' && r.width > 0 }; };
     return {
-      version: 'V10.6',
+      version: 'V11.0',
       paused: !!state.paused, pauseReason: state.pauseReason, adBreak: !!state.adBreak,
       running: !!state.running, phase: state.phase, stageIdx: state.stageIdx,
       hp: +state.hp.toFixed(1), kills: state.kills, score: state.score,
@@ -13013,7 +13069,7 @@
   window.__v9AddGold = (n) => { v9Gold(Number(n) || 0); return V9SAVE.gold; };
   // V9.2 검증 훅 — 비산 포탑의 정지 상태와 신규 오디오/무전 주기를 읽기만 한다
   window.__v92 = () => ({
-    version: 'V10.6',
+    version: 'V11.0',
     turrets: flyingTurrets.map(ft => ({
       settled: !!ft.settled, bounces: ft.bounces || 0,
       y: +ft.mesh.position.y.toFixed(3),
@@ -13112,7 +13168,7 @@
   };
   // V9.3 검증 훅 — 무전 음성 클립 로드 상태·재생 이력·필터 체인을 읽고 직접 호출한다 (V9.4 호환)
   window.__v93 = () => ({
-    version: 'V10.6',
+    version: 'V11.0',
     clips: {
       total: RADIO_CLIPS.length, ready: audio.radioReady, fail: audio.radioFail,
       have: RADIO_CLIPS.filter(n => !!audio.radioBufs[n]),
@@ -13128,7 +13184,7 @@
   window.__v93Match = (t) => radioTagFor(t, null);
   // V9.4 검증 훅 — 상황별 클립 풀·반복 방지 이력·교신 호흡을 읽는다
   window.__v94 = () => ({
-    version: 'V10.6',
+    version: 'V11.0',
     pool: Object.keys(RADIO_POOL).reduce((o, k) => { o[k] = RADIO_POOL[k].slice(); return o; }, {}),
     poolSizes: Object.keys(RADIO_POOL).reduce((o, k) => { o[k] = RADIO_POOL[k].length; return o; }, {}),
     total: RADIO_CLIPS.length,
@@ -13270,9 +13326,9 @@
     '보유 골드': 'GOLD', '최고 점수': 'BEST SCORE', '주포 화력': 'MAIN GUN', '주포 관통력': 'GUN PENETRATION', '누적 격파': 'TOTAL KILLS',
     '클리어한 단계부터 바로 시작할 수 있습니다': 'Cleared stages can be started directly',
     '출격하기': 'DEPLOY', '업그레이드': 'UPGRADE', '전술/설정': 'TACTICS', '사운드': 'AUDIO',
-    '연구 4호 V9.4 · 무전 반복 제거 · 상용 1차 빌드': 'PROJECT CANON V10.6 · KO/EN · 4 tank skins · star records',
-    '연구 4호 V10.6 · 한/영 · 스킨 · 별점 기록': 'PROJECT CANON V10.6 · KO/EN · 4 tank skins · star records',
-    '연구 4호 V10.6 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영': 'PROJECT CANON V10.6 · cinematic K2 · real cannon & division 2P · KO/EN',
+    '연구 4호 V9.4 · 무전 반복 제거 · 상용 1차 빌드': 'PROJECT CANON V11.0 · KO/EN · 4 tank skins · star records',
+    '연구 4호 V11.0 · 한/영 · 스킨 · 별점 기록': 'PROJECT CANON V11.0 · KO/EN · 4 tank skins · star records',
+    '연구 4호 V11.0 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영': 'PROJECT CANON V11.0 · cinematic K2 · real cannon & division 2P · KO/EN',
     // HUD
     '전술': 'TACTICS', '포격': 'ARTY', '요격': 'APS', '연막': 'SMOKE', '발사': 'FIRE',
     'APS 요격!': 'APS INTERCEPT!', 'APS 요격': 'APS intercept',
@@ -13293,7 +13349,7 @@
     '· 대규모 기갑 기동 대서사': '· large-scale armor offensive',
     '적': 'Enemy', '5~8대': '5–8 tanks', '11~14대': '11–14 tanks', '20대': '20 tanks',
     'V9.4 상용 1차 빌드 — 5단계 캠페인 · 4종 업그레이드 · 보상형 광고는 판 종료 시에만':
-      'V10.6 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
+      'V11.0 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
     // 조작 버튼 (드로어로 이동)
     '3인칭 [V]': '3rd person [V]', '1인칭': '1st person', '탑뷰': 'Top view', '지휘 부감': 'Command view',
     '시점': 'CAM', '자율기동 ON [P]': 'Auto-drive ON [P]', '자율기동 OFF [P]': 'Auto-drive OFF [P]', '자율': 'AUTO', '자동방어 ON [T]': 'Auto-defense ON [T]',
@@ -13326,8 +13382,8 @@
     '권한없음': 'NO AUTHORITY', 'CAS(사단전술)': 'CAS (Div tactics)', 'CAS(사단장)': 'CAS (Division CO)',
     '120mm 철갑(APFSDS)': '120mm APFSDS', '120mm 고폭(HEAT)': '120mm HEAT',
     'ATGM 유도탄': 'ATGM missile', '30mm 기관포': '30mm autocannon',
-    'V10.6 판매용 완전판 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 보상형 광고는 판 종료 시에만':
-      'V10.6 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
+    'V11.0 판매용 완전판 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 보상형 광고는 판 종료 시에만':
+      'V11.0 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
     // 상점
     '내 전차 업그레이드': 'TANK UPGRADES', '전차 기종 · 스킨': 'TANK MODEL · SKIN', '닫기': 'CLOSE',
     '최대': 'MAX', '장착': 'EQUIP', '장착됨': 'EQUIPPED', '해금': 'UNLOCK',
@@ -13358,9 +13414,9 @@
     '마우스 포탑 조준 감도': 'Turret aim sensitivity', '화면 터치 조이스틱 표시': 'Show touch joystick',
     '설정 저장 및 전투 복귀': 'SAVE & RETURN',
     // 선물
-    'V10.6 선물용 맞춤 게임 만들기': 'Make a gift build', '보내는 사람': 'From', '받는 사람': 'To',
+    'V11.0 선물용 맞춤 게임 만들기': 'Make a gift build', '보내는 사람': 'From', '받는 사람': 'To',
     '선물 메시지': 'Message', '맞춤 선물 게임 파일 (.html) 생성': 'CREATE GIFT FILE (.html)',
-    '받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V10.6 전체가 담긴 단일 HTML 파일이 생성됩니다.':
+    '받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V11.0 전체가 담긴 단일 HTML 파일이 생성됩니다.':
       'Enter a name and message to generate a single self-contained HTML file.',
     // 전투 토스트 (자주 뜨는 것)
     '전 부대 기동 총돌격 명령 하달': 'All units — full charge ordered', '전 부대 전술 방어 기동 전환': 'All units — defensive maneuver',
@@ -13514,7 +13570,7 @@
 
   // 영문 조작 안내 패널
   const CTRL_EN_HTML = ''
-    + '<div class="tag" style="margin-bottom:3px;">V10.6 MOBILE TOUCH AIM &amp; AUTO-TRACK — tap to lock · thumb stick · PBR metal · hit markers · blast chain</div>'
+    + '<div class="tag" style="margin-bottom:3px;">V11.0 MOBILE TOUCH AIM &amp; AUTO-TRACK — tap to lock · thumb stick · PBR metal · hit markers · blast chain</div>'
     + '• <b>Hull</b> <kbd>W/A/S/D</kbd>·<kbd>↑←↓→</kbd> drive / turn · <kbd>Y</kbd> turbo · <kbd>P</kbd> auto-drive<br>'
     + '• <b>Turret</b> mouse look (after lock) or drag · <kbd>Q</kbd><kbd>E</kbd> traverse · <kbd>R</kbd><kbd>F</kbd> elevate · <kbd>U</kbd> stabilizer · <kbd>Tab</kbd> lock-on<br>'
     + '• <kbd>1</kbd> AP · <kbd>2</kbd> HEAT · <kbd>3</kbd> ATGM · <kbd>4</kbd> autocannon · <kbd>C</kbd> APS · <kbd>I</kbd> ECM jam · <kbd>L</kbd> smoke repair<br>'
@@ -13851,8 +13907,8 @@
     document.documentElement.setAttribute('lang', CANON_LANG);
     // V10.5: 글로벌 포털 심사 대응 — 브라우저 탭 제목도 언어에 맞춰 바꾼다
     document.title = isEN()
-      ? 'PROJECT CANON V10.6 — 3D Tank Combat'
-      : 'PROJECT CANON V10.6 — K2 흑표 실전 3D 전차전';
+      ? 'PROJECT CANON V11.0 — 3D Tank Combat'
+      : 'PROJECT CANON V11.0 — K2 흑표 실전 3D 전차전';
     document.body.classList.toggle('lang-en', isEN());
     const ctl = document.getElementById('hud-controls');
     if (ctl) {
@@ -13882,7 +13938,7 @@
   window._v9ToggleLang = () => applyLang(isEN() ? 'ko' : 'en');
   window._v9SetLang = (l) => applyLang(l, true);
   window.__v95 = () => ({
-    version: 'V10.6', lang: CANON_LANG, savedLang: (() => { try { return localStorage.getItem('canon_lang'); } catch (_) { return null; } })(),
+    version: 'V11.0', lang: CANON_LANG, savedLang: (() => { try { return localStorage.getItem('canon_lang'); } catch (_) { return null; } })(),
     skin: V9SAVE.skin, ownedSkins: (V9SAVE.ownedSkins || []).slice(),
     stars: (V9SAVE.stars || []).slice(), totalKills: V9SAVE.totalKills | 0,
     onboarded: (() => { try { return localStorage.getItem('canon_onboarded') === '1'; } catch (_) { return false; } })(),
@@ -13904,7 +13960,7 @@
   //         서버는 순수 중계만 하고, 규칙·피해 판정은 각 클라이언트가 한다.
   // ============================================================================
   const V98 = {
-    version: 'V10.6',
+    version: 'V11.0',
     mode: 'campaign',                        // campaign | endless | coop | pvp
     bases: ['https://canon-coop.pages.dev', 'https://canon-coop.tk-cho6902.workers.dev'],
     net: {
@@ -15293,7 +15349,7 @@
   //   · 명령: 시계 방향 타겟팅(차체 정면 12시) · 철갑탄/발사 · 집중 포격 · 해치 시점 · 기동 보조
   // ============================================================================
   const V99 = {
-    version: 'V10.6',
+    version: 'V11.0',
     on: false, listening: false, continuous: false, ptt: false, rec: null,
     denied: false, lastHeard: '', lastReply: '', lastCmd: null, lastAt: 0,
     target: null, aimYaw: null, dirHours: null, slewFast: 0, drive: null,
@@ -16018,7 +16074,7 @@
     // V10.5 — 탭 전환·화면 잠금·창 비활성 시 자동 일시정지 + 음소거, 복귀 후 [전투 재개]로만 재개
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') v9Pause('hidden');
-      else if (V110.playing) v110ResumeVideo();            // V10.6: 돌아오면 컷씬을 이어서 재생
+      else if (V110.playing) v110ResumeVideo();            // V11.0: 돌아오면 컷씬을 이어서 재생
       else if (state.paused) { const el = document.getElementById('v9-pause'); if (el) el.style.display = 'flex'; }
     });
     window.addEventListener('pagehide', () => v9Pause('pagehide'));
@@ -16053,6 +16109,23 @@
     const h = Math.max(2, Math.round(box.clientHeight * dpr));
     if (w !== V103.heroW || h !== V103.heroH) { cv.width = w; cv.height = h; V103.heroW = w; V103.heroH = h; }
   }
+  const V110_KEYART = ['./tex/keyart_02_fire.webp', './tex/keyart_01_intro.webp', './tex/keyart_03_hero.webp'];
+  let _v110KeyartLast = '';
+  if (V110_ASSETS.keyart) { try { for (const s of V110_KEYART) { const im = new Image(); im.src = s; } } catch (_) {} }
+  // V11.0: 타이틀 히어로 키아트 슬라이드 — 7.5초 주기로 앞 4초는 실시간 3D, 뒤 3.5초는 키아트 스틸로 크로스페이드
+  function v110UpdateHeroArt() {
+    if (!V110_ASSETS.keyart) return;
+    const el = document.getElementById('v103-hero-art');
+    if (!el) return;
+    const cyc = Math.floor(V103.titleT / 7.5), ph = V103.titleT - cyc * 7.5;
+    if (ph > 4.0) {
+      const src = V110_KEYART[cyc % V110_KEYART.length];
+      if (_v110KeyartLast !== src) { _v110KeyartLast = src; el.src = src; }
+      el.classList.add('on');
+    } else {
+      el.classList.remove('on');
+    }
+  }
   function v103BlitHero(tSec) {
     if (!V103.hero) v103InitHero();
     const cv = V103.hero; if (!cv || !V103.heroCtx) return;
@@ -16062,6 +16135,7 @@
     V103.lastBlit = tSec;
     v103HeroResize();
     try { V103.heroCtx.drawImage(renderer.domElement, 0, 0, cv.width, cv.height); } catch (_) {}
+    v110UpdateHeroArt();
   }
   function v103TankLocal(lx, ly, lz) {
     const yaw = state.hullYaw, c = Math.cos(yaw), s = Math.sin(yaw);
@@ -16129,6 +16203,7 @@
     }
     // 파티클·화염·화염구 풀 갱신 (달리는 동안과 같은 풀을 쓴다)
     smokeFX.update(dt); sparkFX.update(dt);
+    if (V110FX.darkPool) V110FX.darkPool.update(dt); if (V110FX.dustPool) V110FX.dustPool.update(dt);
     updateBlastLight(dt); updateFlameJets(dt); updateFireballs(dt);
     for (let i = shockDomes.length - 1; i >= 0; i--) {
       const sd = shockDomes[i]; sd.life -= dt;
@@ -16295,9 +16370,9 @@
       }
     }
   }
-  // V10.6 읽기 전용 검증 훅 — 인트로 컷씬 · 아틀라스 · 렌즈플레어 · 노을 색보정 상태
+  // V11.0 읽기 전용 검증 훅 — 인트로 컷씬 · 아틀라스 · 렌즈플레어 · 노을 색보정 상태
   window.__v110 = () => ({
-    version: state.version || 'V10.6',
+    version: state.version || 'V11.0',
     assets: Object.assign({}, V110_ASSETS),
     intro: {
       armed: !!V110.arm, playing: !!V110.playing, ending: !!V110.ending, wantOnboard: !!V110.wantOnboard,
@@ -16320,12 +16395,20 @@
     grade: { exposure: +renderer.toneMappingExposure.toFixed(3), sun: '#' + sun.color.getHexString(), sunInt: +sun.intensity.toFixed(2),
              fog: '#' + scene.fog.color.getHexString(), fogDensity: +scene.fog.density.toFixed(5),
              hemi: +hemiLight.intensity.toFixed(2), fill: +tankFill.intensity.toFixed(2) },
+    fxTex: { on: !!V110_ASSETS.fxSmoke, darkPool: !!V110FX.darkPool, dustPool: !!V110FX.dustPool,
+             darkTex: V110FX.darkTex ? V110FX.darkTex.image && V110FX.darkTex.image.src ? V110FX.darkTex.image.src.split('/').pop() : true : null,
+             dustTex: V110FX.dustTex ? V110FX.dustTex.image && V110FX.dustTex.image.src ? V110FX.dustTex.image.src.split('/').pop() : true : null,
+             darkN: V110FX.darkPool ? V110FX.darkPool.list.length : 0, dustN: V110FX.dustPool ? V110FX.dustPool.list.length : 0 },
+    sun: { az: V110_SUN_AZ_DEG, el: V110_SUN_EL_DEG, centerU: V105.skyCenterU, skyTex: Object.keys(V105.loaded).filter(k => V105.loaded[k]) },
+    keyart: (() => { const el = document.getElementById('v103-hero-art');
+      return { on: !!(el && el.classList.contains('on')), src: el && el.getAttribute('src') ? el.getAttribute('src').split('/').pop() : null,
+               heroBg: (() => { const h = document.getElementById('v103-hero-box'); return h ? getComputedStyle(h).backgroundImage.indexOf('keyart_cover_16x9') >= 0 : false; })() }; })(),
     shots: { muzzleStreaks: FXMET.streakH || 0, trailScale: 6.6 }
   });
   // V10.5 읽기 전용 검증 훅
   // V10.5 읽기 전용 검증 훅 — 그래픽 재료·조명·안개 상태
   window.__v105 = () => ({
-    version: 'V10.6',
+    version: 'V11.0',
     tex: { loaded: Object.assign({}, V105.loaded), skySpanDeg: V105.skySpanDeg, skyCenterU: V105.skyCenterU,
            skyRepeat: V105.skyRepeat || null, skyOffset: V105.skyOffset != null ? V105.skyOffset : null,
            skyRepeatY: V105.skyRepeatY || null, skyOffsetY: V105.skyOffsetY != null ? V105.skyOffsetY : null,

@@ -49,3 +49,18 @@ jet_pass(GOLD TAPE 08~11). 같은 CC0 원음에서 만들었고 홍보 영상 �
 - 전차·지형·파티클 텍스처: 게임 안에서 절차적으로 생성(코드) — 외부 이미지 없음.
 - Three.js r158: MIT License, `vendor/three.min.js` 에 번들.
 - 그 외 코드·UI·사운드 설계: PROJECT CANON 자체 제작.
+
+## V11.0 미르 제작 에셋 (2026-12-19 · `canon_v110_assets.zip` → Drive `에이전트_대화방`)
+
+| 파일 | 규격 | 용도 |
+|---|---|---|
+| `video/canon_v110_intro_5s.mp4` · `_mute.mp4` | 540×960 H.264 24fps 5.00초 · 1.23MB / 1.16MB | 출격 인트로 컷씬 (클린판 · 사운드본/무음본) |
+| `tex/fx_fire_atlas_4x4.png` | 1024×1024 4×4 셀(256px) 16프레임 · 130KB | 폭발 화염 아틀라스 (가산 합성) |
+| `tex/fx_smoke_dark.png` | 512×512 RGBA 투명 · 91KB | 짙은 잿빛 연기 파티클 |
+| `tex/fx_dust_sand.png` | 512×512 RGBA 투명 · 161KB | 황토 모래 먼지 파티클 |
+| `tex/sky_v110_sunset.webp` | 2048×1024 WebP · 91KB | 노을 하늘 파노라마 (V11.0: 가로 160px 겹침 블렌드로 seamless 보정 후 재저장) |
+| `tex/keyart_01_intro.webp` · `keyart_02_fire.webp` · `keyart_03_hero.webp` | 1080×1920 WebP · 263/247/241KB | 타이틀 히어로 키아트 스틸 · 컷씬 포스터 |
+| `tex/keyart_cover_16x9.webp` | 1280×720 WebP · 116KB | 타이틀 히어로 배경 폴백·커버 |
+
+- 원본 PNG 키아트 4종은 웹판에 넣지 않고 경량 WebP만 게임 폴더(`tex/`)에 넣었다.
+- 에셋 저작권: PROJECT CANON 자체 제작(미르 제작 · 태경 님 승인).

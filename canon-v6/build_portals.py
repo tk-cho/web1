@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""canon-v6 포털 제출용 분리 빌드 생성기 (V10.3)
+"""canon-v6 포털 제출용 분리 빌드 생성기 (V11.0)
 
 기본 canon-v6/index.html 은 어떤 포털 SDK 문자열도 담지 않는 순수 독립(Standalone) 빌드다
 (GitHub Pages 라이브 · CrazyGames Basic Launch 무SDK 제출용).
@@ -142,7 +142,7 @@ def build(portal):
 
 def make_itch_zip():
     """itch.io 업로드용 독립 빌드 ZIP — index.html(기본 standalone) + vendor/ + radio/ + sfx/ + tex/ (+ video/) 를 루트에 담는다."""
-    zip_path = os.path.join(DIST, 'canon_v106_itch.zip')
+    zip_path = os.path.join(DIST, 'canon_v110_itch.zip')
     os.makedirs(DIST, exist_ok=True)
     n = 0
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
@@ -155,7 +155,7 @@ def make_itch_zip():
                 dns[:] = [x for x in dns if not x.startswith('_') and not x.startswith('.')]
                 for f in sorted(fns):
                     if f.startswith('.') or not f.lower().endswith(('.mp3', '.js', '.webp', '.png', '.mp4', '.webm')):
-                        continue                      # 원음(_raw/_src)·생성 스크립트·임시 wav 는 ZIP 에 넣지 않는다 (V10.6: .mp4/.webm 인터록 예고편 허용)
+                        continue                      # 원음(_raw/_src)·생성 스크립트·임시 wav 는 ZIP 에 넣지 않는다 (V11.0: .mp4/.webm 인트로 컷씬 허용)
                     full = os.path.join(dp, f)
                     z.write(full, os.path.relpath(full, HERE)); n += 1
     return zip_path, n, os.path.getsize(zip_path)
