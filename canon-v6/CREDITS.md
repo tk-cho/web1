@@ -54,7 +54,7 @@ jet_pass(GOLD TAPE 08~11). 같은 CC0 원음에서 만들었고 홍보 영상 �
 
 | 파일 | 규격 | 용도 |
 |---|---|---|
-| `video/canon_v110_intro_5s.mp4` · `_mute.mp4` | 540×960 H.264 24fps 5.00초 · 1.23MB / 1.16MB | 출격 인트로 컷씬 (클린판 · 사운드본/무음본) |
+| `video/canon_v110_intro_5s.mp4` | 540×960 H.264 24fps 5.00초 · 1.23MB | 출격 인트로 컷씬 (클린판 · 사운드본 단일, V11.1에서 `_mute.mp4` 제거 후 `v.muted` 제어) |
 | `tex/fx_fire_atlas_4x4.png` | 1024×1024 4×4 셀(256px) 16프레임 · 130KB | 폭발 화염 아틀라스 (가산 합성) |
 | `tex/fx_smoke_dark.png` | 512×512 RGBA 투명 · 91KB | 짙은 잿빛 연기 파티클 |
 | `tex/fx_dust_sand.png` | 512×512 RGBA 투명 · 161KB | 황토 모래 먼지 파티클 |

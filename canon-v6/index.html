@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="icon" href="data:,"><!-- V10.5: favicon 요청 404 제거 (콘솔 오류 0) -->
-<title>PROJECT CANON V11.0 — K2 흑표 실전 3D 전차전 · 5단계 캠페인 · 연구 4호</title>
+<title>PROJECT CANON V11.1 — K2 흑표 실전 3D 전차전 · 5단계 캠페인 · 연구 4호</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -949,6 +949,19 @@
   }
   #v9-drawer-btn .ic { width: 14px; height: 14px; }
   #v9-drawer-btn:active { transform: scale(0.96); }
+  /* V11.1: 상단 바 한 줄 고정 — 좁은 폭에서 '격파 0'·'전술' 줄바꿈과 미니맵 겹침 방지 */
+  #v9-kill, #v9-hp-txt, #v9-drawer-btn, #v9-drawer-btn span, #v9-gold-chip, #v9-lang-btn { white-space: nowrap; }
+  @media (max-width: 380px) {
+    #v9-top { gap: 4px; padding-left: calc(6px + env(safe-area-inset-left, 0px)); padding-right: calc(6px + env(safe-area-inset-right, 0px)); }
+    #v9-right { gap: 4px; flex: 0 0 auto; }
+    #v9-gold-chip { padding: 4px 8px; font-size: 11.5px; }
+    #v9-mute-btn { width: 30px; height: 30px; }
+    #v9-lang-btn { padding: 6px 7px; }
+    #v9-drawer-btn { padding: 7px 8px; gap: 3px; font-size: 10.5px; }
+    #v9-drawer-btn .ic { width: 13px; height: 13px; }
+    #v9-hpbar { width: clamp(64px, 21vw, 132px); }
+    #v9-stage-name { max-width: 46vw; }
+  }
 
   /* ---------- 특수기 버튼 (발사 버튼 위) ---------- */
   #touch-special {
@@ -1176,14 +1189,20 @@
   .v9-adbox .st { font-size: 11.5px; color: #9fd0ec; font-weight: 800; }
   .v9-adbox .close { margin-top: 12px; width: 100%; padding: 10px; border-radius: 8px;
     background: rgba(12,24,40,0.9); border: 1px solid rgba(96,178,226,0.42); color: #cfe6ff; font-size: 12px; font-weight: 800; }
-  /* ===================== V11.0 판매용 완전판 ===================== */
+  /* ===================== V11.1 판매용 완전판 ===================== */
   /* 한/영 전환 토글 */
   .v9-lang { display: inline-flex; margin: 7px 0 8px; border: 1px solid rgba(56,189,248,0.45);
     border-radius: 999px; overflow: hidden; background: rgba(8,16,26,0.86); }
   .v9-lang button { appearance: none; border: 0; background: transparent; color: #9fc4dc;
     font: 900 11px/1 'Consolas', monospace; padding: 7px 14px; letter-spacing: 0.8px; cursor: pointer; }
   .v9-lang button.on { background: linear-gradient(180deg, rgba(56,189,248,0.35), rgba(2,132,199,0.55)); color: #f0f9ff; }
-  #v9-lang-btn { display: flex; align-items: center; justify-content: center; padding: 7px 9px; border-radius: 9px;
+  #v9-mute-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border-radius: 9px; border: 1px solid rgba(148,163,184,0.34); background: rgba(15,23,42,0.72); color: #e2e8f0; cursor: pointer; flex: 0 0 auto; transition: background 140ms ease, border-color 140ms ease; }
+#v9-mute-btn .ic { width: 16px; height: 16px; }
+#v9-mute-btn .vm-off { display: none; }
+#v9-mute-btn.muted { background: rgba(127,29,29,0.78); border-color: rgba(251,113,133,0.65); color: #fecdd3; }
+#v9-mute-btn.muted .vm-on { display: none; }
+#v9-mute-btn.muted .vm-off { display: inline; }
+#v9-lang-btn { display: flex; align-items: center; justify-content: center; padding: 7px 9px; border-radius: 9px;
     background: rgba(8,16,26,0.86); border: 1px solid rgba(56,189,248,0.6); color: #bae6fd;
     font-size: 11px; font-weight: 900; letter-spacing: 0.4px; cursor: pointer;
     box-shadow: 0 2px 10px rgba(0,0,0,0.45); }
@@ -1234,7 +1253,7 @@
                 radial-gradient(circle at 50% 42%, #24313e, #070b10 76%);
     box-shadow: inset 0 0 34px rgba(0,0,0,0.72), 0 0 22px rgba(14,165,233,0.18); }
   /* V11.0: 타이틀 히어로 키아트 스틸 — 7.5초 주기로 3D K2 히어로와 크로스페이드 */
-  .v103-hero-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%;
+  .v103-hero-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%;
     opacity: 0; transition: opacity 900ms ease; pointer-events: none; }
   .v103-hero-art.on { opacity: 1; }
   .v103-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -1811,7 +1830,7 @@
 <div id="hud">
   <!-- 1. Unit status -->
   <div id="hud-status" class="panel">
-    <div class="tag" id="hud-mode-tag">CANON V11.0 · 대대전술 · 3개 중대</div>
+    <div class="tag" id="hud-mode-tag">CANON V11.1 · 대대전술 · 3개 중대</div>
     <div class="row">
       <span>아군 <strong id="hud-allies" class="cyan">0</strong></span>
       <span>적전차 <strong id="hud-etanks" class="red">0</strong></span>
@@ -1951,7 +1970,7 @@
 
   <!-- 7. Keyboard hints -->
   <div id="hud-controls" class="panel controls">
-    <div class="tag" style="margin-bottom:3px;">V11.0 모바일 터치 조준·자동추적 — 탭 락온 · 엄지 조이스틱 · PBR 금속 반사 · 히트마커 · 유폭 연출</div>
+    <div class="tag" style="margin-bottom:3px;">V11.1 모바일 터치 조준·자동추적 — 탭 락온 · 엄지 조이스틱 · PBR 금속 반사 · 히트마커 · 유폭 연출</div>
     • <b>차체</b> <kbd>W/A/S/D</kbd>·<kbd>↑←↓→</kbd> 주행·선회 · <kbd>Y</kbd> 터보 · <kbd>P</kbd> 자율기동<br>
     • <b>포탑</b> 마우스 이동(락온 후) 또는 드래그 · <kbd>Q</kbd><kbd>E</kbd> 선회 · <kbd>R</kbd><kbd>F</kbd> 고저 · <kbd>U</kbd> 안정화 · <kbd>Tab</kbd> 락온<br>
     • <kbd>1</kbd>철갑 · <kbd>2</kbd>고폭 · <kbd>3</kbd>유도 · <kbd>4</kbd>기관 · <kbd>C</kbd> APS 요격 · <kbd>I</kbd> ECM 교란 · <kbd>L</kbd> 연막수리<br>
@@ -2012,6 +2031,7 @@
   </div>
   <div id="v9-right">
     <div id="v9-gold-chip"><svg class="ic"><use href="#i-rank"/></svg><b id="v9-gold">0</b></div>
+    <button id="v9-mute-btn" type="button" onclick="window._v111ToggleMute()" aria-label="음소거" aria-pressed="false" title="음소거"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path class="vm-on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/><path class="vm-off" d="M22 9l-6 6M16 9l6 6"/></svg></button>
     <button id="v9-lang-btn" type="button" onclick="window._v9ToggleLang()" aria-label="Language"><b id="v9-lang-cur">KO</b></button>
     <button id="v9-drawer-btn" type="button" onclick="window._v9ToggleDrawer()">
       <svg class="ic"><use href="#i-settings"/></svg><span>전술</span>
@@ -2111,7 +2131,7 @@
         <button class="dr-btn quit" type="button" onclick="window._v9QuitToTitle()">기지로 복귀</button>
       </div>
     </div>
-    <p class="v9-hint-line">V11.0 판매용 완전판 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 보상형 광고는 판 종료 시에만</p>
+    <p class="v9-hint-line">V11.1 판매용 완전판 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 보상형 광고는 판 종료 시에만</p>
   </div>
 </div>
 
@@ -2125,7 +2145,7 @@
       <img id="v103-hero-art" class="v103-hero-art" alt="" decoding="async">
       <div class="v103-hero-cap"><b>K2 흑표</b><span>120mm L/55 · 실전 투입</span></div>
     </div>
-    <div class="v9-brand">PROJECT CANON <b>V11.0</b></div>
+    <div class="v9-brand">PROJECT CANON <b>V11.1</b></div>
     <div class="v9-lang" id="v9-lang-title" role="group" aria-label="Language">
       <button type="button" data-lang="ko" onclick="window._v9Lang('ko')">KO</button>
       <button type="button" data-lang="en" onclick="window._v9Lang('en')">EN</button>
@@ -2164,7 +2184,7 @@
       <button class="v9-mini" type="button" onclick="window._v98OpenRank()">랭킹</button>
       <button class="v9-mini" type="button" onclick="window._openSettings()">사운드</button>
     </div>
-    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V11.0 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영</p>
+    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V11.1 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영</p>
     <p id="modal-result" style="display:none; font-size:14px; font-weight:800;"></p>
   </div>
 </div>
@@ -2329,14 +2349,14 @@
 <div id="gift-modal" class="modal-bg" style="display:none; z-index:75;">
   <div class="modal" style="max-width:520px;">
     <div class="tag">GIFT PACKAGING ENGINE · 1-FILE STANDALONE</div>
-    <h2 style="margin:6px 0 8px;"><svg class="ic lg"><use href="#i-gift"/></svg> V11.0 선물용 맞춤 게임 만들기</h2>
-    <p style="font-size:12.5px; color:#cbd5e1;">받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V11.0 전체가 담긴 단일 HTML 파일이 생성됩니다.</p>
+    <h2 style="margin:6px 0 8px;"><svg class="ic lg"><use href="#i-gift"/></svg> V11.1 선물용 맞춤 게임 만들기</h2>
+    <p style="font-size:12.5px; color:#cbd5e1;">받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V11.1 전체가 담긴 단일 HTML 파일이 생성됩니다.</p>
     <label style="font-size:12px; color:#94a3b8;">보내는 사람</label>
     <input id="gift-from" class="inp" value="대장님">
     <label style="font-size:12px; color:#94a3b8;">받는 사람</label>
     <input id="gift-to" class="inp" placeholder="받는 분 성함 또는 애칭">
     <label style="font-size:12px; color:#94a3b8;">선물 메시지</label>
-    <input id="gift-msg" class="inp" value="직접 기획·업그레이드한 연구 4호 V11.0 PBR 전장 전차 게임 선물합니다.">
+    <input id="gift-msg" class="inp" value="직접 기획·업그레이드한 연구 4호 V11.1 PBR 전장 전차 게임 선물합니다.">
     <button class="btn-start" onclick="window._downloadGiftFile()"><svg class="ic"><use href="#i-gift"/></svg> 맞춤 선물 게임 파일 (.html) 생성</button>
     <button class="hud-btn" style="width:100%; margin-top:8px; padding:9px;" onclick="document.getElementById('gift-modal').style.display='none'">닫기</button>
   </div>
@@ -2385,7 +2405,7 @@
     a.click();
     URL.revokeObjectURL(a.href);
     document.getElementById('gift-modal').style.display = 'none';
-    showBanner(`'${meta.to}'님 전용 V11.0 선물 게임 HTML 다운로드 완료`, '#f472b6', 'gift');
+    showBanner(`'${meta.to}'님 전용 V11.1 선물 게임 HTML 다운로드 완료`, '#f472b6', 'gift');
   };
 
   // ============================================================================
@@ -2453,7 +2473,7 @@
       this._clipMiss = 0; this._ttsN = 0; this._clipSkip = 0;
       this.clipHist = []; this.clipAt = new Map();          // V9.4 최근 재생 이력·클립별 마지막 재생 시각
       this.bgmVol = 0.55; this.sfxVol = 0.80; this.voiceOn = true; this.duck = 1; this.duckBgm = 1;
-      this.masterBase = 0.72;                                  // V10.5: 일시정지 복구 기준값
+      this.masterBase = 0.72; this.userMuted = false;            // V10.5 복구 기준값 / V11.1 원클릭 음소거 상태
       // V10.5 실사 사운드 샘플(sfx/*.mp3) — WebAudio 합성 위에 얹는 하이브리드 레이어
       this.sampleBufs = {}; this.samplePend = {}; this.sampleReady = 0; this.sampleFail = 0;
       this._sampleN = 0; this._lastSample = null; this._panLog = []; this._altN = {};
@@ -2516,6 +2536,18 @@
       this.engOsc.type = 'sawtooth'; this.engOsc.frequency.value = 42;
       this.engOsc.connect(ef); ef.connect(this.engGain); this.engGain.connect(this.sfxBus);
       this.engOsc.start();
+      // V11.1 디젤 서브 옥타브(22~35Hz) + 속도 연동 궤도(캐터필러) 마찰 노이즈
+      this.engSub = this.ctx.createOscillator();
+      const subF = this.ctx.createBiquadFilter(); subF.type = 'lowpass'; subF.frequency.value = 78;
+      this.engSubGain = this.ctx.createGain(); this.engSubGain.gain.value = 0.032;
+      this.engSub.type = 'triangle'; this.engSub.frequency.value = 25;
+      this.engSub.connect(subF); subF.connect(this.engSubGain); this.engSubGain.connect(this.sfxBus);
+      this.engSub.start();
+      this.trackSrc = this.ctx.createBufferSource(); this.trackSrc.buffer = this.noiseBuf; this.trackSrc.loop = true;
+      this.trackFlt = this.ctx.createBiquadFilter(); this.trackFlt.type = 'bandpass'; this.trackFlt.frequency.value = 260; this.trackFlt.Q.value = 1.4;
+      this.trackGain = this.ctx.createGain(); this.trackGain.gain.value = 0.0001;
+      this.trackSrc.connect(this.trackFlt); this.trackFlt.connect(this.trackGain); this.trackGain.connect(this.sfxBus);
+      this.trackSrc.start();
       this.startOrchestraLoop();
       this.preloadRadio();                                    // V9.3: 무전 음성 클립 비동기 프리로드
       this.preloadSfx();                                      // V10.5: 실사 주포·폭발 샘플 비동기 프리로드
@@ -2558,9 +2590,9 @@
         { bass: 87.31, chord: [174.61, 220.00, 261.63, 349.23] },
         { bass: 65.41, chord: [130.81, 164.81, 196.00, 261.63] },
       ];
-      const playBar = () => {
+      const playBar = (startTime) => {
         if (!this.ctx || !state.running) return;
-        const now = this.ctx.currentTime, barDur = 1.75;      // V9.2: 2.4 → 1.75초(전투 템포)
+        const now = startTime == null ? this.ctx.currentTime : startTime, barDur = 1.75; // V9.2: 2.4 → 1.75초(전투 템포)
         this._barN = (this._barN || 0) + 1;                   // V9.2 검증용: 연주한 마디 수
         const cur = prog[this.barStep % prog.length]; this.barStep++;
         cur.chord.forEach((freq, idx) => {
@@ -2621,14 +2653,41 @@
           drum.start(t); drum.stop(t + 0.4);
         });
       };
-      playBar();
-      this.bgmBar = 1.75;                                     // V9.2 검증용 노출
-      this.bgmInterval = setInterval(playBar, 1750);
+      // V11.1 Web Audio Lookahead 스케줄러 — ctx.currentTime 기준 180ms 선행 예약으로 프레임 드롭 시 박자 밀림 방지
+      this.bgmBar = 1.75;
+      this._bgmLookahead = 0.18;
+      this._bgmNextBarTime = this.ctx.currentTime + 0.04;
+      const tickSchedule = () => {
+        if (!this.ctx) { this.bgmInterval = null; return; }
+        const ct = this.ctx.currentTime;
+        if (state.running && !state.paused && !state.adBreak) {
+          if (this._bgmNextBarTime < ct - 0.12) this._bgmNextBarTime = ct + 0.04; // 탭 복귀 시 몰아치기 방지
+          while (this._bgmNextBarTime < ct + this._bgmLookahead) {
+            playBar(this._bgmNextBarTime);
+            this._bgmNextBarTime += this.bgmBar;
+          }
+        } else {
+          this._bgmNextBarTime = ct + 0.06;
+        }
+        this.bgmInterval = setTimeout(tickSchedule, 40);
+      };
+      tickSchedule();
     }
     setEngineSpeed(s) {
       if (!this.ctx || !this.engOsc) return;
-      this.engOsc.frequency.setTargetAtTime(40 + s * 3.4, this.ctx.currentTime, 0.08);
-      this.engGain.gain.setTargetAtTime(0.04 + Math.min(0.06, s * 0.0025), this.ctx.currentTime, 0.1);
+      const t = this.ctx.currentTime;
+      const spd = Math.max(0, Number(s) || 0);
+      this.engOsc.frequency.setTargetAtTime(40 + spd * 3.4, t, 0.08);
+      this.engGain.gain.setTargetAtTime(0.04 + Math.min(0.06, spd * 0.0025), t, 0.1);
+      if (this.engSub && this.engSubGain) {
+        this.engSub.frequency.setTargetAtTime(Math.min(35, 22 + spd * 0.72), t, 0.09);
+        this.engSubGain.gain.setTargetAtTime(0.028 + Math.min(0.045, spd * 0.0022), t, 0.11);
+      }
+      if (this.trackGain && this.trackFlt) {
+        const moveK = Math.min(1, spd / 15);
+        this.trackFlt.frequency.setTargetAtTime(220 + moveK * 420, t, 0.09);
+        this.trackGain.gain.setTargetAtTime(moveK > 0.02 ? 0.006 + moveK * 0.042 : 0.0001, t, 0.12);
+      }
     }
     playRadioChatter(sender, textKo, priority = false, speak = true, tag = null) {
       if (state.paused || state.adBreak) return;   // V10.5: 일시정지·전면광고 중에는 무전을 내보내지 않는다
@@ -2983,7 +3042,8 @@
       if (!this.ctx) return;
       this._secN++;
       const sp = this.spatial(pos, 0.74);
-      this.playSample('cookoff', { gain: sp.gain, pan: sp.pan, cutoff: sp.cutoff, dist: sp.dist, rate: 0.94 + Math.random() * 0.12 });
+      const played = this.playSample('cookoff', { gain: sp.gain, pan: sp.pan, cutoff: sp.cutoff, dist: sp.dist, rate: 0.94 + Math.random() * 0.12 });
+      if (!played) this.playWreckSecondarySynth(); // V11.1: 샘플 미로드/실패 시 합성 유폭 폴백
     }
     // 2차 탄약고 유폭 — 낮게 깔리는 이중 폭발
     playWreckSecondarySynth() {
@@ -3316,6 +3376,26 @@
                     'hitarmor', 'hitmetal', 'cookoff'];
   const _sfxFwd = new THREE.Vector3(), _sfxRight = new THREE.Vector3();
   const audio = new EpicSymphonyAudio();
+  // V11.1 HUD 원클릭 음소거 토글 — master 게인을 즉시 0 / masterBase 로 전환한다
+  window._v111ToggleMute = function () {
+    if (!audio.ctx) { try { audio.init(); } catch (_) {} }
+    audio.userMuted = !audio.userMuted;
+    const btn = document.getElementById('v9-mute-btn');
+    if (btn) {
+      btn.classList.toggle('muted', audio.userMuted);
+      btn.setAttribute('aria-pressed', audio.userMuted ? 'true' : 'false');
+      const lbl = audio.userMuted ? (typeof T === 'function' ? T('음소거 해제', 'Unmute') : '음소거 해제')
+                                  : (typeof T === 'function' ? T('음소거', 'Mute') : '음소거');
+      btn.setAttribute('aria-label', lbl);
+      btn.setAttribute('title', lbl);
+    }
+    if (audio.ctx && audio.master) {
+      const t = audio.ctx.currentTime;
+      audio.master.gain.cancelScheduledValues(t);
+      audio.master.gain.setTargetAtTime(audio.userMuted ? 0 : (audio.masterBase || 0.72), t, 0.025);
+    }
+    return audio.userMuted;
+  };
 
   // ============================================================================
   // 2. PROCEDURAL PBR TEXTURES & REALISTIC 3D ENVIRONMENT (V6.2 UPGRADE)
@@ -3806,7 +3886,7 @@
   //   (2026-12-19 주니어 선행 구현 시점: 세 자산 모두 미도착 → 전부 false)
   // ============================================================================
   const V110_ASSETS = {
-    introVideo: true,      // video/canon_v110_intro_5s.mp4 · canon_v110_intro_5s_mute.mp4 — 출격 인트로 컷씬 (5초)
+    introVideo: true,      // video/canon_v110_intro_5s.mp4 — 출격 인트로 컷씬 (5초, v.muted 제어)
     fireAtlas: true,       // tex/fx_fire_atlas_4x4.png       — 4×4(16프레임) 화염 아틀라스
     skySunset: true,       // tex/sky_v110_sunset.webp        — 2048×1024 노을 하늘 파노라마 (V11.0 가로 seamless 보정)
     fxSmoke: true,         // tex/fx_smoke_dark.png · fx_dust_sand.png — 연기·먼지 파티클 텍스처
@@ -6306,14 +6386,32 @@
   // V10.5 다층 화염구 풀 — 폭발·유폭·포구에 쓰는 소프트 화염 빌보드 24장을 재사용 (드로우콜 고정)
   // ---------------------------------------------------------------------------
   const FIREBALLS = [];
+  function setFireballAtlasFrame(fb, frameIdx) {
+    if (!FXATLAS.on || !fb || !fb.mesh || !fb.mesh.geometry) return;
+    if (fb.atlasFrame === frameIdx) return;
+    fb.atlasFrame = frameIdx;
+    const cols = FXATLAS.cols, rows = FXATLAS.rows;
+    const f = Math.max(0, Math.min(FXATLAS.frames - 1, frameIdx | 0));
+    const cx = f % cols, cy = (f / cols) | 0;
+    const u0 = cx / cols, u1 = (cx + 1) / cols;
+    const v1 = 1 - cy / rows, v0 = 1 - (cy + 1) / rows;
+    const uv = fb.mesh.geometry.attributes.uv;
+    if (!uv) return;
+    // PlaneGeometry vertex order: (0,1)=TL, (1,1)=TR, (0,0)=BL, (1,0)=BR
+    uv.setXY(0, u0, v1);
+    uv.setXY(1, u1, v1);
+    uv.setXY(2, u0, v0);
+    uv.setXY(3, u1, v0);
+    uv.needsUpdate = true;
+  }
   (function initFireballPool() {
-    const geo = new THREE.PlaneGeometry(1, 1);
     for (let i = 0; i < 24; i++) {
+      const geo = new THREE.PlaneGeometry(1, 1); // V11.1: 개별 UV 버퍼 (텍스처는 1장 공유)
       const mat = new THREE.MeshBasicMaterial({ color: 0xffb45a, map: FIRE_TEX, transparent: true, opacity: 0,
         blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
       const m = new THREE.Mesh(geo, mat);
       m.visible = false; m.renderOrder = 7; scene.add(m);
-      FIREBALLS.push({ mesh: m, life: 0, maxLife: 1, vx: 0, vy: 0, vz: 0, s0: 1, s1: 3, spin: 0, a0: 1 });
+      FIREBALLS.push({ mesh: m, life: 0, maxLife: 1, vx: 0, vy: 0, vz: 0, s0: 1, s1: 3, spin: 0, a0: 1, atlasFrame: -1 });
     }
   })();
   function spawnFireball(x, y, z, s0, s1, life, hex, a0, vx, vy, vz) {
@@ -6327,6 +6425,8 @@
     j.mesh.position.set(x, y, z);
     j.mesh.scale.setScalar(s0);
     j.mesh.material.opacity = 0;
+    j.atlasFrame = -1;
+    setFireballAtlasFrame(j, 0);
     j.mesh.visible = true;
     FXMET.fireballs = (FXMET.fireballs || 0) + 1;
     return j;
@@ -6343,26 +6443,29 @@
       new THREE.TextureLoader().load('./tex/fx_fire_atlas_4x4.png', (t) => {
         t.colorSpace = THREE.SRGBColorSpace;
         t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
-        t.repeat.set(1 / FXATLAS.cols, 1 / FXATLAS.rows);
-        t.offset.set(0, 1 - 1 / FXATLAS.rows);                // 1행(좌상단) 프레임부터
+        // V11.1: 전역 repeat/offset 대신 화염구 개별 PlaneGeometry UV 로 프레임을 분리 재생한다
+        t.repeat.set(1, 1);
+        t.offset.set(0, 0);
         t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter;
         t.generateMipmaps = false; t.needsUpdate = true;
         FXATLAS.tex = t; FXATLAS.on = true; FXATLAS.frame = 0; FXATLAS.acc = 0;
-        for (let i = 0; i < FIREBALLS.length; i++) {          // 공유 텍스처 1장으로 24장 화염구가 함께 돈다(드로우콜·메모리 그대로)
-          const m = FIREBALLS[i].mesh.material;
-          m.map = t; m.needsUpdate = true;
+        for (let i = 0; i < FIREBALLS.length; i++) {
+          const fb = FIREBALLS[i];
+          fb.mesh.material.map = t; fb.mesh.material.needsUpdate = true;
+          fb.atlasFrame = -1;
+          setFireballAtlasFrame(fb, 0);
         }
       }, undefined, () => { FXATLAS.on = false; });
     } catch (_) { FXATLAS.on = false; }
   }
   function updateFireAtlas(dt) {
+    // V11.1: 프레임 진행은 updateFireballs() 에서 각 화염구 수명(age/life) 기준으로 개별 계산한다.
     if (!FXATLAS.on || !FXATLAS.tex) return;
     FXATLAS.acc += dt;
-    if (FXATLAS.acc < 1 / FXATLAS.fps) return;
-    FXATLAS.acc = 0;
-    FXATLAS.frame = (FXATLAS.frame + 1) % FXATLAS.frames;
-    const cx = FXATLAS.frame % FXATLAS.cols, cy = (FXATLAS.frame / FXATLAS.cols) | 0;
-    FXATLAS.tex.offset.set(cx / FXATLAS.cols, 1 - (cy + 1) / FXATLAS.rows);
+    if (FXATLAS.acc >= 1 / FXATLAS.fps) {
+      FXATLAS.acc = 0;
+      FXATLAS.frame = (FXATLAS.frame + 1) % FXATLAS.frames;
+    }
   }
   v110LoadFireAtlas();
 
@@ -6498,7 +6601,7 @@
     if (!v.__v110tick) { v.__v110tick = true; v.addEventListener('timeupdate', v110Tick); }
     try { v.currentTime = 0; } catch (_) {}
     // V11.0: 효과음이 꺼져 있으면 무음본(가볍고 완전 무음), 켜져 있으면 사운드 포함본을 쓴다
-    const cutSrc = withSound ? './video/canon_v110_intro_5s.mp4' : './video/canon_v110_intro_5s_mute.mp4';
+    const cutSrc = './video/canon_v110_intro_5s.mp4'; // V11.1: 단일 MP4 + v.muted 제어로 1.11MB 절감
     if (v.getAttribute('src') !== cutSrc) v.setAttribute('src', cutSrc);
     try { v.load(); } catch (_) {}
     const p = v.play();
@@ -6601,6 +6704,9 @@
       j.life -= dt;
       if (j.life <= 0) { j.mesh.visible = false; j.mesh.material.opacity = 0; continue; }
       const k = 1 - j.life / j.maxLife;
+      if (FXATLAS.on) {
+        setFireballAtlasFrame(j, Math.min(FXATLAS.frames - 1, Math.floor(k * FXATLAS.frames)));
+      }
       j.mesh.position.x += j.vx * dt; j.mesh.position.y += j.vy * dt; j.mesh.position.z += j.vz * dt;
       j.vy *= Math.max(0, 1 - 1.2 * dt);
       j.mesh.quaternion.copy(camera.quaternion);
@@ -7658,7 +7764,7 @@
   //   · 계급별 보너스는 재장전·기동·포병 탄수·CAS 편대 수로 실제 전투에 반영된다
   // ---------------------------------------------------------------------------
   const V10 = {
-    version: 'V11.0',
+    version: 'V11.1',
     flankSide: 'left',          // 우회 버튼은 누를 때마다 좌/우를 번갈아 낸다
     lastFlankSide: 'left',
     lastOrder: '', lastEch: 'all', taps: 0,
@@ -7944,7 +8050,7 @@
       if (key === 'battalion') setTimeout(() => comms.say('대대 포병지원반', '대대장 지휘 계통 접속. 155mm 화력 지원 대기.', { prio: true }), 2200);
       if (key === 'division') setTimeout(() => comms.say('사단 포병대대', '사단장 지휘 계통 접속. 포병대대·기계화·CAS 전력 배속 완료.', { prio: true }), 2200);
     } else {
-      document.getElementById('hud-mode-tag').textContent = `CANON V11.0 · ${isEN() ? R.tacEn : R.tac}`;
+      document.getElementById('hud-mode-tag').textContent = `CANON V11.1 · ${isEN() ? R.tacEn : R.tac}`;
     }
     try { v10SyncRank(); v10SyncBar(true); } catch (_) {}
   };
@@ -8548,7 +8654,7 @@
       ctx.fillStyle = 'rgba(6,14,24,0.94)'; ctx.fillRect(12, state.tacH - 32, tw, 24);
       ctx.strokeStyle = 'rgba(56,189,248,0.32)'; ctx.strokeRect(12, state.tacH - 32, tw, 24);
       ctx.fillStyle = '#7dd3fc'; ctx.font = '800 9.5px Consolas, monospace'; ctx.textAlign = 'left';
-      ctx.fillText('PROJECT CANON V11.0 · 작전구역 380×350m · GRID 50m · 등고 0.75m', 19, state.tacH - 16);
+      ctx.fillText('PROJECT CANON V11.1 · 작전구역 380×350m · GRID 50m · 등고 0.75m', 19, state.tacH - 16);
     }
     ctx.restore();
     // 아군 포병 사거리 / CAS 범위
@@ -9101,7 +9207,7 @@
     const R = RANKS[state.rank];
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
     const tag = document.getElementById('hud-mode-tag');
-    if (tag) tag.textContent = `CANON V11.0 · ${isEN() ? R.tacEn : R.tac} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
+    if (tag) tag.textContent = `CANON V11.1 · ${isEN() ? R.tacEn : R.tac} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
   }
   function spawnPhase(idx) { V9.spawnStage(idx); }
   function phaseRepair() {
@@ -9182,7 +9288,7 @@
     state.ecmActive = 0; state.ecmCd = 0; state.ecmLocks = 0;
     state.jetSpawnTimer = 5.5; state.droneSpawnTimer = 3.5;
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
-    document.getElementById('hud-mode-tag').textContent = `CANON V11.0 · ${isEN() ? R.tacEn : R.tac} · ${echelon}`;
+    document.getElementById('hud-mode-tag').textContent = `CANON V11.1 · ${isEN() ? R.tacEn : R.tac} · ${echelon}`;
     document.getElementById('hud-echelon').textContent = echelon + (R.ifv ? ' + 기계화' : '');
     updateDriveUI();
     updateCmdUI();
@@ -11589,7 +11695,7 @@
   window.__v80 = () => {
     const gl = renderer.getContext();
     return {
-      version: 'V11.0',
+      version: 'V11.1',
       toneMapping: renderer.toneMapping === THREE.ACESFilmicToneMapping,
       toneMappingExposure: +renderer.toneMappingExposure.toFixed(3),
       shadowMapOn: renderer.shadowMap.enabled,
@@ -11702,7 +11808,7 @@
     const lt = state.lockedTarget;
     const sol = (lt && lt.state === 'active') ? v81AimSolution(lt) : null;
     return {
-      version: 'V11.0',
+      version: 'V11.1',
       running: state.running, camMode: state.camMode, touchUI: document.body.classList.contains('touch-ui'),
       locked: lt ? lt.name : null,
       lockedHp: lt ? Math.round(lt.hp) : null,
@@ -12779,7 +12885,7 @@
       const apply = () => {
         try {
           const t = audio.ctx.currentTime;
-          if (audio.master) { audio.master.gain.cancelScheduledValues(t); audio.master.gain.setTargetAtTime(saved && saved.master != null ? saved.master : (audio.masterBase || 0.72), t, 0.04); }
+          if (audio.master) { audio.master.gain.cancelScheduledValues(t); const targetG = audio.userMuted ? 0 : (saved && saved.master != null ? saved.master : (audio.masterBase || 0.72)); audio.master.gain.setTargetAtTime(targetG, t, 0.04); }
           if (saved && audio.bgmBus && saved.bgm != null) { audio.bgmBus.gain.cancelScheduledValues(t); audio.bgmBus.gain.setTargetAtTime(saved.bgm, t, 0.04); }
           if (saved && audio.sfxBus && saved.sfx != null) { audio.sfxBus.gain.cancelScheduledValues(t); audio.sfxBus.gain.setTargetAtTime(saved.sfx, t, 0.04); }
         } catch (_) {}
@@ -13042,7 +13148,7 @@
   window.__v9 = () => {
     const g = (id) => { const el = document.getElementById(id); if (!el) return null; const r = el.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), shown: getComputedStyle(el).display !== 'none' && r.width > 0 }; };
     return {
-      version: 'V11.0',
+      version: 'V11.1',
       paused: !!state.paused, pauseReason: state.pauseReason, adBreak: !!state.adBreak,
       running: !!state.running, phase: state.phase, stageIdx: state.stageIdx,
       hp: +state.hp.toFixed(1), kills: state.kills, score: state.score,
@@ -13069,7 +13175,7 @@
   window.__v9AddGold = (n) => { v9Gold(Number(n) || 0); return V9SAVE.gold; };
   // V9.2 검증 훅 — 비산 포탑의 정지 상태와 신규 오디오/무전 주기를 읽기만 한다
   window.__v92 = () => ({
-    version: 'V11.0',
+    version: 'V11.1',
     turrets: flyingTurrets.map(ft => ({
       settled: !!ft.settled, bounces: ft.bounces || 0,
       y: +ft.mesh.position.y.toFixed(3),
@@ -13168,7 +13274,7 @@
   };
   // V9.3 검증 훅 — 무전 음성 클립 로드 상태·재생 이력·필터 체인을 읽고 직접 호출한다 (V9.4 호환)
   window.__v93 = () => ({
-    version: 'V11.0',
+    version: 'V11.1',
     clips: {
       total: RADIO_CLIPS.length, ready: audio.radioReady, fail: audio.radioFail,
       have: RADIO_CLIPS.filter(n => !!audio.radioBufs[n]),
@@ -13184,7 +13290,7 @@
   window.__v93Match = (t) => radioTagFor(t, null);
   // V9.4 검증 훅 — 상황별 클립 풀·반복 방지 이력·교신 호흡을 읽는다
   window.__v94 = () => ({
-    version: 'V11.0',
+    version: 'V11.1',
     pool: Object.keys(RADIO_POOL).reduce((o, k) => { o[k] = RADIO_POOL[k].slice(); return o; }, {}),
     poolSizes: Object.keys(RADIO_POOL).reduce((o, k) => { o[k] = RADIO_POOL[k].length; return o; }, {}),
     total: RADIO_CLIPS.length,
@@ -13326,9 +13432,9 @@
     '보유 골드': 'GOLD', '최고 점수': 'BEST SCORE', '주포 화력': 'MAIN GUN', '주포 관통력': 'GUN PENETRATION', '누적 격파': 'TOTAL KILLS',
     '클리어한 단계부터 바로 시작할 수 있습니다': 'Cleared stages can be started directly',
     '출격하기': 'DEPLOY', '업그레이드': 'UPGRADE', '전술/설정': 'TACTICS', '사운드': 'AUDIO',
-    '연구 4호 V9.4 · 무전 반복 제거 · 상용 1차 빌드': 'PROJECT CANON V11.0 · KO/EN · 4 tank skins · star records',
-    '연구 4호 V11.0 · 한/영 · 스킨 · 별점 기록': 'PROJECT CANON V11.0 · KO/EN · 4 tank skins · star records',
-    '연구 4호 V11.0 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영': 'PROJECT CANON V11.0 · cinematic K2 · real cannon & division 2P · KO/EN',
+    '연구 4호 V9.4 · 무전 반복 제거 · 상용 1차 빌드': 'PROJECT CANON V11.1 · KO/EN · 4 tank skins · star records',
+    '연구 4호 V11.1 · 한/영 · 스킨 · 별점 기록': 'PROJECT CANON V11.1 · KO/EN · 4 tank skins · star records',
+    '연구 4호 V11.1 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영': 'PROJECT CANON V11.1 · cinematic K2 · real cannon & division 2P · KO/EN',
     // HUD
     '전술': 'TACTICS', '포격': 'ARTY', '요격': 'APS', '연막': 'SMOKE', '발사': 'FIRE',
     'APS 요격!': 'APS INTERCEPT!', 'APS 요격': 'APS intercept',
@@ -13349,7 +13455,7 @@
     '· 대규모 기갑 기동 대서사': '· large-scale armor offensive',
     '적': 'Enemy', '5~8대': '5–8 tanks', '11~14대': '11–14 tanks', '20대': '20 tanks',
     'V9.4 상용 1차 빌드 — 5단계 캠페인 · 4종 업그레이드 · 보상형 광고는 판 종료 시에만':
-      'V11.0 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
+      'V11.1 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
     // 조작 버튼 (드로어로 이동)
     '3인칭 [V]': '3rd person [V]', '1인칭': '1st person', '탑뷰': 'Top view', '지휘 부감': 'Command view',
     '시점': 'CAM', '자율기동 ON [P]': 'Auto-drive ON [P]', '자율기동 OFF [P]': 'Auto-drive OFF [P]', '자율': 'AUTO', '자동방어 ON [T]': 'Auto-defense ON [T]',
@@ -13382,8 +13488,8 @@
     '권한없음': 'NO AUTHORITY', 'CAS(사단전술)': 'CAS (Div tactics)', 'CAS(사단장)': 'CAS (Division CO)',
     '120mm 철갑(APFSDS)': '120mm APFSDS', '120mm 고폭(HEAT)': '120mm HEAT',
     'ATGM 유도탄': 'ATGM missile', '30mm 기관포': '30mm autocannon',
-    'V11.0 판매용 완전판 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 보상형 광고는 판 종료 시에만':
-      'V11.0 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
+    'V11.1 판매용 완전판 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 보상형 광고는 판 종료 시에만':
+      'V11.1 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
     // 상점
     '내 전차 업그레이드': 'TANK UPGRADES', '전차 기종 · 스킨': 'TANK MODEL · SKIN', '닫기': 'CLOSE',
     '최대': 'MAX', '장착': 'EQUIP', '장착됨': 'EQUIPPED', '해금': 'UNLOCK',
@@ -13414,9 +13520,9 @@
     '마우스 포탑 조준 감도': 'Turret aim sensitivity', '화면 터치 조이스틱 표시': 'Show touch joystick',
     '설정 저장 및 전투 복귀': 'SAVE & RETURN',
     // 선물
-    'V11.0 선물용 맞춤 게임 만들기': 'Make a gift build', '보내는 사람': 'From', '받는 사람': 'To',
+    'V11.1 선물용 맞춤 게임 만들기': 'Make a gift build', '보내는 사람': 'From', '받는 사람': 'To',
     '선물 메시지': 'Message', '맞춤 선물 게임 파일 (.html) 생성': 'CREATE GIFT FILE (.html)',
-    '받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V11.0 전체가 담긴 단일 HTML 파일이 생성됩니다.':
+    '받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V11.1 전체가 담긴 단일 HTML 파일이 생성됩니다.':
       'Enter a name and message to generate a single self-contained HTML file.',
     // 전투 토스트 (자주 뜨는 것)
     '전 부대 기동 총돌격 명령 하달': 'All units — full charge ordered', '전 부대 전술 방어 기동 전환': 'All units — defensive maneuver',
@@ -13570,7 +13676,7 @@
 
   // 영문 조작 안내 패널
   const CTRL_EN_HTML = ''
-    + '<div class="tag" style="margin-bottom:3px;">V11.0 MOBILE TOUCH AIM &amp; AUTO-TRACK — tap to lock · thumb stick · PBR metal · hit markers · blast chain</div>'
+    + '<div class="tag" style="margin-bottom:3px;">V11.1 MOBILE TOUCH AIM &amp; AUTO-TRACK — tap to lock · thumb stick · PBR metal · hit markers · blast chain</div>'
     + '• <b>Hull</b> <kbd>W/A/S/D</kbd>·<kbd>↑←↓→</kbd> drive / turn · <kbd>Y</kbd> turbo · <kbd>P</kbd> auto-drive<br>'
     + '• <b>Turret</b> mouse look (after lock) or drag · <kbd>Q</kbd><kbd>E</kbd> traverse · <kbd>R</kbd><kbd>F</kbd> elevate · <kbd>U</kbd> stabilizer · <kbd>Tab</kbd> lock-on<br>'
     + '• <kbd>1</kbd> AP · <kbd>2</kbd> HEAT · <kbd>3</kbd> ATGM · <kbd>4</kbd> autocannon · <kbd>C</kbd> APS · <kbd>I</kbd> ECM jam · <kbd>L</kbd> smoke repair<br>'
@@ -13907,8 +14013,8 @@
     document.documentElement.setAttribute('lang', CANON_LANG);
     // V10.5: 글로벌 포털 심사 대응 — 브라우저 탭 제목도 언어에 맞춰 바꾼다
     document.title = isEN()
-      ? 'PROJECT CANON V11.0 — 3D Tank Combat'
-      : 'PROJECT CANON V11.0 — K2 흑표 실전 3D 전차전';
+      ? 'PROJECT CANON V11.1 — 3D Tank Combat'
+      : 'PROJECT CANON V11.1 — K2 흑표 실전 3D 전차전';
     document.body.classList.toggle('lang-en', isEN());
     const ctl = document.getElementById('hud-controls');
     if (ctl) {
@@ -13922,6 +14028,12 @@
     document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === CANON_LANG));
     const cur = document.getElementById('v9-lang-cur'); if (cur) cur.textContent = isEN() ? 'EN' : 'KO';
     const tip = document.getElementById('v9-lang-btn'); if (tip) tip.title = T('언어: 한국어 (누르면 EN)', 'Language: English (tap for KO)');
+    const mbtn = document.getElementById('v9-mute-btn');
+    if (mbtn) {
+      const mutedNow = (typeof audio !== 'undefined' && audio) ? !!audio.userMuted : false;
+      const ml = mutedNow ? T('음소거 해제', 'Unmute') : T('음소거', 'Mute');
+      mbtn.setAttribute('aria-label', ml); mbtn.setAttribute('title', ml);
+    }
     try { v9ApplySkin(V9SAVE.skin || 'k2'); } catch (_) {}
     try { v9Chip(); v9RenderChips(); v9RenderUpg(); v9SyncSpecial(); v9Tick(); } catch (_) {}
     try { v10SyncRank(); v10SyncBar(true); } catch (_) {}
@@ -13938,7 +14050,7 @@
   window._v9ToggleLang = () => applyLang(isEN() ? 'ko' : 'en');
   window._v9SetLang = (l) => applyLang(l, true);
   window.__v95 = () => ({
-    version: 'V11.0', lang: CANON_LANG, savedLang: (() => { try { return localStorage.getItem('canon_lang'); } catch (_) { return null; } })(),
+    version: 'V11.1', lang: CANON_LANG, savedLang: (() => { try { return localStorage.getItem('canon_lang'); } catch (_) { return null; } })(),
     skin: V9SAVE.skin, ownedSkins: (V9SAVE.ownedSkins || []).slice(),
     stars: (V9SAVE.stars || []).slice(), totalKills: V9SAVE.totalKills | 0,
     onboarded: (() => { try { return localStorage.getItem('canon_onboarded') === '1'; } catch (_) { return false; } })(),
@@ -13960,7 +14072,7 @@
   //         서버는 순수 중계만 하고, 규칙·피해 판정은 각 클라이언트가 한다.
   // ============================================================================
   const V98 = {
-    version: 'V11.0',
+    version: 'V11.1',
     mode: 'campaign',                        // campaign | endless | coop | pvp
     bases: ['https://canon-coop.pages.dev', 'https://canon-coop.tk-cho6902.workers.dev'],
     net: {
@@ -15349,7 +15461,7 @@
   //   · 명령: 시계 방향 타겟팅(차체 정면 12시) · 철갑탄/발사 · 집중 포격 · 해치 시점 · 기동 보조
   // ============================================================================
   const V99 = {
-    version: 'V11.0',
+    version: 'V11.1',
     on: false, listening: false, continuous: false, ptt: false, rec: null,
     denied: false, lastHeard: '', lastReply: '', lastCmd: null, lastAt: 0,
     target: null, aimYaw: null, dirHours: null, slewFast: 0, drive: null,
@@ -16109,7 +16221,7 @@
     const h = Math.max(2, Math.round(box.clientHeight * dpr));
     if (w !== V103.heroW || h !== V103.heroH) { cv.width = w; cv.height = h; V103.heroW = w; V103.heroH = h; }
   }
-  const V110_KEYART = ['./tex/keyart_02_fire.webp', './tex/keyart_01_intro.webp', './tex/keyart_03_hero.webp'];
+  const V110_KEYART = ['./tex/keyart_cover_16x9.webp']; // V11.1: 가로형 16:9 키아트로 크롭 최소화
   let _v110KeyartLast = '';
   if (V110_ASSETS.keyart) { try { for (const s of V110_KEYART) { const im = new Image(); im.src = s; } } catch (_) {} }
   // V11.0: 타이틀 히어로 키아트 슬라이드 — 7.5초 주기로 앞 4초는 실시간 3D, 뒤 3.5초는 키아트 스틸로 크로스페이드
@@ -16372,7 +16484,7 @@
   }
   // V11.0 읽기 전용 검증 훅 — 인트로 컷씬 · 아틀라스 · 렌즈플레어 · 노을 색보정 상태
   window.__v110 = () => ({
-    version: state.version || 'V11.0',
+    version: state.version || 'V11.1',
     assets: Object.assign({}, V110_ASSETS),
     intro: {
       armed: !!V110.arm, playing: !!V110.playing, ending: !!V110.ending, wantOnboard: !!V110.wantOnboard,
@@ -16408,7 +16520,7 @@
   // V10.5 읽기 전용 검증 훅
   // V10.5 읽기 전용 검증 훅 — 그래픽 재료·조명·안개 상태
   window.__v105 = () => ({
-    version: 'V11.0',
+    version: 'V11.1',
     tex: { loaded: Object.assign({}, V105.loaded), skySpanDeg: V105.skySpanDeg, skyCenterU: V105.skyCenterU,
            skyRepeat: V105.skyRepeat || null, skyOffset: V105.skyOffset != null ? V105.skyOffset : null,
            skyRepeatY: V105.skyRepeatY || null, skyOffsetY: V105.skyOffsetY != null ? V105.skyOffsetY : null,
