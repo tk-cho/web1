@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="icon" href="data:,"><!-- V10.5: favicon 요청 404 제거 (콘솔 오류 0) -->
-<title>PROJECT CANON V12.2 — K2 흑표 실전 3D 전차전 · 5단계 캠페인 · 연구 4호</title>
+<title>PROJECT CANON V13.0 — K2 Tank Commander · Responsive 3D Combat</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -1688,7 +1688,295 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
   .v9-mini-row { margin-top: 4px !important; gap: 4px !important; }
   .v9-mini { padding: 5px 4px !important; font-size: 10.5px !important; }
 }
+
+/* ===================== V13.0 FULL-FRAME RESPONSIVE SCALING & UX ===================== */
+html, body {
+  width: 100vw !important;
+  width: 100dvw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+#canvas-wrap, #canvas-wrap canvas {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+/* Crisp proportional desktop & iframe HUD sizing (eliminates tiny UI / empty margins) */
+@media (min-width: 900px) {
+  #v9-top {
+    padding: clamp(10px, 1.4vh, 16px) clamp(14px, 1.8vw, 24px) 0 !important;
+    gap: 12px !important;
+  }
+  #v9-stage-name {
+    font-size: clamp(12px, 1.15vw, 15px) !important;
+    padding: 4px 12px !important;
+  }
+  #v9-hpbar {
+    width: clamp(150px, 18vw, 240px) !important;
+    height: clamp(12px, 1.4vh, 15px) !important;
+    border-radius: 7px !important;
+  }
+  #v9-hp-txt, #v9-kill {
+    font-size: clamp(11.5px, 1.0vw, 14px) !important;
+  }
+  #v9-gold-chip {
+    font-size: clamp(13px, 1.1vw, 15.5px) !important;
+    padding: 7px 14px !important;
+  }
+  #v9-drawer-btn {
+    font-size: clamp(12px, 1.0vw, 14px) !important;
+    padding: 8px 14px !important;
+  }
+  #v9-mute-btn, #v9-lang-btn {
+    min-width: 36px !important;
+    height: 36px !important;
+    font-size: 12px !important;
+  }
+  body.v9-mode #minimap-box {
+    top: calc(74px + env(safe-area-inset-top, 0px)) !important;
+    right: clamp(12px, 1.6vw, 22px) !important;
+    padding: 6px !important;
+    border-radius: 11px !important;
+  }
+  body.v9-mode #minimap-canvas {
+    width: clamp(108px, 11vw, 148px) !important;
+    height: clamp(108px, 11vw, 148px) !important;
+    border-radius: 7px !important;
+  }
+}
+/* Start modal: centered, lush, zero-scroll across 1280x720, 960x540, 907x510, 360x640 */
+.modal-bg {
+  padding: clamp(6px, 1.6vh, 20px) clamp(8px, 2vw, 20px) !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: radial-gradient(ellipse at center, rgba(6,14,24,0.42) 0%, rgba(4,9,16,0.78) 100%) !important;
+}
+.v9-modal {
+  width: min(94vw, 560px) !important;
+  max-width: 560px !important;
+  max-height: 94dvh !important;
+  overflow-y: auto !important;
+  padding: clamp(12px, 2vh, 22px) clamp(14px, 2.2vw, 24px) clamp(12px, 1.8vh, 20px) !important;
+  border: 1.5px solid rgba(56,189,248,0.48) !important;
+  box-shadow: 0 22px 64px rgba(0,0,0,0.68), inset 0 0 28px rgba(56,189,248,0.08) !important;
+  border-radius: 16px !important;
+}
+.v9-go {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%) !important;
+  color: #fff !important;
+  border: 1.5px solid rgba(254,240,138,0.7) !important;
+  box-shadow: 0 8px 26px rgba(234,88,12,0.48), inset 0 1px 0 rgba(255,255,255,0.35) !important;
+  transition: transform 0.12s ease, filter 0.12s ease !important;
+  letter-spacing: 1.4px !important;
+}
+.v9-go:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.v9-go:active { transform: scale(0.975); }
+@media (max-height: 580px) and (min-width: 600px) {
+  .modal-bg { align-items: center !important; padding: 8px 14px !important; }
+  .v9-modal {
+    width: min(94vw, 680px) !important;
+    max-width: 680px !important;
+    padding: 10px 18px 11px !important;
+    max-height: 96dvh !important;
+  }
+  .v103-hero { aspect-ratio: 16 / 2.4 !important; min-height: 62px !important; max-height: 20vh !important; margin-bottom: 5px !important; }
+  .v9-title { font-size: 18px !important; margin: 2px 0 4px !important; }
+  .v9-go { font-size: 16px !important; padding: 10px 16px !important; margin-top: 6px !important; }
+  .v98-modes { grid-template-columns: repeat(4, 1fr) !important; gap: 5px !important; }
+  .v9-chips { gap: 5px !important; }
+  .v9-mini-row { margin-top: 5px !important; }
+}
+/* Live V13 Stage/Combo/Overcharge progress strip */
+#v13-progress {
+  position: fixed;
+  left: clamp(10px, 1.5vw, 24px);
+  top: calc(clamp(56px, 7.6vh, 72px) + env(safe-area-inset-top, 0px));
+  z-index: 22;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+  min-width: clamp(148px, 17vw, 226px);
+}
+body.v9-play #v13-progress { display: flex; }
+#v13-streak-wrap {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.45);
+}
+#v13-streak-wrap.on { display: flex; }
+#v13-streak-label {
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #fde68a;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+#v13-streak-bar {
+  flex: 1 1 auto;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.14);
+  overflow: hidden;
+  min-width: 50px;
+}
+#v13-streak-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #f97316, #fbbf24, #fef08a);
+  transition: width 0.08s linear;
+}
+#v13-buff-pill {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  color: #fef9c3;
+  background: linear-gradient(90deg, rgba(234,88,12,0.88), rgba(217,119,6,0.88));
+  border: 1px solid rgba(254,240,138,0.75);
+  box-shadow: 0 0 14px rgba(251,191,36,0.45);
+}
+#v13-buff-pill.on { display: inline-flex; }
+#v13-drop-hint {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #bbf7d0;
+  background: rgba(6, 40, 24, 0.78);
+  border: 1px solid rgba(74, 222, 128, 0.55);
+}
+#v13-drop-hint.on { display: inline-flex; }
+/* Floating combat feedback popups */
+#v13-popups {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 43;
+  overflow: hidden;
+}
+.v13-pop {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  font-family: system-ui, -apple-system, 'Malgun Gothic', sans-serif;
+  font-weight: 900;
+  font-size: clamp(14px, 1.8vw, 22px);
+  letter-spacing: 0.6px;
+  color: #fde68a;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.92), 0 0 14px rgba(251,191,36,0.45);
+  animation: v13PopUp 0.95s cubic-bezier(0.2, 0.85, 0.25, 1) forwards;
+  white-space: nowrap;
+}
+.v13-pop.heal { color: #86efac; text-shadow: 0 2px 10px rgba(0,0,0,0.92), 0 0 14px rgba(34,197,94,0.6); }
+.v13-pop.gold { color: #7dd3fc; text-shadow: 0 2px 10px rgba(0,0,0,0.92), 0 0 14px rgba(56,189,248,0.6); }
+.v13-pop.over { color: #fed7aa; text-shadow: 0 2px 10px rgba(0,0,0,0.92), 0 0 18px rgba(249,115,22,0.8); }
+@keyframes v13PopUp {
+  0%   { opacity: 0; transform: translate(-50%, -20%) scale(0.72); }
+  14%  { opacity: 1; transform: translate(-50%, -58%) scale(1.12); }
+  100% { opacity: 0; transform: translate(-50%, -175%) scale(0.96); }
+}
+/* Micro-hitstop impact edge flash */
+#v13-hitflash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 41;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0) 56%, rgba(251,191,36,0.28) 100%);
+  transition: opacity 0.14s ease-out;
+}
+#v13-hitflash.on { opacity: 1; transition: none; }
+
+/* ===================== V13.0 QA FIX PASS — HUD 겹침·360 모달 스크롤·가독성 ===================== */
+/* (1) V13 진행 스트립: JS(v13PlaceProgress)가 상단 바·전술 바·미니맵 아래로 top을 계산한다 */
+#v13-progress { top: auto; min-width: clamp(140px, 16vw, 214px); }
+@media (max-width: 600px) {
+  #v13-progress {
+    left: 10px !important;
+    top: auto !important;
+    bottom: calc(140px + env(safe-area-inset-bottom, 0px)) !important;
+    min-width: 132px;
+  }
+  #v9-hp-txt, #v9-kill { font-size: 10.5px !important; }
+  #v9-stage-name { font-size: 11px !important; }
+  #v13-streak-label { font-size: 11px !important; }
+  #v13-buff-pill, #v13-drop-hint { font-size: 10.5px !important; }
+  #v13-streak-wrap { padding: 3px 9px; }
+}
+/* (2) 360x640 세로형: 시작 모달 내부 스크롤 제거 + 작은 글씨 확대 + '업그레이드' 줄바꿈 방지 */
+@media (max-width: 600px) and (orientation: portrait) {
+  .modal-bg { padding: 6px 8px !important; }
+  .v9-modal { max-height: calc(100dvh - 12px) !important; padding: 8px 12px 8px !important; border-radius: 14px !important; }
+  .v103-hero { aspect-ratio: 16 / 2.3 !important; min-height: 46px !important; max-height: 52px !important; margin: 0 0 3px !important; }
+  .v9-brand { font-size: 10px !important; letter-spacing: 2.6px !important; }
+  .v9-lang { margin: 1px 0 2px !important; }
+  .v9-lang button { padding: 3px 10px !important; font-size: 11px !important; }
+  .v9-title { font-size: 18px !important; margin: 1px 0 2px !important; line-height: 1.12 !important; }
+  .v9-subline { font-size: 11.5px !important; margin: 0 0 4px !important; line-height: 1.3 !important; }
+  .v10-rank-sec { margin: 0 0 4px !important; }
+  .v10-rank-h { font-size: 9.5px !important; margin: 0 0 2px !important; }
+  .v10-rank-row { gap: 4px !important; }
+  .v10-rank { padding: 3px 2px !important; font-size: 11px !important; border-radius: 8px !important; }
+  .v10-rank small { display: none !important; }
+  .v10-rank-desc { display: none !important; }
+  .v9-stat-row { margin: 0 0 4px !important; gap: 4px !important; }
+  .v9-stat { padding: 3px 5px !important; border-radius: 7px !important; }
+  .v9-stat i { font-size: 9.5px !important; letter-spacing: 0.2px !important; }
+  .v9-stat b { font-size: 14px !important; }
+  .v9-chips { margin: 0 0 4px !important; gap: 3px !important; }
+  .v9-chip { padding: 4px 1px !important; font-size: 9.5px !important; border-radius: 7px !important; }
+  .v9-chip b { font-size: 11px !important; }
+  .v9-chip small { font-size: 8.5px !important; }
+  .v98-modes { gap: 4px !important; margin: 2px 0 4px !important; }
+  .v98-mode { padding: 4px 7px !important; border-radius: 8px !important; }
+  .v98-mode b { font-size: 12px !important; }
+  .v98-mode small { font-size: 9.5px !important; margin-top: 1px !important; }
+  .v9-go { font-size: 16px !important; padding: 9px 12px !important; margin-top: 3px !important; }
+  .v9-mini-row { margin-top: 4px !important; gap: 3px !important; }
+  .v9-mini { padding: 6px 2px !important; font-size: 10px !important; white-space: nowrap !important; letter-spacing: -0.2px; }
+  .v9-hint-line { display: none !important; }
+}
+/* (3) 960x540 등 낮은 가로 화면: 컴팩트 모달 작은 글씨 가독성 상향 */
+@media (max-height: 580px) and (min-width: 600px) {
+  .v9-brand { font-size: 10.5px !important; }
+  .v9-lang button { font-size: 11.5px !important; }
+  .v9-stat { padding: 3px 8px !important; }
+  .v9-stat i { font-size: 10px !important; }
+  .v9-chip { font-size: 10px !important; }
+  .v9-chip small { font-size: 8.5px !important; }
+  .v98-mode b { font-size: 12px !important; }
+  .v98-mode small { font-size: 9.5px !important; }
+  .v9-mini { font-size: 11px !important; }
+}
+/* (4) 상단 바: 영문에서 'TACTICS'가 길어 좌측 스테이지 pill이 금색 칩과 겹치던 문제 — 좌측을 줄여 말줄임 */
+#v9-left { overflow: hidden; }
+#v9-stage-name { max-width: 100%; }
+/* (5) 조작 오버레이가 떠 있는 동안 하단 1줄 가이드가 겹치지 않게 잠시 숨김 */
+body:has(#v12-controls-ov.on) #v9-guide { opacity: 0 !important; }
 </style>
+
 </head>
 <body>
 <!-- ======================= V6.4 MILITARY ICON SPRITE ======================= -->
@@ -1907,7 +2195,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
 <div id="hud">
   <!-- 1. Unit status -->
   <div id="hud-status" class="panel">
-    <div class="tag" id="hud-mode-tag">CANON V12.2 · 대대전술 · 3개 중대</div>
+    <div class="tag" id="hud-mode-tag">CANON V13.0 · 대대전술 · 3개 중대</div>
     <div class="row">
       <span>아군 <strong id="hud-allies" class="cyan">0</strong></span>
       <span>적전차 <strong id="hud-etanks" class="red">0</strong></span>
@@ -2047,7 +2335,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
 
   <!-- 7. Keyboard hints -->
   <div id="hud-controls" class="panel controls">
-    <div class="tag" style="margin-bottom:3px;">V12.2 모바일 터치 조준·자동추적 — 탭 락온 · 엄지 조이스틱 · PBR 금속 반사 · 히트마커 · 유폭 연출</div>
+    <div class="tag" style="margin-bottom:3px;">V13.0 모바일 터치 조준·자동추적 — 탭 락온 · 엄지 조이스틱 · PBR 금속 반사 · 히트마커 · 유폭 연출</div>
     • <b>차체</b> <kbd>W/A/S/D</kbd>·<kbd>↑←↓→</kbd> 주행·선회 · <kbd>Y</kbd> 터보 · <kbd>P</kbd> 자율기동<br>
     • <b>포탑</b> 마우스 이동(락온 후) 또는 드래그 · <kbd>Q</kbd><kbd>E</kbd> 선회 · <kbd>R</kbd><kbd>F</kbd> 고저 · <kbd>U</kbd> 안정화 · <kbd>Tab</kbd> 락온<br>
     • <kbd>1</kbd>철갑 · <kbd>2</kbd>고폭 · <kbd>3</kbd>유도 · <kbd>4</kbd>기관 · <kbd>C</kbd> APS 요격 · <kbd>I</kbd> ECM 교란 · <kbd>L</kbd> 연막수리<br>
@@ -2217,7 +2505,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
         <button class="dr-btn quit" type="button" onclick="window._v9QuitToTitle()">기지로 복귀</button>
       </div>
     </div>
-    <p class="v9-hint-line">V12.2 글로벌/포털 에디션 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 1클릭 출격</p>
+    <p class="v9-hint-line">V13.0 글로벌/포털 에디션 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 1클릭 출격</p>
   </div>
 </div>
 
@@ -2231,7 +2519,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
       <img id="v103-hero-art" class="v103-hero-art" alt="" decoding="async">
       <div class="v103-hero-cap"><b>K2 흑표</b><span>120mm L/55 · 실전 투입</span></div>
     </div>
-    <div class="v9-brand">PROJECT CANON <b>V12.2</b></div>
+    <div class="v9-brand">PROJECT CANON <b>V13.0</b></div>
     <div class="v9-lang" id="v9-lang-title" role="group" aria-label="Language">
       <button type="button" data-lang="ko" onclick="window._v9Lang('ko')">KO</button>
       <button type="button" data-lang="en" onclick="window._v9Lang('en')">EN</button>
@@ -2270,7 +2558,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
       <button class="v9-mini" type="button" onclick="window._v98OpenRank()">랭킹</button>
       <button class="v9-mini" type="button" onclick="window._openSettings()">사운드</button>
     </div>
-    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V12.2 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영</p>
+    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V13.0 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영</p>
     <p id="modal-result" style="display:none; font-size:14px; font-weight:800;"></p>
   </div>
 </div>
@@ -2435,14 +2723,14 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
 <div id="gift-modal" class="modal-bg" style="display:none; z-index:75;">
   <div class="modal" style="max-width:520px;">
     <div class="tag">GIFT PACKAGING ENGINE · 1-FILE STANDALONE</div>
-    <h2 style="margin:6px 0 8px;"><svg class="ic lg"><use href="#i-gift"/></svg> V12.2 선물용 맞춤 게임 만들기</h2>
-    <p style="font-size:12.5px; color:#cbd5e1;">받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V12.2 전체가 담긴 단일 HTML 파일이 생성됩니다.</p>
+    <h2 style="margin:6px 0 8px;"><svg class="ic lg"><use href="#i-gift"/></svg> V13.0 선물용 맞춤 게임 만들기</h2>
+    <p style="font-size:12.5px; color:#cbd5e1;">받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V13.0 전체가 담긴 단일 HTML 파일이 생성됩니다.</p>
     <label style="font-size:12px; color:#94a3b8;">보내는 사람</label>
     <input id="gift-from" class="inp" value="대장님">
     <label style="font-size:12px; color:#94a3b8;">받는 사람</label>
     <input id="gift-to" class="inp" placeholder="받는 분 성함 또는 애칭">
     <label style="font-size:12px; color:#94a3b8;">선물 메시지</label>
-    <input id="gift-msg" class="inp" value="직접 기획·업그레이드한 연구 4호 V12.2 PBR 전장 전차 게임 선물합니다.">
+    <input id="gift-msg" class="inp" value="직접 기획·업그레이드한 연구 4호 V13.0 PBR 전장 전차 게임 선물합니다.">
     <button class="btn-start" onclick="window._downloadGiftFile()"><svg class="ic"><use href="#i-gift"/></svg> 맞춤 선물 게임 파일 (.html) 생성</button>
     <button class="hud-btn" style="width:100%; margin-top:8px; padding:9px;" onclick="document.getElementById('gift-modal').style.display='none'">닫기</button>
   </div>
@@ -2491,7 +2779,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
     a.click();
     URL.revokeObjectURL(a.href);
     document.getElementById('gift-modal').style.display = 'none';
-    showBanner(`'${meta.to}'님 전용 V12.2 선물 게임 HTML 다운로드 완료`, '#f472b6', 'gift');
+    showBanner(`'${meta.to}'님 전용 V13.0 선물 게임 HTML 다운로드 완료`, '#f472b6', 'gift');
   };
 
   // ============================================================================
@@ -7859,7 +8147,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
   //   · 계급별 보너스는 재장전·기동·포병 탄수·CAS 편대 수로 실제 전투에 반영된다
   // ---------------------------------------------------------------------------
   const V10 = {
-    version: 'V12.2',
+    version: 'V13.0',
     flankSide: 'left',          // 우회 버튼은 누를 때마다 좌/우를 번갈아 낸다
     lastFlankSide: 'left',
     lastOrder: '', lastEch: 'all', taps: 0,
@@ -8145,7 +8433,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
       if (key === 'battalion') setTimeout(() => comms.say('대대 포병지원반', '대대장 지휘 계통 접속. 155mm 화력 지원 대기.', { prio: true }), 2200);
       if (key === 'division') setTimeout(() => comms.say('사단 포병대대', '사단장 지휘 계통 접속. 포병대대·기계화·CAS 전력 배속 완료.', { prio: true }), 2200);
     } else {
-      document.getElementById('hud-mode-tag').textContent = `CANON V12.2 · ${isEN() ? R.tacEn : R.tac}`;
+      document.getElementById('hud-mode-tag').textContent = `CANON V13.0 · ${isEN() ? R.tacEn : R.tac}`;
     }
     try { v10SyncRank(); v10SyncBar(true); } catch (_) {}
   };
@@ -8749,7 +9037,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
       ctx.fillStyle = 'rgba(6,14,24,0.94)'; ctx.fillRect(12, state.tacH - 32, tw, 24);
       ctx.strokeStyle = 'rgba(56,189,248,0.32)'; ctx.strokeRect(12, state.tacH - 32, tw, 24);
       ctx.fillStyle = '#7dd3fc'; ctx.font = '800 9.5px Consolas, monospace'; ctx.textAlign = 'left';
-      ctx.fillText('PROJECT CANON V12.2 · 작전구역 380×350m · GRID 50m · 등고 0.75m', 19, state.tacH - 16);
+      ctx.fillText('PROJECT CANON V13.0 · 작전구역 380×350m · GRID 50m · 등고 0.75m', 19, state.tacH - 16);
     }
     ctx.restore();
     // 아군 포병 사거리 / CAS 범위
@@ -9302,7 +9590,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
     const R = RANKS[state.rank];
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
     const tag = document.getElementById('hud-mode-tag');
-    if (tag) tag.textContent = `CANON V12.2 · ${isEN() ? R.tacEn : R.tac} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
+    if (tag) tag.textContent = `CANON V13.0 · ${isEN() ? R.tacEn : R.tac} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
   }
   function spawnPhase(idx) { V9.spawnStage(idx); }
   function phaseRepair() {
@@ -9383,7 +9671,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
     state.ecmActive = 0; state.ecmCd = 0; state.ecmLocks = 0;
     state.jetSpawnTimer = 5.5; state.droneSpawnTimer = 3.5;
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
-    document.getElementById('hud-mode-tag').textContent = `CANON V12.2 · ${isEN() ? R.tacEn : R.tac} · ${echelon}`;
+    document.getElementById('hud-mode-tag').textContent = `CANON V13.0 · ${isEN() ? R.tacEn : R.tac} · ${echelon}`;
     document.getElementById('hud-echelon').textContent = echelon + (R.ifv ? ' + 기계화' : '');
     updateDriveUI();
     updateCmdUI();
@@ -10090,7 +10378,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
       // 2. 120mm 고폭(HEAT) — 성형작약, 도탄 없음 + 폭발 파편 피해
       if (state.heatCd > 0) return;
       state.heatCd = V71.reload.heat * v10ReloadMul();
-      state.recoil = 0.74; state.hullPitch += 0.062; state.screenShake = Math.max(state.screenShake, 0.36);
+      state.recoil = 0.74; state.hullPitch += 0.062; state.screenShake = Math.max(state.screenShake, 0.36); if (window.__v13FireKick) window.__v13FireKick(2.8);
       muzzleLight.intensity = 34; muzzleLight.distance = 68; muzzleCone.material.opacity = 0.55;
       spawnMainGunBlast(origin, dir, 1.06);
       setTimeout(() => { muzzleLight.intensity = 0; muzzleCone.material.opacity = 0; }, 105);
@@ -10103,7 +10391,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
     // 1. 120mm 철갑(APFSDS) — 기본 주력 무장, 고속 관통탄
     if (state.apCd > 0) return;
     state.apCd = V71.reload.ap * v10ReloadMul();
-    state.recoil = 0.70; state.hullPitch += 0.055; state.screenShake = Math.max(state.screenShake, 0.34);
+    state.recoil = 0.70; state.hullPitch += 0.055; state.screenShake = Math.max(state.screenShake, 0.34); if (window.__v13FireKick) window.__v13FireKick(2.4);
     muzzleLight.intensity = 30; muzzleLight.distance = 64; muzzleCone.material.opacity = 0.5;
     spawnMainGunBlast(origin, dir, 1.0);
     setTimeout(() => { muzzleLight.intensity = 0; muzzleCone.material.opacity = 0; }, 95);
@@ -10360,7 +10648,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
     if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') state.zoom = true;
   });
   window.addEventListener('keyup', (e) => { state.keys[e.code] = false; if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') state.zoom = false; });
-  window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); smokeFX.resize(); sparkFX.resize(); });
+  window.addEventListener('resize', () => { const w = Math.max(1, window.innerWidth), h = Math.max(1, window.innerHeight); camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); smokeFX.resize(); sparkFX.resize(); if (window.__v13OnResize) window.__v13OnResize(w, h); });
 
   // ============================================================================
   // 10. ALL-DOMAIN MAP RENDERERS + 전자전 모니터
@@ -10989,7 +11277,8 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
         camera.position.z += (Math.random() - 0.5) * s * 0.34;
         camera.rotation.z += (Math.random() - 0.5) * s * 0.024;   // 회전 흔들림 = 묵직한 충격
       }
-      const fovTarget = state.__orbit ? state.__orbit.fov : (state.introT > 0 ? V103.introFov : (state.zoom ? 26 : (state.camMode === 'fps' ? 46 : (state.camMode === 'cmd' ? 68 : 58))));
+      const _v13BaseFov = state.__orbit ? state.__orbit.fov : (state.introT > 0 ? V103.introFov : (state.zoom ? 26 : (state.camMode === 'fps' ? 46 : (state.camMode === 'cmd' ? 68 : 58))));
+      const fovTarget = (window.__v13ComputeFov ? window.__v13ComputeFov(_v13BaseFov) : _v13BaseFov);
       camera.fov += (fovTarget - camera.fov) * (state.introT > 0 ? 16 : 10) * dt; camera.updateProjectionMatrix();
 
       // Spawners
@@ -11790,7 +12079,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
   window.__v80 = () => {
     const gl = renderer.getContext();
     return {
-      version: 'V12.2',
+      version: 'V13.0',
       toneMapping: renderer.toneMapping === THREE.ACESFilmicToneMapping,
       toneMappingExposure: +renderer.toneMappingExposure.toFixed(3),
       shadowMapOn: renderer.shadowMap.enabled,
@@ -11903,7 +12192,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
     const lt = state.lockedTarget;
     const sol = (lt && lt.state === 'active') ? v81AimSolution(lt) : null;
     return {
-      version: 'V12.2',
+      version: 'V13.0',
       running: state.running, camMode: state.camMode, touchUI: document.body.classList.contains('touch-ui'),
       locked: lt ? lt.name : null,
       lockedHp: lt ? Math.round(lt.hp) : null,
@@ -13321,7 +13610,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
   window.__v9 = () => {
     const g = (id) => { const el = document.getElementById(id); if (!el) return null; const r = el.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), shown: getComputedStyle(el).display !== 'none' && r.width > 0 }; };
     return {
-      version: 'V12.2',
+      version: 'V13.0',
       paused: !!state.paused, pauseReason: state.pauseReason, adBreak: !!state.adBreak,
       running: !!state.running, phase: state.phase, stageIdx: state.stageIdx,
       hp: +state.hp.toFixed(1), kills: state.kills, score: state.score,
@@ -13348,7 +13637,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
   window.__v9AddGold = (n) => { v9Gold(Number(n) || 0); return V9SAVE.gold; };
   // V9.2 검증 훅 — 비산 포탑의 정지 상태와 신규 오디오/무전 주기를 읽기만 한다
   window.__v92 = () => ({
-    version: 'V12.2',
+    version: 'V13.0',
     turrets: flyingTurrets.map(ft => ({
       settled: !!ft.settled, bounces: ft.bounces || 0,
       y: +ft.mesh.position.y.toFixed(3),
@@ -13447,7 +13736,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
   };
   // V9.3 검증 훅 — 무전 음성 클립 로드 상태·재생 이력·필터 체인을 읽고 직접 호출한다 (V9.4 호환)
   window.__v93 = () => ({
-    version: 'V12.2',
+    version: 'V13.0',
     clips: {
       total: RADIO_CLIPS.length, ready: audio.radioReady, fail: audio.radioFail,
       have: RADIO_CLIPS.filter(n => !!audio.radioBufs[n]),
@@ -13463,7 +13752,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
   window.__v93Match = (t) => radioTagFor(t, null);
   // V9.4 검증 훅 — 상황별 클립 풀·반복 방지 이력·교신 호흡을 읽는다
   window.__v94 = () => ({
-    version: 'V12.2',
+    version: 'V13.0',
     pool: Object.keys(RADIO_POOL).reduce((o, k) => { o[k] = RADIO_POOL[k].slice(); return o; }, {}),
     poolSizes: Object.keys(RADIO_POOL).reduce((o, k) => { o[k] = RADIO_POOL[k].length; return o; }, {}),
     total: RADIO_CLIPS.length,
@@ -13580,7 +13869,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
   //   포털 SDK <script> 를 섞지 않는다 — window.__PORTAL_ADAPTER__ 주입 슬롯과
   //   어댑터(V9ADS)만 두고, 포털 제출용 SDK 연동은 포털별 분리 빌드(build_portals.py)에서 한다.
   // ============================================================================
-  let CANON_LANG = 'ko';
+  let CANON_LANG = (typeof navigator !== 'undefined' && /^ko/i.test(navigator.language || '')) ? 'ko' : 'en';
   try { const _lg = localStorage.getItem('canon_lang'); if (_lg === 'en' || _lg === 'ko') CANON_LANG = _lg; } catch (_) {}
   function isEN() { return CANON_LANG === 'en'; }
   function T(ko, en) { return (CANON_LANG === 'en' && en != null) ? en : ko; }
@@ -13605,9 +13894,9 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
     '보유 골드': 'GOLD', '최고 점수': 'BEST SCORE', '주포 화력': 'MAIN GUN', '주포 관통력': 'GUN PENETRATION', '누적 격파': 'TOTAL KILLS',
     '클리어한 단계부터 바로 시작할 수 있습니다': 'Cleared stages can be started directly',
     '출격하기': 'DEPLOY', '업그레이드': 'UPGRADE', '전술/설정': 'TACTICS', '사운드': 'AUDIO',
-    '연구 4호 V9.4 · 무전 반복 제거 · 상용 1차 빌드': 'PROJECT CANON V12.2 · KO/EN · 4 tank skins · star records',
-    '연구 4호 V12.2 · 한/영 · 스킨 · 별점 기록': 'PROJECT CANON V12.2 · KO/EN · 4 tank skins · star records',
-    '연구 4호 V12.2 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영': 'PROJECT CANON V12.2 · cinematic K2 · real cannon & division 2P · KO/EN',
+    '연구 4호 V9.4 · 무전 반복 제거 · 상용 1차 빌드': 'PROJECT CANON V13.0 · KO/EN · 4 tank skins · star records',
+    '연구 4호 V13.0 · 한/영 · 스킨 · 별점 기록': 'PROJECT CANON V13.0 · KO/EN · 4 tank skins · star records',
+    '연구 4호 V13.0 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영': 'PROJECT CANON V13.0 · cinematic K2 · real cannon & division 2P · KO/EN',
     // HUD
     '전술': 'TACTICS', '포격': 'ARTY', '요격': 'APS', '연막': 'SMOKE', '발사': 'FIRE',
     'APS 요격!': 'APS INTERCEPT!', 'APS 요격': 'APS intercept',
@@ -13628,7 +13917,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
     '· 대규모 기갑 기동 대서사': '· large-scale armor offensive',
     '적': 'Enemy', '5~8대': '5–8 tanks', '11~14대': '11–14 tanks', '20대': '20 tanks',
     'V9.4 상용 1차 빌드 — 5단계 캠페인 · 4종 업그레이드 · 보상형 광고는 판 종료 시에만':
-      'V12.2 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
+      'V13.0 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
     // 조작 버튼 (드로어로 이동)
     '3인칭 [V]': '3rd person [V]', '1인칭': '1st person', '탑뷰': 'Top view', '지휘 부감': 'Command view',
     '시점': 'CAM', '자율기동 ON [P]': 'Auto-drive ON [P]', '자율기동 OFF [P]': 'Auto-drive OFF [P]', '자율': 'AUTO', '자동방어 ON [T]': 'Auto-defense ON [T]',
@@ -13661,8 +13950,8 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
     '권한없음': 'NO AUTHORITY', 'CAS(사단전술)': 'CAS (Div tactics)', 'CAS(사단장)': 'CAS (Division CO)',
     '120mm 철갑(APFSDS)': '120mm APFSDS', '120mm 고폭(HEAT)': '120mm HEAT',
     'ATGM 유도탄': 'ATGM missile', '30mm 기관포': '30mm autocannon',
-    'V12.2 글로벌/포털 에디션 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 1클릭 출격':
-      'V12.2 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
+    'V13.0 글로벌/포털 에디션 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 1클릭 출격':
+      'V13.0 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
     // 상점
     '내 전차 업그레이드': 'TANK UPGRADES', '전차 기종 · 스킨': 'TANK MODEL · SKIN', '닫기': 'CLOSE',
     '최대': 'MAX', '장착': 'EQUIP', '장착됨': 'EQUIPPED', '해금': 'UNLOCK',
@@ -13693,9 +13982,9 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
     '마우스 포탑 조준 감도': 'Turret aim sensitivity', '화면 터치 조이스틱 표시': 'Show touch joystick',
     '설정 저장 및 전투 복귀': 'SAVE & RETURN',
     // 선물
-    'V12.2 선물용 맞춤 게임 만들기': 'Make a gift build', '보내는 사람': 'From', '받는 사람': 'To',
+    'V13.0 선물용 맞춤 게임 만들기': 'Make a gift build', '보내는 사람': 'From', '받는 사람': 'To',
     '선물 메시지': 'Message', '맞춤 선물 게임 파일 (.html) 생성': 'CREATE GIFT FILE (.html)',
-    '받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V12.2 전체가 담긴 단일 HTML 파일이 생성됩니다.':
+    '받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V13.0 전체가 담긴 단일 HTML 파일이 생성됩니다.':
       'Enter a name and message to generate a single self-contained HTML file.',
     // 전투 토스트 (자주 뜨는 것)
     '전 부대 기동 총돌격 명령 하달': 'All units — full charge ordered', '전 부대 전술 방어 기동 전환': 'All units — defensive maneuver',
@@ -13849,7 +14138,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
 
   // 영문 조작 안내 패널
   const CTRL_EN_HTML = ''
-    + '<div class="tag" style="margin-bottom:3px;">V12.2 MOBILE TOUCH AIM &amp; AUTO-TRACK — tap to lock · thumb stick · PBR metal · hit markers · blast chain</div>'
+    + '<div class="tag" style="margin-bottom:3px;">V13.0 MOBILE TOUCH AIM &amp; AUTO-TRACK — tap to lock · thumb stick · PBR metal · hit markers · blast chain</div>'
     + '• <b>Hull</b> <kbd>W/A/S/D</kbd>·<kbd>↑←↓→</kbd> drive / turn · <kbd>Y</kbd> turbo · <kbd>P</kbd> auto-drive<br>'
     + '• <b>Turret</b> mouse look (after lock) or drag · <kbd>Q</kbd><kbd>E</kbd> traverse · <kbd>R</kbd><kbd>F</kbd> elevate · <kbd>U</kbd> stabilizer · <kbd>Tab</kbd> lock-on<br>'
     + '• <kbd>1</kbd> AP · <kbd>2</kbd> HEAT · <kbd>3</kbd> ATGM · <kbd>4</kbd> autocannon · <kbd>C</kbd> APS · <kbd>I</kbd> ECM jam · <kbd>L</kbd> smoke repair<br>'
@@ -14186,8 +14475,8 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
     document.documentElement.setAttribute('lang', CANON_LANG);
     // V10.5: 글로벌 포털 심사 대응 — 브라우저 탭 제목도 언어에 맞춰 바꾼다
     document.title = isEN()
-      ? 'PROJECT CANON V12.2 — 3D Tank Combat'
-      : 'PROJECT CANON V12.2 — K2 흑표 실전 3D 전차전';
+      ? 'PROJECT CANON V13.0 — 3D Tank Combat'
+      : 'PROJECT CANON V13.0 — K2 흑표 실전 3D 전차전';
     document.body.classList.toggle('lang-en', isEN());
     const ctl = document.getElementById('hud-controls');
     if (ctl) {
@@ -14225,7 +14514,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
   window._v9ToggleLang = () => applyLang(isEN() ? 'ko' : 'en');
   window._v9SetLang = (l) => applyLang(l, true);
   window.__v95 = () => ({
-    version: 'V12.2', lang: CANON_LANG, savedLang: (() => { try { return localStorage.getItem('canon_lang'); } catch (_) { return null; } })(),
+    version: 'V13.0', lang: CANON_LANG, savedLang: (() => { try { return localStorage.getItem('canon_lang'); } catch (_) { return null; } })(),
     skin: V9SAVE.skin, ownedSkins: (V9SAVE.ownedSkins || []).slice(),
     stars: (V9SAVE.stars || []).slice(), totalKills: V9SAVE.totalKills | 0,
     onboarded: (() => { try { return localStorage.getItem('canon_onboarded') === '1'; } catch (_) { return false; } })(),
@@ -14247,7 +14536,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
   //         서버는 순수 중계만 하고, 규칙·피해 판정은 각 클라이언트가 한다.
   // ============================================================================
   const V98 = {
-    version: 'V12.2',
+    version: 'V13.0',
     mode: 'campaign',                        // campaign | endless | coop | pvp
     bases: ['https://canon-coop.pages.dev', 'https://canon-coop.tk-cho6902.workers.dev'],
     net: {
@@ -15407,7 +15696,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
   const _v98OnKill = V9.onKill;
   V9.onKill = (u, by) => {
     _v98OnKill(u, by);
-    if (by && V98.mode !== 'campaign') v98ComboHit();
+    if (by) { v98ComboHit(); if (window.__v13OnKill) window.__v13OnKill(u, by); }
   };
   // (3) 판 종료 → 모드별 리포트
   const _v98OnBattleEnd = V9.onBattleEnd;
@@ -15636,7 +15925,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
   //   · 명령: 시계 방향 타겟팅(차체 정면 12시) · 철갑탄/발사 · 집중 포격 · 해치 시점 · 기동 보조
   // ============================================================================
   const V99 = {
-    version: 'V12.2',
+    version: 'V13.0',
     on: false, listening: false, continuous: false, ptt: false, rec: null,
     denied: false, lastHeard: '', lastReply: '', lastCmd: null, lastAt: 0,
     target: null, aimYaw: null, dirHours: null, slewFast: 0, drive: null,
@@ -16659,7 +16948,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
   }
   // V11.0 읽기 전용 검증 훅 — 인트로 컷씬 · 아틀라스 · 렌즈플레어 · 노을 색보정 상태
   window.__v110 = () => ({
-    version: state.version || 'V12.2',
+    version: state.version || 'V13.0',
     assets: Object.assign({}, V110_ASSETS),
     intro: {
       armed: !!V110.arm, playing: !!V110.playing, ending: !!V110.ending, wantOnboard: !!V110.wantOnboard,
@@ -16695,7 +16984,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
   // V10.5 읽기 전용 검증 훅
   // V10.5 읽기 전용 검증 훅 — 그래픽 재료·조명·안개 상태
   window.__v105 = () => ({
-    version: 'V12.2',
+    version: 'V13.0',
     tex: { loaded: Object.assign({}, V105.loaded), skySpanDeg: V105.skySpanDeg, skyCenterU: V105.skyCenterU,
            skyRepeat: V105.skyRepeat || null, skyOffset: V105.skyOffset != null ? V105.skyOffset : null,
            skyRepeatY: V105.skyRepeatY || null, skyOffsetY: V105.skyOffsetY != null ? V105.skyOffsetY : null,
@@ -16732,6 +17021,22 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
     shellCount: V103.shells.length
   });
 
+  // V13.0 FIX: V13 업그레이드 모듈(별도 스크립트)은 메인 IIFE 스코프에 닿지 못하므로
+  // 내부 상태·함수를 읽기 전용 브리지로 노출한다(브리지가 없어 V13 신규 기능이
+  // 런타임에서 전부 no-op이 되던 결함 수정).
+  window.__V13Bridge = {
+    get scene() { return scene; },
+    get state() { return state; },
+    get playerRoot() { return playerRoot; },
+    get V98() { return V98; },
+    get V72() { return V72; },
+    get audio() { return audio; },
+    fire: firePlayerWeapon,
+    terrainHeight: terrainHeight,
+    v9Gold: v9Gold,
+    getLang: () => CANON_LANG,
+  };
+
   v9Boot();
 
   animate(performance.now());
@@ -16761,6 +17066,424 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
       return !!(c.ech || c.tac || c.cas || c.rankSw);
     } catch (_) { return false; }
   };
+})();
+</script>
+
+<div id="v13-progress" aria-hidden="true">
+  <div id="v13-streak-wrap">
+    <span id="v13-streak-label">2× COMBO</span>
+    <span id="v13-streak-bar"><i id="v13-streak-fill"></i></span>
+  </div>
+  <div id="v13-buff-pill">⚡ OVERCHARGE</div>
+  <div id="v13-drop-hint">📦 SUPPLY DROP</div>
+</div>
+<div id="v13-popups" aria-hidden="true"></div>
+<div id="v13-hitflash" aria-hidden="true"></div>
+<script>
+// ===================== PROJECT CANON V13.0 UPGRADE MODULE =====================
+// Addresses:
+// 1. Full-frame responsive scaling (dynamic aspect FOV + ResizeObserver + visualViewport)
+// 2. Crisp combat UX (recoil FOV punch, micro-hitstop flash, firing buffer, floating popups)
+// 3. Progression & depth (campaign combo streak + reload buff, 3D battlefield supply crates)
+(function () {
+  'use strict';
+  const V13 = {
+    version: 'V13.0',
+    fovKick: 0,
+    overchargeT: 0,
+    drops: [],
+    cratesCollected: 0,
+    bestScore: 0,
+    maxCombo: 0,
+    lastDropKill: 0,
+    fireBufferUntil: 0,
+    lastLoopT: performance.now(),
+    hitflashTimer: 0,
+    active: true,
+    dropGroup: null,
+  };
+  window.__V13 = V13;
+
+  // V13.0 fix: the main game script runs inside its own IIFE, so `scene`, `state`, `V98`,
+  // `playerRoot`, `firePlayerWeapon`, `terrainHeight`, `v9Gold`, `audio`, `CANON_LANG` are
+  // not visible from this separate script. The main script now publishes them through
+  // window.__V13Bridge; every lookup goes through bridge() below.
+  function bridge() { return window.__V13Bridge || null; }
+  function bState() { const b = bridge(); return b ? b.state : null; }
+  function bV98() { const b = bridge(); return b ? b.V98 : null; }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem('canon_v13_stats') || '{}');
+    if (saved.bestScore) V13.bestScore = Number(saved.bestScore) || 0;
+    if (saved.maxCombo) V13.maxCombo = Number(saved.maxCombo) || 0;
+    if (saved.cratesCollected) V13.cratesCollected = Number(saved.cratesCollected) || 0;
+  } catch (_) {}
+
+  function saveV13() {
+    try {
+      localStorage.setItem('canon_v13_stats', JSON.stringify({
+        bestScore: V13.bestScore,
+        maxCombo: V13.maxCombo,
+        cratesCollected: V13.cratesCollected,
+      }));
+    } catch (_) {}
+  }
+
+  function isEn() {
+    try {
+      const b = bridge();
+      if (b && typeof b.getLang === 'function') return b.getLang() === 'en';
+      return typeof CANON_LANG !== 'undefined' && CANON_LANG === 'en';
+    } catch (_) { return true; }
+  }
+
+  // ---- 1. Dynamic Responsive FOV (fixes small play area on portrait & fills desktop frames) ----
+  window.__v13ComputeFov = function (baseFov) {
+    const w = Math.max(1, window.innerWidth);
+    const h = Math.max(1, window.innerHeight);
+    const aspect = w / h;
+    let target = baseFov;
+    if (aspect < 1.25) {
+      // Widen vertical FOV on portrait/square viewports so horizontal sightlines stay generous
+      const boost = Math.min(20, (1.25 - aspect) * 26);
+      target += boost;
+    } else if (aspect > 1.9) {
+      target = Math.max(46, target - Math.min(6, (aspect - 1.9) * 8));
+    }
+    return target + V13.fovKick;
+  };
+
+  window.__v13FireKick = function (deg) {
+    V13.fovKick = Math.min(4.2, Math.max(V13.fovKick, deg || 2.5));
+  };
+
+  window.__v13OnResize = function (w, h) {
+    document.documentElement.style.setProperty('--v13-vw', w + 'px');
+    document.documentElement.style.setProperty('--v13-vh', h + 'px');
+    document.body.classList.toggle('v13-portrait', h > w);
+    document.body.classList.toggle('v13-compact', h <= 560 && w >= 560);
+    v13PlaceProgress();
+  };
+  window.__v13OnResize(window.innerWidth, window.innerHeight);
+
+  // V13.0 FIX: 좌측 상단 진행 스트립을 실제 HUD(상단 바·전술 바·미니맵) 아래로 배치해 겹침 제거.
+  // (<=600px 세로형은 CSS 미디어 규칙이 하단 좌측 조이스틱 위로 고정한다.)
+  function v13PlaceProgress() {
+    const el = document.getElementById('v13-progress');
+    if (!el) return;
+    if (window.innerWidth <= 600) {
+      el.style.top = ''; el.style.left = ''; el.style.bottom = '';
+      return;
+    }
+    const visR = (id) => {
+      const x = document.getElementById(id);
+      if (!x) return null;
+      const cs = getComputedStyle(x);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.01) return null;
+      const r = x.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 ? r : null;
+    };
+    let b = 48;
+    const t = visR('v9-top'); if (t) b = Math.max(b, t.bottom);
+    const tc = visR('v10-tac-bar'); if (tc) b = Math.max(b, tc.bottom);
+    const mm = visR('minimap-box'); if (mm) b = Math.max(b, mm.bottom);
+    el.style.bottom = 'auto';
+    el.style.top = Math.round(b + 6) + 'px';
+    el.style.left = Math.round(Math.max(10, Math.min(24, window.innerWidth * 0.015))) + 'px';
+  }
+  window.__v13PlaceProgress = v13PlaceProgress;
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', () => {
+      window.dispatchEvent(new Event('resize'));
+    });
+  }
+
+  // ---- 2. Floating Popups & Impact Flash ----
+  function spawnPopup(text, cls, offsetX) {
+    const host = document.getElementById('v13-popups');
+    if (!host) return;
+    const el = document.createElement('div');
+    el.className = 'v13-pop' + (cls ? ' ' + cls : '');
+    el.textContent = text;
+    if (offsetX) el.style.left = `calc(50% + ${offsetX}px)`;
+    host.appendChild(el);
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 980);
+  }
+  V13.popup = spawnPopup;
+
+  function triggerHitflash() {
+    const fl = document.getElementById('v13-hitflash');
+    if (!fl) return;
+    fl.classList.add('on');
+    clearTimeout(V13.hitflashTimer);
+    V13.hitflashTimer = setTimeout(() => fl.classList.remove('on'), 120);
+  }
+
+  // ---- 3. 3D Battlefield Supply Crates ----
+  function ensureDropGroup() {
+    if (V13.dropGroup) return V13.dropGroup;
+    const b = bridge();
+    const sc = b ? b.scene : (typeof scene !== 'undefined' ? scene : null);
+    if (sc && typeof THREE !== 'undefined') {
+      V13.dropGroup = new THREE.Group();
+      V13.dropGroup.name = 'v13_supply_drops';
+      sc.add(V13.dropGroup);
+    }
+    return V13.dropGroup;
+  }
+
+  function spawnSupplyCrate(pos, forcedKind) {
+    const grp = ensureDropGroup();
+    if (!grp || !pos || typeof THREE === 'undefined') return;
+    if (V13.drops.length >= 6) return;
+    const roll = Math.random();
+    const kind = forcedKind || (roll < 0.45 ? 'repair' : (roll < 0.78 ? 'overcharge' : 'gold'));
+    const color = kind === 'repair' ? 0x22c55e : (kind === 'overcharge' ? 0xfbbf24 : 0x38bdf8);
+
+    const holder = new THREE.Group();
+    const gx = pos.x + (Math.random() - 0.5) * 4;
+    const gz = pos.z + (Math.random() - 0.5) * 4;
+    const b = bridge();
+    const th = b && typeof b.terrainHeight === 'function' ? b.terrainHeight : (typeof terrainHeight === 'function' ? terrainHeight : null);
+    const gy = th ? th(gx, gz) : 0;
+    holder.position.set(gx, gy + 1.1, gz);
+
+    const boxGeo = new THREE.BoxGeometry(1.45, 1.05, 1.45);
+    const boxMat = new THREE.MeshStandardMaterial({
+      color: color,
+      emissive: color,
+      emissiveIntensity: 0.55,
+      metalness: 0.35,
+      roughness: 0.3,
+    });
+    const crate = new THREE.Mesh(boxGeo, boxMat);
+    holder.add(crate);
+
+    const ringGeo = new THREE.RingGeometry(1.8, 2.35, 24);
+    ringGeo.rotateX(-Math.PI / 2);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: color,
+      transparent: true,
+      opacity: 0.72,
+      side: THREE.DoubleSide,
+    });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.position.y = -0.85;
+    holder.add(ring);
+
+    const beamGeo = new THREE.CylinderGeometry(0.18, 0.75, 14, 10, 1, true);
+    const beamMat = new THREE.MeshBasicMaterial({
+      color: color,
+      transparent: true,
+      opacity: 0.22,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const beam = new THREE.Mesh(beamGeo, beamMat);
+    beam.position.y = 7;
+    holder.add(beam);
+
+    grp.add(holder);
+    V13.drops.push({ kind, holder, crate, ring, baseY: gy + 1.1, life: 28, phase: Math.random() * 6.28 });
+  }
+  V13.spawnCrate = spawnSupplyCrate;
+
+  function applySupplyCrate(drop) {
+    V13.cratesCollected++;
+    triggerHitflash();
+    const b = bridge();
+    const st = bState();
+    const v98 = bV98();
+    if (drop.kind === 'repair') {
+      if (st) st.hp = Math.min(100, (st.hp || 0) + 22);
+      spawnPopup(isEn() ? 'REPAIR +22%' : '긴급 수리 +22%', 'heal', (Math.random() - 0.5) * 40);
+    } else if (drop.kind === 'overcharge') {
+      V13.overchargeT = Math.max(V13.overchargeT, 6.5);
+      if (st) {
+        st.apCd = Math.min(st.apCd || 0, 0.15);
+        st.heatCd = Math.min(st.heatCd || 0, 0.15);
+        st.apsCd = 0;
+        if (b && b.V72 && b.V72.aps) st.apsAmmo = Math.max(st.apsAmmo || 0, b.V72.aps.max);
+      }
+      spawnPopup(isEn() ? 'OVERCHARGE 6.5s!' : '과충전 6.5초!', 'over', (Math.random() - 0.5) * 40);
+    } else {
+      const bonus = 45 + Math.floor(Math.random() * 46);
+      try { if (b && typeof b.v9Gold === 'function') b.v9Gold(bonus); } catch (_) {}
+      try { if (v98 && v98.combo && v98.combo.n > 0) v98.combo.t = performance.now(); } catch (_) {}
+      spawnPopup(isEn() ? `WAR CHEST +${bonus} G` : `보급 상자 +${bonus} G`, 'gold', (Math.random() - 0.5) * 40);
+    }
+    try { if (b && b.audio && b.audio.playHitmarker) b.audio.playHitmarker('kill'); } catch (_) {}
+    saveV13();
+  }
+
+  // ---- 4. Kill Hook: Popups, Hitflash, Best Score, Supply Crates ----
+  window.__v13OnKill = function (u, by) {
+    triggerHitflash();
+    V13.fovKick = Math.max(V13.fovKick, 1.8);
+    let comboMult = 1;
+    let comboN = 0;
+    const st = bState();
+    const v98 = bV98();
+    try {
+      if (v98 && v98.combo) {
+        comboN = v98.combo.n || 0;
+        comboMult = v98.combo.mult || 1;
+        if (comboN > V13.maxCombo) V13.maxCombo = comboN;
+      }
+      if (st && (st.score || 0) > V13.bestScore) {
+        V13.bestScore = st.score;
+      }
+    } catch (_) {}
+
+    const pts = Math.round(100 * comboMult);
+    const label = comboMult > 1
+      ? (isEn() ? `+${pts}  (${comboMult}×)` : `+${pts}  (${comboMult}×)`)
+      : `+${pts}`;
+    spawnPopup(label, comboMult >= 3 ? 'over' : '', (Math.random() - 0.5) * 80);
+
+    // Drop supply crate every ~3 kills or 40% chance on elites/bosses
+    const isBoss = u && (u.isBoss || u.type === 'boss' || u.rank === 'boss');
+    const killCount = (st ? (st.kills || 0) : 0);
+    // V13.0 FIX: 적 유닛은 `mesh`가 아니라 `root`(THREE.Group)에 위치가 있다 — 잘못된 속성 참조로
+    // 보급 상자가 한 번도 드랍되지 않던 결함 수정.
+    const pos = u && u.root && u.root.position ? u.root.position
+      : (u && u.mesh && u.mesh.position ? u.mesh.position
+      : (u && u.position ? u.position : null));
+    if (pos && (isBoss || killCount - V13.lastDropKill >= 3 || Math.random() < 0.34)) {
+      V13.lastDropKill = killCount;
+      spawnSupplyCrate(pos, isBoss ? 'overcharge' : null);
+    }
+    saveV13();
+  };
+
+  // ---- 5. Input Buffer for snappier firing ----
+  window.addEventListener('pointerdown', (e) => {
+    if (e.target && e.target.id === 'touch-fire') {
+      V13.fireBufferUntil = performance.now() + 140;
+    }
+  }, true);
+  window.addEventListener('keydown', (e) => {
+    const st = bState();
+    if (e.code === 'Space' && st && st.running && !st.paused) {
+      V13.fireBufferUntil = performance.now() + 140;
+    }
+  }, true);
+
+  // ---- 6. Frame Tick (smooth FOV decay, overcharge reload buff, crate animation & pickup, HUD bar) ----
+  function v13Tick(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - V13.lastLoopT) / 1000));
+    V13.lastLoopT = now;
+    V13._tickN = (V13._tickN || 0) + 1;
+    const _bcls = document.body.className;
+    if (_bcls !== V13._lastBodyCls || (V13._tickN % 45) === 0) {
+      V13._lastBodyCls = _bcls;
+      v13PlaceProgress();
+    }
+
+    // Smooth FOV kick decay
+    if (V13.fovKick > 0.01) V13.fovKick *= Math.exp(-9.5 * dt);
+    else V13.fovKick = 0;
+
+    // Overcharge & Combo Reload Speed Boost
+    let streakMult = 1;
+    let streakN = 0;
+    let streakAge = 9999;
+    const b = bridge();
+    const st = bState();
+    const v98 = bV98();
+    try {
+      if (v98 && v98.combo) {
+        streakN = v98.combo.n || 0;
+        streakMult = v98.combo.mult || 1;
+        streakAge = performance.now() - (v98.combo.t || 0);
+      }
+    } catch (_) {}
+
+    if (V13.overchargeT > 0) V13.overchargeT = Math.max(0, V13.overchargeT - dt);
+
+    if (st && st.running && !st.paused) {
+      let extraDecay = 0;
+      if (V13.overchargeT > 0) extraDecay += 0.55;
+      if (streakMult >= 5) extraDecay += 0.28;
+      else if (streakMult >= 3) extraDecay += 0.16;
+      if (extraDecay > 0) {
+        st.apCd = Math.max(0, (st.apCd || 0) - dt * extraDecay);
+        st.heatCd = Math.max(0, (st.heatCd || 0) - dt * extraDecay);
+        st.missileCd = Math.max(0, (st.missileCd || 0) - dt * extraDecay);
+      }
+      // Buffered fire execution when reload finishes
+      if (now < V13.fireBufferUntil && (st.apCd || 0) <= 0.001 && (st.heatCd || 0) <= 0.001) {
+        if (b && typeof b.fire === 'function') {
+          try { b.fire(); V13.fireBufferUntil = 0; } catch (_) {}
+        }
+      }
+      // Update 3D supply crates & pickup check
+      const pPos = (b && b.playerRoot) ? b.playerRoot.position : null;
+      for (let i = V13.drops.length - 1; i >= 0; i--) {
+        const d = V13.drops[i];
+        d.life -= dt;
+        d.phase += dt * 3.0;
+        d.crate.rotation.y += dt * 1.9;
+        d.holder.position.y = d.baseY + Math.sin(d.phase) * 0.28;
+        const s = 0.92 + Math.sin(d.phase * 1.6) * 0.14;
+        d.ring.scale.set(s, s, 1);
+
+        let collected = false;
+        if (pPos) {
+          const dx = d.holder.position.x - pPos.x;
+          const dz = d.holder.position.z - pPos.z;
+          if (dx * dx + dz * dz < 11 * 11) {
+            applySupplyCrate(d);
+            collected = true;
+          }
+        }
+        if (collected || d.life <= 0) {
+          if (V13.dropGroup) V13.dropGroup.remove(d.holder);
+          V13.drops.splice(i, 1);
+        }
+      }
+    }
+
+    // Update sleek V13 HUD strip
+    const sw = document.getElementById('v13-streak-wrap');
+    const sl = document.getElementById('v13-streak-label');
+    const sf = document.getElementById('v13-streak-fill');
+    if (sw && sl && sf) {
+      if (streakN >= 2 && streakAge < 4000) {
+        sw.classList.add('on');
+        sl.textContent = isEn() ? `${streakMult}× COMBO (${streakN})` : `${streakMult}× 콤보 (${streakN})`;
+        sf.style.width = Math.max(0, Math.min(100, (1 - streakAge / 4000) * 100)).toFixed(1) + '%';
+      } else {
+        sw.classList.remove('on');
+      }
+    }
+    const bp = document.getElementById('v13-buff-pill');
+    if (bp) {
+      if (V13.overchargeT > 0.05) {
+        bp.classList.add('on');
+        bp.textContent = isEn()
+          ? `⚡ OVERCHARGE ${V13.overchargeT.toFixed(1)}s`
+          : `⚡ 과충전 ${V13.overchargeT.toFixed(1)}초`;
+      } else {
+        bp.classList.remove('on');
+      }
+    }
+    const dh = document.getElementById('v13-drop-hint');
+    if (dh) {
+      if (V13.drops.length > 0) {
+        dh.classList.add('on');
+        dh.textContent = isEn()
+          ? `📦 ${V13.drops.length} SUPPLY DROP${V13.drops.length > 1 ? 'S' : ''}`
+          : `📦 보급 상자 ${V13.drops.length}개`;
+      } else {
+        dh.classList.remove('on');
+      }
+    }
+
+    requestAnimationFrame(v13Tick);
+  }
+  requestAnimationFrame(v13Tick);
 })();
 </script>
 </body>
