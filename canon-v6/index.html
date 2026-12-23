@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="icon" href="data:,"><!-- V10.5: favicon 요청 404 제거 (콘솔 오류 0) -->
-<title>PROJECT CANON V13.3 — K2 Tank Commander · Responsive 3D Combat</title>
+<title>PROJECT CANON V13.4 — K2 Tank Commander · Responsive 3D Combat</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -1366,7 +1366,7 @@
     align-self: flex-start; }
   #v98-wave.on { display: inline-flex; }
   #v98-wave b { font-size: 12px; color: #fed7aa; }
-  /* V13.3: 콤보 배너는 조준경 중앙을 비우고 상단 바 바로 아래(중앙)에 놓는다 */
+  /* V13.4: 콤보 배너는 조준경 중앙을 비우고 상단 바 바로 아래(중앙)에 놓는다 */
   #v98-combo { position: fixed; left: 50%; top: clamp(58px, 9.5vh, 92px); transform: translate(-50%,0) scale(.72); z-index: 44;
     opacity: 0; font-size: clamp(22px, 7vw, 34px); font-weight: 900; letter-spacing: .5px; color: #fde68a;
     text-shadow: 0 0 18px rgba(251,191,36,.9), 0 3px 12px #000; pointer-events: none; text-align: center;
@@ -1690,7 +1690,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
   .v9-mini { padding: 5px 4px !important; font-size: 10.5px !important; }
 }
 
-/* ===================== V13.3 FULL-FRAME RESPONSIVE SCALING & UX ===================== */
+/* ===================== V13.4 FULL-FRAME RESPONSIVE SCALING & UX ===================== */
 html, body {
   width: 100vw !important;
   width: 100dvw !important;
@@ -1868,7 +1868,7 @@ body.v9-play #v13-progress { display: flex; }
   border: 1px solid rgba(74, 222, 128, 0.55);
 }
 #v13-drop-hint.on { display: inline-flex; }
-/* Floating combat feedback popups — V13.3: 중앙 4중 겹침 제거, 우측 킬피드 세로 스택(최대 3개) */
+/* Floating combat feedback popups — V13.4: 중앙 4중 겹침 제거, 우측 킬피드 세로 스택(최대 3개) */
 #v13-popups {
   position: fixed;
   right: clamp(10px, 1.8vw, 28px);
@@ -1923,7 +1923,7 @@ body.v9-play #v13-progress { display: flex; }
 }
 #v13-hitflash.on { opacity: 1; transition: none; }
 
-/* ===================== V13.3 QA FIX PASS — HUD 겹침·360 모달 스크롤·가독성 ===================== */
+/* ===================== V13.4 QA FIX PASS — HUD 겹침·360 모달 스크롤·가독성 ===================== */
 /* (1) V13 진행 스트립: JS(v13PlaceProgress)가 상단 바·전술 바·미니맵 아래로 top을 계산한다 */
 #v13-progress { top: auto; min-width: clamp(140px, 16vw, 214px); }
 @media (max-width: 600px) {
@@ -1991,7 +1991,7 @@ body.v9-play #v13-progress { display: flex; }
 body:has(#v12-controls-ov.on) #v9-guide { opacity: 0 !important; }
 
 /* ============================================================================
-   V13.3 — START SCREEN (LIVE 3D TITLE + SINGLE CTA + DRAWER) · HUD DIET · KILL FEED
+   V13.4 — START SCREEN (LIVE 3D TITLE + SINGLE CTA + DRAWER) · HUD DIET · KILL FEED
    ============================================================================ */
 
 /* ---------- (1) 타이틀: 실시간 3D K2 전장 위 플로팅 헤더 + 단일 PLAY/출격 CTA ---------- */
@@ -2182,7 +2182,7 @@ body.v9-mode #banner-msg {
 </style>
 
 <style id="v132-css">
-  /* ===== V13.3 통합: 소프트 접촉 그림자 · 약점/장갑 피드백 · 전술 카드(Z/X/C) ===== */
+  /* ===== V13.4 통합: 소프트 접촉 그림자 · 약점/장갑 피드백 · 전술 카드(Z/X/C) ===== */
   #v132-edge-flash {
     position: fixed; inset: 0; pointer-events: none; z-index: 44;
     opacity: 0; transition: opacity 0.16s ease-out;
@@ -2193,7 +2193,7 @@ body.v9-mode #banner-msg {
   #v132-edge-flash.side { box-shadow: inset 0 0 56px rgba(251,146,60,0.34); }
   #v132-edge-flash.ric  { box-shadow: inset 0 0 52px rgba(56,189,248,0.32); }
 
-  /* V13.3: 약점 배지 — 콤보 배너 아래·조준경 위의 중앙 상단에 떠서
+  /* V13.4: 약점 배지 — 콤보 배너 아래·조준경 위의 중앙 상단에 떠서
      우측 킬피드(.v13-pop 스택)와 중앙 조준경 어느 쪽과도 겹치지 않는다. */
   #v132-wp-badge {
     position: fixed; left: 50%; top: calc(clamp(58px, 9.5vh, 92px) + 58px);
@@ -2214,7 +2214,7 @@ body.v9-mode #banner-msg {
   #v132-wp-badge.side { border-color: rgba(251,146,60,0.85); color: #fed7aa; }
   #v132-wp-badge.ric  { border-color: rgba(56,189,248,0.85); color: #bae6fd; }
 
-  /* V13.3 전술 카드 3택1 바 — 데스크톱: 스테이지 배너(하단 102px) 위·조준경 아래 */
+  /* V13.4 전술 카드 3택1 바 — 데스크톱: 스테이지 배너(하단 102px) 위·조준경 아래 */
   #v132-perk-bar {
     position: fixed; left: 50%; bottom: 140px; transform: translateX(-50%) translateY(14px);
     z-index: 45; display: none; flex-direction: column; align-items: center; gap: 6px;
@@ -2274,7 +2274,7 @@ body.v9-mode #banner-msg {
 </style>
 
 <style id="v133-css">
-  /* ===== V13.3: 방향성 피격 아크 · 시간대 전환 · 유류 드럼통 토스트 ===== */
+  /* ===== V13.4: 방향성 피격 아크 · 시간대 전환 · 유류 드럼통 토스트 ===== */
   #v133-hit-arc {
     position: fixed; left: 50%; top: 50%; width: 240px; height: 240px;
     margin-left: -120px; margin-top: -120px;
@@ -2326,6 +2326,55 @@ body.v9-mode #banner-msg {
   body.v9-mode:not(.v9-play) #v133-hit-arc,
   body.v9-mode:not(.v9-play) #v133-mood-pill,
   body.v9-mode:not(.v9-play) #v133-toast { display: none !important; }
+</style>
+
+<style id="v134-css">
+  /* ===== V13.4: 첫 교전 루프 · 약점/피격 대비 강화 · 비차단 힌트 · 디버그 ===== */
+  #v132-wp-badge {
+    font-size: 14px !important; font-weight: 900 !important;
+    padding: 6px 13px !important; border-width: 2px !important;
+    background: rgba(2,6,14,0.88) !important;
+    letter-spacing: 0.05em !important;
+    text-shadow: 0 0 8px rgba(0,0,0,1), 0 1px 3px rgba(0,0,0,0.95) !important;
+  }
+  #v132-wp-badge.rear { border-color: #f87171 !important; color: #fff1f2 !important; box-shadow: 0 0 16px rgba(248,113,113,0.6); }
+  #v132-wp-badge.side { border-color: #fb923c !important; color: #fff7ed !important; box-shadow: 0 0 14px rgba(251,146,60,0.55); }
+  #v132-wp-badge.ric  { border-color: #38bdf8 !important; color: #f0f9ff !important; box-shadow: 0 0 12px rgba(56,189,248,0.5); }
+  #v132-wp-badge.rear::before { content: '\25BC '; color: #fca5a5; }
+  #v132-wp-badge.side::before { content: '\25C0 '; color: #fdba74; }
+  #v132-wp-badge.ric::before  { content: '\2935 '; color: #7dd3fc; }
+
+  #v133-hit-arc svg { filter: drop-shadow(0 0 11px rgba(239,68,68,1)) drop-shadow(0 0 3px rgba(255,255,255,0.7)) !important; }
+
+  /* V13.4 비차단 1줄 힌트 — 기존 #v9-guide 슬롯 강조(포인터 차단 없음) */
+  body.v134-hint #v9-guide,
+  body.v134-hint:has(#v12-controls-ov.on) #v9-guide {
+    opacity: 1 !important;   /* V13.4: 출격 직후 조작 오버레이(#v12-controls-ov.on)가 떠 있어도 힌트는 보이게 (스테이지 배너가 뜨면 기존 규칙대로 잠시 양보) */
+    border-color: rgba(251,191,36,0.8) !important; color: #fff7e0 !important;
+    background: rgba(8,12,22,0.84) !important;
+    box-shadow: 0 0 18px rgba(251,191,36,0.28);
+    font-size: 12px; letter-spacing: 0.2px;
+  }
+  @media (max-width: 600px) {
+    body.v134-hint #v9-guide { font-size: 11px; }
+    #v132-wp-badge { top: 104px !important; font-size: 12.5px !important; padding: 4px 10px !important; }
+  }
+
+  /* V13.4 상단 토스트 톤(첫 격파/연쇄 유폭) */
+  #v133-toast.gold { background: rgba(120,53,15,0.88); color: #fde68a; border-color: rgba(251,191,36,0.85); }
+  #v133-toast.chain { background: rgba(124,45,18,0.92); color: #fed7aa; border-color: #fb923c; font-size: 13px; font-weight: 900; }
+
+  /* V13.4 ?debug=1 경량 텔레메트리 패널(외부 전송 없음) */
+  #v134-debug {
+    position: fixed; left: 8px; bottom: 8px; z-index: 61; display: none;
+    max-width: min(86vw, 520px); padding: 4px 8px; border-radius: 6px;
+    background: rgba(2,6,14,0.82); border: 1px solid rgba(56,189,248,0.45);
+    color: #bae6fd; font: 800 9.5px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace;
+    pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #v134-debug.on { display: block; }
+  @media (max-width: 600px) { #v134-debug { max-width: 94vw; font-size: 8.5px; bottom: 4px; } }
+  body.v9-mode:not(.v9-play) #v134-debug { display: none !important; }
 </style>
 </head>
 <body>
@@ -2545,7 +2594,7 @@ body.v9-mode #banner-msg {
 <div id="hud">
   <!-- 1. Unit status -->
   <div id="hud-status" class="panel">
-    <div class="tag" id="hud-mode-tag">CANON V13.3 · 대대전술 · 3개 중대</div>
+    <div class="tag" id="hud-mode-tag">CANON V13.4 · 대대전술 · 3개 중대</div>
     <div class="row">
       <span>아군 <strong id="hud-allies" class="cyan">0</strong></span>
       <span>적전차 <strong id="hud-etanks" class="red">0</strong></span>
@@ -2685,7 +2734,7 @@ body.v9-mode #banner-msg {
 
   <!-- 7. Keyboard hints -->
   <div id="hud-controls" class="panel controls">
-    <div class="tag" style="margin-bottom:3px;">V13.3 모바일 터치 조준·자동추적 — 탭 락온 · 엄지 조이스틱 · PBR 금속 반사 · 히트마커 · 유폭 연출</div>
+    <div class="tag" style="margin-bottom:3px;">V13.4 모바일 터치 조준·자동추적 — 탭 락온 · 엄지 조이스틱 · PBR 금속 반사 · 히트마커 · 유폭 연출</div>
     • <b>차체</b> <kbd>W/A/S/D</kbd>·<kbd>↑←↓→</kbd> 주행·선회 · <kbd>Y</kbd> 터보 · <kbd>P</kbd> 자율기동<br>
     • <b>포탑</b> 마우스 이동(락온 후) 또는 드래그 · <kbd>Q</kbd><kbd>E</kbd> 선회 · <kbd>R</kbd><kbd>F</kbd> 고저 · <kbd>U</kbd> 안정화 · <kbd>Tab</kbd> 락온<br>
     • <kbd>1</kbd>철갑 · <kbd>2</kbd>고폭 · <kbd>3</kbd>유도 · <kbd>4</kbd>기관 · <kbd>C</kbd> APS 요격 · <kbd>I</kbd> ECM 교란 · <kbd>L</kbd> 연막수리<br>
@@ -2764,7 +2813,7 @@ body.v9-mode #banner-msg {
 </div>
 <div id="v9-guide"></div>
 <!-- V10.5 모바일 원터치 전술 지휘 바 — 상단 좌측 여백(상태바·미니맵·조이스틱·발사·포격·무전과 겹침 0px) -->
-<!-- V13.3: 전술 바는 전투 시작 시 접힘 — 아래 compact [전술/TACTICS] 토글 버튼으로 열고 닫는다 -->
+<!-- V13.4: 전술 바는 전투 시작 시 접힘 — 아래 compact [전술/TACTICS] 토글 버튼으로 열고 닫는다 -->
 <button id="v10-tac-toggle" type="button" aria-controls="v10-tac-bar" aria-expanded="false" onclick="window._v131ToggleTacBar()">
   <svg class="ic"><use href="#i-attack"/></svg><span>전술</span><i class="chev">▾</i>
 </button>
@@ -2859,16 +2908,16 @@ body.v9-mode #banner-msg {
         <button class="dr-btn quit" type="button" onclick="window._v9QuitToTitle()">기지로 복귀</button>
       </div>
     </div>
-    <p class="v9-hint-line">V13.3 글로벌/포털 에디션 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 1클릭 출격</p>
+    <p class="v9-hint-line">V13.4 글로벌/포털 에디션 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 1클릭 출격</p>
   </div>
 </div>
 
-<!-- ============================= V13.3 타이틀 — 실시간 3D K2 전장 + 단일 CTA + 접이식 패널 ============================= -->
+<!-- ============================= V13.4 타이틀 — 실시간 3D K2 전장 + 단일 CTA + 접이식 패널 ============================= -->
 <div id="overlay" class="modal-bg start-v131">
   <!-- 플로팅 타이틀 헤더 (좌상단) — 뒤의 3D 전장을 가리지 않는다 -->
   <div id="start-head" class="start-head">
     <div class="sh-top">
-      <div class="v9-brand">PROJECT CANON <b>V13.3</b></div>
+      <div class="v9-brand">PROJECT CANON <b>V13.4</b></div>
       <div class="v9-lang" id="v9-lang-title" role="group" aria-label="Language">
         <button type="button" data-lang="ko" onclick="window._v9Lang('ko')">KO</button>
         <button type="button" data-lang="en" onclick="window._v9Lang('en')">EN</button>
@@ -2884,7 +2933,7 @@ body.v9-mode #banner-msg {
     <button id="start-menu-toggle" class="start-menu-toggle" type="button" aria-expanded="false" aria-controls="start-panel" onclick="window._v131ToggleStartMenu()">
       <svg class="ic"><use href="#i-settings"/></svg><span>모드 · 업그레이드</span><i class="chev">▾</i>
     </button>
-    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V13.3 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영</p>
+    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V13.4 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영</p>
   </div>
 
   <!-- 접이식 대시보드 패널 (기본 닫힘) — 기존 단계·제대·모드·업그레이드·랭킹·사운드 제어를 그대로 담는다 -->
@@ -3097,14 +3146,14 @@ body.v9-mode #banner-msg {
 <div id="gift-modal" class="modal-bg" style="display:none; z-index:75;">
   <div class="modal" style="max-width:520px;">
     <div class="tag">GIFT PACKAGING ENGINE · 1-FILE STANDALONE</div>
-    <h2 style="margin:6px 0 8px;"><svg class="ic lg"><use href="#i-gift"/></svg> V13.3 선물용 맞춤 게임 만들기</h2>
-    <p style="font-size:12.5px; color:#cbd5e1;">받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V13.3 전체가 담긴 단일 HTML 파일이 생성됩니다.</p>
+    <h2 style="margin:6px 0 8px;"><svg class="ic lg"><use href="#i-gift"/></svg> V13.4 선물용 맞춤 게임 만들기</h2>
+    <p style="font-size:12.5px; color:#cbd5e1;">받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V13.4 전체가 담긴 단일 HTML 파일이 생성됩니다.</p>
     <label style="font-size:12px; color:#94a3b8;">보내는 사람</label>
     <input id="gift-from" class="inp" value="대장님">
     <label style="font-size:12px; color:#94a3b8;">받는 사람</label>
     <input id="gift-to" class="inp" placeholder="받는 분 성함 또는 애칭">
     <label style="font-size:12px; color:#94a3b8;">선물 메시지</label>
-    <input id="gift-msg" class="inp" value="직접 기획·업그레이드한 연구 4호 V13.3 PBR 전장 전차 게임 선물합니다.">
+    <input id="gift-msg" class="inp" value="직접 기획·업그레이드한 연구 4호 V13.4 PBR 전장 전차 게임 선물합니다.">
     <button class="btn-start" onclick="window._downloadGiftFile()"><svg class="ic"><use href="#i-gift"/></svg> 맞춤 선물 게임 파일 (.html) 생성</button>
     <button class="hud-btn" style="width:100%; margin-top:8px; padding:9px;" onclick="document.getElementById('gift-modal').style.display='none'">닫기</button>
   </div>
@@ -3153,7 +3202,7 @@ body.v9-mode #banner-msg {
     a.click();
     URL.revokeObjectURL(a.href);
     document.getElementById('gift-modal').style.display = 'none';
-    showBanner(`'${meta.to}'님 전용 V13.3 선물 게임 HTML 다운로드 완료`, '#f472b6', 'gift');
+    showBanner(`'${meta.to}'님 전용 V13.4 선물 게임 HTML 다운로드 완료`, '#f472b6', 'gift');
   };
 
   // ============================================================================
@@ -3227,6 +3276,9 @@ body.v9-mode #banner-msg {
       this._sampleN = 0; this._lastSample = null; this._panLog = []; this._altN = {};
       this.radioDuck = 1; this._radioDuckT = null; this.voiceBus = null; this.sfxEq = null;
       this.VOICE_DUCK = 0.40;                                  // 무전 음성 재생 중 효과음 감쇠(40%)
+      // V13.4 오디오 믹싱 통계 · 피격 BGM 덕킹 · 동시 재생 상한
+      this._mixStats = { plays: 0, capSkips: 0, peak: 0, voiceDuckEvents: 0, bgmDuckEvents: 0 };
+      this._voiceLog = []; this._bgmDuckMul = 1; this._bgmDuckT = null;
     }
     init() {
       if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
@@ -3240,6 +3292,9 @@ body.v9-mode #banner-msg {
         comp.attack.value = 0.002; comp.release.value = 0.18; // V12.0 클리핑 방지 리미터 강화
         this.master.connect(comp); comp.connect(this.ctx.destination);
         this.limiter = comp;
+        this._mixStats = { plays: 0, capSkips: 0, peak: 0, voiceDuckEvents: 0, bgmDuckEvents: 0,
+          comp: { threshold: comp.threshold.value, knee: comp.knee.value, ratio: comp.ratio.value, attack: comp.attack.value, release: comp.release.value } };
+        this._voiceLog = [];
       } else {
         this.master.connect(this.ctx.destination);
       }
@@ -3311,7 +3366,8 @@ body.v9-mode #banner-msg {
       const db = (this.duckBgm == null) ? 1 : this.duckBgm;
       const rd = (this.radioDuck == null) ? 1 : this.radioDuck;   // V10.5 무전 덕킹 배율
       const t = this.ctx.currentTime;
-      if (this.bgmBus) this.bgmBus.gain.setTargetAtTime(this.bgmVol * 0.38 * db * (rd < 1 ? 0.72 : 1), t, 0.14);
+      const bd = (this._bgmDuckMul == null) ? 1 : this._bgmDuckMul;   // V13.4 피격 BGM 덕킹
+      if (this.bgmBus) this.bgmBus.gain.setTargetAtTime(this.bgmVol * 0.38 * db * (rd < 1 ? 0.72 : 1) * bd, t, 0.14);
       // 효과음은 무전 음성 동안 40%까지 부드럽게 내려 목소리가 묻히지 않게 한다
       if (this.sfxBus) this.sfxBus.gain.setTargetAtTime(this.sfxVol * 0.68 * d * rd, t, 0.09);
     }
@@ -3321,9 +3377,20 @@ body.v9-mode #banner-msg {
       this.applyVolumes();
     }
     duckForVoice(sec) {
+      if (this._mixStats) this._mixStats.voiceDuckEvents++;
       this.setRadioDuck(this.VOICE_DUCK);
       if (this._radioDuckT) clearTimeout(this._radioDuckT);
       this._radioDuckT = setTimeout(() => { this._radioDuckT = null; this.setRadioDuck(1); }, Math.max(180, (sec * 1000) + 90));
+    }
+    duckBgmFor(sec, mul) {
+      // V13.4 — 피격 시 BGM/환경음을 부드럽게 덕킹했다가 복귀
+      if (!this.ctx) return false;
+      this._bgmDuckMul = mul == null ? 0.55 : Math.max(0.05, Math.min(1, Number(mul) || 0.55));
+      if (this._mixStats) this._mixStats.bgmDuckEvents++;
+      this.applyVolumes();
+      if (this._bgmDuckT) clearTimeout(this._bgmDuckT);
+      this._bgmDuckT = setTimeout(() => { this._bgmDuckT = null; this._bgmDuckMul = 1; this.applyVolumes(); }, Math.max(200, (Number(sec) || 0.5) * 1000));
+      return true;
     }
     setDuck(v, bgmMul) {
       this.duck = Math.max(0, Math.min(1, Number(v) || 0));
@@ -4090,10 +4157,21 @@ body.v9-mode #banner-msg {
       const buf = name && this.sampleBufs[name];
       if (!buf) return 0;
       const t = this.ctx.currentTime;
+      // V13.4 — 동시 재생 상한(주포 2·폭발 3·타격 4/윈도) + 겹칠수록 게인 감쇠 → 클리핑 방지
+      if (!this._mixStats) this._mixStats = { plays: 0, capSkips: 0, peak: 0, voiceDuckEvents: 0, bgmDuckEvents: 0 };
+      const _grp = /^cannon/.test(name) ? 'cannon' : (/^explosion/.test(name) ? 'explosion' : (/^(penetration|hitmetal|hitarmor|ricochet)/.test(name) ? 'impact' : 'other'));
+      const _win = _grp === 'cannon' ? 0.10 : (_grp === 'explosion' ? 0.16 : (_grp === 'impact' ? 0.07 : 0.05));
+      const _cap = _grp === 'cannon' ? 2 : (_grp === 'explosion' ? 3 : 4);
+      this._voiceLog = (this._voiceLog || []).filter(v => t - v.t < 0.25);
+      const _act = this._voiceLog.filter(v => v.g === _grp && t - v.t < _win).length;
+      if (_act >= _cap) { this._mixStats.capSkips++; return buf.duration / Math.max(0.7, Math.min(1.4, opt.rate || 1)); }
+      this._voiceLog.push({ t: t, g: _grp });
+      this._mixStats.plays++;
+      if (_act + 1 > this._mixStats.peak) this._mixStats.peak = _act + 1;
       const src = this.ctx.createBufferSource(); src.buffer = buf;
       src.playbackRate.value = Math.max(0.7, Math.min(1.4, opt.rate || 1));
       const g = this.ctx.createGain();
-      g.gain.value = Math.max(0, Math.min(1.6, opt.gain == null ? 1 : opt.gain));
+      g.gain.value = Math.max(0, Math.min(1.6, (opt.gain == null ? 1 : opt.gain) / (1 + _act * 0.30)));
       let tail = src;
       if (opt.cutoff) {
         const lp = this.ctx.createBiquadFilter();
@@ -8500,7 +8578,7 @@ body.v9-mode #banner-msg {
     mg:      { key: 'mg',      name: '30mm 기관포',        short: '기관', btn: 'btn-wpn-mg',   cdKey: 'mgCd',      reloadKey: 'mg',      color: 0xa3e635 }
   };
   const WEAPON_ORDER = ['ap', 'heat', 'missile', 'mg'];
-  // 제대별 세부 전술 명령 — 중대장 복명 문구 포함 (V13.3: EN 모드 배너용 labelEn 추가)
+  // 제대별 세부 전술 명령 — 중대장 복명 문구 포함 (V13.4: EN 모드 배너용 labelEn 추가)
   const SQUAD_ORDERS = {
     assault:   { key: 'assault',   label: '전진 돌격', labelEn: 'ADVANCE', radio: '전진 돌격! 적 선봉을 정면 돌파한다!' },
     overwatch: { key: 'overwatch', label: '엄폐 사격', labelEn: 'OVERWATCH', radio: '현 위치 엄폐 사격 전환!' },
@@ -8522,7 +8600,7 @@ body.v9-mode #banner-msg {
   //   · 계급별 보너스는 재장전·기동·포병 탄수·CAS 편대 수로 실제 전투에 반영된다
   // ---------------------------------------------------------------------------
   const V10 = {
-    version: 'V13.3',
+    version: 'V13.4',
     flankSide: 'left',          // 우회 버튼은 누를 때마다 좌/우를 번갈아 낸다
     lastFlankSide: 'left',
     lastOrder: '', lastEch: 'all', taps: 0,
@@ -8809,7 +8887,7 @@ body.v9-mode #banner-msg {
       if (key === 'battalion') setTimeout(() => comms.say('대대 포병지원반', '대대장 지휘 계통 접속. 155mm 화력 지원 대기.', { prio: true }), 2200);
       if (key === 'division') setTimeout(() => comms.say('사단 포병대대', '사단장 지휘 계통 접속. 포병대대·기계화·CAS 전력 배속 완료.', { prio: true }), 2200);
     } else {
-      document.getElementById('hud-mode-tag').textContent = `CANON V13.3 · ${isEN() ? R.tacEn : R.tac}`;
+      document.getElementById('hud-mode-tag').textContent = `CANON V13.4 · ${isEN() ? R.tacEn : R.tac}`;
     }
     try { v10SyncRank(); v10SyncBar(true); } catch (_) {}
   };
@@ -9417,7 +9495,7 @@ body.v9-mode #banner-msg {
       ctx.fillStyle = 'rgba(6,14,24,0.94)'; ctx.fillRect(12, state.tacH - 32, tw, 24);
       ctx.strokeStyle = 'rgba(56,189,248,0.32)'; ctx.strokeRect(12, state.tacH - 32, tw, 24);
       ctx.fillStyle = '#7dd3fc'; ctx.font = '800 9.5px Consolas, monospace'; ctx.textAlign = 'left';
-      ctx.fillText('PROJECT CANON V13.3 · 작전구역 380×350m · GRID 50m · 등고 0.75m', 19, state.tacH - 16);
+      ctx.fillText('PROJECT CANON V13.4 · 작전구역 380×350m · GRID 50m · 등고 0.75m', 19, state.tacH - 16);
     }
     ctx.restore();
     // 아군 포병 사거리 / CAS 범위
@@ -9970,7 +10048,7 @@ body.v9-mode #banner-msg {
     const R = RANKS[state.rank];
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
     const tag = document.getElementById('hud-mode-tag');
-    if (tag) tag.textContent = `CANON V13.3 · ${isEN() ? R.tacEn : R.tac} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
+    if (tag) tag.textContent = `CANON V13.4 · ${isEN() ? R.tacEn : R.tac} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
   }
   function spawnPhase(idx) { V9.spawnStage(idx); }
   function phaseRepair() {
@@ -10051,7 +10129,7 @@ body.v9-mode #banner-msg {
     state.ecmActive = 0; state.ecmCd = 0; state.ecmLocks = 0;
     state.jetSpawnTimer = 5.5; state.droneSpawnTimer = 3.5;
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
-    document.getElementById('hud-mode-tag').textContent = `CANON V13.3 · ${isEN() ? R.tacEn : R.tac} · ${echelon}`;
+    document.getElementById('hud-mode-tag').textContent = `CANON V13.4 · ${isEN() ? R.tacEn : R.tac} · ${echelon}`;
     document.getElementById('hud-echelon').textContent = echelon + (R.ifv ? ' + 기계화' : '');
     updateDriveUI();
     updateCmdUI();
@@ -10574,7 +10652,7 @@ body.v9-mode #banner-msg {
         showHitMarker('ric', T('도탄', 'RICOCHET'));
         spawnDamageTag(rp.clone().add(new THREE.Vector3(0, 0.7, 0)), T('도탄!', 'RICOCHET!'), 'ric');
         try { audio.playRicochet(rp); } catch (_) {}
-        if (window.__v132HitFeedback) window.__v132HitFeedback(ar.zone, false, true, 0);   // V13.3: 약점/장갑 피드백
+        if (window.__v132HitFeedback) window.__v132HitFeedback(ar.zone, false, true, 0);   // V13.4: 약점/장갑 피드백
       }
       const nowMs = performance.now();
       if (byPlayer && nowMs - state.lastHitMsg > 1500) {
@@ -10585,14 +10663,15 @@ body.v9-mode #banner-msg {
       damageTank(u, dmg * 0.10, 0, byPlayer);
       return ar;
     }
-    const _v132Mul = (byPlayer && window.__V132) ? window.__V132.dmgMult : 1;   // V13.3/3.3: 전술 카드(화력)
+    const _v132Mul = (byPlayer && window.__V132) ? window.__V132.dmgMult : 1;   // V13.4/3.3: 전술 카드(화력)
     const finalDmg = dmg * ar.mult * _v132Mul;
     damageTank(u, finalDmg, stress, byPlayer);
     if (byPlayer) {
       const crit = ar.zone === 'rear' || finalDmg >= 150;
       const dead = u.state !== 'active';
-      if (window.__v132HitFeedback) window.__v132HitFeedback(ar.zone, crit, false, Math.round(finalDmg));   // V13.3: 약점 배지
-      if (window.__V133 && window.__V133.triggerHitstop && (dead || crit)) window.__V133.triggerHitstop(dead ? 0.046 : 0.032);   // V13.3: 마이크로 히트스톱
+      if (window.__V134 && window.__V134.track) window.__V134.track('first_hit', { zone: ar.zone, crit: crit });   // V13.4 first_hit
+      if (window.__v132HitFeedback) window.__v132HitFeedback(ar.zone, crit, false, Math.round(finalDmg));   // V13.4: 약점 배지
+      if (window.__V133 && window.__V133.triggerHitstop && (dead || crit)) window.__V133.triggerHitstop(dead ? 0.046 : 0.032);   // V13.4: 마이크로 히트스톱
       if (!dead) {
         showHitMarker(crit ? 'crit' : 'hit', ar.zone);
         spawnDamageTag(pos ? pos.clone() : u.root.position.clone().add(new THREE.Vector3(0, 3.0, 0)),
@@ -10662,13 +10741,14 @@ body.v9-mode #banner-msg {
       const nowMs = performance.now();
       if (nowMs - state.lastHitMsg > 1400) { state.lastHitMsg = nowMs; showBeat(T('도탄! 정면 장갑이 막아냈다', 'Ricochet! Front armor deflected the hit'), 'cyan'); }
     }
-    const _v132Arm = window.__V132 ? window.__V132.armorMult : 1;   // V13.3/3.3: 전술 카드(반응장갑)
+    const _v132Arm = window.__V132 ? window.__V132.armorMult : 1;   // V13.4/3.3: 전술 카드(반응장갑)
     const dmgPct = Math.max(0.35, dmg * mult * V71.playerDmgScale * V9.armorMul() * _v132Arm * (state.v9Invuln > 0 ? 0.2 : 1));
     state.hitsTaken++;
+    if (window.__V134 && window.__V134.onPlayerDamaged) window.__V134.onPlayerDamaged(dmgPct, zone);   // V13.4 first_damage_taken + BGM 덕킹
     state.hp = Math.max(0, state.hp - dmgPct);
     setHpUI();
     playerHitFeedback(dmgPct, dir ? dir.clone() : null);
-    if (window.__V133 && window.__V133.showHitArc) window.__V133.showHitArc(pos || null, dir || null);   // V13.3: 방향성 피격 아크
+    if (window.__V133 && window.__V133.showHitArc) window.__V133.showHitArc(pos || null, dir || null);   // V13.4: 방향성 피격 아크
     spawnDamageTag(playerRoot.position.clone().add(new THREE.Vector3(0, 3.4, 0)), '-' + Math.round(dmgPct) + '%', 'player');
     try { audio.playImpact(ric, pos || null); } catch (_) {}
     if (state.hp <= 0) endBattle(false);
@@ -10693,6 +10773,7 @@ body.v9-mode #banner-msg {
       }
       if (!u.isAlly) {
         state.kills++; state.score += byPlayer ? (cap ? 1500 : 1000) : 300;
+        if (byPlayer && window.__V134 && window.__V134.onPlayerKill) window.__V134.onPlayerKill(u);   // V13.4 first_kill + 토스트
         V9.onKill(u, byPlayer);
         if (byPlayer) {
           comms.say(comms.randomAllyCs(), cap ? '대장님 나이스 샷! 적 전차 무손상 나포 확인!' : '격파 확인! 적 T-90M 포탑 비산!', { prio: state.kills % 3 === 1, tag: 'kill' });
@@ -10726,9 +10807,15 @@ body.v9-mode #banner-msg {
     if (!state.running || state.bigMapOpen || state.camMode === 'cmd') return;
     audio.init();
     const { origin, dir, pts, locked } = getAim();
+    // V13.4 미세 에임 어시스트 — 락온/근접 표적 방향으로 탄 궤적을 소폭 보정
+    if (window.__V134 && window.__V134.aimAssist) {
+      const _v134aa = window.__V134.aimAssist(origin, dir, locked);
+      if (_v134aa) dir.copy(_v134aa);
+    }
     if (state.weapon === 'mg') {
       if (state.mgCd > 0) return;
       state.mgCd = V71.reload.mg * v10ReloadMul();
+      if (window.__V134 && window.__V134.track) window.__V134.track('first_shot', { weapon: 'mg' });
       const end = pts[1];
       spawnLaser(origin, end, 0xa3e635);
       spawnMuzzleFlash(origin, dir, 0.45);
@@ -10744,6 +10831,7 @@ body.v9-mode #banner-msg {
     if (state.weapon === 'missile') {
       if (state.missileCd > 0) return;
       state.missileCd = V71.reload.missile * v10ReloadMul();
+      if (window.__V134 && window.__V134.track) window.__V134.track('first_shot', { weapon: 'missile' });
       const tgt = locked ? locked.obj : (aircrafts.find(a=>a.state==='active') || drones.find(d=>d.state==='active') || enemies.find(e=>e.state==='active'));
       showBeat('기동 지대지/지대공 유도미사일 3연발', 'gold');
       for (let m = 0; m < 3; m++) {
@@ -10764,12 +10852,13 @@ body.v9-mode #banner-msg {
       // 2. 120mm 고폭(HEAT) — 성형작약, 도탄 없음 + 폭발 파편 피해
       if (state.heatCd > 0) return;
       state.heatCd = V71.reload.heat * v10ReloadMul();
+      if (window.__V134 && window.__V134.track) window.__V134.track('first_shot', { weapon: 'heat' });
       state.recoil = 0.74; state.hullPitch += 0.062; state.screenShake = Math.max(state.screenShake, 0.36); if (window.__v13FireKick) window.__v13FireKick(2.8);
       muzzleLight.intensity = 34; muzzleLight.distance = 68; muzzleCone.material.opacity = 0.55;
       spawnMainGunBlast(origin, dir, 1.06);
       setTimeout(() => { muzzleLight.intensity = 0; muzzleCone.material.opacity = 0; }, 105);
       audio.play120mm(origin); audio.playBreech(true);
-      if (window.__V133 && window.__V133.playCannonEcho) window.__V133.playCannonEcho();   // V13.3: 산악 에코 테일
+      if (window.__V133 && window.__V133.playCannonEcho) window.__V133.playCannonEcho();   // V13.4: 산악 에코 테일
       const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.125, 2.0, 8), new THREE.MeshBasicMaterial({ color: 0xffab5c }));
       sh.position.copy(origin); sh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); scene.add(sh);
       projectiles.push({ mesh: sh, vel: dir.clone().multiplyScalar(126), life: 2.8, fromAlly: true, byPlayer: true, dmg: V9.dmg(104), trail: 0xffb066, ammo: 'heat', splash: 9 });
@@ -10778,12 +10867,13 @@ body.v9-mode #banner-msg {
     // 1. 120mm 철갑(APFSDS) — 기본 주력 무장, 고속 관통탄
     if (state.apCd > 0) return;
     state.apCd = V71.reload.ap * v10ReloadMul();
+    if (window.__V134 && window.__V134.track) window.__V134.track('first_shot', { weapon: 'ap' });
     state.recoil = 0.70; state.hullPitch += 0.055; state.screenShake = Math.max(state.screenShake, 0.34); if (window.__v13FireKick) window.__v13FireKick(2.4);
     muzzleLight.intensity = 30; muzzleLight.distance = 64; muzzleCone.material.opacity = 0.5;
     spawnMainGunBlast(origin, dir, 1.0);
     setTimeout(() => { muzzleLight.intensity = 0; muzzleCone.material.opacity = 0; }, 95);
     audio.play120mm(origin); audio.playBreech(true);
-    if (window.__V133 && window.__V133.playCannonEcho) window.__V133.playCannonEcho();   // V13.3: 산악 에코 테일
+    if (window.__V133 && window.__V133.playCannonEcho) window.__V133.playCannonEcho();   // V13.4: 산악 에코 테일
     const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.09, 2.4, 6), new THREE.MeshBasicMaterial({ color: 0xffe0a0 }));
     sh.position.copy(origin); sh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); scene.add(sh);
     projectiles.push({ mesh: sh, vel: dir.clone().multiplyScalar(236), life: 2.0, fromAlly: true, byPlayer: true, dmg: V9.dmg(86), trail: 0xffe3a8, ammo: 'ap' });
@@ -10795,6 +10885,7 @@ body.v9-mode #banner-msg {
   // V9.0: [출격하기] 한 번 = 즉시 전투 시작 (선택한 단계부터)
   document.getElementById('btn-start').addEventListener('click', () => {
     if (window._v98StartClick && window._v98StartClick()) return;   // V10.5 무한 웨이브·지인 초대·1:1
+    if (window.__V134 && window.__V134.startClick) window.__V134.startClick();   // V13.4 텔레메트리 start_click
     // V11.0: 인트로 컷씬 영상이 준비돼 있으면 컷씬이 먼저 재생되고, 없으면 기존 3.6초 시네마틱으로 간다
     if (v110StartWithCutscene()) return;
     V9.startRun();
@@ -10899,7 +10990,7 @@ body.v9-mode #banner-msg {
     const t = v81Project(e.root.position.clone().add(new THREE.Vector3(0, 4.0, 0)), {});
     const px = Math.abs(p.y - t.y);
     return { x: p.x, y: p.y, front: p.front, depth: p.depth,
-      rad: Math.max(58, Math.min(116, px * 1.3)),
+      rad: Math.max(64, Math.min(126, px * 1.42)),   // V13.4: 모바일 탭 락온 반경 확대
       dist: e.root.position.distanceTo(playerRoot.position) };
   }
   // 표적 속도 추정(이동 예측용) — 순간이동(검증 훅 등)은 무시
@@ -11306,8 +11397,8 @@ body.v9-mode #banner-msg {
   function animate(now) {
     requestAnimationFrame(animate);
     const rawDt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
-    const _v133Hs = (window.__V133 && window.__V133.consumeHitstop) ? window.__V133.consumeHitstop(rawDt) : 1.0;   // V13.3: 마이크로 히트스톱
-    const dt = (state.paused || state.adBreak) ? 0 : (rawDt * _v133Hs);   // V10.5/V13.3: 탭 전환·화면 잠금·전면광고·히트스톱 정지
+    const _v133Hs = (window.__V133 && window.__V133.consumeHitstop) ? window.__V133.consumeHitstop(rawDt) : 1.0;   // V13.4: 마이크로 히트스톱
+    const dt = (state.paused || state.adBreak) ? 0 : (rawDt * _v133Hs);   // V10.5/V13.4: 탭 전환·화면 잠금·전면광고·히트스톱 정지
     const tSec = now / 1000;
     // Adaptive resolution: if the device cannot hold ~30fps, step the render scale down
     perfFrames++;
@@ -11489,9 +11580,9 @@ body.v9-mode #banner-msg {
           if (lt) {
             v81TrackVel(lt, dt);
             const sol = v81AimSolution(lt);
-            const k = V12.lerpK(4.2, dt);
+            const k = V12.lerpK(5.2, dt);   // V13.4: 락온 추적 반응성 ↑
             state.turretYaw = wrapAngle(state.turretYaw + wrapAngle(sol.yaw - state.turretYaw) * k);
-            state.gunPitch += (sol.pitch - state.gunPitch) * V12.lerpK(3.6, dt);
+            state.gunPitch += (sol.pitch - state.gunPitch) * V12.lerpK(4.4, dt);
             V81.tapYaw = null; V81.tapPitch = null;
           } else if (V81.aimHold <= 0 && V81.tapYaw === null && nowMs - state.lastAimInput > 500 && aliveE.length) {
             let best = null, bestD = 260;
@@ -11554,7 +11645,7 @@ body.v9-mode #banner-msg {
       state._prevTraverse = state.turretTraverse;
       state._turretLean = (state._turretLean || 0) + (Math.max(-0.03, Math.min(0.03, -traverseRate * 0.012)) - (state._turretLean || 0)) * Math.min(1, dt * 6);
       playerTurret.rotation.z = state._turretLean;
-      const _v132Rdt = dt * (1 + (window.__V132 ? window.__V132.reloadBoost : 0));   // V13.3/3.3: 전술 카드(재장전)
+      const _v132Rdt = dt * (1 + (window.__V132 ? window.__V132.reloadBoost : 0));   // V13.4/3.3: 전술 카드(재장전)
       state.apCd = Math.max(0, state.apCd - _v132Rdt); state.heatCd = Math.max(0, state.heatCd - _v132Rdt);
       state.missileCd = Math.max(0, state.missileCd - _v132Rdt);
       state.mgCd = Math.max(0, state.mgCd - dt);
@@ -11638,7 +11729,7 @@ body.v9-mode #banner-msg {
         camera.lookAt(playerRoot.position.x, o.ty, playerRoot.position.z);
       } else if (state.camMode === 'tps') {
         const rig = tpsRig();
-        // V13.3 FIX: 고각(최대 +0.65rad) 조준 시 -rig.d * aimD.y 가 카메라를 지형 아래로 끌어내리던 결함.
+        // V13.4 FIX: 고각(최대 +0.65rad) 조준 시 -rig.d * aimD.y 가 카메라를 지형 아래로 끌어내리던 결함.
         // 후퇴 오프셋의 상승 성분만 +0.06 으로 제한하고, 아래쪽(조준 하강)은 그대로 둔다.
         const camBack = new THREE.Vector3(aimD.x, Math.min(0.06, aimD.y), aimD.z);
         camera.position.lerp(twp.clone().addScaledVector(camBack, -rig.d).add(new THREE.Vector3(0, rig.h, 0)), V12.lerpK(14, dt));
@@ -11670,7 +11761,7 @@ body.v9-mode #banner-msg {
         camera.position.z += (Math.random() - 0.5) * s * 0.34;
         camera.rotation.z += (Math.random() - 0.5) * s * 0.024;   // 회전 흔들림 = 묵직한 충격
       }
-      // V13.3 FIX: 지상 카메라(3인칭·해치)는 흔들림 적용 뒤에도 지형 표고 + 2.4m 아래로 내려가지 않는다.
+      // V13.4 FIX: 지상 카메라(3인칭·해치)는 흔들림 적용 뒤에도 지형 표고 + 2.4m 아래로 내려가지 않는다.
       // (PC 와이드 aspect≥1.7 리그 · 언덕 경사 · 고각 조준 모두 포함. 인트로 컷씬·검증용 궤도 시점은 제외)
       if (!state.__orbit && state.introT <= 0 && state.camMode !== 'top' && state.camMode !== 'cmd') {
         const camMinY = terrainHeight(camera.position.x, camera.position.z) + 2.4;
@@ -11933,7 +12024,7 @@ body.v9-mode #banner-msg {
         // 후퇴 중에는 접적 사격을 자제하고 연막으로 이탈한다
         const canFire = !(hasDetail && sq.order === 'retreat' && dist < 95);
         al.fireCd -= dt;
-        if (al.fireCd <= 0 && dist < range && canFire) {
+        if (al.fireCd <= 0 && dist < range && canFire && !(window.__V134 && window.__V134.isCombatHold && window.__V134.isCombatHold('ally'))) {
           const cdBase = (al.fireCdBase || st.cd) * (hasDetail && sq.order === 'overwatch' ? 0.85 : 1);
           al.fireCd = cdBase + Math.random() * cdBase * 0.6;
           unitFire(al);
@@ -11997,7 +12088,7 @@ body.v9-mode #banner-msg {
         else if (en.aiMode === 'flank') { moveDir = tang.clone().addScaledVector(dirN, 0.10); spd = 5.4; }
         else if (en.aiMode === 'hold') { spd = 0; }
         else { moveDir = tang.clone().multiplyScalar(0.55); spd = 3.4; }
-        if (spd > 0 && en._v133Arch && window.__V133 && window.__V133.speedMulFor) spd *= window.__V133.speedMulFor(en);   // V13.3: 적 아키타입 속도
+        if (spd > 0 && en._v133Arch && window.__V133 && window.__V133.speedMulFor) spd *= window.__V133.speedMulFor(en);   // V13.4: 적 아키타입 속도
         if (moveDir) {
           // 차량 간 간격 유지 — 한 덩어리로 몰려 한꺼번에 녹지 않게
           enemies.forEach(o => {
@@ -12056,7 +12147,7 @@ body.v9-mode #banner-msg {
         }
         en.fireCd -= dt;
         const aimed = Math.abs(wrapAngle(aimYaw - en.turretAim)) < (jamK ? 0.18 : 0.30);
-        if (en.fireCd <= 0 && minD < 185 && aimed) {
+        if (en.fireCd <= 0 && minD < 185 && aimed && !(window.__V134 && window.__V134.isCombatHold && window.__V134.isCombatHold('enemy'))) {
           en.fireCd = ((en.isBoss ? 4.0 : 5.4) + Math.random() * 2.2) * (jamK ? 1.55 : 1);
           state.enemyShots = (state.enemyShots || 0) + 1;
           unitFire(en);
@@ -12479,7 +12570,7 @@ body.v9-mode #banner-msg {
   window.__v80 = () => {
     const gl = renderer.getContext();
     return {
-      version: 'V13.3',
+      version: 'V13.4',
       toneMapping: renderer.toneMapping === THREE.ACESFilmicToneMapping,
       toneMappingExposure: +renderer.toneMappingExposure.toFixed(3),
       shadowMapOn: renderer.shadowMap.enabled,
@@ -12592,7 +12683,7 @@ body.v9-mode #banner-msg {
     const lt = state.lockedTarget;
     const sol = (lt && lt.state === 'active') ? v81AimSolution(lt) : null;
     return {
-      version: 'V13.3',
+      version: 'V13.4',
       running: state.running, camMode: state.camMode, touchUI: document.body.classList.contains('touch-ui'),
       locked: lt ? lt.name : null,
       lockedHp: lt ? Math.round(lt.hp) : null,
@@ -13162,14 +13253,14 @@ body.v9-mode #banner-msg {
     { key: 'boss',     name: '지휘전차', nameEn: 'Command Tank', sub: '보스 전차 + 호위 3대', subEn: 'Boss tank + 3 escorts', col: '#f43f5e', boss: true, hp: 1600, esc: 3, z: -126 }
   ];
   const V9STAGE_HINT = [
-    '조이스틱 이동 · 적 탭=자동조준 · FIRE 발사',
+    '드럼통 사격 · 측면 치명타',
     '정면은 튕긴다 — 옆으로 돌아 측면을 노려라',
     '적 포병 관측 중 — 낙하 표시가 뜨면 즉시 산개',
     '야간 악천후 — 근거리까지 접근해 측면 사격',
     '지휘전차를 사살하면 캠페인 클리어'
   ];
   const V9STAGE_HINT_EN = [
-    'Stick to drive · tap an enemy to lock · FIRE to shoot',
+    'Shoot barrels · Flank for crit',
     'Frontal armor bounces — circle around and hit the flank',
     'Enemy FO spotting — spread out the moment you see the impact marks',
     'Night and bad weather — close in and fire from the flank',
@@ -13425,6 +13516,16 @@ body.v9-mode #banner-msg {
           rpm: ENEMY_RPMS[(i + 2) % 6], hp: Math.round(S.hp * 0.22 * hs) });
       }
       state.enemyTotal += 1 + (S.esc || 0);
+    } else if (idx === 0) {
+      // V13.4 — 첫 15초 교전·즉각 보상 루프: 스폰 3~5초 내 시야·교전 거리에 근접 선봉 2대 + 중거리 3대 (총 5대 유지)
+      //  i=0 rusher(14,30) · i=2 artillery(-16,24) 는 각각 유류 드럼통 2연쇄 옆 → 사격·유폭으로 즉시 격파 가능
+      const V134_FIRST = [[14, 30], [58, -48], [-16, 24], [-66, -42], [0, -96]];
+      for (let i = 0; i < S.n; i++) {
+        const pt = V134_FIRST[i] || [0, -40 - i * 20];
+        createTankUnit(false, { name: `적 T-90M ${PHASE_NAMES[idx]} #${i + 1}`, x: pt[0], z: pt[1],
+          rpm: ENEMY_RPMS[i % 6], hp: Math.round(S.hp * hs) });
+      }
+      state.enemyTotal += S.n;
     } else {
       for (let i = 0; i < S.n; i++) {
         const col = i % 4, row = Math.floor(i / 4);
@@ -13492,7 +13593,7 @@ body.v9-mode #banner-msg {
     V9SAVE.runs++; V9MET.start++; v9SaveBoth();
     v9CloseEnd(); v9CloseUpgrade(); v9Drawer(false);
     try { window._v131ToggleStartMenu(false); } catch (_) {}
-    // V13.3: 매 전투 시작 시 전술 바는 접힘 상태로 초기화 (HUD 다이어트)
+    // V13.4: 매 전투 시작 시 전술 바는 접힘 상태로 초기화 (HUD 다이어트)
     document.body.classList.remove('tac-open');
     { const _tg = document.getElementById('v10-tac-toggle'); if (_tg) { _tg.classList.remove('open'); _tg.setAttribute('aria-expanded', 'false'); } }
     audio.init();
@@ -13516,6 +13617,7 @@ body.v9-mode #banner-msg {
     state.smokeCd = 0; state.smokeActive = 0;
     state.autoDrive = true;
     state.running = true;
+    if (window.__V134 && window.__V134.beginRun) window.__V134.beginRun();   // V13.4 경량 텔레메트리 시작
     setHpUI();
     v9Weather(false);
     startBattle();
@@ -13530,6 +13632,7 @@ body.v9-mode #banner-msg {
   }
   function v9OnEnd(win) {
     state.running = false;
+    if (window.__V134 && window.__V134.endRun) window.__V134.endRun(win ? 'win' : 'dead');   // V13.4 텔레메트리 종료 버킷
     exitGuardDisarm();                     // V9.1 종료 화면에서는 뒤로가기를 막지 않는다
     v9Portal('stop'); if (win) v9Portal('happy');
     if (document.pointerLockElement) document.exitPointerLock();
@@ -13626,6 +13729,7 @@ body.v9-mode #banner-msg {
   }
   function v9QuitToTitle() {
     state.running = false;
+    if (window.__V134 && window.__V134.endRun) window.__V134.endRun('quit');   // V13.4 텔레메트리 종료 버킷
     exitGuardDisarm();
     v9CloseEnd(); v9CloseUpgrade(); v9Drawer(false);
     try { window._v131ToggleStartMenu(false); } catch (_) {}
@@ -13991,7 +14095,7 @@ body.v9-mode #banner-msg {
   };
 
   window._v9ToggleDrawer = (f) => v9Drawer(f);
-  // V13.3 — 타이틀 접이식 대시보드(모드 · 업그레이드) & 전투 중 전술 바 접기/펼치기
+  // V13.4 — 타이틀 접이식 대시보드(모드 · 업그레이드) & 전투 중 전술 바 접기/펼치기
   window._v131ToggleStartMenu = (open) => {
     const panel = document.getElementById('start-panel');
     const btn = document.getElementById('start-menu-toggle');
@@ -14041,7 +14145,7 @@ body.v9-mode #banner-msg {
   window.__v9 = () => {
     const g = (id) => { const el = document.getElementById(id); if (!el) return null; const r = el.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), shown: getComputedStyle(el).display !== 'none' && r.width > 0 }; };
     return {
-      version: 'V13.3',
+      version: 'V13.4',
       paused: !!state.paused, pauseReason: state.pauseReason, adBreak: !!state.adBreak,
       running: !!state.running, phase: state.phase, stageIdx: state.stageIdx,
       hp: +state.hp.toFixed(1), kills: state.kills, score: state.score,
@@ -14068,7 +14172,7 @@ body.v9-mode #banner-msg {
   window.__v9AddGold = (n) => { v9Gold(Number(n) || 0); return V9SAVE.gold; };
   // V9.2 검증 훅 — 비산 포탑의 정지 상태와 신규 오디오/무전 주기를 읽기만 한다
   window.__v92 = () => ({
-    version: 'V13.3',
+    version: 'V13.4',
     turrets: flyingTurrets.map(ft => ({
       settled: !!ft.settled, bounces: ft.bounces || 0,
       y: +ft.mesh.position.y.toFixed(3),
@@ -14167,7 +14271,7 @@ body.v9-mode #banner-msg {
   };
   // V9.3 검증 훅 — 무전 음성 클립 로드 상태·재생 이력·필터 체인을 읽고 직접 호출한다 (V9.4 호환)
   window.__v93 = () => ({
-    version: 'V13.3',
+    version: 'V13.4',
     clips: {
       total: RADIO_CLIPS.length, ready: audio.radioReady, fail: audio.radioFail,
       have: RADIO_CLIPS.filter(n => !!audio.radioBufs[n]),
@@ -14183,7 +14287,7 @@ body.v9-mode #banner-msg {
   window.__v93Match = (t) => radioTagFor(t, null);
   // V9.4 검증 훅 — 상황별 클립 풀·반복 방지 이력·교신 호흡을 읽는다
   window.__v94 = () => ({
-    version: 'V13.3',
+    version: 'V13.4',
     pool: Object.keys(RADIO_POOL).reduce((o, k) => { o[k] = RADIO_POOL[k].slice(); return o; }, {}),
     poolSizes: Object.keys(RADIO_POOL).reduce((o, k) => { o[k] = RADIO_POOL[k].length; return o; }, {}),
     total: RADIO_CLIPS.length,
@@ -14325,9 +14429,9 @@ body.v9-mode #banner-msg {
     '보유 골드': 'GOLD', '최고 점수': 'BEST SCORE', '주포 화력': 'MAIN GUN', '주포 관통력': 'GUN PENETRATION', '누적 격파': 'TOTAL KILLS',
     '클리어한 단계부터 바로 시작할 수 있습니다': 'Cleared stages can be started directly',
     '출격하기': 'DEPLOY', '출격': 'PLAY', '모드 · 업그레이드': 'MODES & UPGRADES', '업그레이드': 'UPGRADE', '전술/설정': 'TACTICS', '사운드': 'AUDIO',
-    '연구 4호 V9.4 · 무전 반복 제거 · 상용 1차 빌드': 'PROJECT CANON V13.3 · KO/EN · 4 tank skins · star records',
-    '연구 4호 V13.3 · 한/영 · 스킨 · 별점 기록': 'PROJECT CANON V13.3 · KO/EN · 4 tank skins · star records',
-    '연구 4호 V13.3 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영': 'PROJECT CANON V13.3 · cinematic K2 · real cannon & division 2P · KO/EN',
+    '연구 4호 V9.4 · 무전 반복 제거 · 상용 1차 빌드': 'PROJECT CANON V13.4 · KO/EN · 4 tank skins · star records',
+    '연구 4호 V13.4 · 한/영 · 스킨 · 별점 기록': 'PROJECT CANON V13.4 · KO/EN · 4 tank skins · star records',
+    '연구 4호 V13.4 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영': 'PROJECT CANON V13.4 · cinematic K2 · real cannon & division 2P · KO/EN',
     // HUD
     '전술': 'TACTICS', '포격': 'ARTY', '요격': 'APS', '연막': 'SMOKE', '발사': 'FIRE',
     'APS 요격!': 'APS INTERCEPT!', 'APS 요격': 'APS intercept',
@@ -14348,7 +14452,7 @@ body.v9-mode #banner-msg {
     '· 대규모 기갑 기동 대서사': '· large-scale armor offensive',
     '적': 'Enemy', '5~8대': '5–8 tanks', '11~14대': '11–14 tanks', '20대': '20 tanks',
     'V9.4 상용 1차 빌드 — 5단계 캠페인 · 4종 업그레이드 · 보상형 광고는 판 종료 시에만':
-      'V13.3 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
+      'V13.4 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
     // 조작 버튼 (드로어로 이동)
     '3인칭 [V]': '3rd person [V]', '1인칭': '1st person', '탑뷰': 'Top view', '지휘 부감': 'Command view',
     '시점': 'CAM', '자율기동 ON [P]': 'Auto-drive ON [P]', '자율기동 OFF [P]': 'Auto-drive OFF [P]', '자율': 'AUTO', '자동방어 ON [T]': 'Auto-defense ON [T]',
@@ -14381,8 +14485,8 @@ body.v9-mode #banner-msg {
     '권한없음': 'NO AUTHORITY', 'CAS(사단전술)': 'CAS (Div tactics)', 'CAS(사단장)': 'CAS (Division CO)',
     '120mm 철갑(APFSDS)': '120mm APFSDS', '120mm 고폭(HEAT)': '120mm HEAT',
     'ATGM 유도탄': 'ATGM missile', '30mm 기관포': '30mm autocannon',
-    'V13.3 글로벌/포털 에디션 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 1클릭 출격':
-      'V13.3 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
+    'V13.4 글로벌/포털 에디션 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 1클릭 출격':
+      'V13.4 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
     // 상점
     '내 전차 업그레이드': 'TANK UPGRADES', '전차 기종 · 스킨': 'TANK MODEL · SKIN', '닫기': 'CLOSE',
     '최대': 'MAX', '장착': 'EQUIP', '장착됨': 'EQUIPPED', '해금': 'UNLOCK',
@@ -14413,9 +14517,9 @@ body.v9-mode #banner-msg {
     '마우스 포탑 조준 감도': 'Turret aim sensitivity', '화면 터치 조이스틱 표시': 'Show touch joystick',
     '설정 저장 및 전투 복귀': 'SAVE & RETURN',
     // 선물
-    'V13.3 선물용 맞춤 게임 만들기': 'Make a gift build', '보내는 사람': 'From', '받는 사람': 'To',
+    'V13.4 선물용 맞춤 게임 만들기': 'Make a gift build', '보내는 사람': 'From', '받는 사람': 'To',
     '선물 메시지': 'Message', '맞춤 선물 게임 파일 (.html) 생성': 'CREATE GIFT FILE (.html)',
-    '받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V13.3 전체가 담긴 단일 HTML 파일이 생성됩니다.':
+    '받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V13.4 전체가 담긴 단일 HTML 파일이 생성됩니다.':
       'Enter a name and message to generate a single self-contained HTML file.',
     // 전투 토스트 (자주 뜨는 것)
     '전 부대 기동 총돌격 명령 하달': 'All units — full charge ordered', '전 부대 전술 방어 기동 전환': 'All units — defensive maneuver',
@@ -14569,7 +14673,7 @@ body.v9-mode #banner-msg {
 
   // 영문 조작 안내 패널
   const CTRL_EN_HTML = ''
-    + '<div class="tag" style="margin-bottom:3px;">V13.3 MOBILE TOUCH AIM &amp; AUTO-TRACK — tap to lock · thumb stick · PBR metal · hit markers · blast chain</div>'
+    + '<div class="tag" style="margin-bottom:3px;">V13.4 MOBILE TOUCH AIM &amp; AUTO-TRACK — tap to lock · thumb stick · PBR metal · hit markers · blast chain</div>'
     + '• <b>Hull</b> <kbd>W/A/S/D</kbd>·<kbd>↑←↓→</kbd> drive / turn · <kbd>Y</kbd> turbo · <kbd>P</kbd> auto-drive<br>'
     + '• <b>Turret</b> mouse look (after lock) or drag · <kbd>Q</kbd><kbd>E</kbd> traverse · <kbd>R</kbd><kbd>F</kbd> elevate · <kbd>U</kbd> stabilizer · <kbd>Tab</kbd> lock-on<br>'
     + '• <kbd>1</kbd> AP · <kbd>2</kbd> HEAT · <kbd>3</kbd> ATGM · <kbd>4</kbd> autocannon · <kbd>C</kbd> APS · <kbd>I</kbd> ECM jam · <kbd>L</kbd> smoke repair<br>'
@@ -14860,15 +14964,12 @@ body.v9-mode #banner-msg {
   // ---------------------------------------------------------------- 초반 3초 조작 가이드
   let _obTimer = 0, _obDone = false;
   function v9OnboardShow() {
-    const el = document.getElementById('v9-onboard'); if (!el) return;
-    let seen = false;
-    try { seen = localStorage.getItem('canon_onboarded') === '1'; } catch (_) {}
-    if (seen) { el.style.display = 'none'; return; }
-    _obDone = false;
-    el.style.display = 'flex';
-    el.style.opacity = '1';
-    clearTimeout(_obTimer);
-    _obTimer = setTimeout(v9OnboardHide, 3500);
+    // V13.4: 차단형 온보딩 팝업 폐지 — 비차단 1줄 시각 힌트(드럼통 사격 · 측면 치명타)로 대체
+    const el = document.getElementById('v9-onboard'); if (el) el.style.display = 'none';
+    _obDone = true;
+    try { localStorage.setItem('canon_onboarded', '1'); } catch (_) {}
+    if (window.__V134 && window.__V134.showHint) { try { return window.__V134.showHint(); } catch (_) {} }
+    v9Guide(isEN() ? V9STAGE_HINT_EN[0] : V9STAGE_HINT[0], 8000);
   }
   function v9OnboardHide() {
     const el = document.getElementById('v9-onboard'); if (!el || el.style.display === 'none') return;
@@ -14906,8 +15007,8 @@ body.v9-mode #banner-msg {
     document.documentElement.setAttribute('lang', CANON_LANG);
     // V10.5: 글로벌 포털 심사 대응 — 브라우저 탭 제목도 언어에 맞춰 바꾼다
     document.title = isEN()
-      ? 'PROJECT CANON V13.3 — 3D Tank Combat'
-      : 'PROJECT CANON V13.3 — K2 흑표 실전 3D 전차전';
+      ? 'PROJECT CANON V13.4 — 3D Tank Combat'
+      : 'PROJECT CANON V13.4 — K2 흑표 실전 3D 전차전';
     document.body.classList.toggle('lang-en', isEN());
     const ctl = document.getElementById('hud-controls');
     if (ctl) {
@@ -14945,7 +15046,7 @@ body.v9-mode #banner-msg {
   window._v9ToggleLang = () => applyLang(isEN() ? 'ko' : 'en');
   window._v9SetLang = (l) => applyLang(l, true);
   window.__v95 = () => ({
-    version: 'V13.3', lang: CANON_LANG, savedLang: (() => { try { return localStorage.getItem('canon_lang'); } catch (_) { return null; } })(),
+    version: 'V13.4', lang: CANON_LANG, savedLang: (() => { try { return localStorage.getItem('canon_lang'); } catch (_) { return null; } })(),
     skin: V9SAVE.skin, ownedSkins: (V9SAVE.ownedSkins || []).slice(),
     stars: (V9SAVE.stars || []).slice(), totalKills: V9SAVE.totalKills | 0,
     onboarded: (() => { try { return localStorage.getItem('canon_onboarded') === '1'; } catch (_) { return false; } })(),
@@ -14967,7 +15068,7 @@ body.v9-mode #banner-msg {
   //         서버는 순수 중계만 하고, 규칙·피해 판정은 각 클라이언트가 한다.
   // ============================================================================
   const V98 = {
-    version: 'V13.3',
+    version: 'V13.4',
     mode: 'campaign',                        // campaign | endless | coop | pvp
     bases: ['https://canon-coop.pages.dev', 'https://canon-coop.tk-cho6902.workers.dev'],
     net: {
@@ -16356,7 +16457,7 @@ body.v9-mode #banner-msg {
   //   · 명령: 시계 방향 타겟팅(차체 정면 12시) · 철갑탄/발사 · 집중 포격 · 해치 시점 · 기동 보조
   // ============================================================================
   const V99 = {
-    version: 'V13.3',
+    version: 'V13.4',
     on: false, listening: false, continuous: false, ptt: false, rec: null,
     denied: false, lastHeard: '', lastReply: '', lastCmd: null, lastAt: 0,
     target: null, aimYaw: null, dirHours: null, slewFast: 0, drive: null,
@@ -17383,7 +17484,7 @@ body.v9-mode #banner-msg {
   }
   // V11.0 읽기 전용 검증 훅 — 인트로 컷씬 · 아틀라스 · 렌즈플레어 · 노을 색보정 상태
   window.__v110 = () => ({
-    version: state.version || 'V13.3',
+    version: state.version || 'V13.4',
     assets: Object.assign({}, V110_ASSETS),
     intro: {
       armed: !!V110.arm, playing: !!V110.playing, ending: !!V110.ending, wantOnboard: !!V110.wantOnboard,
@@ -17419,7 +17520,7 @@ body.v9-mode #banner-msg {
   // V10.5 읽기 전용 검증 훅
   // V10.5 읽기 전용 검증 훅 — 그래픽 재료·조명·안개 상태
   window.__v105 = () => ({
-    version: 'V13.3',
+    version: 'V13.4',
     tex: { loaded: Object.assign({}, V105.loaded), skySpanDeg: V105.skySpanDeg, skyCenterU: V105.skyCenterU,
            skyRepeat: V105.skyRepeat || null, skyOffset: V105.skyOffset != null ? V105.skyOffset : null,
            skyRepeatY: V105.skyRepeatY || null, skyOffsetY: V105.skyOffsetY != null ? V105.skyOffsetY : null,
@@ -17456,7 +17557,7 @@ body.v9-mode #banner-msg {
     shellCount: V103.shells.length
   });
 
-  // V13.3 FIX: V13 업그레이드 모듈(별도 스크립트)은 메인 IIFE 스코프에 닿지 못하므로
+  // V13.4 FIX: V13 업그레이드 모듈(별도 스크립트)은 메인 IIFE 스코프에 닿지 못하므로
   // 내부 상태·함수를 읽기 전용 브리지로 노출한다(브리지가 없어 V13 신규 기능이
   // 런타임에서 전부 no-op이 되던 결함 수정).
   window.__V13Bridge = {
@@ -17470,7 +17571,7 @@ body.v9-mode #banner-msg {
     terrainHeight: terrainHeight,
     v9Gold: v9Gold,
     getLang: () => CANON_LANG,
-    // V13.3/V13.3 통합 모듈·QA가 쓰는 브리지
+    // V13.4/V13.4 통합 모듈·QA가 쓰는 브리지
     get enemies() { return enemies; },
     get allies() { return allies; },
     get projectiles() { return projectiles; },
@@ -17530,7 +17631,7 @@ body.v9-mode #banner-msg {
 <div id="v13-popups" aria-hidden="true"></div>
 <div id="v13-hitflash" aria-hidden="true"></div>
 <script>
-// ===================== PROJECT CANON V13.3 UPGRADE MODULE =====================
+// ===================== PROJECT CANON V13.4 UPGRADE MODULE =====================
 // Addresses:
 // 1. Full-frame responsive scaling (dynamic aspect FOV + ResizeObserver + visualViewport)
 // 2. Crisp combat UX (recoil FOV punch, micro-hitstop flash, firing buffer, floating popups)
@@ -17538,7 +17639,7 @@ body.v9-mode #banner-msg {
 (function () {
   'use strict';
   const V13 = {
-    version: 'V13.3',
+    version: 'V13.4',
     fovKick: 0,
     overchargeT: 0,
     drops: [],
@@ -17554,7 +17655,7 @@ body.v9-mode #banner-msg {
   };
   window.__V13 = V13;
 
-  // V13.3 fix: the main game script runs inside its own IIFE, so `scene`, `state`, `V98`,
+  // V13.4 fix: the main game script runs inside its own IIFE, so `scene`, `state`, `V98`,
   // `playerRoot`, `firePlayerWeapon`, `terrainHeight`, `v9Gold`, `audio`, `CANON_LANG` are
   // not visible from this separate script. The main script now publishes them through
   // window.__V13Bridge; every lookup goes through bridge() below.
@@ -17616,7 +17717,7 @@ body.v9-mode #banner-msg {
   };
   window.__v13OnResize(window.innerWidth, window.innerHeight);
 
-  // V13.3 FIX: 좌측 상단 진행 스트립을 실제 HUD(상단 바·전술 바·미니맵) 아래로 배치해 겹침 제거.
+  // V13.4 FIX: 좌측 상단 진행 스트립을 실제 HUD(상단 바·전술 바·미니맵) 아래로 배치해 겹침 제거.
   // (<=600px 세로형은 CSS 미디어 규칙이 하단 좌측 조이스틱 위로 고정한다.)
   function v13PlaceProgress() {
     const el = document.getElementById('v13-progress');
@@ -17654,7 +17755,7 @@ body.v9-mode #banner-msg {
   function spawnPopup(text, cls, offsetX) {
     const host = document.getElementById('v13-popups');
     if (!host) return;
-    // V13.3 FIX: 중앙 42% 고정 위치에서 4중으로 겹치던 팝업을 우측 세로 킬피드로 이동.
+    // V13.4 FIX: 중앙 42% 고정 위치에서 4중으로 겹치던 팝업을 우측 세로 킬피드로 이동.
     // 최신 항목이 맨 위, 동시에 최대 3개만 유지한다.
     while (host.children.length >= 3) host.removeChild(host.lastChild);
     const el = document.createElement('div');
@@ -17798,7 +17899,7 @@ body.v9-mode #banner-msg {
     // Drop supply crate every ~3 kills or 40% chance on elites/bosses
     const isBoss = u && (u.isBoss || u.type === 'boss' || u.rank === 'boss');
     const killCount = (st ? (st.kills || 0) : 0);
-    // V13.3 FIX: 적 유닛은 `mesh`가 아니라 `root`(THREE.Group)에 위치가 있다 — 잘못된 속성 참조로
+    // V13.4 FIX: 적 유닛은 `mesh`가 아니라 `root`(THREE.Group)에 위치가 있다 — 잘못된 속성 참조로
     // 보급 상자가 한 번도 드랍되지 않던 결함 수정.
     const pos = u && u.root && u.root.position ? u.root.position
       : (u && u.mesh && u.mesh.position ? u.mesh.position
@@ -17812,7 +17913,7 @@ body.v9-mode #banner-msg {
 
   // ---- 5. Input Buffer for snappier firing ----
   window.addEventListener('pointerdown', (e) => {
-    // V13.3 FIX: 버튼 안쪽 span(FIRE 글자 등)을 누르면 e.target.id 가 'touch-fire' 가 아니라
+    // V13.4 FIX: 버튼 안쪽 span(FIRE 글자 등)을 누르면 e.target.id 가 'touch-fire' 가 아니라
     // 입력 버퍼가 걸리지 않던 문제 — closest 로 버튼 전체를 인식한다.
     const tf = e.target && (e.target.id === 'touch-fire' || (e.target.closest && e.target.closest('#touch-fire')));
     if (tf) {
@@ -17943,15 +18044,16 @@ body.v9-mode #banner-msg {
 })();
 </script>
 
+<div id="v134-debug" aria-hidden="true"></div>
 <script id="v132-module">
-// ===================== PROJECT CANON V13.3 · V13.3 INTEGRATED MODULE =====================
+// ===================== PROJECT CANON V13.4 · V13.4 INTEGRATED MODULE =====================
 // 1. Soft contact shadows (radial-gradient CanvasTexture discs) under player K2 + active enemy/ally tanks
 // 2. Weakpoint / armor hit feedback (#v132-wp-badge + #v132-edge-flash), localized via bridge T()
 // 3. Tactical card bar (#v132-perk-bar, 12s): Z AP Rounds +20% DMG / X Reactive Armor -20% DMG & +10% reload / C Field Repair +30% HP & 10s regen
 (function () {
   'use strict';
   const V132 = {
-    version: 'V13.3',
+    version: 'V13.4',
     dmgMult: 1.0,
     reloadBoost: 0.0,
     armorMult: 1.0,
@@ -17968,6 +18070,8 @@ body.v9-mode #banner-msg {
     lastPerk: null,
     lastBadge: '',
     _wasRunning: false,
+    _firstCardShown: false,
+    _perkSource: null,
   };
   window.__V132 = V132;
 
@@ -18122,6 +18226,8 @@ body.v9-mode #banner-msg {
     if (!bar) return false;
     V132.perkOpen = true;
     V132.perkTimer = 12.0;
+    V132._firstCardShown = true;
+    if (window.__V134 && window.__V134.onPerkShown) window.__V134.onPerkShown(V132._perkSource || 'auto');
     bar.classList.add('open');
     try { document.body.classList.add('v132-perk-open'); } catch (_) {}
     return true;
@@ -18154,6 +18260,7 @@ body.v9-mode #banner-msg {
     }
     V132.perksPicked++;
     V132.lastPerk = kind;
+    if (window.__V134 && window.__V134.track) window.__V134.track('first_perk_pick', { kind: kind });
     V132.closePerkBar();
     const badge = ensureEl('v132-wp-badge');
     if (badge) {
@@ -18212,20 +18319,31 @@ body.v9-mode #banner-msg {
         V132.armorMult = 1.0;
         V132.perksPicked = 0;
         V132.lastPerk = null;
+        V132._firstCardShown = false;
+        V132._perkSource = null;
         V132.closePerkBar();
       }
       V132._wasRunning = !!st.running;
 
-      // Trigger tactical card on phase advance or every 5 kills
+      // Trigger tactical card on phase advance, every 5 kills, or V13.4 first-card guarantee (2 kills / ~26s)
       if (st.running) {
         const ph = st.phase || 1;
         const kl = st.kills || 0;
+        const _wall = (window.__V134 && window.__V134.runElapsed) ? window.__V134.runElapsed() : 0;
+        const firstKillDue = !V132._firstCardShown && kl >= 2;
+        const firstTimerDue = !V132._firstCardShown && (_wall >= 25000 || (st.battleT || 0) >= 24.0);
         if (kl === 0 && ph > V132.lastPhase) {
           V132.lastPhase = ph;                       // initial stage spawn — not a phase-up
-        } else if (ph > V132.lastPhase || (kl >= V132.lastPerkKills + 5 && !V132.perkOpen)) {
-          V132.lastPhase = ph;
-          V132.lastPerkKills = kl;
-          V132.openPerkBar();
+        } else {
+          const phaseUp = ph > V132.lastPhase;
+          const killDue = kl >= V132.lastPerkKills + 5 && !V132.perkOpen;
+          const firstDue = (firstKillDue || firstTimerDue) && !V132.perkOpen;
+          if (phaseUp || killDue || firstDue) {
+            V132.lastPhase = ph;
+            V132.lastPerkKills = kl;
+            V132._perkSource = phaseUp ? 'phase' : (killDue ? '5kill' : (firstKillDue ? 'first_kills' : 'timer'));
+            V132.openPerkBar();
+          }
         }
         if (V132.perkOpen) {
           V132.perkTimer -= dt;
@@ -18242,7 +18360,7 @@ body.v9-mode #banner-msg {
 </script>
 
 <script id="v133-module">
-// ===================== PROJECT CANON V13.3 UPGRADE MODULE =====================
+// ===================== PROJECT CANON V13.4 UPGRADE MODULE =====================
 // 1. Directional hit arc (#v133-hit-arc, 0.65s fade) · micro hitstop (25~50ms) · 120mm mountain echo · exhaust smoke (cap 40)
 // 2. Enemy archetypes (RUSHER / HEAVY / ARTILLERY) with colored ground rings + KO/EN labels
 // 3. Dynamic time-of-day lighting (DAY -> DUSK -> NIGHT, #v133-mood-pill) · 8 destructible fuel barrels with chain AoE
@@ -18285,7 +18403,7 @@ body.v9-mode #banner-msg {
   };
 
   const V133 = {
-    version: 'V13.3',
+    version: 'V13.4',
     hitstopTimer: 0,
     hitstopCooldown: 0,
     hitstopSlowFrames: 0,
@@ -18339,7 +18457,7 @@ body.v9-mode #banner-msg {
     const el = ensureEl('v133-toast');
     if (!el) return;
     el.textContent = text;
-    el.classList.add('on');
+    el.className = 'on';
     try { document.body.classList.add('v133-toast-on'); } catch (_) {}
     clearTimeout(el._t);
     el._t = setTimeout(() => {
@@ -18372,7 +18490,9 @@ body.v9-mode #banner-msg {
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML =
       '<svg viewBox="0 0 240 240" aria-hidden="true">' +
-      '<path d="M 76 32 A 96 96 0 0 1 164 32" fill="none" stroke="#ef4444" stroke-width="10" stroke-linecap="round"/>' +
+      '<path d="M 60 36 A 104 104 0 0 1 180 36" fill="none" stroke="#ef4444" stroke-width="13" stroke-linecap="round" opacity="0.96"/>' +
+      '<path d="M 72 34 A 96 96 0 0 1 168 34" fill="none" stroke="#fff1f2" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>' +
+      '<path d="M 120 16 L 133 31 L 107 31 Z" fill="#ef4444" stroke="#fff1f2" stroke-width="1.4"/>' +
       '</svg>';
     document.body.appendChild(el);
     return el;
@@ -18677,9 +18797,12 @@ body.v9-mode #banner-msg {
   };
 
   // ---- Pillar 3B: Destructible Explosive Red Fuel Barrels ----
+  // V13.4 — 첫 교전 스폰 바로 앞 유류 드럼통(근접 2쌍) + 중거리 2쌍 (총 8기 유지, 쌍 간 2.8~3.0m = 연쇄 11m 이내)
   const BARREL_COORDS = [
-    [-22, -32], [-19.5, -33.2], [24, -38], [26.8, -36.5],
-    [-38, -74], [34, -82], [-12, -110], [18, -118],
+    [10.0, 26.0], [12.4, 24.5],     // pair A — 근접 선봉 #1 (14, 30) 옆
+    [-20.0, 21.0], [-22.3, 22.6],   // pair B — 근접 선봉 #2 (-16, 24) 옆
+    [54.0, -42.0], [56.5, -40.5],   // pair C — 중거리 (58, -48) 옆
+    [-62.0, -36.0], [-64.5, -37.5], // pair D — 중거리 (-66, -42) 옆
   ];
 
   function buildBarrels() {
@@ -18720,6 +18843,7 @@ body.v9-mode #banner-msg {
     br.alive = false;
     if (br.mesh) br.mesh.visible = false;
     V133.barrelDetonations++;
+    if (window.__V134 && window.__V134.onBarrelBoom) window.__V134.onBarrelBoom(idx);   // V13.4 first_barrel_boom + 연쇄 토스트
     const b = bridge();
     const es = (b && b.enemies) ? b.enemies : [];
     const radius = 16.0;
@@ -18782,7 +18906,7 @@ body.v9-mode #banner-msg {
   }
   V133.qaCheckBarrelHits = function () { checkBarrelHits(); return V133.barrelDetonations; };
 
-  // ---- Main V13.3 Loop ----
+  // ---- Main V13.4 Loop ----
   let lastT = performance.now();
   function v133Tick(now) {
     const dt = Math.min(0.1, Math.max(0.001, (now - lastT) / 1000));
@@ -18822,7 +18946,7 @@ body.v9-mode #banner-msg {
 
       // Exhaust smoke puffs behind player tank when running
       V133.smokeSpawnT += dt;
-      if (st.running && b.scene && b.playerRoot && V133.smokeSpawnT >= 0.16 && V133.smokePool.length < 40) {
+      if (st.running && b.scene && b.playerRoot && V133.smokeSpawnT >= ((window.innerWidth || 0) <= 520 ? 0.28 : 0.16) && V133.smokePool.length < 40) {   // V13.4: 모바일 배기 연기 완화
         V133.smokeSpawnT = 0;
         const yaw = st.hullYaw || 0;
         const ex = b.playerRoot.position.x + Math.sin(yaw) * 3.6;
@@ -18838,6 +18962,362 @@ body.v9-mode #banner-msg {
     requestAnimationFrame(v133Tick);
   }
   requestAnimationFrame(v133Tick);
+})();
+</script>
+<script id="v134-module">
+// ===================== PROJECT CANON V13.4 — FIRST-15s LOOP · HINT · TELEMETRY · AUDIO MIX =====================
+// 1. Non-blocking one-line hint (v9-guide slot) + auto fade on first engagement
+// 2. Intro combat hold (no damage during cutscene, short grace, allies wait for the player's first shot)
+// 3. Micro aim assist + lock stability tracking
+// 4. Local-only telemetry: window.__CANON_METRICS__ + localStorage canon_v134_metrics (+ ?debug=1 panel)
+// 5. Perf sampling (smoke / shadow / dmg-tags / popup caps) — no external transport, no personal data
+(function () {
+  'use strict';
+  const V134 = {
+    version: 'V13.4',
+    hintShown: 0, hintVisible: false, hintShownAt: 0, hintHiddenAt: null, hintHideReason: null, hintText: '',
+    postIntroT: 0, introDone: false, playerShot: false, playerEngaged: false,
+    hiddenPauses: 0, hiddenResumes: 0, perf: null, debug: false,
+    lastToast: null, _boomChain: 0,
+  };
+  window.__V134 = V134;
+  const M = window.__CANON_METRICS__ = {
+    version: 'V13.4', runId: 0, runActive: false, runStartTs: 0, runStartEpoch: 0,
+    events: {}, eventList: [], counts: {}, exitBucket: null, exitReason: null,
+    playT: 0, lastRun: null, history: [], debug: false,
+  };
+
+  function bridge() { return window.__V13Bridge || null; }
+  function bState() { const b = bridge(); return b ? b.state : null; }
+  function isEn() { try { const b = bridge(); return !!(b && b.getLang && b.getLang() === 'en'); } catch (_) { return false; } }
+  function T(ko, en) { return isEn() ? en : ko; }
+  function ensureEl(id) {
+    let el = document.getElementById(id);
+    if (!el && document.body) { el = document.createElement('div'); el.id = id; document.body.appendChild(el); }
+    return el;
+  }
+
+  // ---------------- telemetry (local only, no external transport) ----------------
+  function persist() {
+    try {
+      const summary = {
+        v: 'V13.4', updatedAt: Date.now(), runId: M.runId,
+        events: M.events, counts: M.counts, exitBucket: M.exitBucket, exitReason: M.exitReason,
+        playT: +M.playT.toFixed(1), lastRun: M.lastRun, history: M.history.slice(-8),
+      };
+      localStorage.setItem('canon_v134_metrics', JSON.stringify(summary));
+    } catch (_) {}
+  }
+  V134.track = function (name, extra) {
+    if (!M.runActive) return false;
+    const t = Math.max(0, Math.round(performance.now() - M.runStartTs));
+    M.counts[name] = (M.counts[name] || 0) + 1;
+    if (M.events[name] == null) {
+      M.events[name] = t;
+      M.eventList.push({ name: name, t: t, gt: +M.playT.toFixed(2), extra: extra || null });
+      if (name === 'first_shot') V134.playerShot = true;
+      if (name === 'first_hit' || name === 'first_barrel_boom' || name === 'first_kill') {
+        V134.playerEngaged = true;
+        hideHint(name);
+      }
+      persist(); updateDebug();
+      return true;
+    }
+    if (name === 'first_hit' || name === 'first_barrel_boom' || name === 'first_kill') V134.playerEngaged = true;
+    persist();
+    return false;
+  };
+  V134.startClick = function () { V134._pendingStart = performance.now(); };
+  V134.runElapsed = function () { return M.runActive ? Math.max(0, performance.now() - M.runStartTs) : 0; };
+
+  V134.beginRun = function () {
+    const now = performance.now();
+    const hadClick = (V134._pendingStart != null && now - V134._pendingStart < 8000);
+    M.runId++;
+    M.runActive = true;
+    M.runStartTs = hadClick ? V134._pendingStart : now;
+    V134._pendingStart = null;
+    M.runStartEpoch = Date.now();
+    M.events = {}; M.eventList = []; M.counts = {}; M.exitBucket = null; M.exitReason = null; M.playT = 0;
+    V134.playerShot = false; V134.playerEngaged = false;
+    V134.postIntroT = 0; V134.introDone = false;
+    V134.hintVisible = false; V134.hintHiddenAt = null; V134.hintHideReason = null; V134.hintShown = 0; V134.hintText = '';
+    V134._lastBoomTs = 0; V134._boomChain = 0; V134.comboSeq = 0; V134._lastKillTs = 0;
+    toastRows.length = 0; toastBusyUntil = 0; if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    V134.perf = { samples: 0, maxSmoke: 0, maxShadow: 0, maxDmgTags: 0, maxPopups: 0, maxNodes: 0, last: null, hiddenPauses: 0 };
+    V134.track(hadClick ? 'start_click' : 'run_start');
+    persist(); updateDebug();
+  };
+
+  V134.endRun = function (reason) {
+    if (!M.runActive) return null;
+    M.runActive = false;
+    M.exitReason = reason || 'end';
+    const ev = M.events;
+    let bucket;
+    if (ev.survived_45s != null) bucket = 'survived_45s_plus';
+    else if (ev.first_hit == null && ev.first_barrel_boom == null) bucket = 'before_first_hit';
+    else if (ev.first_perk_pick == null) bucket = (ev.first_damage_taken != null) ? 'after_first_damage' : 'before_perk';
+    else bucket = 'after_perk_before_45s';
+    M.exitBucket = bucket;
+    M.lastRun = {
+      runId: M.runId, exitReason: M.exitReason, exitBucket: bucket,
+      events: Object.assign({}, ev), counts: Object.assign({}, M.counts), playT: +M.playT.toFixed(1),
+      endedAt: Date.now(),
+    };
+    M.history.push(M.lastRun);
+    if (M.history.length > 8) M.history = M.history.slice(-8);
+    persist(); updateDebug();
+    return bucket;
+  };
+
+  // ---------------- non-blocking 1-line hint ----------------
+  V134.showHint = function () {
+    const text = T('드럼통 사격 · 측면 치명타', 'Shoot barrels · Flank for crit');
+    if (typeof window._v9Guide === 'function') { try { window._v9Guide(text, 12000); } catch (_) {} }
+    else { const g0 = document.getElementById('v9-guide'); if (g0) { g0.textContent = text; g0.classList.add('on'); } }
+    const el = document.getElementById('v9-guide');
+    if (el) el.setAttribute('data-v134-hint', '1');
+    try { document.body.classList.add('v134-hint'); } catch (_) {}
+    V134.hintShown++;
+    V134.hintVisible = true;
+    V134.hintShownAt = Math.max(0, Math.round(performance.now() - (M.runStartTs || performance.now())));
+    V134.hintText = text;
+    clearTimeout(V134._hintT);
+    V134._hintT = setTimeout(function () { hideHint('timeout'); }, 12000);
+    updateDebug();
+    return true;
+  };
+  function hideHint(reason) {
+    if (!V134.hintVisible) return false;
+    const el = document.getElementById('v9-guide');
+    if (el) el.classList.remove('on');
+    try { document.body.classList.remove('v134-hint'); } catch (_) {}
+    V134.hintVisible = false;
+    V134.hintHiddenAt = Math.max(0, Math.round(performance.now() - (M.runStartTs || performance.now())));
+    V134.hintHideReason = reason;
+    clearTimeout(V134._hintT);
+    V134.track('hint_hidden', { reason: reason });
+    updateDebug();
+    return true;
+  }
+  V134.hideHint = hideHint;
+
+  // ---------------- intro combat hold ----------------
+  function introHoldNow() {
+    const st = bState(); if (!st) return false;
+    const v110 = window.__v110 && window.__v110();
+    const playing = !!(v110 && v110.intro && v110.intro.playing);
+    return playing || (st.introT || 0) > 0;
+  }
+  V134.isCombatHold = function (side) {
+    const st = bState(); if (!st || !st.running) return false;
+    if (introHoldNow()) return true;
+    if ((V134.postIntroT || 0) < 0.7) return true;
+    if (side === 'ally' && !V134.playerShot && (V134.postIntroT || 0) < 5.0) return true;
+    return false;
+  };
+
+  // ---------------- micro aim assist ----------------
+  V134._aa = { checks: 0, nudges: 0, lockedNudges: 0, microNudges: 0, lastDeg: 0 };
+  V134.aimAssist = function (origin, dir, locked) {
+    const b = bridge(); const st = b && b.state;
+    if (!st || !st.running || typeof THREE === 'undefined') return null;
+    const aa = V134._aa; aa.checks++;
+    const es = (b.enemies || []).filter(function (e) { return e && e.state === 'active' && e.root; });
+    if (!es.length) { aa.lastDeg = 0; return null; }
+    const d = dir.clone().normalize();
+    let best = null, bestAng = 9.0;
+    for (let i = 0; i < es.length; i++) {
+      const e = es[i];
+      const c = e.root.position.clone().add(new THREE.Vector3(0, 1.6, 0));
+      if (e._v81v && e._v81v.lengthSq() < 400) c.addScaledVector(e._v81v, 0.18);   // 이동 예측 미세 리드
+      const to = c.clone().sub(origin); const dist = to.length();
+      if (dist < 4 || dist > 230) continue;
+      to.normalize();
+      const dot = Math.max(-1, Math.min(1, d.dot(to)));
+      const ang = Math.acos(dot) * 180 / Math.PI;
+      if (e === st.lockedTarget && ang < 8.0) { best = { e: e, to: to, dist: dist, ang: ang, locked: true }; break; }
+      if (ang < bestAng) { bestAng = ang; best = { e: e, to: to, dist: dist, ang: ang, locked: false }; }
+    }
+    if (!best) { aa.lastDeg = 0; return null; }
+    const accept = best.locked ? 8.0 : 2.4;
+    aa.lastDeg = +best.ang.toFixed(2);
+    if (best.ang > accept) return null;
+    const blend = best.locked ? 0.55 : 0.35;
+    const nd = d.clone().lerp(best.to, blend).normalize();
+    aa.nudges++;
+    if (best.locked) aa.lockedNudges++; else aa.microNudges++;
+    V134.track('aim_assist_nudge', { deg: +best.ang.toFixed(2), locked: !!best.locked });
+    return nd;
+  };
+
+  // ---------------- toast queue (top non-blocking toast = #v133-toast slot) ----------------
+  const toastRows = [];
+  let toastBusyUntil = 0;
+  let toastTimer = null;
+  function runToastQueue() {
+    const now = performance.now();
+    if (!toastRows.length) { toastTimer = null; return; }
+    if (now < toastBusyUntil) { toastTimer = setTimeout(runToastQueue, Math.max(40, toastBusyUntil - now + 20)); return; }
+    const row = toastRows.shift();
+    const el = ensureEl('v133-toast');
+    if (!el) { toastTimer = null; return; }
+    el.textContent = row.text;
+    el.className = 'on' + (row.tone ? ' ' + row.tone : '');
+    try { document.body.classList.add('v133-toast-on'); } catch (_) {}
+    clearTimeout(el._t);
+    el._t = setTimeout(function () {
+      el.classList.remove('on');
+      try { document.body.classList.remove('v133-toast-on'); } catch (_) {}
+    }, row.ms || 1200);
+    V134.lastToast = { text: row.text, tone: row.tone || '', at: Math.round(now) };
+    toastBusyUntil = now + (row.ms || 1200);
+    toastTimer = setTimeout(runToastQueue, (row.ms || 1200));
+    updateDebug();
+  }
+  V134.toast = function (text, tone, ms) {
+    if (toastRows.length >= 4) toastRows.shift();
+    toastRows.push({ text: text, tone: tone || '', ms: ms || 1200 });
+    if (!toastTimer) runToastQueue();
+  };
+
+  V134.onPlayerDamaged = function (dmg, zone) {
+    V134.track('first_damage_taken', { dmg: Math.round(dmg || 0), zone: zone || null });
+    V134.duckOnHit();
+  };
+  V134.duckOnHit = function () {
+    const b = bridge(); const au = b && b.audio;
+    if (au && typeof au.duckBgmFor === 'function') { try { au.duckBgmFor(0.55, 0.55); } catch (_) {} }
+  };
+  V134.onPlayerKill = function (u) {
+    const now = performance.now();
+    V134.track('kill', { name: u && u.name, arch: (u && u._v133Arch) || null });
+    if (M.counts.kill === 1) {
+      V134.track('first_kill', { name: u && u.name, arch: (u && u._v133Arch) || null });
+      V134.toast(T('첫 격파! +100', 'FIRST KILL! +100'), 'gold', 1300);
+      V134.comboSeq = 1; V134._lastKillTs = now;
+    } else if (now - (V134._lastKillTs || 0) < 4000) {
+      V134.comboSeq = (V134.comboSeq || 1) + 1;
+      V134._lastKillTs = now;
+      if (V134.comboSeq === 2) {
+        V134.track('double_kill');
+        V134.toast(T('연속 격파 ×2!', 'DOUBLE KILL ×2!'), 'gold', 1200);
+      }
+    } else { V134.comboSeq = 1; V134._lastKillTs = now; }
+  };
+  V134.onPerkShown = function (source) { V134.track('first_perk_shown', { source: source || 'auto' }); };
+  V134.onBarrelBoom = function (idx) {
+    const now = performance.now();
+    if (now - (V134._lastBoomTs || 0) < 900) V134._boomChain = (V134._boomChain || 1) + 1; else V134._boomChain = 1;
+    V134._lastBoomTs = now;
+    V134.track('first_barrel_boom', { idx: idx, chain: V134._boomChain });
+    toastBusyUntil = Math.max(toastBusyUntil, now + 1150);   // V133.showToast 가 같은 슬롯을 1.2초 점유
+    if (V134._boomChain >= 2) {
+      V134.track('barrel_chain', { chain: V134._boomChain });
+      V134.toast(T('연쇄 유폭 ×' + V134._boomChain + '!', 'CHAIN DETONATION ×' + V134._boomChain + '!'), 'chain', 1300);
+    }
+  };
+
+  // ---------------- perf sampler ----------------
+  function perfSample() {
+    const b = bridge(); const st = b && b.state;
+    if (!V134.perf) V134.perf = { samples: 0, maxSmoke: 0, maxShadow: 0, maxDmgTags: 0, maxPopups: 0, maxNodes: 0, last: null };
+    const P = V134.perf; P.samples++;
+    const smoke = window.__V133 ? window.__V133.smokePool.length : 0;
+    let shadow = 0;
+    try { const g = b.scene.getObjectByName('v132-contact-shadows'); shadow = g ? g.children.length : 0; } catch (_) {}
+    const dmgTags = document.querySelectorAll('#dmg-tags .dmg-tag').length;
+    const popups = document.querySelectorAll('#v13-popups .v13-pop').length;
+    const nodes = document.getElementsByTagName('*').length;
+    if (smoke > P.maxSmoke) P.maxSmoke = smoke;
+    if (shadow > P.maxShadow) P.maxShadow = shadow;
+    if (dmgTags > P.maxDmgTags) P.maxDmgTags = dmgTags;
+    if (popups > P.maxPopups) P.maxPopups = popups;
+    if (nodes > P.maxNodes) P.maxNodes = nodes;
+    P.last = { smoke: smoke, shadow: shadow, dmgTags: dmgTags, popups: popups, nodes: nodes, fps: st ? +(st.fps || 0).toFixed(1) : 0, playT: +M.playT.toFixed(1) };
+  }
+
+  // ---------------- ?debug=1 panel ----------------
+  function updateDebug() {
+    if (!M.debug) return;
+    const el = ensureEl('v134-debug');
+    if (!el) return;
+    el.classList.add('on');
+    const a = V134._aa || {};
+    el.textContent = 'V13.4 ' + JSON.stringify({ ev: M.events, cnt: M.counts, exit: M.exitBucket, hint: V134.hintVisible, aim: a.nudges || 0, playT: +M.playT.toFixed(1) });
+  }
+  (function initDebug() {
+    try {
+      if (/[?&]debug=1/.test(location.search)) {
+        M.debug = true; V134.debug = true;
+        const el = ensureEl('v134-debug'); if (el) el.classList.add('on');
+        updateDebug();
+      }
+    } catch (_) {}
+  })();
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') V134.hiddenPauses = (V134.hiddenPauses || 0) + 1;
+    else V134.hiddenResumes = (V134.hiddenResumes || 0) + 1;
+    if (V134.perf) V134.perf.hiddenPauses = V134.hiddenPauses;
+  });
+
+  V134.state = function () {
+    const b = bridge(); const au = b && b.audio;
+    const st = b && b.state;
+    return {
+      version: V134.version,
+      hint: { visible: !!V134.hintVisible, shown: V134.hintShown, shownAt: V134.hintShownAt, hiddenAt: V134.hintHiddenAt, reason: V134.hintHideReason, text: V134.hintText },
+      metrics: { events: Object.assign({}, M.events), counts: Object.assign({}, M.counts), exitBucket: M.exitBucket, exitReason: M.exitReason, playT: +M.playT.toFixed(1), runActive: M.runActive, runId: M.runId, eventList: M.eventList.slice(-24), lastRun: M.lastRun },
+      combat: { introDone: !!V134.introDone, postIntroT: +(V134.postIntroT || 0).toFixed(2), playerShot: !!V134.playerShot,
+                holdEnemy: V134.isCombatHold('enemy'), holdAlly: V134.isCombatHold('ally'), introHold: introHoldNow() },
+      aim: Object.assign({}, V134._aa || {}),
+      audio: au ? { comp: !!au.limiter, threshold: au.limiter ? au.limiter.threshold.value : null, ratio: au.limiter ? au.limiter.ratio.value : null,
+                   knee: au.limiter ? au.limiter.knee.value : null, attack: au.limiter ? au.limiter.attack.value : null, release: au.limiter ? au.limiter.release.value : null,
+                   stats: au._mixStats ? Object.assign({}, au._mixStats) : null, bgmDuckMul: au._bgmDuckMul == null ? 1 : au._bgmDuckMul,
+                   ctxState: au.ctx ? au.ctx.state : null, hasBgm: !!au.bgmBus, hasSfx: !!au.sfxBus, hasVoice: !!au.voiceBus } : null,
+      perf: V134.perf ? Object.assign({}, V134.perf) : null,
+      debug: !!M.debug, state: st ? { running: !!st.running, paused: !!st.paused, phase: st.phase, kills: st.kills, hp: +st.hp.toFixed(1), battleT: +(st.battleT || 0).toFixed(2) } : null,
+    };
+  };
+
+  // ---------------- main tick ----------------
+  let lastT = performance.now();
+  let perfAcc = 0, dbgAcc = 0;
+  function v134Tick(now) {
+    const dt = Math.min(0.1, Math.max(0.001, (now - lastT) / 1000));
+    lastT = now;
+    const st = bState();
+    if (st) {
+      const holdIntro = st.running && introHoldNow();
+      if (st.running && !st.paused && !holdIntro) {
+        if (!V134.introDone) V134.introDone = true;
+        V134.postIntroT = (V134.postIntroT || 0) + dt;
+      } else if (holdIntro) {
+        V134.postIntroT = 0;
+      }
+      if (st.running && !st.paused && M.runActive) {
+        M.playT += dt;
+        if (M.playT >= 15 && M.events.survived_15s == null) V134.track('survived_15s');
+        if (M.playT >= 45 && M.events.survived_45s == null) V134.track('survived_45s');
+      }
+      if (V134.hintVisible) {
+        const el = document.getElementById('v9-guide');
+        if (el && !el.classList.contains('on')) hideHint('timeout');
+      }
+      if (st.running) {
+        perfAcc += dt;
+        if (perfAcc >= 1.5) { perfAcc = 0; perfSample(); }
+      }
+      if (M.debug) {
+        dbgAcc += dt;
+        if (dbgAcc >= 0.4) { dbgAcc = 0; updateDebug(); }
+      }
+    }
+    requestAnimationFrame(v134Tick);
+  }
+  requestAnimationFrame(v134Tick);
 })();
 </script>
 </body>
