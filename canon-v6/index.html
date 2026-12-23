@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="icon" href="data:,"><!-- V10.5: favicon 요청 404 제거 (콘솔 오류 0) -->
-<title>PROJECT CANON V13.4 — K2 Tank Commander · Responsive 3D Combat</title>
+<title>PROJECT CANON V13.5 — K2 Tank Commander · Responsive 3D Combat</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -1366,7 +1366,7 @@
     align-self: flex-start; }
   #v98-wave.on { display: inline-flex; }
   #v98-wave b { font-size: 12px; color: #fed7aa; }
-  /* V13.4: 콤보 배너는 조준경 중앙을 비우고 상단 바 바로 아래(중앙)에 놓는다 */
+  /* V13.5: 콤보 배너는 조준경 중앙을 비우고 상단 바 바로 아래(중앙)에 놓는다 */
   #v98-combo { position: fixed; left: 50%; top: clamp(58px, 9.5vh, 92px); transform: translate(-50%,0) scale(.72); z-index: 44;
     opacity: 0; font-size: clamp(22px, 7vw, 34px); font-weight: 900; letter-spacing: .5px; color: #fde68a;
     text-shadow: 0 0 18px rgba(251,191,36,.9), 0 3px 12px #000; pointer-events: none; text-align: center;
@@ -1690,7 +1690,7 @@ body.cg-env [data-fs-btn], body.cg-env .btn-fullscreen, body.cg-env #btn-fullscr
   .v9-mini { padding: 5px 4px !important; font-size: 10.5px !important; }
 }
 
-/* ===================== V13.4 FULL-FRAME RESPONSIVE SCALING & UX ===================== */
+/* ===================== V13.5 FULL-FRAME RESPONSIVE SCALING & UX ===================== */
 html, body {
   width: 100vw !important;
   width: 100dvw !important;
@@ -1868,7 +1868,7 @@ body.v9-play #v13-progress { display: flex; }
   border: 1px solid rgba(74, 222, 128, 0.55);
 }
 #v13-drop-hint.on { display: inline-flex; }
-/* Floating combat feedback popups — V13.4: 중앙 4중 겹침 제거, 우측 킬피드 세로 스택(최대 3개) */
+/* Floating combat feedback popups — V13.5: 중앙 4중 겹침 제거, 우측 킬피드 세로 스택(최대 3개) */
 #v13-popups {
   position: fixed;
   right: clamp(10px, 1.8vw, 28px);
@@ -1923,7 +1923,7 @@ body.v9-play #v13-progress { display: flex; }
 }
 #v13-hitflash.on { opacity: 1; transition: none; }
 
-/* ===================== V13.4 QA FIX PASS — HUD 겹침·360 모달 스크롤·가독성 ===================== */
+/* ===================== V13.5 QA FIX PASS — HUD 겹침·360 모달 스크롤·가독성 ===================== */
 /* (1) V13 진행 스트립: JS(v13PlaceProgress)가 상단 바·전술 바·미니맵 아래로 top을 계산한다 */
 #v13-progress { top: auto; min-width: clamp(140px, 16vw, 214px); }
 @media (max-width: 600px) {
@@ -1991,7 +1991,7 @@ body.v9-play #v13-progress { display: flex; }
 body:has(#v12-controls-ov.on) #v9-guide { opacity: 0 !important; }
 
 /* ============================================================================
-   V13.4 — START SCREEN (LIVE 3D TITLE + SINGLE CTA + DRAWER) · HUD DIET · KILL FEED
+   V13.5 — START SCREEN (LIVE 3D TITLE + SINGLE CTA + DRAWER) · HUD DIET · KILL FEED
    ============================================================================ */
 
 /* ---------- (1) 타이틀: 실시간 3D K2 전장 위 플로팅 헤더 + 단일 PLAY/출격 CTA ---------- */
@@ -2182,7 +2182,7 @@ body.v9-mode #banner-msg {
 </style>
 
 <style id="v132-css">
-  /* ===== V13.4 통합: 소프트 접촉 그림자 · 약점/장갑 피드백 · 전술 카드(Z/X/C) ===== */
+  /* ===== V13.5 통합: 소프트 접촉 그림자 · 약점/장갑 피드백 · 전술 카드(Z/X/C) ===== */
   #v132-edge-flash {
     position: fixed; inset: 0; pointer-events: none; z-index: 44;
     opacity: 0; transition: opacity 0.16s ease-out;
@@ -2193,7 +2193,7 @@ body.v9-mode #banner-msg {
   #v132-edge-flash.side { box-shadow: inset 0 0 56px rgba(251,146,60,0.34); }
   #v132-edge-flash.ric  { box-shadow: inset 0 0 52px rgba(56,189,248,0.32); }
 
-  /* V13.4: 약점 배지 — 콤보 배너 아래·조준경 위의 중앙 상단에 떠서
+  /* V13.5: 약점 배지 — 콤보 배너 아래·조준경 위의 중앙 상단에 떠서
      우측 킬피드(.v13-pop 스택)와 중앙 조준경 어느 쪽과도 겹치지 않는다. */
   #v132-wp-badge {
     position: fixed; left: 50%; top: calc(clamp(58px, 9.5vh, 92px) + 58px);
@@ -2214,7 +2214,7 @@ body.v9-mode #banner-msg {
   #v132-wp-badge.side { border-color: rgba(251,146,60,0.85); color: #fed7aa; }
   #v132-wp-badge.ric  { border-color: rgba(56,189,248,0.85); color: #bae6fd; }
 
-  /* V13.4 전술 카드 3택1 바 — 데스크톱: 스테이지 배너(하단 102px) 위·조준경 아래 */
+  /* V13.5 전술 카드 3택1 바 — 데스크톱: 스테이지 배너(하단 102px) 위·조준경 아래 */
   #v132-perk-bar {
     position: fixed; left: 50%; bottom: 140px; transform: translateX(-50%) translateY(14px);
     z-index: 45; display: none; flex-direction: column; align-items: center; gap: 6px;
@@ -2274,7 +2274,7 @@ body.v9-mode #banner-msg {
 </style>
 
 <style id="v133-css">
-  /* ===== V13.4: 방향성 피격 아크 · 시간대 전환 · 유류 드럼통 토스트 ===== */
+  /* ===== V13.5: 방향성 피격 아크 · 시간대 전환 · 유류 드럼통 토스트 ===== */
   #v133-hit-arc {
     position: fixed; left: 50%; top: 50%; width: 240px; height: 240px;
     margin-left: -120px; margin-top: -120px;
@@ -2329,7 +2329,7 @@ body.v9-mode #banner-msg {
 </style>
 
 <style id="v134-css">
-  /* ===== V13.4: 첫 교전 루프 · 약점/피격 대비 강화 · 비차단 힌트 · 디버그 ===== */
+  /* ===== V13.5: 첫 교전 루프 · 약점/피격 대비 강화 · 비차단 힌트 · 디버그 ===== */
   #v132-wp-badge {
     font-size: 14px !important; font-weight: 900 !important;
     padding: 6px 13px !important; border-width: 2px !important;
@@ -2346,10 +2346,10 @@ body.v9-mode #banner-msg {
 
   #v133-hit-arc svg { filter: drop-shadow(0 0 11px rgba(239,68,68,1)) drop-shadow(0 0 3px rgba(255,255,255,0.7)) !important; }
 
-  /* V13.4 비차단 1줄 힌트 — 기존 #v9-guide 슬롯 강조(포인터 차단 없음) */
+  /* V13.5 비차단 1줄 힌트 — 기존 #v9-guide 슬롯 강조(포인터 차단 없음) */
   body.v134-hint #v9-guide,
   body.v134-hint:has(#v12-controls-ov.on) #v9-guide {
-    opacity: 1 !important;   /* V13.4: 출격 직후 조작 오버레이(#v12-controls-ov.on)가 떠 있어도 힌트는 보이게 (스테이지 배너가 뜨면 기존 규칙대로 잠시 양보) */
+    opacity: 1 !important;   /* V13.5: 출격 직후 조작 오버레이(#v12-controls-ov.on)가 떠 있어도 힌트는 보이게 (스테이지 배너가 뜨면 기존 규칙대로 잠시 양보) */
     border-color: rgba(251,191,36,0.8) !important; color: #fff7e0 !important;
     background: rgba(8,12,22,0.84) !important;
     box-shadow: 0 0 18px rgba(251,191,36,0.28);
@@ -2360,11 +2360,11 @@ body.v9-mode #banner-msg {
     #v132-wp-badge { top: 104px !important; font-size: 12.5px !important; padding: 4px 10px !important; }
   }
 
-  /* V13.4 상단 토스트 톤(첫 격파/연쇄 유폭) */
+  /* V13.5 상단 토스트 톤(첫 격파/연쇄 유폭) */
   #v133-toast.gold { background: rgba(120,53,15,0.88); color: #fde68a; border-color: rgba(251,191,36,0.85); }
   #v133-toast.chain { background: rgba(124,45,18,0.92); color: #fed7aa; border-color: #fb923c; font-size: 13px; font-weight: 900; }
 
-  /* V13.4 ?debug=1 경량 텔레메트리 패널(외부 전송 없음) */
+  /* V13.5 ?debug=1 경량 텔레메트리 패널(외부 전송 없음) */
   #v134-debug {
     position: fixed; left: 8px; bottom: 8px; z-index: 61; display: none;
     max-width: min(86vw, 520px); padding: 4px 8px; border-radius: 6px;
@@ -2375,6 +2375,36 @@ body.v9-mode #banner-msg {
   #v134-debug.on { display: block; }
   @media (max-width: 600px) { #v134-debug { max-width: 94vw; font-size: 8.5px; bottom: 4px; } }
   body.v9-mode:not(.v9-play) #v134-debug { display: none !important; }
+</style>
+
+<style id="v135-css">
+  /* ===== V13.5: 폐허 시가전 스테이지 선택 필 · 시가전 HUD 톤 ===== */
+  #v135-stage-pill { display: flex; gap: 8px; pointer-events: auto; margin: 0 0 2px; justify-content: center; }
+  #v135-stage-pill .v135-stage-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-width: 124px; padding: 6px 13px 5px; border-radius: 12px; cursor: pointer;
+    background: rgba(6,14,24,0.74); border: 1px solid rgba(125,150,170,0.5); color: #bfd3e6;
+    font: 900 12px/1.1 system-ui, -apple-system, 'Malgun Gothic', sans-serif; letter-spacing: 0.2px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.42); touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  }
+  #v135-stage-pill .v135-stage-btn b { font-weight: 900; }
+  #v135-stage-pill .v135-stage-btn small { font-size: 8.5px; letter-spacing: 1.2px; font-weight: 800; opacity: 0.72; }
+  #v135-stage-pill .v135-stage-btn.on { border-color: #fbbf24 !important; color: #fff3cc !important; background: rgba(60,32,6,0.8) !important; box-shadow: 0 0 14px rgba(251,191,36,0.42); }
+  #v135-stage-pill .v135-stage-btn.on[data-stage="city"] { border-color: #fb923c !important; color: #ffe6d0 !important; background: rgba(66,24,8,0.82) !important; box-shadow: 0 0 16px rgba(251,146,60,0.48); }
+  #v135-stage-pill .v135-stage-btn:active { transform: scale(0.97); }
+  body.v135-city #hud-mode-tag { border-color: rgba(251,146,60,0.6); }
+  /* V13.5: 좁은 화면에서는 무드 필을 전술 토글 아래 왼쪽에 둔다 — 상단 중앙 콤보 배너(#v98-combo)와 겹칩 방지 */
+  @media (max-width: 600px) {
+    #v133-mood-pill { left: 6px !important; top: 104px !important; }
+  }
+  /* V13.5: 전술 카드(Z/X/C)가 열려 있는 동안 상단 토스트가 카드와 겹치지 않게 즉시 숨김 */
+  body.v132-perk-open #v133-toast { opacity: 0 !important; transition: none !important; }
+  body.v132-perk-open #v133-toast.on { opacity: 0 !important; }
+  @media (max-width: 600px) {
+    #v135-stage-pill { gap: 6px; width: 100%; }
+    #v135-stage-pill .v135-stage-btn { flex: 1 1 0; min-width: 0; padding: 5px 6px 4px; font-size: 11px; border-radius: 10px; }
+    #v135-stage-pill .v135-stage-btn small { font-size: 7.5px; letter-spacing: 0.9px; }
+  }
 </style>
 </head>
 <body>
@@ -2594,7 +2624,7 @@ body.v9-mode #banner-msg {
 <div id="hud">
   <!-- 1. Unit status -->
   <div id="hud-status" class="panel">
-    <div class="tag" id="hud-mode-tag">CANON V13.4 · 대대전술 · 3개 중대</div>
+    <div class="tag" id="hud-mode-tag">CANON V13.5 · 대대전술 · 3개 중대</div>
     <div class="row">
       <span>아군 <strong id="hud-allies" class="cyan">0</strong></span>
       <span>적전차 <strong id="hud-etanks" class="red">0</strong></span>
@@ -2734,7 +2764,7 @@ body.v9-mode #banner-msg {
 
   <!-- 7. Keyboard hints -->
   <div id="hud-controls" class="panel controls">
-    <div class="tag" style="margin-bottom:3px;">V13.4 모바일 터치 조준·자동추적 — 탭 락온 · 엄지 조이스틱 · PBR 금속 반사 · 히트마커 · 유폭 연출</div>
+    <div class="tag" style="margin-bottom:3px;">V13.5 모바일 터치 조준·자동추적 — 탭 락온 · 엄지 조이스틱 · PBR 금속 반사 · 히트마커 · 유폭 연출</div>
     • <b>차체</b> <kbd>W/A/S/D</kbd>·<kbd>↑←↓→</kbd> 주행·선회 · <kbd>Y</kbd> 터보 · <kbd>P</kbd> 자율기동<br>
     • <b>포탑</b> 마우스 이동(락온 후) 또는 드래그 · <kbd>Q</kbd><kbd>E</kbd> 선회 · <kbd>R</kbd><kbd>F</kbd> 고저 · <kbd>U</kbd> 안정화 · <kbd>Tab</kbd> 락온<br>
     • <kbd>1</kbd>철갑 · <kbd>2</kbd>고폭 · <kbd>3</kbd>유도 · <kbd>4</kbd>기관 · <kbd>C</kbd> APS 요격 · <kbd>I</kbd> ECM 교란 · <kbd>L</kbd> 연막수리<br>
@@ -2813,7 +2843,7 @@ body.v9-mode #banner-msg {
 </div>
 <div id="v9-guide"></div>
 <!-- V10.5 모바일 원터치 전술 지휘 바 — 상단 좌측 여백(상태바·미니맵·조이스틱·발사·포격·무전과 겹침 0px) -->
-<!-- V13.4: 전술 바는 전투 시작 시 접힘 — 아래 compact [전술/TACTICS] 토글 버튼으로 열고 닫는다 -->
+<!-- V13.5: 전술 바는 전투 시작 시 접힘 — 아래 compact [전술/TACTICS] 토글 버튼으로 열고 닫는다 -->
 <button id="v10-tac-toggle" type="button" aria-controls="v10-tac-bar" aria-expanded="false" onclick="window._v131ToggleTacBar()">
   <svg class="ic"><use href="#i-attack"/></svg><span>전술</span><i class="chev">▾</i>
 </button>
@@ -2908,16 +2938,16 @@ body.v9-mode #banner-msg {
         <button class="dr-btn quit" type="button" onclick="window._v9QuitToTitle()">기지로 복귀</button>
       </div>
     </div>
-    <p class="v9-hint-line">V13.4 글로벌/포털 에디션 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 1클릭 출격</p>
+    <p class="v9-hint-line">V13.5 글로벌/포털 에디션 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 1클릭 출격</p>
   </div>
 </div>
 
-<!-- ============================= V13.4 타이틀 — 실시간 3D K2 전장 + 단일 CTA + 접이식 패널 ============================= -->
+<!-- ============================= V13.5 타이틀 — 실시간 3D K2 전장 + 단일 CTA + 접이식 패널 ============================= -->
 <div id="overlay" class="modal-bg start-v131">
   <!-- 플로팅 타이틀 헤더 (좌상단) — 뒤의 3D 전장을 가리지 않는다 -->
   <div id="start-head" class="start-head">
     <div class="sh-top">
-      <div class="v9-brand">PROJECT CANON <b>V13.4</b></div>
+      <div class="v9-brand">PROJECT CANON <b>V13.5</b></div>
       <div class="v9-lang" id="v9-lang-title" role="group" aria-label="Language">
         <button type="button" data-lang="ko" onclick="window._v9Lang('ko')">KO</button>
         <button type="button" data-lang="en" onclick="window._v9Lang('en')">EN</button>
@@ -2929,11 +2959,15 @@ body.v9-mode #banner-msg {
 
   <!-- 하단 CTA — 단일 출격 버튼 + 모드·업그레이드 드로어 토글 -->
   <div id="start-cta" class="start-cta">
+    <div id="v135-stage-pill" role="group" aria-label="Stage select">
+      <button type="button" class="v135-stage-btn" data-stage="mountain" aria-pressed="false" onclick="window.__V135&&window.__V135.setStage('mountain')"></button>
+      <button type="button" class="v135-stage-btn" data-stage="city" aria-pressed="false" onclick="window.__V135&&window.__V135.setStage('city')"></button>
+    </div>
     <button id="btn-start" class="btn-start v9-go" type="button">출격</button>
     <button id="start-menu-toggle" class="start-menu-toggle" type="button" aria-expanded="false" aria-controls="start-panel" onclick="window._v131ToggleStartMenu()">
       <svg class="ic"><use href="#i-settings"/></svg><span>모드 · 업그레이드</span><i class="chev">▾</i>
     </button>
-    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V13.4 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영</p>
+    <p class="v9-hint-line" id="v9-title-hint">연구 4호 V13.5 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영</p>
   </div>
 
   <!-- 접이식 대시보드 패널 (기본 닫힘) — 기존 단계·제대·모드·업그레이드·랭킹·사운드 제어를 그대로 담는다 -->
@@ -3146,14 +3180,14 @@ body.v9-mode #banner-msg {
 <div id="gift-modal" class="modal-bg" style="display:none; z-index:75;">
   <div class="modal" style="max-width:520px;">
     <div class="tag">GIFT PACKAGING ENGINE · 1-FILE STANDALONE</div>
-    <h2 style="margin:6px 0 8px;"><svg class="ic lg"><use href="#i-gift"/></svg> V13.4 선물용 맞춤 게임 만들기</h2>
-    <p style="font-size:12.5px; color:#cbd5e1;">받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V13.4 전체가 담긴 단일 HTML 파일이 생성됩니다.</p>
+    <h2 style="margin:6px 0 8px;"><svg class="ic lg"><use href="#i-gift"/></svg> V13.5 선물용 맞춤 게임 만들기</h2>
+    <p style="font-size:12.5px; color:#cbd5e1;">받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V13.5 전체가 담긴 단일 HTML 파일이 생성됩니다.</p>
     <label style="font-size:12px; color:#94a3b8;">보내는 사람</label>
     <input id="gift-from" class="inp" value="대장님">
     <label style="font-size:12px; color:#94a3b8;">받는 사람</label>
     <input id="gift-to" class="inp" placeholder="받는 분 성함 또는 애칭">
     <label style="font-size:12px; color:#94a3b8;">선물 메시지</label>
-    <input id="gift-msg" class="inp" value="직접 기획·업그레이드한 연구 4호 V13.4 PBR 전장 전차 게임 선물합니다.">
+    <input id="gift-msg" class="inp" value="직접 기획·업그레이드한 연구 4호 V13.5 PBR 전장 전차 게임 선물합니다.">
     <button class="btn-start" onclick="window._downloadGiftFile()"><svg class="ic"><use href="#i-gift"/></svg> 맞춤 선물 게임 파일 (.html) 생성</button>
     <button class="hud-btn" style="width:100%; margin-top:8px; padding:9px;" onclick="document.getElementById('gift-modal').style.display='none'">닫기</button>
   </div>
@@ -3202,7 +3236,7 @@ body.v9-mode #banner-msg {
     a.click();
     URL.revokeObjectURL(a.href);
     document.getElementById('gift-modal').style.display = 'none';
-    showBanner(`'${meta.to}'님 전용 V13.4 선물 게임 HTML 다운로드 완료`, '#f472b6', 'gift');
+    showBanner(`'${meta.to}'님 전용 V13.5 선물 게임 HTML 다운로드 완료`, '#f472b6', 'gift');
   };
 
   // ============================================================================
@@ -3276,7 +3310,7 @@ body.v9-mode #banner-msg {
       this._sampleN = 0; this._lastSample = null; this._panLog = []; this._altN = {};
       this.radioDuck = 1; this._radioDuckT = null; this.voiceBus = null; this.sfxEq = null;
       this.VOICE_DUCK = 0.40;                                  // 무전 음성 재생 중 효과음 감쇠(40%)
-      // V13.4 오디오 믹싱 통계 · 피격 BGM 덕킹 · 동시 재생 상한
+      // V13.5 오디오 믹싱 통계 · 피격 BGM 덕킹 · 동시 재생 상한
       this._mixStats = { plays: 0, capSkips: 0, peak: 0, voiceDuckEvents: 0, bgmDuckEvents: 0 };
       this._voiceLog = []; this._bgmDuckMul = 1; this._bgmDuckT = null;
     }
@@ -3366,7 +3400,7 @@ body.v9-mode #banner-msg {
       const db = (this.duckBgm == null) ? 1 : this.duckBgm;
       const rd = (this.radioDuck == null) ? 1 : this.radioDuck;   // V10.5 무전 덕킹 배율
       const t = this.ctx.currentTime;
-      const bd = (this._bgmDuckMul == null) ? 1 : this._bgmDuckMul;   // V13.4 피격 BGM 덕킹
+      const bd = (this._bgmDuckMul == null) ? 1 : this._bgmDuckMul;   // V13.5 피격 BGM 덕킹
       if (this.bgmBus) this.bgmBus.gain.setTargetAtTime(this.bgmVol * 0.38 * db * (rd < 1 ? 0.72 : 1) * bd, t, 0.14);
       // 효과음은 무전 음성 동안 40%까지 부드럽게 내려 목소리가 묻히지 않게 한다
       if (this.sfxBus) this.sfxBus.gain.setTargetAtTime(this.sfxVol * 0.68 * d * rd, t, 0.09);
@@ -3383,7 +3417,7 @@ body.v9-mode #banner-msg {
       this._radioDuckT = setTimeout(() => { this._radioDuckT = null; this.setRadioDuck(1); }, Math.max(180, (sec * 1000) + 90));
     }
     duckBgmFor(sec, mul) {
-      // V13.4 — 피격 시 BGM/환경음을 부드럽게 덕킹했다가 복귀
+      // V13.5 — 피격 시 BGM/환경음을 부드럽게 덕킹했다가 복귀
       if (!this.ctx) return false;
       this._bgmDuckMul = mul == null ? 0.55 : Math.max(0.05, Math.min(1, Number(mul) || 0.55));
       if (this._mixStats) this._mixStats.bgmDuckEvents++;
@@ -3577,7 +3611,7 @@ body.v9-mode #banner-msg {
       }
       if (window.__pushRadio) window.__pushRadio(sender, textKo, priority);
       const hdr = document.getElementById('radio-sender');
-      if (hdr) hdr.textContent = sender;
+      if (hdr) hdr.textContent = trSender(sender);   // V13.5: EN 모드 무전 발신자 한글 잔존 제거
       if (!wantVoice) return 0;
       if (clip && this.radioBufs[clip] && this.ctx) {
         const t0 = this.ctx.currentTime + 0.22;            // 치직-·비프 뒤, 목소리가 터지는 지점
@@ -4157,7 +4191,7 @@ body.v9-mode #banner-msg {
       const buf = name && this.sampleBufs[name];
       if (!buf) return 0;
       const t = this.ctx.currentTime;
-      // V13.4 — 동시 재생 상한(주포 2·폭발 3·타격 4/윈도) + 겹칠수록 게인 감쇠 → 클리핑 방지
+      // V13.5 — 동시 재생 상한(주포 2·폭발 3·타격 4/윈도) + 겹칠수록 게인 감쇠 → 클리핑 방지
       if (!this._mixStats) this._mixStats = { plays: 0, capSkips: 0, peak: 0, voiceDuckEvents: 0, bgmDuckEvents: 0 };
       const _grp = /^cannon/.test(name) ? 'cannon' : (/^explosion/.test(name) ? 'explosion' : (/^(penetration|hitmetal|hitarmor|ricochet)/.test(name) ? 'impact' : 'other'));
       const _win = _grp === 'cannon' ? 0.10 : (_grp === 'explosion' ? 0.16 : (_grp === 'impact' ? 0.07 : 0.05));
@@ -4229,6 +4263,9 @@ body.v9-mode #banner-msg {
   const wrap = document.getElementById('canvas-wrap');
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x9fb6c8);
+  // V13.5: 폐허 시가전 전환 시 숨겨 둘 산악 능선 월드 오브젝트 그룹
+  const V135_MW = new THREE.Group(); V135_MW.name = 'v135-mountain-world';
+  scene.add(V135_MW);
   // V10.5: 하늘 하단 노을 안개와 같은 색의 지수 안개(FogExp2) — 먼 산·숲이 지평선의 따뜻한 헤이즈에 자연스럽게 녹는다
   // V11.0: 미르 영상 톤 — 지평선 황혼 헤이즈를 주황빛(0xc98a52 계열)으로 올리고 밀도를 조금 높였다
   scene.fog = new THREE.FogExp2(0xc98a52, 0.00105); // V12.0 원경·엄폐물 실루엣 대비 강화
@@ -4256,6 +4293,7 @@ body.v9-mode #banner-msg {
   // Natural terrain height field (gentle rolling ground, flat along the roads)
   // ---------------------------------------------------------------------------
   function terrainHeight(x, z) {
+    if (window.__V135 && window.__V135.flatGround) return 0;   // V13.5: 폐허 시가전은 평탄한 도심 지면
     let h = Math.sin(x * 0.0113) * Math.cos(z * 0.0097) * 1.75
           + Math.sin(x * 0.0267 + 1.7) * Math.sin(z * 0.0229 - 0.6) * 0.62
           + Math.sin((x + z) * 0.0051 + 2.1) * 1.15;
@@ -4933,7 +4971,7 @@ body.v9-mode #banner-msg {
       roughnessMap: groundRoughTex, roughness: 1.0, metalness: 0.0
     })
   );
-  ground.receiveShadow = true; scene.add(ground);
+  ground.receiveShadow = true; V135_MW.add(ground);
 
   // Asphalt tactical roads with gravel shoulders (laid on the flattened corridors)
   const roadTexBase = makeRoadTex();
@@ -4953,10 +4991,10 @@ body.v9-mode #banner-msg {
   }
   function addRoad(x, z, w, l, rotY = 0) {
     const sh = new THREE.Mesh(new THREE.PlaneGeometry(w + 7.0, l), shoulderMaterial(l));
-    sh.rotation.x = -Math.PI / 2; sh.rotation.z = rotY; sh.position.set(x, 0.02, z); sh.receiveShadow = true; scene.add(sh);
+    sh.rotation.x = -Math.PI / 2; sh.rotation.z = rotY; sh.position.set(x, 0.02, z); sh.receiveShadow = true; V135_MW.add(sh);
     const r = new THREE.Mesh(new THREE.PlaneGeometry(w, l), roadMaterial(l, w));
     r.rotation.x = -Math.PI / 2; r.rotation.z = rotY; r.position.set(x, 0.035, z); r.receiveShadow = true;
-    r.material.polygonOffset = true; r.material.polygonOffsetFactor = -1; scene.add(r);
+    r.material.polygonOffset = true; r.material.polygonOffsetFactor = -1; V135_MW.add(r);
   }
   addRoad(0, -10, 13, 380, 0);
   addRoad(0, -15, 11, 380, Math.PI / 2);
@@ -5187,7 +5225,7 @@ body.v9-mode #banner-msg {
     }
     inst.count = placed;
     inst.receiveShadow = true;
-    scene.add(inst);
+    V135_MW.add(inst);
   }
   {
     // V10.5 관목 — 각진 다면체 대신 투명 PNG 교차 빌보드(드로우콜 1). 마른 갈색 풀밭 톤
@@ -5219,7 +5257,7 @@ body.v9-mode #banner-msg {
     inst.count = placed; inst.castShadow = false; inst.receiveShadow = false;
     if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
     inst.frustumCulled = false;
-    scene.add(inst);
+    V135_MW.add(inst);
   }
 
   {
@@ -5240,7 +5278,7 @@ body.v9-mode #banner-msg {
       m4.compose(p, q, s); inst.setMatrixAt(placed++, m4);
     }
     inst.count = placed; inst.castShadow = false; inst.receiveShadow = true;
-    scene.add(inst);
+    V135_MW.add(inst);
   }
 
   // ---------------------------------------------------------------------------
@@ -5301,7 +5339,7 @@ body.v9-mode #banner-msg {
     g.setIndex(idx); g.computeVertexNormals();
     const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0, flatShading: false }));
     m.receiveShadow = false;
-    scene.add(m);
+    V135_MW.add(m);
     return m;
   }
   // 근경 구릉 (어두운 올리브) — 전장을 감싸는 완만한 다중 능선
@@ -5343,7 +5381,7 @@ body.v9-mode #banner-msg {
     trees.instanceMatrix.needsUpdate = true;
     if (trees.instanceColor) trees.instanceColor.needsUpdate = true;
     trees.frustumCulled = false;
-    scene.add(trees);
+    V135_MW.add(trees);
   }
   // ============================================================================
   // 3. REALISTIC TANK BUILDER (K2 BLACK PANTHER / K-CANON & T-90M PRORYV)
@@ -6437,7 +6475,7 @@ body.v9-mode #banner-msg {
 
   function addBunker(x, z, w, h, d, rotY) {
     const grp = new THREE.Group();
-    grp.position.set(x, terrainHeight(x, z), z); grp.rotation.y = rotY; scene.add(grp);
+    grp.position.set(x, terrainHeight(x, z), z); grp.rotation.y = rotY; V135_MW.add(grp);
     // 주 구조물 + 상부 경사 슬래브
     const body = new THREE.Mesh(boxG(w, h, d), matConcreteWall);
     body.position.y = h / 2; body.castShadow = true; body.receiveShadow = true; grp.add(body);
@@ -6468,7 +6506,7 @@ body.v9-mode #banner-msg {
   }
   function addBarracks(x, z, w, d, rotY) {
     const grp = new THREE.Group();
-    grp.position.set(x, terrainHeight(x, z), z); grp.rotation.y = rotY; scene.add(grp);
+    grp.position.set(x, terrainHeight(x, z), z); grp.rotation.y = rotY; V135_MW.add(grp);
     // 반원형 위장막 천막 (프레임 + 천)
     const frame = new THREE.Mesh(new THREE.CylinderGeometry(w / 2, w / 2, d, 14, 1, true, 0, Math.PI), matCamoNet);
     frame.geometry.rotateZ(Math.PI / 2); frame.geometry.rotateY(Math.PI / 2);
@@ -6488,7 +6526,7 @@ body.v9-mode #banner-msg {
     addObstacleProxy(x, z, w, 4.2, d, rotY);
   }
   function addSandbagNest(x, z, rotY, r) {
-    const grp = new THREE.Group(); grp.position.set(x, terrainHeight(x, z), z); grp.rotation.y = rotY; scene.add(grp);
+    const grp = new THREE.Group(); grp.position.set(x, terrainHeight(x, z), z); grp.rotation.y = rotY; V135_MW.add(grp);
     for (let ringI = 0; ringI < 2; ringI++) {
       const rr = r - ringI * 0.9;
       const n = Math.max(8, Math.round(rr * 2.6));
@@ -6504,7 +6542,7 @@ body.v9-mode #banner-msg {
       const b = new THREE.Mesh(boxG(0.62, 1.05, 2.6), matB);
       const off = (i - (n - 1) / 2) * 2.75;
       b.position.set(x + Math.cos(rotY) * off, terrainHeight(x, z) + 0.52, z - Math.sin(rotY) * off);
-      b.rotation.y = rotY; b.castShadow = true; b.receiveShadow = true; scene.add(b);
+      b.rotation.y = rotY; b.castShadow = true; b.receiveShadow = true; V135_MW.add(b);
     }
   }
 
@@ -6522,7 +6560,7 @@ body.v9-mode #banner-msg {
 
   // 2) 회전 레이더 돔 기지 (radome) + 감시초소
   function addRadarStation(x, z) {
-    const g = new THREE.Group(); g.position.set(x, terrainHeight(x, z), z); scene.add(g);
+    const g = new THREE.Group(); g.position.set(x, terrainHeight(x, z), z); V135_MW.add(g);
     const base = new THREE.Mesh(boxG(9.0, 3.0, 9.0), matConcreteWall);
     base.position.y = 1.5; base.castShadow = true; base.receiveShadow = true; g.add(base);
     const deck = new THREE.Mesh(boxG(9.6, 0.5, 9.6), matDarkConcrete);
@@ -6548,7 +6586,7 @@ body.v9-mode #banner-msg {
 
   // 3) 감시초소 & 군용 컨테이너
   function addWatchtower(x, z) {
-    const g = new THREE.Group(); g.position.set(x, terrainHeight(x, z), z); scene.add(g);
+    const g = new THREE.Group(); g.position.set(x, terrainHeight(x, z), z); V135_MW.add(g);
     // 콘크리트 기초 + 철제 다리
     const foot = new THREE.Mesh(boxG(4.6, 0.5, 4.6), matDarkConcrete);
     foot.position.y = 0.25; foot.receiveShadow = true; g.add(foot);
@@ -6574,7 +6612,7 @@ body.v9-mode #banner-msg {
 
   function addContainer(x, z, rotY, alt = false) {
     const c = new THREE.Mesh(boxG(3.2, 3.0, 8.2), alt ? matContainer2 : matContainer1);
-    c.position.set(x, terrainHeight(x, z) + 1.5, z); c.rotation.y = rotY; c.castShadow = true; c.receiveShadow = true; scene.add(c);
+    c.position.set(x, terrainHeight(x, z) + 1.5, z); c.rotation.y = rotY; c.castShadow = true; c.receiveShadow = true; V135_MW.add(c);
     // 골판지 리브 (컨테이너 주름)
     for (let r = -3; r <= 3; r++) {
       const rib = new THREE.Mesh(boxG(3.26, 2.5, 0.1), alt ? matContainer2 : matContainer1);
@@ -6590,7 +6628,7 @@ body.v9-mode #banner-msg {
 
   // 4) Czech Hedgehog Anti-Tank Obstacles (대전차 철골 장애물)
   function addHedgehog(x, z) {
-    const g = new THREE.Group(); g.position.set(x, terrainHeight(x, z) + 0.95, z); scene.add(g);
+    const g = new THREE.Group(); g.position.set(x, terrainHeight(x, z) + 0.95, z); V135_MW.add(g);
     [[0,0,0.65],[0,0,-0.65],[0.65,0,0]].forEach(([rx,ry,rz]) => {
       const beam = new THREE.Mesh(boxG(0.22, 2.6, 0.22), matSteelTruss);
       beam.rotation.set(rx, ry, rz); beam.castShadow = true; g.add(beam);
@@ -6610,7 +6648,7 @@ body.v9-mode #banner-msg {
       r.scale.set(1.2, 0.72, 1.0); r.rotation.set(k, k * 1.3, 0.4); r.castShadow = true; r.receiveShadow = true;
       g.add(r);
     }
-    scene.add(g);
+    V135_MW.add(g);
   }
   // Seeded placement so roads & combat lanes stay navigable
   for (let i = 0; i < 82; i++) {
@@ -6641,7 +6679,7 @@ body.v9-mode #banner-msg {
     inst.count = nearTreeSpots.length;
     inst.frustumCulled = false;
     if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
-    scene.add(inst);
+    V135_MW.add(inst);
   }
 
   // 모래주머니 일괄 인스턴싱 (수백 개 메쉬 → 2개 드로우콜)
@@ -6657,12 +6695,12 @@ body.v9-mode #banner-msg {
       });
       inst.instanceMatrix.needsUpdate = true;
       inst.castShadow = true; inst.receiveShadow = true;
-      scene.add(inst);
+      V135_MW.add(inst);
     });
   }
 
   const echoLineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
-  scene.add(new THREE.Line(echoLineGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.48 })));
+  V135_MW.add(new THREE.Line(echoLineGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.48 })));
 
   // ============================================================================
   // 6. REALISTIC ALLY, ENEMY T-90M, SU-34 JET & QUAD DRONE ENTITIES
@@ -8477,6 +8515,13 @@ body.v9-mode #banner-msg {
 
   // Obstacle Collision Resolver (전차가 건물·바위·반사탑을 통과하지 않도록!)
   function resolveObstacleCollision(pos, entityRadius = 3.2) {
+    // V13.5: 폐허 시가전에서는 건물·폐차·파괴 엄폐물 AABB 로 정확히 막는다
+    if (window.__V135 && window.__V135.cityActive) {
+      if (window.__V135.resolveAABB) window.__V135.resolveAABB(pos, entityRadius);
+      pos.x = Math.max(-185, Math.min(185, pos.x));
+      pos.z = Math.max(-175, Math.min(155, pos.z));
+      return;
+    }
     for (let i = 0; i < obstacles.length; i++) {
       const ob = obstacles[i];
       const r = (ob.userData.radius || 5) + entityRadius;
@@ -8578,7 +8623,7 @@ body.v9-mode #banner-msg {
     mg:      { key: 'mg',      name: '30mm 기관포',        short: '기관', btn: 'btn-wpn-mg',   cdKey: 'mgCd',      reloadKey: 'mg',      color: 0xa3e635 }
   };
   const WEAPON_ORDER = ['ap', 'heat', 'missile', 'mg'];
-  // 제대별 세부 전술 명령 — 중대장 복명 문구 포함 (V13.4: EN 모드 배너용 labelEn 추가)
+  // 제대별 세부 전술 명령 — 중대장 복명 문구 포함 (V13.5: EN 모드 배너용 labelEn 추가)
   const SQUAD_ORDERS = {
     assault:   { key: 'assault',   label: '전진 돌격', labelEn: 'ADVANCE', radio: '전진 돌격! 적 선봉을 정면 돌파한다!' },
     overwatch: { key: 'overwatch', label: '엄폐 사격', labelEn: 'OVERWATCH', radio: '현 위치 엄폐 사격 전환!' },
@@ -8600,7 +8645,7 @@ body.v9-mode #banner-msg {
   //   · 계급별 보너스는 재장전·기동·포병 탄수·CAS 편대 수로 실제 전투에 반영된다
   // ---------------------------------------------------------------------------
   const V10 = {
-    version: 'V13.4',
+    version: 'V13.5',
     flankSide: 'left',          // 우회 버튼은 누를 때마다 좌/우를 번갈아 낸다
     lastFlankSide: 'left',
     lastOrder: '', lastEch: 'all', taps: 0,
@@ -8887,7 +8932,7 @@ body.v9-mode #banner-msg {
       if (key === 'battalion') setTimeout(() => comms.say('대대 포병지원반', '대대장 지휘 계통 접속. 155mm 화력 지원 대기.', { prio: true }), 2200);
       if (key === 'division') setTimeout(() => comms.say('사단 포병대대', '사단장 지휘 계통 접속. 포병대대·기계화·CAS 전력 배속 완료.', { prio: true }), 2200);
     } else {
-      document.getElementById('hud-mode-tag').textContent = `CANON V13.4 · ${isEN() ? R.tacEn : R.tac}`;
+      document.getElementById('hud-mode-tag').textContent = `CANON V13.5 · ${isEN() ? R.tacEn : R.tac}`;
     }
     try { v10SyncRank(); v10SyncBar(true); } catch (_) {}
   };
@@ -9495,7 +9540,7 @@ body.v9-mode #banner-msg {
       ctx.fillStyle = 'rgba(6,14,24,0.94)'; ctx.fillRect(12, state.tacH - 32, tw, 24);
       ctx.strokeStyle = 'rgba(56,189,248,0.32)'; ctx.strokeRect(12, state.tacH - 32, tw, 24);
       ctx.fillStyle = '#7dd3fc'; ctx.font = '800 9.5px Consolas, monospace'; ctx.textAlign = 'left';
-      ctx.fillText('PROJECT CANON V13.4 · 작전구역 380×350m · GRID 50m · 등고 0.75m', 19, state.tacH - 16);
+      ctx.fillText('PROJECT CANON V13.5 · 작전구역 380×350m · GRID 50m · 등고 0.75m', 19, state.tacH - 16);
     }
     ctx.restore();
     // 아군 포병 사거리 / CAS 범위
@@ -10048,7 +10093,7 @@ body.v9-mode #banner-msg {
     const R = RANKS[state.rank];
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
     const tag = document.getElementById('hud-mode-tag');
-    if (tag) tag.textContent = `CANON V13.4 · ${isEN() ? R.tacEn : R.tac} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
+    if (tag) tag.textContent = `CANON V13.5 · ${isEN() ? R.tacEn : R.tac} · ${state.phase ? state.phase + '/5 ' + PHASE_NAMES[state.phase - 1] : echelon}`;
   }
   function spawnPhase(idx) { V9.spawnStage(idx); }
   function phaseRepair() {
@@ -10129,7 +10174,7 @@ body.v9-mode #banner-msg {
     state.ecmActive = 0; state.ecmCd = 0; state.ecmLocks = 0;
     state.jetSpawnTimer = 5.5; state.droneSpawnTimer = 3.5;
     const echelon = R.companies === 1 ? '1개 소대' : `${R.companies}개 중대`;
-    document.getElementById('hud-mode-tag').textContent = `CANON V13.4 · ${isEN() ? R.tacEn : R.tac} · ${echelon}`;
+    document.getElementById('hud-mode-tag').textContent = `CANON V13.5 · ${isEN() ? R.tacEn : R.tac} · ${echelon}`;
     document.getElementById('hud-echelon').textContent = echelon + (R.ifv ? ' + 기계화' : '');
     updateDriveUI();
     updateCmdUI();
@@ -10652,7 +10697,7 @@ body.v9-mode #banner-msg {
         showHitMarker('ric', T('도탄', 'RICOCHET'));
         spawnDamageTag(rp.clone().add(new THREE.Vector3(0, 0.7, 0)), T('도탄!', 'RICOCHET!'), 'ric');
         try { audio.playRicochet(rp); } catch (_) {}
-        if (window.__v132HitFeedback) window.__v132HitFeedback(ar.zone, false, true, 0);   // V13.4: 약점/장갑 피드백
+        if (window.__v132HitFeedback) window.__v132HitFeedback(ar.zone, false, true, 0);   // V13.5: 약점/장갑 피드백
       }
       const nowMs = performance.now();
       if (byPlayer && nowMs - state.lastHitMsg > 1500) {
@@ -10663,15 +10708,15 @@ body.v9-mode #banner-msg {
       damageTank(u, dmg * 0.10, 0, byPlayer);
       return ar;
     }
-    const _v132Mul = (byPlayer && window.__V132) ? window.__V132.dmgMult : 1;   // V13.4/3.3: 전술 카드(화력)
+    const _v132Mul = (byPlayer && window.__V132) ? window.__V132.dmgMult : 1;   // V13.5/3.3: 전술 카드(화력)
     const finalDmg = dmg * ar.mult * _v132Mul;
     damageTank(u, finalDmg, stress, byPlayer);
     if (byPlayer) {
       const crit = ar.zone === 'rear' || finalDmg >= 150;
       const dead = u.state !== 'active';
-      if (window.__V134 && window.__V134.track) window.__V134.track('first_hit', { zone: ar.zone, crit: crit });   // V13.4 first_hit
-      if (window.__v132HitFeedback) window.__v132HitFeedback(ar.zone, crit, false, Math.round(finalDmg));   // V13.4: 약점 배지
-      if (window.__V133 && window.__V133.triggerHitstop && (dead || crit)) window.__V133.triggerHitstop(dead ? 0.046 : 0.032);   // V13.4: 마이크로 히트스톱
+      if (window.__V134 && window.__V134.track) window.__V134.track('first_hit', { zone: ar.zone, crit: crit });   // V13.5 first_hit
+      if (window.__v132HitFeedback) window.__v132HitFeedback(ar.zone, crit, false, Math.round(finalDmg));   // V13.5: 약점 배지
+      if (window.__V133 && window.__V133.triggerHitstop && (dead || crit)) window.__V133.triggerHitstop(dead ? 0.046 : 0.032);   // V13.5: 마이크로 히트스톱
       if (!dead) {
         showHitMarker(crit ? 'crit' : 'hit', ar.zone);
         spawnDamageTag(pos ? pos.clone() : u.root.position.clone().add(new THREE.Vector3(0, 3.0, 0)),
@@ -10741,14 +10786,14 @@ body.v9-mode #banner-msg {
       const nowMs = performance.now();
       if (nowMs - state.lastHitMsg > 1400) { state.lastHitMsg = nowMs; showBeat(T('도탄! 정면 장갑이 막아냈다', 'Ricochet! Front armor deflected the hit'), 'cyan'); }
     }
-    const _v132Arm = window.__V132 ? window.__V132.armorMult : 1;   // V13.4/3.3: 전술 카드(반응장갑)
+    const _v132Arm = window.__V132 ? window.__V132.armorMult : 1;   // V13.5/3.3: 전술 카드(반응장갑)
     const dmgPct = Math.max(0.35, dmg * mult * V71.playerDmgScale * V9.armorMul() * _v132Arm * (state.v9Invuln > 0 ? 0.2 : 1));
     state.hitsTaken++;
-    if (window.__V134 && window.__V134.onPlayerDamaged) window.__V134.onPlayerDamaged(dmgPct, zone);   // V13.4 first_damage_taken + BGM 덕킹
+    if (window.__V134 && window.__V134.onPlayerDamaged) window.__V134.onPlayerDamaged(dmgPct, zone);   // V13.5 first_damage_taken + BGM 덕킹
     state.hp = Math.max(0, state.hp - dmgPct);
     setHpUI();
     playerHitFeedback(dmgPct, dir ? dir.clone() : null);
-    if (window.__V133 && window.__V133.showHitArc) window.__V133.showHitArc(pos || null, dir || null);   // V13.4: 방향성 피격 아크
+    if (window.__V133 && window.__V133.showHitArc) window.__V133.showHitArc(pos || null, dir || null);   // V13.5: 방향성 피격 아크
     spawnDamageTag(playerRoot.position.clone().add(new THREE.Vector3(0, 3.4, 0)), '-' + Math.round(dmgPct) + '%', 'player');
     try { audio.playImpact(ric, pos || null); } catch (_) {}
     if (state.hp <= 0) endBattle(false);
@@ -10773,7 +10818,7 @@ body.v9-mode #banner-msg {
       }
       if (!u.isAlly) {
         state.kills++; state.score += byPlayer ? (cap ? 1500 : 1000) : 300;
-        if (byPlayer && window.__V134 && window.__V134.onPlayerKill) window.__V134.onPlayerKill(u);   // V13.4 first_kill + 토스트
+        if (byPlayer && window.__V134 && window.__V134.onPlayerKill) window.__V134.onPlayerKill(u);   // V13.5 first_kill + 토스트
         V9.onKill(u, byPlayer);
         if (byPlayer) {
           comms.say(comms.randomAllyCs(), cap ? '대장님 나이스 샷! 적 전차 무손상 나포 확인!' : '격파 확인! 적 T-90M 포탑 비산!', { prio: state.kills % 3 === 1, tag: 'kill' });
@@ -10807,7 +10852,7 @@ body.v9-mode #banner-msg {
     if (!state.running || state.bigMapOpen || state.camMode === 'cmd') return;
     audio.init();
     const { origin, dir, pts, locked } = getAim();
-    // V13.4 미세 에임 어시스트 — 락온/근접 표적 방향으로 탄 궤적을 소폭 보정
+    // V13.5 미세 에임 어시스트 — 락온/근접 표적 방향으로 탄 궤적을 소폭 보정
     if (window.__V134 && window.__V134.aimAssist) {
       const _v134aa = window.__V134.aimAssist(origin, dir, locked);
       if (_v134aa) dir.copy(_v134aa);
@@ -10853,12 +10898,13 @@ body.v9-mode #banner-msg {
       if (state.heatCd > 0) return;
       state.heatCd = V71.reload.heat * v10ReloadMul();
       if (window.__V134 && window.__V134.track) window.__V134.track('first_shot', { weapon: 'heat' });
-      state.recoil = 0.74; state.hullPitch += 0.062; state.screenShake = Math.max(state.screenShake, 0.36); if (window.__v13FireKick) window.__v13FireKick(2.8);
+      state.recoil = 0.92; state.hullPitch += 0.076; state.screenShake = Math.max(state.screenShake, 0.38); if (window.__v13FireKick) window.__v13FireKick(3.0);
       muzzleLight.intensity = 34; muzzleLight.distance = 68; muzzleCone.material.opacity = 0.55;
       spawnMainGunBlast(origin, dir, 1.06);
+      if (window.__V135 && window.__V135.onPlayerFire) window.__V135.onPlayerFire(origin, dir, 1.06);   // V13.5: 포구 섬광이 벽면·도로를 비춘다
       setTimeout(() => { muzzleLight.intensity = 0; muzzleCone.material.opacity = 0; }, 105);
       audio.play120mm(origin); audio.playBreech(true);
-      if (window.__V133 && window.__V133.playCannonEcho) window.__V133.playCannonEcho();   // V13.4: 산악 에코 테일
+      if (window.__V133 && window.__V133.playCannonEcho) window.__V133.playCannonEcho();   // V13.5: 산악 에코 테일
       const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.125, 2.0, 8), new THREE.MeshBasicMaterial({ color: 0xffab5c }));
       sh.position.copy(origin); sh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); scene.add(sh);
       projectiles.push({ mesh: sh, vel: dir.clone().multiplyScalar(126), life: 2.8, fromAlly: true, byPlayer: true, dmg: V9.dmg(104), trail: 0xffb066, ammo: 'heat', splash: 9 });
@@ -10868,12 +10914,13 @@ body.v9-mode #banner-msg {
     if (state.apCd > 0) return;
     state.apCd = V71.reload.ap * v10ReloadMul();
     if (window.__V134 && window.__V134.track) window.__V134.track('first_shot', { weapon: 'ap' });
-    state.recoil = 0.70; state.hullPitch += 0.055; state.screenShake = Math.max(state.screenShake, 0.34); if (window.__v13FireKick) window.__v13FireKick(2.4);
+    state.recoil = 0.88; state.hullPitch += 0.068; state.screenShake = Math.max(state.screenShake, 0.36); if (window.__v13FireKick) window.__v13FireKick(2.6);
     muzzleLight.intensity = 30; muzzleLight.distance = 64; muzzleCone.material.opacity = 0.5;
     spawnMainGunBlast(origin, dir, 1.0);
+    if (window.__V135 && window.__V135.onPlayerFire) window.__V135.onPlayerFire(origin, dir, 1.0);   // V13.5: 포구 섬광이 벽면·도로를 비춘다
     setTimeout(() => { muzzleLight.intensity = 0; muzzleCone.material.opacity = 0; }, 95);
     audio.play120mm(origin); audio.playBreech(true);
-    if (window.__V133 && window.__V133.playCannonEcho) window.__V133.playCannonEcho();   // V13.4: 산악 에코 테일
+    if (window.__V133 && window.__V133.playCannonEcho) window.__V133.playCannonEcho();   // V13.5: 산악 에코 테일
     const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.09, 2.4, 6), new THREE.MeshBasicMaterial({ color: 0xffe0a0 }));
     sh.position.copy(origin); sh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); scene.add(sh);
     projectiles.push({ mesh: sh, vel: dir.clone().multiplyScalar(236), life: 2.0, fromAlly: true, byPlayer: true, dmg: V9.dmg(86), trail: 0xffe3a8, ammo: 'ap' });
@@ -10885,7 +10932,7 @@ body.v9-mode #banner-msg {
   // V9.0: [출격하기] 한 번 = 즉시 전투 시작 (선택한 단계부터)
   document.getElementById('btn-start').addEventListener('click', () => {
     if (window._v98StartClick && window._v98StartClick()) return;   // V10.5 무한 웨이브·지인 초대·1:1
-    if (window.__V134 && window.__V134.startClick) window.__V134.startClick();   // V13.4 텔레메트리 start_click
+    if (window.__V134 && window.__V134.startClick) window.__V134.startClick();   // V13.5 텔레메트리 start_click
     // V11.0: 인트로 컷씬 영상이 준비돼 있으면 컷씬이 먼저 재생되고, 없으면 기존 3.6초 시네마틱으로 간다
     if (v110StartWithCutscene()) return;
     V9.startRun();
@@ -10990,7 +11037,7 @@ body.v9-mode #banner-msg {
     const t = v81Project(e.root.position.clone().add(new THREE.Vector3(0, 4.0, 0)), {});
     const px = Math.abs(p.y - t.y);
     return { x: p.x, y: p.y, front: p.front, depth: p.depth,
-      rad: Math.max(64, Math.min(126, px * 1.42)),   // V13.4: 모바일 탭 락온 반경 확대
+      rad: Math.max(64, Math.min(126, px * 1.42)),   // V13.5: 모바일 탭 락온 반경 확대
       dist: e.root.position.distanceTo(playerRoot.position) };
   }
   // 표적 속도 추정(이동 예측용) — 순간이동(검증 훅 등)은 무시
@@ -11397,8 +11444,8 @@ body.v9-mode #banner-msg {
   function animate(now) {
     requestAnimationFrame(animate);
     const rawDt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
-    const _v133Hs = (window.__V133 && window.__V133.consumeHitstop) ? window.__V133.consumeHitstop(rawDt) : 1.0;   // V13.4: 마이크로 히트스톱
-    const dt = (state.paused || state.adBreak) ? 0 : (rawDt * _v133Hs);   // V10.5/V13.4: 탭 전환·화면 잠금·전면광고·히트스톱 정지
+    const _v133Hs = (window.__V133 && window.__V133.consumeHitstop) ? window.__V133.consumeHitstop(rawDt) : 1.0;   // V13.5: 마이크로 히트스톱
+    const dt = (state.paused || state.adBreak) ? 0 : (rawDt * _v133Hs);   // V10.5/V13.5: 탭 전환·화면 잠금·전면광고·히트스톱 정지
     const tSec = now / 1000;
     // Adaptive resolution: if the device cannot hold ~30fps, step the render scale down
     perfFrames++;
@@ -11464,12 +11511,13 @@ body.v9-mode #banner-msg {
         } else {
           accel = 0.45;
         }
-        // Obstacle repulsion steering
-        for (const ob of obstacles) {
+        // Obstacle repulsion steering (V13.5: 시가전에서는 도시 AABB 회피로 대체)
+        if (!(window.__V135 && window.__V135.cityActive)) for (const ob of obstacles) {
           const toMe = new THREE.Vector3().subVectors(playerRoot.position, ob.position).setY(0);
           const d = toMe.length(), safeR = (ob.userData.radius || 6) + 14;
           if (d < safeR && d > 0.1) desiredDir.addScaledVector(toMe.normalize(), (safeR - d) * 0.25).normalize();
         }
+        if (window.__V135 && window.__V135.avoidDir) window.__V135.avoidDir(playerRoot.position, desiredDir);
         // Arena boundary steering
         if (Math.abs(playerRoot.position.x) > 140) desiredDir.x -= Math.sign(playerRoot.position.x) * 0.9;
         if (playerRoot.position.z > 120 || playerRoot.position.z < -130) desiredDir.z -= Math.sign(playerRoot.position.z) * 0.9;
@@ -11580,7 +11628,7 @@ body.v9-mode #banner-msg {
           if (lt) {
             v81TrackVel(lt, dt);
             const sol = v81AimSolution(lt);
-            const k = V12.lerpK(5.2, dt);   // V13.4: 락온 추적 반응성 ↑
+            const k = V12.lerpK(5.2, dt);   // V13.5: 락온 추적 반응성 ↑
             state.turretYaw = wrapAngle(state.turretYaw + wrapAngle(sol.yaw - state.turretYaw) * k);
             state.gunPitch += (sol.pitch - state.gunPitch) * V12.lerpK(4.4, dt);
             V81.tapYaw = null; V81.tapPitch = null;
@@ -11639,13 +11687,13 @@ body.v9-mode #banner-msg {
       // V8.0 반동: 선형 복귀 대신 스프링 감쇠 — 뒤로 확 밀렸다가 부드럽게 돌아온다
       state.recoil = state.recoil > 0.004 ? Math.max(0, state.recoil * Math.exp(-7.2 * dt)) : 0;
       barrelGrp.position.z = state.recoil;
-      barrelGrp.rotation.x = state.recoil * 0.022;
+      barrelGrp.rotation.x = state.recoil * 0.030;   // V13.5: 포탑 반동 연출 강화
       // 포탑 선회 시 관성으로 살짝 기우는 연출
       const traverseRate = wrapAngle(state.turretTraverse - (state._prevTraverse == null ? state.turretTraverse : state._prevTraverse)) / Math.max(dt, 0.001);
       state._prevTraverse = state.turretTraverse;
       state._turretLean = (state._turretLean || 0) + (Math.max(-0.03, Math.min(0.03, -traverseRate * 0.012)) - (state._turretLean || 0)) * Math.min(1, dt * 6);
       playerTurret.rotation.z = state._turretLean;
-      const _v132Rdt = dt * (1 + (window.__V132 ? window.__V132.reloadBoost : 0));   // V13.4/3.3: 전술 카드(재장전)
+      const _v132Rdt = dt * (1 + (window.__V132 ? window.__V132.reloadBoost : 0));   // V13.5/3.3: 전술 카드(재장전)
       state.apCd = Math.max(0, state.apCd - _v132Rdt); state.heatCd = Math.max(0, state.heatCd - _v132Rdt);
       state.missileCd = Math.max(0, state.missileCd - _v132Rdt);
       state.mgCd = Math.max(0, state.mgCd - dt);
@@ -11729,10 +11777,13 @@ body.v9-mode #banner-msg {
         camera.lookAt(playerRoot.position.x, o.ty, playerRoot.position.z);
       } else if (state.camMode === 'tps') {
         const rig = tpsRig();
-        // V13.4 FIX: 고각(최대 +0.65rad) 조준 시 -rig.d * aimD.y 가 카메라를 지형 아래로 끌어내리던 결함.
+        // V13.5 FIX: 고각(최대 +0.65rad) 조준 시 -rig.d * aimD.y 가 카메라를 지형 아래로 끌어내리던 결함.
         // 후퇴 오프셋의 상승 성분만 +0.06 으로 제한하고, 아래쪽(조준 하강)은 그대로 둔다.
         const camBack = new THREE.Vector3(aimD.x, Math.min(0.06, aimD.y), aimD.z);
-        camera.position.lerp(twp.clone().addScaledVector(camBack, -rig.d).add(new THREE.Vector3(0, rig.h, 0)), V12.lerpK(14, dt));
+        const _v135CamWant = twp.clone().addScaledVector(camBack, -rig.d).add(new THREE.Vector3(0, rig.h, 0));
+        if (window.__V135 && window.__V135.clampCam) window.__V135.clampCam(camera.position, _v135CamWant, twp);   // V13.5: 벽 클리핑 방지
+        camera.position.lerp(_v135CamWant, V12.lerpK(14, dt));
+        if (window.__V135 && window.__V135.hardenCam) window.__V135.hardenCam(camera.position, twp);
         camera.lookAt(twp.clone().addScaledVector(aimD, 75).add(new THREE.Vector3(0, 1.0, 0)));
       } else if (state.camMode === 'fps') {
         // V10.5 전차장 해치 시점 — 큐폴라 위 눈높이에서 주포 축으로 조준선을 맞춘다
@@ -11761,11 +11812,13 @@ body.v9-mode #banner-msg {
         camera.position.z += (Math.random() - 0.5) * s * 0.34;
         camera.rotation.z += (Math.random() - 0.5) * s * 0.024;   // 회전 흔들림 = 묵직한 충격
       }
-      // V13.4 FIX: 지상 카메라(3인칭·해치)는 흔들림 적용 뒤에도 지형 표고 + 2.4m 아래로 내려가지 않는다.
+      // V13.5 FIX: 지상 카메라(3인칭·해치)는 흔들림 적용 뒤에도 지형 표고 + 2.4m 아래로 내려가지 않는다.
       // (PC 와이드 aspect≥1.7 리그 · 언덕 경사 · 고각 조준 모두 포함. 인트로 컷씬·검증용 궤도 시점은 제외)
       if (!state.__orbit && state.introT <= 0 && state.camMode !== 'top' && state.camMode !== 'cmd') {
         const camMinY = terrainHeight(camera.position.x, camera.position.z) + 2.4;
         if (camera.position.y < camMinY) camera.position.y = camMinY;
+        // V13.5: 흔들림·보정 뒤에도 카메라가 건물 내부에 남지 않도록 밀어낸다
+        if (window.__V135 && window.__V135.hardenCam) window.__V135.hardenCam(camera.position, state.camMode === 'fps' ? null : twp);
       }
       const _v13BaseFov = state.__orbit ? state.__orbit.fov : (state.introT > 0 ? V103.introFov : (state.zoom ? 26 : (state.camMode === 'fps' ? 46 : (state.camMode === 'cmd' ? 68 : 58))));
       const fovTarget = (window.__v13ComputeFov ? window.__v13ComputeFov(_v13BaseFov) : _v13BaseFov);
@@ -11988,6 +12041,7 @@ body.v9-mode #banner-msg {
         let spd = 0, moveDir = null;
         if (dSlot > holdDist) {
           moveDir = toSlot.clone().normalize();
+          if (window.__V135 && window.__V135.citySteer) window.__V135.citySteer(al, slot, moveDir);
           spd = (al.maxSpeed || st.speed) * spdMul * v10SpeedMul();
         }
         let face = null;
@@ -12088,7 +12142,7 @@ body.v9-mode #banner-msg {
         else if (en.aiMode === 'flank') { moveDir = tang.clone().addScaledVector(dirN, 0.10); spd = 5.4; }
         else if (en.aiMode === 'hold') { spd = 0; }
         else { moveDir = tang.clone().multiplyScalar(0.55); spd = 3.4; }
-        if (spd > 0 && en._v133Arch && window.__V133 && window.__V133.speedMulFor) spd *= window.__V133.speedMulFor(en);   // V13.4: 적 아키타입 속도
+        if (spd > 0 && en._v133Arch && window.__V133 && window.__V133.speedMulFor) spd *= window.__V133.speedMulFor(en);   // V13.5: 적 아키타입 속도
         if (moveDir) {
           // 차량 간 간격 유지 — 한 덩어리로 몰려 한꺼번에 녹지 않게
           enemies.forEach(o => {
@@ -12097,12 +12151,13 @@ body.v9-mode #banner-msg {
             const d = Math.hypot(dx, dz);
             if (d > 0.1 && d < 22) moveDir.addScaledVector(new THREE.Vector3(dx / d, 0, dz / d), (22 - d) / 22 * 0.9);
           });
-          // 장애물(벙커·모래주머니) 회피 엄폐
-          for (const ob of obstacles) {
+          // 장애물(벙커·모래주머니) 회피 엄폐 (V13.5: 시가전에서는 도시 AABB·측후방 골목 경로로 대체)
+          if (!(window.__V135 && window.__V135.cityActive)) for (const ob of obstacles) {
             const dx = en.root.position.x - ob.position.x, dz = en.root.position.z - ob.position.z;
             const d = Math.hypot(dx, dz), safeR = (ob.userData.radius || 6) + 8;
             if (d < safeR && d > 0.1) moveDir.addScaledVector(new THREE.Vector3(dx / d, 0, dz / d), (safeR - d) / safeR * 1.2);
           }
+          if (window.__V135 && window.__V135.citySteer) window.__V135.citySteer(en, near.position, moveDir);
           if (Math.abs(en.root.position.x) > 150) moveDir.x += en.root.position.x > 0 ? -0.8 : 0.8;
           if (en.root.position.z < -158) moveDir.z += 0.9;
           moveDir.y = 0;
@@ -12267,7 +12322,8 @@ body.v9-mode #banner-msg {
           if (Math.random() < 0.5) emitSmoke(pr.mesh.position.x, pr.mesh.position.y, pr.mesh.position.z, 0, 0.1, 0, 0x8e8878, 0.16, 0.6, 0.25, 0.16, 0, 1, 1.2);
         }
         let hit = false;
-        if (pr.fromAlly) {
+        if (window.__V135 && window.__V135.projHit && window.__V135.projHit(pr, dt)) hit = true;   // V13.5: 도시 건물·파괴 엄폐물·폐차 피격
+        if (!hit && pr.fromAlly) {
           for (const en of enemies) { if (en.state==='active' && pr.mesh.position.distanceTo(en.root.position.clone().add(new THREE.Vector3(0,1.5,0)))<4.5) {
             spawnExplosion(pr.mesh.position.clone(), pr.isMissile || pr.ammo === 'heat');
             applyHitToTank(en, pr.dmg, pr.vel.clone().normalize(), pr.isMissile?14:10, pr.byPlayer, pr.mesh.position.clone(), pr.ammo);
@@ -12280,7 +12336,7 @@ body.v9-mode #banner-msg {
           if (dp < 4.2) { spawnExplosion(pr.mesh.position.clone(), false); damagePlayer(pr.dmg, pr.vel.clone().normalize(), pr.mesh.position.clone()); hit=true; }
           else for (const al of allies) { if (al.state==='active' && pr.mesh.position.distanceTo(al.root.position.clone().add(new THREE.Vector3(0,1.5,0)))<4.2) { spawnExplosion(pr.mesh.position.clone(), false); applyHitToTank(al, pr.dmg, pr.vel.clone().normalize(), 0, false, pr.mesh.position.clone()); hit=true; break; } }
         }
-        if (pr.mesh.position.y <= 0.2) { spawnExplosion(pr.mesh.position.clone(), false); hit = true; }
+        if (!hit && pr.mesh.position.y <= 0.2) { if (window.__V135 && window.__V135.onGroundImpact) window.__V135.onGroundImpact(pr.mesh.position, 1); spawnExplosion(pr.mesh.position.clone(), false); hit = true; }
         if (hit || pr.life <= 0) { scene.remove(pr.mesh); projectiles.splice(i,1); }
       }
 
@@ -12570,7 +12626,7 @@ body.v9-mode #banner-msg {
   window.__v80 = () => {
     const gl = renderer.getContext();
     return {
-      version: 'V13.4',
+      version: 'V13.5',
       toneMapping: renderer.toneMapping === THREE.ACESFilmicToneMapping,
       toneMappingExposure: +renderer.toneMappingExposure.toFixed(3),
       shadowMapOn: renderer.shadowMap.enabled,
@@ -12683,7 +12739,7 @@ body.v9-mode #banner-msg {
     const lt = state.lockedTarget;
     const sol = (lt && lt.state === 'active') ? v81AimSolution(lt) : null;
     return {
-      version: 'V13.4',
+      version: 'V13.5',
       running: state.running, camMode: state.camMode, touchUI: document.body.classList.contains('touch-ui'),
       locked: lt ? lt.name : null,
       lockedHp: lt ? Math.round(lt.hp) : null,
@@ -13508,7 +13564,24 @@ body.v9-mode #banner-msg {
     const S = V9STAGES[idx];
     state.phase = idx + 1;
     const hs = state.rank === 'division' ? 1.1 : (state.rank === 'tank' ? 0.9 : 1);
-    if (S.boss) {
+    // V13.5: 폐허 시가전 전용 스폰 좌표 (대로·좌우 골목·교차로)
+    const _v135SP = (window.__V135 && window.__V135.cityActive && window.__V135.spawnPoints) ? window.__V135.spawnPoints(idx, S) : null;
+    if (_v135SP) {
+      if (S.boss) {
+        createTankUnit(false, { name: '적 T-90M 지휘전차', x: _v135SP.boss[0], z: _v135SP.boss[1], rpm: 1740, isBoss: true, hp: S.hp * hs });
+        for (let i = 0; i < (S.esc || 0); i++) {
+          const ep = (_v135SP.esc && _v135SP.esc[i]) || [0, -80];
+          createTankUnit(false, { name: `적 호위전차 #${i + 1}`, x: ep[0], z: ep[1], rpm: ENEMY_RPMS[(i + 2) % 6], hp: Math.round(S.hp * 0.22 * hs) });
+        }
+        state.enemyTotal += 1 + (S.esc || 0);
+      } else {
+        for (let i = 0; i < S.n; i++) {
+          const pt = (_v135SP.pts && _v135SP.pts[i]) || [0, -40 - i * 20];
+          createTankUnit(false, { name: `적 T-90M ${PHASE_NAMES[idx]} #${i + 1}`, x: pt[0], z: pt[1], rpm: ENEMY_RPMS[i % 6], hp: Math.round(S.hp * hs) });
+        }
+        state.enemyTotal += S.n;
+      }
+    } else if (S.boss) {
       const side = Math.random() < 0.5 ? -1 : 1;
       createTankUnit(false, { name: '적 T-90M 지휘전차', x: side * 148, z: -34, rpm: 1740, isBoss: true, hp: S.hp * hs });
       for (let i = 0; i < (S.esc || 0); i++) {
@@ -13517,7 +13590,7 @@ body.v9-mode #banner-msg {
       }
       state.enemyTotal += 1 + (S.esc || 0);
     } else if (idx === 0) {
-      // V13.4 — 첫 15초 교전·즉각 보상 루프: 스폰 3~5초 내 시야·교전 거리에 근접 선봉 2대 + 중거리 3대 (총 5대 유지)
+      // V13.5 — 첫 15초 교전·즉각 보상 루프: 스폰 3~5초 내 시야·교전 거리에 근접 선봉 2대 + 중거리 3대 (총 5대 유지)
       //  i=0 rusher(14,30) · i=2 artillery(-16,24) 는 각각 유류 드럼통 2연쇄 옆 → 사격·유폭으로 즉시 격파 가능
       const V134_FIRST = [[14, 30], [58, -48], [-16, 24], [-66, -42], [0, -96]];
       for (let i = 0; i < S.n; i++) {
@@ -13542,10 +13615,10 @@ body.v9-mode #banner-msg {
     v9Guide(isEN() ? V9STAGE_HINT_EN[idx] : V9STAGE_HINT[idx], 6500);
     updatePhaseUI();
     if (idx === 0) {
-      comms.say('전방관측', '적 선봉대 접촉! T-90M 4대, 전차포 열상 포착!', { prio: true });
+      comms.say('전방관측', (window.__V135 && window.__V135.cityActive) ? '적 선봉대 접촉! 중앙 대로와 좌우 골목으로 T-90M 접근 중!' : '적 선봉대 접촉! T-90M 4대, 전차포 열상 포착!', { prio: true });
       setTimeout(() => comms.say('본부', '정면 장갑은 튕긴다 — 측면을 돌려라!', { prio: true }), 2600);
     } else if (idx === 1) {
-      comms.say('항공정찰', '적 기갑 중대가 북측 능선에 전개 중!', { prio: true });
+      comms.say('항공정찰', (window.__V135 && window.__V135.cityActive) ? '적 기갑 중대가 교차로 양쪽 골목으로 전개 중!' : '적 기갑 중대가 북측 능선에 전개 중!', { prio: true });
       setTimeout(() => comms.say('본부', '중대 단위로 붙는다. 화력 집중!', { prio: true }), 2400);
     } else if (idx === 2) {
       comms.say('관측반', '적 포병선 확인! 곧 낙하 사격이 온다, 산개!', { prio: true });
@@ -13593,13 +13666,14 @@ body.v9-mode #banner-msg {
     V9SAVE.runs++; V9MET.start++; v9SaveBoth();
     v9CloseEnd(); v9CloseUpgrade(); v9Drawer(false);
     try { window._v131ToggleStartMenu(false); } catch (_) {}
-    // V13.4: 매 전투 시작 시 전술 바는 접힘 상태로 초기화 (HUD 다이어트)
+    // V13.5: 매 전투 시작 시 전술 바는 접힘 상태로 초기화 (HUD 다이어트)
     document.body.classList.remove('tac-open');
     { const _tg = document.getElementById('v10-tac-toggle'); if (_tg) { _tg.classList.remove('open'); _tg.setAttribute('aria-expanded', 'false'); } }
     audio.init();
     v9AudioRestore();                     // V10.5: 타이틀에서 탭 전환으로 멈춘 오디오를 새 판 시작과 함께 되살린다
     document.getElementById('overlay').style.display = 'none';
     state.stageIdx = idx;
+    if (window.__V135 && window.__V135.onRunStart) window.__V135.onRunStart(idx);   // V13.5: 시가전 런 초기화
     state.v9Invuln = 0;
     state.hp = 100; state.score = 0; state.kills = 0; state.intercepted = 0;
     state.apCd = 0; state.heatCd = 0; state.missileCd = 0; state.mgCd = 0;
@@ -13617,7 +13691,7 @@ body.v9-mode #banner-msg {
     state.smokeCd = 0; state.smokeActive = 0;
     state.autoDrive = true;
     state.running = true;
-    if (window.__V134 && window.__V134.beginRun) window.__V134.beginRun();   // V13.4 경량 텔레메트리 시작
+    if (window.__V134 && window.__V134.beginRun) window.__V134.beginRun();   // V13.5 경량 텔레메트리 시작
     setHpUI();
     v9Weather(false);
     startBattle();
@@ -13632,7 +13706,7 @@ body.v9-mode #banner-msg {
   }
   function v9OnEnd(win) {
     state.running = false;
-    if (window.__V134 && window.__V134.endRun) window.__V134.endRun(win ? 'win' : 'dead');   // V13.4 텔레메트리 종료 버킷
+    if (window.__V134 && window.__V134.endRun) window.__V134.endRun(win ? 'win' : 'dead');   // V13.5 텔레메트리 종료 버킷
     exitGuardDisarm();                     // V9.1 종료 화면에서는 뒤로가기를 막지 않는다
     v9Portal('stop'); if (win) v9Portal('happy');
     if (document.pointerLockElement) document.exitPointerLock();
@@ -13729,7 +13803,7 @@ body.v9-mode #banner-msg {
   }
   function v9QuitToTitle() {
     state.running = false;
-    if (window.__V134 && window.__V134.endRun) window.__V134.endRun('quit');   // V13.4 텔레메트리 종료 버킷
+    if (window.__V134 && window.__V134.endRun) window.__V134.endRun('quit');   // V13.5 텔레메트리 종료 버킷
     exitGuardDisarm();
     v9CloseEnd(); v9CloseUpgrade(); v9Drawer(false);
     try { window._v131ToggleStartMenu(false); } catch (_) {}
@@ -14095,7 +14169,7 @@ body.v9-mode #banner-msg {
   };
 
   window._v9ToggleDrawer = (f) => v9Drawer(f);
-  // V13.4 — 타이틀 접이식 대시보드(모드 · 업그레이드) & 전투 중 전술 바 접기/펼치기
+  // V13.5 — 타이틀 접이식 대시보드(모드 · 업그레이드) & 전투 중 전술 바 접기/펼치기
   window._v131ToggleStartMenu = (open) => {
     const panel = document.getElementById('start-panel');
     const btn = document.getElementById('start-menu-toggle');
@@ -14145,7 +14219,7 @@ body.v9-mode #banner-msg {
   window.__v9 = () => {
     const g = (id) => { const el = document.getElementById(id); if (!el) return null; const r = el.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), shown: getComputedStyle(el).display !== 'none' && r.width > 0 }; };
     return {
-      version: 'V13.4',
+      version: 'V13.5',
       paused: !!state.paused, pauseReason: state.pauseReason, adBreak: !!state.adBreak,
       running: !!state.running, phase: state.phase, stageIdx: state.stageIdx,
       hp: +state.hp.toFixed(1), kills: state.kills, score: state.score,
@@ -14172,7 +14246,7 @@ body.v9-mode #banner-msg {
   window.__v9AddGold = (n) => { v9Gold(Number(n) || 0); return V9SAVE.gold; };
   // V9.2 검증 훅 — 비산 포탑의 정지 상태와 신규 오디오/무전 주기를 읽기만 한다
   window.__v92 = () => ({
-    version: 'V13.4',
+    version: 'V13.5',
     turrets: flyingTurrets.map(ft => ({
       settled: !!ft.settled, bounces: ft.bounces || 0,
       y: +ft.mesh.position.y.toFixed(3),
@@ -14271,7 +14345,7 @@ body.v9-mode #banner-msg {
   };
   // V9.3 검증 훅 — 무전 음성 클립 로드 상태·재생 이력·필터 체인을 읽고 직접 호출한다 (V9.4 호환)
   window.__v93 = () => ({
-    version: 'V13.4',
+    version: 'V13.5',
     clips: {
       total: RADIO_CLIPS.length, ready: audio.radioReady, fail: audio.radioFail,
       have: RADIO_CLIPS.filter(n => !!audio.radioBufs[n]),
@@ -14287,7 +14361,7 @@ body.v9-mode #banner-msg {
   window.__v93Match = (t) => radioTagFor(t, null);
   // V9.4 검증 훅 — 상황별 클립 풀·반복 방지 이력·교신 호흡을 읽는다
   window.__v94 = () => ({
-    version: 'V13.4',
+    version: 'V13.5',
     pool: Object.keys(RADIO_POOL).reduce((o, k) => { o[k] = RADIO_POOL[k].slice(); return o; }, {}),
     poolSizes: Object.keys(RADIO_POOL).reduce((o, k) => { o[k] = RADIO_POOL[k].length; return o; }, {}),
     total: RADIO_CLIPS.length,
@@ -14429,9 +14503,9 @@ body.v9-mode #banner-msg {
     '보유 골드': 'GOLD', '최고 점수': 'BEST SCORE', '주포 화력': 'MAIN GUN', '주포 관통력': 'GUN PENETRATION', '누적 격파': 'TOTAL KILLS',
     '클리어한 단계부터 바로 시작할 수 있습니다': 'Cleared stages can be started directly',
     '출격하기': 'DEPLOY', '출격': 'PLAY', '모드 · 업그레이드': 'MODES & UPGRADES', '업그레이드': 'UPGRADE', '전술/설정': 'TACTICS', '사운드': 'AUDIO',
-    '연구 4호 V9.4 · 무전 반복 제거 · 상용 1차 빌드': 'PROJECT CANON V13.4 · KO/EN · 4 tank skins · star records',
-    '연구 4호 V13.4 · 한/영 · 스킨 · 별점 기록': 'PROJECT CANON V13.4 · KO/EN · 4 tank skins · star records',
-    '연구 4호 V13.4 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영': 'PROJECT CANON V13.4 · cinematic K2 · real cannon & division 2P · KO/EN',
+    '연구 4호 V9.4 · 무전 반복 제거 · 상용 1차 빌드': 'PROJECT CANON V13.5 · KO/EN · 4 tank skins · star records',
+    '연구 4호 V13.5 · 한/영 · 스킨 · 별점 기록': 'PROJECT CANON V13.5 · KO/EN · 4 tank skins · star records',
+    '연구 4호 V13.5 · 시네마틱 K2 · 실사 포성 · 사단전술 2인 · 한/영': 'PROJECT CANON V13.5 · cinematic K2 · real cannon & division 2P · KO/EN',
     // HUD
     '전술': 'TACTICS', '포격': 'ARTY', '요격': 'APS', '연막': 'SMOKE', '발사': 'FIRE',
     'APS 요격!': 'APS INTERCEPT!', 'APS 요격': 'APS intercept',
@@ -14452,7 +14526,7 @@ body.v9-mode #banner-msg {
     '· 대규모 기갑 기동 대서사': '· large-scale armor offensive',
     '적': 'Enemy', '5~8대': '5–8 tanks', '11~14대': '11–14 tanks', '20대': '20 tanks',
     'V9.4 상용 1차 빌드 — 5단계 캠페인 · 4종 업그레이드 · 보상형 광고는 판 종료 시에만':
-      'V13.4 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
+      'V13.5 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
     // 조작 버튼 (드로어로 이동)
     '3인칭 [V]': '3rd person [V]', '1인칭': '1st person', '탑뷰': 'Top view', '지휘 부감': 'Command view',
     '시점': 'CAM', '자율기동 ON [P]': 'Auto-drive ON [P]', '자율기동 OFF [P]': 'Auto-drive OFF [P]', '자율': 'AUTO', '자동방어 ON [T]': 'Auto-defense ON [T]',
@@ -14485,8 +14559,8 @@ body.v9-mode #banner-msg {
     '권한없음': 'NO AUTHORITY', 'CAS(사단전술)': 'CAS (Div tactics)', 'CAS(사단장)': 'CAS (Division CO)',
     '120mm 철갑(APFSDS)': '120mm APFSDS', '120mm 고폭(HEAT)': '120mm HEAT',
     'ATGM 유도탄': 'ATGM missile', '30mm 기관포': '30mm autocannon',
-    'V13.4 글로벌/포털 에디션 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 1클릭 출격':
-      'V13.4 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
+    'V13.5 글로벌/포털 에디션 — 5단계 캠페인 · 한/영 전환 · 전차 스킨 4종 · 1클릭 출격':
+      'V13.5 retail build — 5-stage campaign · KO/EN · 4 tank skins · rewarded ads only after a run',
     // 상점
     '내 전차 업그레이드': 'TANK UPGRADES', '전차 기종 · 스킨': 'TANK MODEL · SKIN', '닫기': 'CLOSE',
     '최대': 'MAX', '장착': 'EQUIP', '장착됨': 'EQUIPPED', '해금': 'UNLOCK',
@@ -14517,9 +14591,9 @@ body.v9-mode #banner-msg {
     '마우스 포탑 조준 감도': 'Turret aim sensitivity', '화면 터치 조이스틱 표시': 'Show touch joystick',
     '설정 저장 및 전투 복귀': 'SAVE & RETURN',
     // 선물
-    'V13.4 선물용 맞춤 게임 만들기': 'Make a gift build', '보내는 사람': 'From', '받는 사람': 'To',
+    'V13.5 선물용 맞춤 게임 만들기': 'Make a gift build', '보내는 사람': 'From', '받는 사람': 'To',
     '선물 메시지': 'Message', '맞춤 선물 게임 파일 (.html) 생성': 'CREATE GIFT FILE (.html)',
-    '받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V13.4 전체가 담긴 단일 HTML 파일이 생성됩니다.':
+    '받는 분 이름과 메시지를 입력하시면 외부 파일 없이 V13.5 전체가 담긴 단일 HTML 파일이 생성됩니다.':
       'Enter a name and message to generate a single self-contained HTML file.',
     // 전투 토스트 (자주 뜨는 것)
     '전 부대 기동 총돌격 명령 하달': 'All units — full charge ordered', '전 부대 전술 방어 기동 전환': 'All units — defensive maneuver',
@@ -14673,7 +14747,7 @@ body.v9-mode #banner-msg {
 
   // 영문 조작 안내 패널
   const CTRL_EN_HTML = ''
-    + '<div class="tag" style="margin-bottom:3px;">V13.4 MOBILE TOUCH AIM &amp; AUTO-TRACK — tap to lock · thumb stick · PBR metal · hit markers · blast chain</div>'
+    + '<div class="tag" style="margin-bottom:3px;">V13.5 MOBILE TOUCH AIM &amp; AUTO-TRACK — tap to lock · thumb stick · PBR metal · hit markers · blast chain</div>'
     + '• <b>Hull</b> <kbd>W/A/S/D</kbd>·<kbd>↑←↓→</kbd> drive / turn · <kbd>Y</kbd> turbo · <kbd>P</kbd> auto-drive<br>'
     + '• <b>Turret</b> mouse look (after lock) or drag · <kbd>Q</kbd><kbd>E</kbd> traverse · <kbd>R</kbd><kbd>F</kbd> elevate · <kbd>U</kbd> stabilizer · <kbd>Tab</kbd> lock-on<br>'
     + '• <kbd>1</kbd> AP · <kbd>2</kbd> HEAT · <kbd>3</kbd> ATGM · <kbd>4</kbd> autocannon · <kbd>C</kbd> APS · <kbd>I</kbd> ECM jam · <kbd>L</kbd> smoke repair<br>'
@@ -14964,7 +15038,7 @@ body.v9-mode #banner-msg {
   // ---------------------------------------------------------------- 초반 3초 조작 가이드
   let _obTimer = 0, _obDone = false;
   function v9OnboardShow() {
-    // V13.4: 차단형 온보딩 팝업 폐지 — 비차단 1줄 시각 힌트(드럼통 사격 · 측면 치명타)로 대체
+    // V13.5: 차단형 온보딩 팝업 폐지 — 비차단 1줄 시각 힌트(드럼통 사격 · 측면 치명타)로 대체
     const el = document.getElementById('v9-onboard'); if (el) el.style.display = 'none';
     _obDone = true;
     try { localStorage.setItem('canon_onboarded', '1'); } catch (_) {}
@@ -15007,8 +15081,8 @@ body.v9-mode #banner-msg {
     document.documentElement.setAttribute('lang', CANON_LANG);
     // V10.5: 글로벌 포털 심사 대응 — 브라우저 탭 제목도 언어에 맞춰 바꾼다
     document.title = isEN()
-      ? 'PROJECT CANON V13.4 — 3D Tank Combat'
-      : 'PROJECT CANON V13.4 — K2 흑표 실전 3D 전차전';
+      ? 'PROJECT CANON V13.5 — 3D Tank Combat'
+      : 'PROJECT CANON V13.5 — K2 흑표 실전 3D 전차전';
     document.body.classList.toggle('lang-en', isEN());
     const ctl = document.getElementById('hud-controls');
     if (ctl) {
@@ -15046,7 +15120,7 @@ body.v9-mode #banner-msg {
   window._v9ToggleLang = () => applyLang(isEN() ? 'ko' : 'en');
   window._v9SetLang = (l) => applyLang(l, true);
   window.__v95 = () => ({
-    version: 'V13.4', lang: CANON_LANG, savedLang: (() => { try { return localStorage.getItem('canon_lang'); } catch (_) { return null; } })(),
+    version: 'V13.5', lang: CANON_LANG, savedLang: (() => { try { return localStorage.getItem('canon_lang'); } catch (_) { return null; } })(),
     skin: V9SAVE.skin, ownedSkins: (V9SAVE.ownedSkins || []).slice(),
     stars: (V9SAVE.stars || []).slice(), totalKills: V9SAVE.totalKills | 0,
     onboarded: (() => { try { return localStorage.getItem('canon_onboarded') === '1'; } catch (_) { return false; } })(),
@@ -15068,7 +15142,7 @@ body.v9-mode #banner-msg {
   //         서버는 순수 중계만 하고, 규칙·피해 판정은 각 클라이언트가 한다.
   // ============================================================================
   const V98 = {
-    version: 'V13.4',
+    version: 'V13.5',
     mode: 'campaign',                        // campaign | endless | coop | pvp
     bases: ['https://canon-coop.pages.dev', 'https://canon-coop.tk-cho6902.workers.dev'],
     net: {
@@ -16457,7 +16531,7 @@ body.v9-mode #banner-msg {
   //   · 명령: 시계 방향 타겟팅(차체 정면 12시) · 철갑탄/발사 · 집중 포격 · 해치 시점 · 기동 보조
   // ============================================================================
   const V99 = {
-    version: 'V13.4',
+    version: 'V13.5',
     on: false, listening: false, continuous: false, ptt: false, rec: null,
     denied: false, lastHeard: '', lastReply: '', lastCmd: null, lastAt: 0,
     target: null, aimYaw: null, dirHours: null, slewFast: 0, drive: null,
@@ -17484,7 +17558,7 @@ body.v9-mode #banner-msg {
   }
   // V11.0 읽기 전용 검증 훅 — 인트로 컷씬 · 아틀라스 · 렌즈플레어 · 노을 색보정 상태
   window.__v110 = () => ({
-    version: state.version || 'V13.4',
+    version: state.version || 'V13.5',
     assets: Object.assign({}, V110_ASSETS),
     intro: {
       armed: !!V110.arm, playing: !!V110.playing, ending: !!V110.ending, wantOnboard: !!V110.wantOnboard,
@@ -17520,7 +17594,7 @@ body.v9-mode #banner-msg {
   // V10.5 읽기 전용 검증 훅
   // V10.5 읽기 전용 검증 훅 — 그래픽 재료·조명·안개 상태
   window.__v105 = () => ({
-    version: 'V13.4',
+    version: 'V13.5',
     tex: { loaded: Object.assign({}, V105.loaded), skySpanDeg: V105.skySpanDeg, skyCenterU: V105.skyCenterU,
            skyRepeat: V105.skyRepeat || null, skyOffset: V105.skyOffset != null ? V105.skyOffset : null,
            skyRepeatY: V105.skyRepeatY || null, skyOffsetY: V105.skyOffsetY != null ? V105.skyOffsetY : null,
@@ -17557,7 +17631,7 @@ body.v9-mode #banner-msg {
     shellCount: V103.shells.length
   });
 
-  // V13.4 FIX: V13 업그레이드 모듈(별도 스크립트)은 메인 IIFE 스코프에 닿지 못하므로
+  // V13.5 FIX: V13 업그레이드 모듈(별도 스크립트)은 메인 IIFE 스코프에 닿지 못하므로
   // 내부 상태·함수를 읽기 전용 브리지로 노출한다(브리지가 없어 V13 신규 기능이
   // 런타임에서 전부 no-op이 되던 결함 수정).
   window.__V13Bridge = {
@@ -17571,7 +17645,7 @@ body.v9-mode #banner-msg {
     terrainHeight: terrainHeight,
     v9Gold: v9Gold,
     getLang: () => CANON_LANG,
-    // V13.4/V13.4 통합 모듈·QA가 쓰는 브리지
+    // V13.5/V13.5 통합 모듈·QA가 쓰는 브리지
     get enemies() { return enemies; },
     get allies() { return allies; },
     get projectiles() { return projectiles; },
@@ -17631,7 +17705,7 @@ body.v9-mode #banner-msg {
 <div id="v13-popups" aria-hidden="true"></div>
 <div id="v13-hitflash" aria-hidden="true"></div>
 <script>
-// ===================== PROJECT CANON V13.4 UPGRADE MODULE =====================
+// ===================== PROJECT CANON V13.5 UPGRADE MODULE =====================
 // Addresses:
 // 1. Full-frame responsive scaling (dynamic aspect FOV + ResizeObserver + visualViewport)
 // 2. Crisp combat UX (recoil FOV punch, micro-hitstop flash, firing buffer, floating popups)
@@ -17639,7 +17713,7 @@ body.v9-mode #banner-msg {
 (function () {
   'use strict';
   const V13 = {
-    version: 'V13.4',
+    version: 'V13.5',
     fovKick: 0,
     overchargeT: 0,
     drops: [],
@@ -17655,7 +17729,7 @@ body.v9-mode #banner-msg {
   };
   window.__V13 = V13;
 
-  // V13.4 fix: the main game script runs inside its own IIFE, so `scene`, `state`, `V98`,
+  // V13.5 fix: the main game script runs inside its own IIFE, so `scene`, `state`, `V98`,
   // `playerRoot`, `firePlayerWeapon`, `terrainHeight`, `v9Gold`, `audio`, `CANON_LANG` are
   // not visible from this separate script. The main script now publishes them through
   // window.__V13Bridge; every lookup goes through bridge() below.
@@ -17717,7 +17791,7 @@ body.v9-mode #banner-msg {
   };
   window.__v13OnResize(window.innerWidth, window.innerHeight);
 
-  // V13.4 FIX: 좌측 상단 진행 스트립을 실제 HUD(상단 바·전술 바·미니맵) 아래로 배치해 겹침 제거.
+  // V13.5 FIX: 좌측 상단 진행 스트립을 실제 HUD(상단 바·전술 바·미니맵) 아래로 배치해 겹침 제거.
   // (<=600px 세로형은 CSS 미디어 규칙이 하단 좌측 조이스틱 위로 고정한다.)
   function v13PlaceProgress() {
     const el = document.getElementById('v13-progress');
@@ -17755,7 +17829,7 @@ body.v9-mode #banner-msg {
   function spawnPopup(text, cls, offsetX) {
     const host = document.getElementById('v13-popups');
     if (!host) return;
-    // V13.4 FIX: 중앙 42% 고정 위치에서 4중으로 겹치던 팝업을 우측 세로 킬피드로 이동.
+    // V13.5 FIX: 중앙 42% 고정 위치에서 4중으로 겹치던 팝업을 우측 세로 킬피드로 이동.
     // 최신 항목이 맨 위, 동시에 최대 3개만 유지한다.
     while (host.children.length >= 3) host.removeChild(host.lastChild);
     const el = document.createElement('div');
@@ -17899,7 +17973,7 @@ body.v9-mode #banner-msg {
     // Drop supply crate every ~3 kills or 40% chance on elites/bosses
     const isBoss = u && (u.isBoss || u.type === 'boss' || u.rank === 'boss');
     const killCount = (st ? (st.kills || 0) : 0);
-    // V13.4 FIX: 적 유닛은 `mesh`가 아니라 `root`(THREE.Group)에 위치가 있다 — 잘못된 속성 참조로
+    // V13.5 FIX: 적 유닛은 `mesh`가 아니라 `root`(THREE.Group)에 위치가 있다 — 잘못된 속성 참조로
     // 보급 상자가 한 번도 드랍되지 않던 결함 수정.
     const pos = u && u.root && u.root.position ? u.root.position
       : (u && u.mesh && u.mesh.position ? u.mesh.position
@@ -17913,7 +17987,7 @@ body.v9-mode #banner-msg {
 
   // ---- 5. Input Buffer for snappier firing ----
   window.addEventListener('pointerdown', (e) => {
-    // V13.4 FIX: 버튼 안쪽 span(FIRE 글자 등)을 누르면 e.target.id 가 'touch-fire' 가 아니라
+    // V13.5 FIX: 버튼 안쪽 span(FIRE 글자 등)을 누르면 e.target.id 가 'touch-fire' 가 아니라
     // 입력 버퍼가 걸리지 않던 문제 — closest 로 버튼 전체를 인식한다.
     const tf = e.target && (e.target.id === 'touch-fire' || (e.target.closest && e.target.closest('#touch-fire')));
     if (tf) {
@@ -18046,14 +18120,14 @@ body.v9-mode #banner-msg {
 
 <div id="v134-debug" aria-hidden="true"></div>
 <script id="v132-module">
-// ===================== PROJECT CANON V13.4 · V13.4 INTEGRATED MODULE =====================
+// ===================== PROJECT CANON V13.5 · V13.5 INTEGRATED MODULE =====================
 // 1. Soft contact shadows (radial-gradient CanvasTexture discs) under player K2 + active enemy/ally tanks
 // 2. Weakpoint / armor hit feedback (#v132-wp-badge + #v132-edge-flash), localized via bridge T()
 // 3. Tactical card bar (#v132-perk-bar, 12s): Z AP Rounds +20% DMG / X Reactive Armor -20% DMG & +10% reload / C Field Repair +30% HP & 10s regen
 (function () {
   'use strict';
   const V132 = {
-    version: 'V13.4',
+    version: 'V13.5',
     dmgMult: 1.0,
     reloadBoost: 0.0,
     armorMult: 1.0,
@@ -18325,7 +18399,7 @@ body.v9-mode #banner-msg {
       }
       V132._wasRunning = !!st.running;
 
-      // Trigger tactical card on phase advance, every 5 kills, or V13.4 first-card guarantee (2 kills / ~26s)
+      // Trigger tactical card on phase advance, every 5 kills, or V13.5 first-card guarantee (2 kills / ~26s)
       if (st.running) {
         const ph = st.phase || 1;
         const kl = st.kills || 0;
@@ -18360,7 +18434,7 @@ body.v9-mode #banner-msg {
 </script>
 
 <script id="v133-module">
-// ===================== PROJECT CANON V13.4 UPGRADE MODULE =====================
+// ===================== PROJECT CANON V13.5 UPGRADE MODULE =====================
 // 1. Directional hit arc (#v133-hit-arc, 0.65s fade) · micro hitstop (25~50ms) · 120mm mountain echo · exhaust smoke (cap 40)
 // 2. Enemy archetypes (RUSHER / HEAVY / ARTILLERY) with colored ground rings + KO/EN labels
 // 3. Dynamic time-of-day lighting (DAY -> DUSK -> NIGHT, #v133-mood-pill) · 8 destructible fuel barrels with chain AoE
@@ -18403,7 +18477,7 @@ body.v9-mode #banner-msg {
   };
 
   const V133 = {
-    version: 'V13.4',
+    version: 'V13.5',
     hitstopTimer: 0,
     hitstopCooldown: 0,
     hitstopSlowFrames: 0,
@@ -18797,7 +18871,7 @@ body.v9-mode #banner-msg {
   };
 
   // ---- Pillar 3B: Destructible Explosive Red Fuel Barrels ----
-  // V13.4 — 첫 교전 스폰 바로 앞 유류 드럼통(근접 2쌍) + 중거리 2쌍 (총 8기 유지, 쌍 간 2.8~3.0m = 연쇄 11m 이내)
+  // V13.5 — 첫 교전 스폰 바로 앞 유류 드럼통(근접 2쌍) + 중거리 2쌍 (총 8기 유지, 쌍 간 2.8~3.0m = 연쇄 11m 이내)
   const BARREL_COORDS = [
     [10.0, 26.0], [12.4, 24.5],     // pair A — 근접 선봉 #1 (14, 30) 옆
     [-20.0, 21.0], [-22.3, 22.6],   // pair B — 근접 선봉 #2 (-16, 24) 옆
@@ -18843,7 +18917,7 @@ body.v9-mode #banner-msg {
     br.alive = false;
     if (br.mesh) br.mesh.visible = false;
     V133.barrelDetonations++;
-    if (window.__V134 && window.__V134.onBarrelBoom) window.__V134.onBarrelBoom(idx);   // V13.4 first_barrel_boom + 연쇄 토스트
+    if (window.__V134 && window.__V134.onBarrelBoom) window.__V134.onBarrelBoom(idx);   // V13.5 first_barrel_boom + 연쇄 토스트
     const b = bridge();
     const es = (b && b.enemies) ? b.enemies : [];
     const radius = 16.0;
@@ -18906,7 +18980,7 @@ body.v9-mode #banner-msg {
   }
   V133.qaCheckBarrelHits = function () { checkBarrelHits(); return V133.barrelDetonations; };
 
-  // ---- Main V13.4 Loop ----
+  // ---- Main V13.5 Loop ----
   let lastT = performance.now();
   function v133Tick(now) {
     const dt = Math.min(0.1, Math.max(0.001, (now - lastT) / 1000));
@@ -18946,7 +19020,7 @@ body.v9-mode #banner-msg {
 
       // Exhaust smoke puffs behind player tank when running
       V133.smokeSpawnT += dt;
-      if (st.running && b.scene && b.playerRoot && V133.smokeSpawnT >= ((window.innerWidth || 0) <= 520 ? 0.28 : 0.16) && V133.smokePool.length < 40) {   // V13.4: 모바일 배기 연기 완화
+      if (st.running && b.scene && b.playerRoot && V133.smokeSpawnT >= ((window.innerWidth || 0) <= 520 ? 0.28 : 0.16) && V133.smokePool.length < 40) {   // V13.5: 모바일 배기 연기 완화
         V133.smokeSpawnT = 0;
         const yaw = st.hullYaw || 0;
         const ex = b.playerRoot.position.x + Math.sin(yaw) * 3.6;
@@ -18965,7 +19039,7 @@ body.v9-mode #banner-msg {
 })();
 </script>
 <script id="v134-module">
-// ===================== PROJECT CANON V13.4 — FIRST-15s LOOP · HINT · TELEMETRY · AUDIO MIX =====================
+// ===================== PROJECT CANON V13.5 — FIRST-15s LOOP · HINT · TELEMETRY · AUDIO MIX =====================
 // 1. Non-blocking one-line hint (v9-guide slot) + auto fade on first engagement
 // 2. Intro combat hold (no damage during cutscene, short grace, allies wait for the player's first shot)
 // 3. Micro aim assist + lock stability tracking
@@ -18974,7 +19048,7 @@ body.v9-mode #banner-msg {
 (function () {
   'use strict';
   const V134 = {
-    version: 'V13.4',
+    version: 'V13.5',
     hintShown: 0, hintVisible: false, hintShownAt: 0, hintHiddenAt: null, hintHideReason: null, hintText: '',
     postIntroT: 0, introDone: false, playerShot: false, playerEngaged: false,
     hiddenPauses: 0, hiddenResumes: 0, perf: null, debug: false,
@@ -18982,7 +19056,7 @@ body.v9-mode #banner-msg {
   };
   window.__V134 = V134;
   const M = window.__CANON_METRICS__ = {
-    version: 'V13.4', runId: 0, runActive: false, runStartTs: 0, runStartEpoch: 0,
+    version: 'V13.5', runId: 0, runActive: false, runStartTs: 0, runStartEpoch: 0,
     events: {}, eventList: [], counts: {}, exitBucket: null, exitReason: null,
     playT: 0, lastRun: null, history: [], debug: false,
   };
@@ -19001,7 +19075,7 @@ body.v9-mode #banner-msg {
   function persist() {
     try {
       const summary = {
-        v: 'V13.4', updatedAt: Date.now(), runId: M.runId,
+        v: 'V13.5', updatedAt: Date.now(), runId: M.runId,
         events: M.events, counts: M.counts, exitBucket: M.exitBucket, exitReason: M.exitReason,
         playT: +M.playT.toFixed(1), lastRun: M.lastRun, history: M.history.slice(-8),
       };
@@ -19245,7 +19319,7 @@ body.v9-mode #banner-msg {
     if (!el) return;
     el.classList.add('on');
     const a = V134._aa || {};
-    el.textContent = 'V13.4 ' + JSON.stringify({ ev: M.events, cnt: M.counts, exit: M.exitBucket, hint: V134.hintVisible, aim: a.nudges || 0, playT: +M.playT.toFixed(1) });
+    el.textContent = 'V13.5 ' + JSON.stringify({ ev: M.events, cnt: M.counts, exit: M.exitBucket, hint: V134.hintVisible, aim: a.nudges || 0, playT: +M.playT.toFixed(1) });
   }
   (function initDebug() {
     try {
@@ -19319,6 +19393,1681 @@ body.v9-mode #banner-msg {
   }
   requestAnimationFrame(v134Tick);
 })();
+</script>
+<script id="v135-module">
+// ===================== PROJECT CANON V13.5 — RUINED CITY WARFARE MODULE =====================
+// 1. Urban stage "폐허 시가전 / RUINED CITY": real 3D ruined city blocks (windows, rebar, rubble, broken roofs),
+//    cracked avenue + lane marks + crosswalks, tilted street lamps / utility poles, burnt car & APC wrecks,
+//    central avenue + two flanking side alleys with 1:1 AABB colliders (tanks & shells never pass through walls)
+// 2. Destructible cover (jersey barriers / rubble barricades): HP, hit debris/dust/micro-shake, collapse -> low rubble
+// 3. Fuel drum chain explosions in alley chokepoints + scorch decals on the road
+// 4. Lighting & feel: contact shadows for buildings/covers/wrecks, pooled smoke/ember/dust particles,
+//    warm orange street-lamp halo + point-light pool vs cold blue moon rim by day/dusk/night,
+//    muzzle-flash wall/road light, scorch decals, stronger cannon recoil
+// 5. Camera wall-clipping prevention (segment clamp + push-out)
+(function () {
+  'use strict';
+  if (typeof THREE === 'undefined') return;
+  function B() { return window.__V13Bridge || null; }
+  function isEn() { try { const b = B(); return !!(b && b.getLang && b.getLang() === 'en'); } catch (_) { return false; } }
+  function T(ko, en) { return isEn() ? en : ko; }
+  function clamp(v, a, c) { return Math.max(a, Math.min(c, v)); }
+
+  const V135 = {
+    version: 'V13.5',
+    stage: 'mountain',
+    cityActive: false,
+    flatGround: false,
+    built: false,
+    root: null,
+    mw: null,
+    colliders: [],
+    covers: [],
+    lamps: [],
+    lampLights: [],
+    moon: null,
+    flashLight: null,
+    roadFlash: null,
+    flashT: 0,
+    flashMax: 0,
+    mood: 'day',
+    moodApplied: false,
+    scorchPool: [],
+    scorchHead: 0,
+    smokePool: null,
+    emberPool: null,
+    fires: [],
+    fireSprites: [],
+    emitAcc: 0,
+    dustAcc: 0,
+    lampAcc: 0,
+    lastLang: '',
+    uiBuilt: false,
+    stats: {
+      projBlocked: 0, coverHits: 0, coversDestroyed: 0, camClamped: 0, camHardened: 0,
+      barrelBooms: 0, shots: 0, wallImpacts: 0, lampLightsOn: 0, particles: 0, routeHops: 0,
+    },
+  };
+  window.__V135 = V135;
+
+  const BARRELS_MOUNTAIN = [
+    [10.0, 26.0], [12.4, 24.5],
+    [-20.0, 21.0], [-22.3, 22.6],
+    [54.0, -42.0], [56.5, -40.5],
+    [-62.0, -36.0], [-64.5, -37.5],
+  ];
+  const BARRELS_CITY = [
+    [4.2, 34.6], [6.6, 36.3],
+    [-4.6, 45.4], [-7.0, 47.2],
+    [54.4, -53.6], [57.2, -55.2],
+    [-54.2, -48.0], [-57.0, -49.6],
+  ];
+
+  // ------------------------------------------------------------------ small utils
+  function rng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function mkCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+  function texOf(c, opt) {
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping;
+    if (opt && opt.clamp) { t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.ClampToEdgeWrapping; }
+    return t;
+  }
+  function cloneTex(t, rx, ry) {
+    const c = t.clone(); c.needsUpdate = true;
+    c.wrapS = THREE.RepeatWrapping; c.wrapT = THREE.RepeatWrapping;
+    c.repeat.set(rx, ry);
+    return c;
+  }
+
+  // ------------------------------------------------------------------ procedural textures
+  function makeAsphaltTex(base, seed) {
+    const S = 256, c = mkCanvas(S, S), x = c.getContext('2d'), r = rng(seed || 7);
+    x.fillStyle = base || '#34363b'; x.fillRect(0, 0, S, S);
+    for (let i = 0; i < 9000; i++) {
+      const g = 26 + ((r() * 74) | 0);
+      x.fillStyle = 'rgba(' + g + ',' + g + ',' + (g + 5) + ',' + (0.05 + r() * 0.2).toFixed(2) + ')';
+      x.fillRect(r() * S, r() * S, 1 + r() * 2, 1 + r() * 2);
+    }
+    x.strokeStyle = 'rgba(10,10,12,0.55)'; x.lineWidth = 1;
+    for (let k = 0; k < 8; k++) {
+      let cx = r() * S, cy = r() * S, ang = r() * 6.283;
+      x.beginPath(); x.moveTo(cx, cy);
+      for (let s = 0; s < 14; s++) { ang += (r() - 0.5) * 1.1; cx += Math.cos(ang) * 7; cy += Math.sin(ang) * 7; x.lineTo(cx, cy); }
+      x.stroke();
+    }
+    for (let k = 0; k < 7; k++) {
+      x.fillStyle = 'rgba(' + (r() < 0.5 ? '18,19,22' : '82,84,90') + ',0.16)';
+      x.fillRect(r() * S, r() * S, 30 + r() * 60, 18 + r() * 40);
+    }
+    return texOf(c);
+  }
+
+  function makeConcreteRuinTex() {
+    const S = 512, c = mkCanvas(S, S), x = c.getContext('2d'), r = rng(1337);
+    x.fillStyle = '#8f8c85'; x.fillRect(0, 0, S, S);
+    for (let i = 0; i < 950; i++) {
+      const g = 96 + ((r() * 92) | 0);
+      x.fillStyle = 'rgba(' + g + ',' + (g - 2) + ',' + Math.max(0, g - 9) + ',' + (0.05 + r() * 0.15).toFixed(2) + ')';
+      x.fillRect(r() * S, r() * S, 10 + r() * 74, 8 + r() * 42);
+    }
+    // soot streaks from the top
+    for (let i = 0; i < 40; i++) {
+      const sx = r() * S, w = 6 + r() * 30, h = 70 + r() * 360;
+      const gr = x.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, 'rgba(16,16,18,0.58)'); gr.addColorStop(0.55, 'rgba(16,16,18,0.26)'); gr.addColorStop(1, 'rgba(16,16,18,0)');
+      x.fillStyle = gr; x.fillRect(sx, 0, w, h);
+    }
+    // floor slab lines
+    x.strokeStyle = 'rgba(26,26,28,0.42)'; x.lineWidth = 2;
+    for (let y = 0; y < S; y += 64) { x.beginPath(); x.moveTo(0, y); x.lineTo(S, y + (r() - 0.5) * 4); x.stroke(); }
+    // vertical cracks
+    x.strokeStyle = 'rgba(20,20,22,0.55)'; x.lineWidth = 1.6;
+    for (let k = 0; k < 11; k++) {
+      let cx = r() * S, cy = 0, ang = 1.57 + (r() - 0.5) * 0.6;
+      x.beginPath(); x.moveTo(cx, cy);
+      for (let s = 0; s < 16; s++) { ang += (r() - 0.5) * 0.7; cx += Math.cos(ang) * 18; cy += Math.sin(ang) * 18; x.lineTo(cx, cy); }
+      x.stroke();
+    }
+    // window wrecks / bullet pocks
+    for (let k = 0; k < 150; k++) {
+      x.fillStyle = 'rgba(20,20,22,0.6)';
+      x.beginPath(); x.arc(r() * S, r() * S, 1 + r() * 2.4, 0, 6.283); x.fill();
+    }
+    return texOf(c);
+  }
+
+  function makeSoftShadowTex() {
+    const S = 128, c = mkCanvas(S, S), x = c.getContext('2d');
+    const g = x.createRadialGradient(S / 2, S / 2, S * 0.10, S / 2, S / 2, S * 0.52);
+    g.addColorStop(0, 'rgba(4,6,10,0.66)'); g.addColorStop(0.55, 'rgba(4,6,10,0.44)'); g.addColorStop(1, 'rgba(4,6,10,0)');
+    x.fillStyle = g; x.fillRect(0, 0, S, S);
+    return texOf(c, { clamp: true });
+  }
+
+  function makeScorchTex() {
+    const S = 128, c = mkCanvas(S, S), x = c.getContext('2d'), r = rng(4242);
+    const g = x.createRadialGradient(S / 2, S / 2, 2, S / 2, S / 2, S * 0.5);
+    g.addColorStop(0, 'rgba(6,5,5,0.95)'); g.addColorStop(0.5, 'rgba(8,7,6,0.72)'); g.addColorStop(0.82, 'rgba(10,9,8,0.3)'); g.addColorStop(1, 'rgba(10,9,8,0)');
+    x.fillStyle = g; x.beginPath();
+    for (let i = 0; i <= 40; i++) {
+      const a = (i / 40) * Math.PI * 2, rr = S * (0.36 + r() * 0.14);
+      const px = S / 2 + Math.cos(a) * rr, py = S / 2 + Math.sin(a) * rr;
+      if (i === 0) x.moveTo(px, py); else x.lineTo(px, py);
+    }
+    x.closePath(); x.fill();
+    for (let k = 0; k < 16; k++) {
+      const a = r() * 6.283, d = S * (0.2 + r() * 0.28);
+      x.fillStyle = 'rgba(6,5,5,0.5)';
+      x.beginPath(); x.arc(S / 2 + Math.cos(a) * d, S / 2 + Math.sin(a) * d, 3 + r() * 9, 0, 6.283); x.fill();
+    }
+    return texOf(c, { clamp: true });
+  }
+
+  function makeHaloTex() {
+    const S = 64, c = mkCanvas(S, S), x = c.getContext('2d');
+    const g = x.createRadialGradient(S / 2, S / 2, 1, S / 2, S / 2, S / 2);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.18, 'rgba(255,236,200,0.85)');
+    g.addColorStop(0.5, 'rgba(255,200,130,0.28)'); g.addColorStop(1, 'rgba(255,180,90,0)');
+    x.fillStyle = g; x.fillRect(0, 0, S, S);
+    return texOf(c, { clamp: true });
+  }
+
+  function makePuffAlphaTex() {
+    const S = 64, c = mkCanvas(S, S), x = c.getContext('2d');
+    const g = x.createRadialGradient(S / 2, S / 2, 1, S / 2, S / 2, S / 2);
+    g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(0.45, 'rgba(255,255,255,0.6)'); g.addColorStop(0.8, 'rgba(255,255,255,0.18)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g; x.fillRect(0, 0, S, S);
+    return texOf(c, { clamp: true });
+  }
+
+  // ------------------------------------------------------------------ particle pool (Points + ShaderMaterial: per-particle size/alpha/color)
+  function makeParticlePool(cap, tex, additive, maxPx) {
+    const geo = new THREE.BufferGeometry();
+    const pos = new Float32Array(cap * 3), col = new Float32Array(cap * 3), alp = new Float32Array(cap), siz = new Float32Array(cap);
+    for (let i = 0; i < cap; i++) { pos[i * 3 + 1] = -999; }
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
+    geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3).setUsage(THREE.DynamicDrawUsage));
+    geo.setAttribute('aAlpha', new THREE.BufferAttribute(alp, 1).setUsage(THREE.DynamicDrawUsage));
+    geo.setAttribute('aSize', new THREE.BufferAttribute(siz, 1).setUsage(THREE.DynamicDrawUsage));
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uMap: { value: tex } },
+      vertexShader:
+        'attribute vec3 aColor; attribute float aAlpha; attribute float aSize;' +
+        'varying vec3 vC; varying float vA;' +
+        'void main(){ vC = aColor; vA = aAlpha; vec4 mv = modelViewMatrix * vec4(position, 1.0);' +
+        ' gl_PointSize = clamp(aSize * (430.0 / max(1.0, -mv.z)), 1.0, ' + (maxPx || 200).toFixed(1) + ');' +
+        ' gl_Position = projectionMatrix * mv; }',
+      fragmentShader:
+        'uniform sampler2D uMap; varying vec3 vC; varying float vA;' +
+        'void main(){ float a = texture2D(uMap, gl_PointCoord).a * vA; if (a < 0.01) discard; gl_FragColor = vec4(vC, a); }',
+      transparent: true, depthWrite: false, depthTest: true,
+      blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
+    });
+    const pts = new THREE.Points(geo, mat);
+    pts.frustumCulled = false; pts.renderOrder = additive ? 8 : 6;
+    return {
+      geo: geo, pos: pos, col: col, alp: alp, siz: siz, pts: pts, cap: cap, head: 0,
+      px: new Float32Array(cap), py: new Float32Array(cap), pz: new Float32Array(cap),
+      vx: new Float32Array(cap), vy: new Float32Array(cap), vz: new Float32Array(cap),
+      life: new Float32Array(cap), max: new Float32Array(cap),
+      r: new Float32Array(cap), g: new Float32Array(cap), b: new Float32Array(cap),
+      s0: new Float32Array(cap), s1: new Float32Array(cap), a0: new Float32Array(cap),
+      grav: new Float32Array(cap), drag: new Float32Array(cap), live: 0,
+    };
+  }
+
+  function emitParticle(P, x, y, z, vx, vy, vz, life, r, g, b, s0, s1, a0, grav, drag) {
+    const i = P.head; P.head = (P.head + 1) % P.cap;
+    P.px[i] = x; P.py[i] = y; P.pz[i] = z; P.vx[i] = vx; P.vy[i] = vy; P.vz[i] = vz;
+    P.life[i] = life; P.max[i] = life;
+    P.r[i] = r; P.g[i] = g; P.b[i] = b;
+    P.s0[i] = s0; P.s1[i] = s1; P.a0[i] = a0;
+    P.grav[i] = grav || 0; P.drag[i] = drag == null ? 0.6 : drag;
+    V135.stats.particles++;
+  }
+
+  function stepParticlePool(P, dt) {
+    let live = 0;
+    for (let i = 0; i < P.cap; i++) {
+      if (P.life[i] <= 0) continue;
+      P.life[i] -= dt;
+      if (P.life[i] <= 0) {
+        P.pos[i * 3 + 1] = -999; P.alp[i] = 0;
+        continue;
+      }
+      live++;
+      const k = 1 - P.life[i] / P.max[i];               // 0 -> 1 age
+      const dr = Math.max(0, 1 - P.drag[i] * dt);
+      P.vx[i] *= dr; P.vz[i] *= dr; P.vy[i] = P.vy[i] * dr + P.grav[i] * dt;
+      P.px[i] += P.vx[i] * dt; P.py[i] += P.vy[i] * dt; P.pz[i] += P.vz[i] * dt;
+      P.pos[i * 3] = P.px[i]; P.pos[i * 3 + 1] = P.py[i]; P.pos[i * 3 + 2] = P.pz[i];
+      P.col[i * 3] = P.r[i]; P.col[i * 3 + 1] = P.g[i]; P.col[i * 3 + 2] = P.b[i];
+      P.siz[i] = P.s0[i] + (P.s1[i] - P.s0[i]) * k;
+      P.alp[i] = P.a0[i] * (1 - k) * (1 - k * 0.35);
+    }
+    P.live = live;
+    P.geo.attributes.position.needsUpdate = true;
+    P.geo.attributes.aColor.needsUpdate = true;
+    P.geo.attributes.aAlpha.needsUpdate = true;
+    P.geo.attributes.aSize.needsUpdate = true;
+  }
+
+  // ------------------------------------------------------------------ geometry helpers
+  function segAABB(x0, y0, z0, x1, y1, z1, minX, minY, minZ, maxX, maxY, maxZ) {
+    // returns t in [0,1] of first intersection along the segment, or -1
+    let tmin = 0, tmax = 1;
+    const d = [x1 - x0, y1 - y0, z1 - z0];
+    const o = [x0, y0, z0];
+    const mn = [minX, minY, minZ], mx = [maxX, maxY, maxZ];
+    for (let a = 0; a < 3; a++) {
+      if (Math.abs(d[a]) < 1e-9) {
+        if (o[a] < mn[a] || o[a] > mx[a]) return -1;
+      } else {
+        let t1 = (mn[a] - o[a]) / d[a], t2 = (mx[a] - o[a]) / d[a];
+        if (t1 > t2) { const tmp = t1; t1 = t2; t2 = tmp; }
+        if (t1 > tmin) tmin = t1;
+        if (t2 < tmax) tmax = t2;
+        if (tmin > tmax) return -1;
+      }
+    }
+    return tmin;
+  }
+
+  function segAABB2D(x0, z0, x1, z1, minX, minZ, maxX, maxZ) {
+    let tmin = 0, tmax = 1;
+    const dx = x1 - x0, dz = z1 - z0;
+    for (let a = 0; a < 2; a++) {
+      const o = a === 0 ? x0 : z0, d = a === 0 ? dx : dz;
+      const mn = a === 0 ? minX : minZ, mx = a === 0 ? maxX : maxZ;
+      if (Math.abs(d) < 1e-9) { if (o < mn || o > mx) return -1; }
+      else {
+        let t1 = (mn - o) / d, t2 = (mx - o) / d;
+        if (t1 > t2) { const tmp = t1; t1 = t2; t2 = tmp; }
+        if (t1 > tmin) tmin = t1;
+        if (t2 < tmax) tmax = t2;
+        if (tmin > tmax) return -1;
+      }
+    }
+    return tmin;
+  }
+
+  // ====================================================================================================
+  //  CITY MAP DEFINITION
+  // ====================================================================================================
+  // Avenue |x| <= 11 (road), open corridor |x| <= 15. Side alleys x ~ ±57 (open 43..70).
+  // Cross streets: z=-16 (C1), z=-85 (C2), z=47 (C3). Player spawn (0, 82) facing north (-z).
+  const BUILDINGS = [
+    // inner east row (x = 29, w 28 -> 15..43)
+    [29, -57, 28, 26, 22, 1], [29, -32, 28, 16, 15, 2], [29, 2, 28, 18, 18, 3], [29, 26, 28, 22, 25, 4],
+    [29, 72, 28, 30, 20, 5], [29, 103, 28, 26, 28, 6], [29, -104, 28, 20, 17, 7], [29, -131, 28, 30, 24, 8],
+    // inner west row (x = -29)
+    [-29, -57, 28, 26, 19, 9], [-29, -32, 28, 16, 24, 10], [-29, 2, 28, 18, 16, 11], [-29, 26, 28, 22, 21, 12],
+    [-29, 72, 28, 30, 26, 13], [-29, 103, 28, 26, 18, 14], [-29, -104, 28, 20, 22, 15], [-29, -131, 28, 30, 20, 16],
+    // outer east row (x = 88, w 36 -> 70..106)
+    [88, -57, 36, 28, 26, 17], [88, -30, 36, 18, 16, 18], [88, 6, 36, 24, 22, 19], [88, 28, 36, 16, 30, 20],
+    [88, 70, 36, 28, 20, 21], [88, 102, 36, 30, 33, 22], [88, -106, 36, 22, 19, 23], [88, -133, 36, 28, 27, 24],
+    // outer west row (x = -88)
+    [-88, -57, 36, 28, 22, 25], [-88, -30, 36, 18, 28, 26], [-88, 6, 36, 24, 17, 27], [-88, 28, 36, 16, 24, 28],
+    [-88, 70, 36, 28, 30, 29], [-88, 102, 36, 30, 21, 30], [-88, -106, 36, 22, 25, 31], [-88, -133, 36, 28, 18, 32],
+  ];
+
+  const COVER_DEFS = [
+    // avenue — staggered cover lines (center lane stays open)
+    { x: 6.4, z: 58, rot: 0, w: 7.5, d: 1.5, hp: 230, kind: 'barrier' },
+    { x: -6.2, z: 12, rot: 0, w: 7.6, d: 1.5, hp: 230, kind: 'barrier' },
+    { x: 6.0, z: -32, rot: 0, w: 7.8, d: 1.5, hp: 240, kind: 'barrier' },
+    { x: -6.0, z: -60, rot: 0, w: 7.8, d: 1.5, hp: 250, kind: 'barrier' },
+    { x: 0, z: -112, rot: 0, w: 12.5, d: 1.7, hp: 300, kind: 'rubblebar' },
+    { x: -2.4, z: 100, rot: 0, w: 9.0, d: 1.5, hp: 220, kind: 'barrier' },   // behind the player — rear cover
+    // east alley chokepoints
+    { x: 57, z: -40, rot: Math.PI / 2, w: 12.0, d: 1.6, hp: 240, kind: 'barrier' },
+    { x: 57, z: 24, rot: Math.PI / 2, w: 10.0, d: 2.2, hp: 320, kind: 'rubblebar' },
+    { x: 57, z: -92, rot: Math.PI / 2, w: 10.0, d: 1.6, hp: 240, kind: 'barrier' },
+    // west alley chokepoints
+    { x: -57, z: -66, rot: Math.PI / 2, w: 12.0, d: 1.6, hp: 240, kind: 'barrier' },
+    { x: -57, z: 14, rot: Math.PI / 2, w: 10.0, d: 2.2, hp: 320, kind: 'rubblebar' },
+    { x: -57, z: -30, rot: Math.PI / 2, w: 10.0, d: 1.6, hp: 240, kind: 'barrier' },
+  ];
+
+  const WRECK_DEFS = [
+    // [x, z, rot(0=along z, 1=along x), kind('car'|'apc'), burning]
+    [9.0, 68, 0, 'car', true],
+    [-9.2, 22, 0, 'car', true],
+    [58.6, -6, 0, 'car', false],
+    [-58.0, -22, 0, 'car', true],
+    [9.4, -52, 0, 'car', false],
+    [-9.0, -90, 1, 'car', true],
+    [7.6, -120, 0, 'apc', true],
+    [-58.4, 52, 1, 'car', false],
+  ];
+
+  const RUBBLE_PILE_DEFS = [
+    [13.8, -19, 4.6, 4.2, 2.2],
+    [-13.4, -72, 4.4, 4.6, 2.0],
+    [45.6, 36, 5.0, 4.4, 2.4],
+    [-45.4, -46, 4.8, 4.2, 2.1],
+  ];
+
+  const LAMP_DEFS = [
+    // [x, z, inward(+1 = arm points +x), tiltZ]
+    [-12.7, 74, 1, 0.06], [12.7, 74, -1, -0.05],
+    [-12.7, 22, 1, -0.04], [12.7, 22, -1, 0.07],
+    [-12.7, -26, 1, 0.05], [12.7, -46, -1, -0.08],
+    [-12.7, -78, 1, 0.04], [12.7, -108, -1, 0.06],
+    [-12.7, -134, 1, -0.05], [12.7, -142, -1, 0.05],
+    [45.4, -14, 1, 0.05], [68.4, -52, -1, -0.06],
+    [-45.4, -40, 1, -0.05], [-68.4, 6, -1, 0.05],
+    [45.6, 46, 1, 0.06], [-45.6, 46, 1, -0.05],
+  ];
+
+  const POLE_DEFS = [
+    [-14.6, 66, 0.05], [14.8, 38, -0.07], [-14.8, 10, 0.06],
+    [14.6, -42, -0.05], [-14.6, -96, 0.07], [14.8, -116, -0.04],
+  ];
+
+  // waypoint graph for blocked-path routing (avenue + alleys + 3 cross streets)
+  const WP = [
+    [0, 76], [0, 47], [0, 6], [0, -16], [0, -52], [0, -85], [0, -130],
+    [57, 47], [57, 6], [57, -16], [57, -52], [57, -85], [57, -130],
+    [-57, 47], [-57, 6], [-57, -16], [-57, -52], [-57, -85], [-57, -130],
+  ];
+  const WE = [
+    [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6],
+    [1, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12],
+    [1, 13], [13, 14], [14, 15], [15, 16], [16, 17], [17, 18],
+    [3, 9], [3, 15], [5, 11], [5, 17],
+  ];
+
+  // ====================================================================================================
+  //  BUILD CITY
+  // ====================================================================================================
+  let _mats = null;
+
+  function buildCity() {
+    if (V135.built) return true;
+    const b = B();
+    if (!b || !b.scene) return false;
+    const scene = b.scene;
+    V135.built = true;
+    V135.mw = scene.getObjectByName('v135-mountain-world');
+    const root = new THREE.Group();
+    root.name = 'v135-city';
+    root.visible = false;
+    scene.add(root);
+    V135.root = root;
+
+    // ---------- textures & materials ----------
+    const texAsph = makeAsphaltTex('#33353a', 11);
+    const texAsphRoad = makeAsphaltTex('#2b2d32', 23);
+    const texConc = makeConcreteRuinTex();
+    const texShadow = makeSoftShadowTex();
+    const texScorch = makeScorchTex();
+    const texHalo = makeHaloTex();
+    const texPuff = makePuffAlphaTex();
+
+    const aniso = (function () { try { return Math.min(8, b.renderer.capabilities.getMaxAnisotropy()); } catch (_) { return 4; } })();
+    texAsph.anisotropy = aniso; texAsphRoad.anisotropy = aniso; texConc.anisotropy = aniso;
+
+    _mats = {
+      concrete: new THREE.MeshStandardMaterial({ color: 0xd9d5cc, roughness: 0.94, metalness: 0.03 }),
+      concreteDark: new THREE.MeshStandardMaterial({ color: 0x8f8b83, roughness: 0.96, metalness: 0.02 }),
+      pole: new THREE.MeshStandardMaterial({ color: 0x2b2e31, roughness: 0.7, metalness: 0.45 }),
+      wood: new THREE.MeshStandardMaterial({ color: 0x4a3d30, roughness: 0.95, metalness: 0.02 }),
+      dark: new THREE.MeshStandardMaterial({ color: 0x0b0d10, roughness: 1, metalness: 0 }),
+      rebar: new THREE.MeshStandardMaterial({ color: 0x6b4a34, roughness: 0.75, metalness: 0.5 }),
+      burnt: new THREE.MeshStandardMaterial({ color: 0x1c1e21, roughness: 0.82, metalness: 0.42 }),
+      burntRust: new THREE.MeshStandardMaterial({ color: 0x5a3524, roughness: 0.9, metalness: 0.25 }),
+      markW: new THREE.MeshBasicMaterial({ color: 0xdfe3e6, transparent: true, opacity: 0.62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3, toneMapped: false }),
+      markY: new THREE.MeshBasicMaterial({ color: 0xf0b429, transparent: true, opacity: 0.72, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3, toneMapped: false }),
+      win: new THREE.MeshBasicMaterial({ color: 0x0a0d12, toneMapped: false }),
+      shadow: new THREE.MeshBasicMaterial({ map: texShadow, transparent: true, opacity: 0.78, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
+      haloTex: texHalo, puffTex: texPuff, scorchTex: texScorch,
+    };
+    const bulbMat = new THREE.MeshStandardMaterial({ color: 0x4a3d2a, emissive: 0xff9a3c, emissiveIntensity: 0.4, roughness: 0.5, metalness: 0.2 });
+    const haloMat = new THREE.SpriteMaterial({ map: texHalo, color: 0xffb14a, transparent: true, opacity: 0.18, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
+    _mats.bulbMat = bulbMat; _mats.haloMat = haloMat;
+
+    // ---------- ground & roads ----------
+    const gTex = cloneTex(texAsph, 74, 66);
+    const gMat = new THREE.MeshStandardMaterial({ map: gTex, roughness: 0.97, metalness: 0.02 });
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(520, 460), gMat);
+    ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0.0, -15); ground.receiveShadow = true;
+    ground.name = 'v135-city-ground';
+    root.add(ground);
+
+    function roadStrip(x, z, w, d, rx, ry) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({
+        map: cloneTex(texAsphRoad, rx, ry), roughness: 0.93, metalness: 0.04, color: 0xcfd3d8,
+        polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+      }));
+      m.rotation.x = -Math.PI / 2; m.position.set(x, 0.018, z); m.receiveShadow = true;
+      root.add(m); return m;
+    }
+    roadStrip(0, -17, 22, 292, 5.5, 72);       // central avenue
+    roadStrip(0, -16, 244, 14, 60, 3.5);       // C1
+    roadStrip(0, -85, 244, 14, 60, 3.5);       // C2
+    roadStrip(0, 47, 150, 14, 38, 3.5);        // C3
+    roadStrip(57, -45, 14, 210, 3.5, 52);      // east alley
+    roadStrip(-57, -45, 14, 210, 3.5, 52);     // west alley
+
+    // ---------- road markings (instanced) ----------
+    const marksW = [], marksY = [];
+    function mk(arr, x, z, w, d, rot) { arr.push([x, z, w, d, rot || 0]); }
+    for (let z = -156; z <= 120; z += 7.2) mk(marksY, 0, z, 0.3, 3.4, 0);
+    mk(marksW, -10.4, -18, 0.2, 288, 0); mk(marksW, 10.4, -18, 0.2, 288, 0);
+    for (let x = -116; x <= 116; x += 8) { if (Math.abs(x) > 14) { mk(marksY, x, -16, 3.2, 0.26, 0); mk(marksY, x, -85, 3.2, 0.26, 0); } }
+    for (let x = -70; x <= 70; x += 8) { if (Math.abs(x) > 9) mk(marksY, x, 47, 3.2, 0.26, 0); }
+    mk(marksW, 50.2, -45, 0.16, 208, 0); mk(marksW, 63.8, -45, 0.16, 208, 0);
+    mk(marksW, -50.2, -45, 0.16, 208, 0); mk(marksW, -63.8, -45, 0.16, 208, 0);
+    // crosswalks
+    [-8.4, 8.4, -76, -94].forEach(cw => {
+      for (let i = 0; i < 10; i++) mk(marksW, -9.0 + i * 2.0, cw, 0.72, 4.2, 0);
+    });
+    function instMarks(list, mat) {
+      if (!list.length) return null;
+      const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2);
+      const inst = new THREE.InstancedMesh(g, mat, list.length);
+      const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s = new THREE.Vector3(), p = new THREE.Vector3();
+      list.forEach((m, i) => {
+        e.set(0, m[4], 0); q.setFromEuler(e);
+        p.set(m[0], 0.036, m[1]); s.set(m[2], 1, m[3]);
+        m4.compose(p, q, s); inst.setMatrixAt(i, m4);
+      });
+      inst.instanceMatrix.needsUpdate = true;
+      inst.frustumCulled = false; inst.renderOrder = 2;
+      root.add(inst); return inst;
+    }
+    instMarks(marksW, _mats.markW);
+    instMarks(marksY, _mats.markY);
+
+    // ---------- sidewalk slabs (concrete kerbs) ----------
+    {
+      const slabMat = new THREE.MeshStandardMaterial({ map: cloneTex(texConc, 4, 1), roughness: 0.96, metalness: 0.02, color: 0xb9b5ac });
+      const SL = [[12.8, 88, 2.8, 64, 0], [12.8, 8, 2.8, 30, 0], [12.8, -50, 2.8, 52, 0], [12.8, -122, 2.8, 56, 0],
+                  [-12.8, 88, 2.8, 64, 0], [-12.8, 8, 2.8, 30, 0], [-12.8, -50, 2.8, 52, 0], [-12.8, -122, 2.8, 56, 0],
+                  [44.4, -20, 2.8, 150, 0], [69.6, -20, 2.8, 150, 0], [-44.4, -20, 2.8, 150, 0], [-69.6, -20, 2.8, 150, 0]];
+      SL.forEach(s => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(s[2], 0.22, s[3]), slabMat);
+        m.position.set(s[0], 0.11, s[1]); m.receiveShadow = true; m.castShadow = false; root.add(m);
+      });
+    }
+
+    // ---------- buildings ----------
+    const winList = [], rebList = [], rubList = [], shadowList = [];
+    const gWin = new THREE.PlaneGeometry(1, 1);
+    const gReb = new THREE.BoxGeometry(0.09, 1.9, 0.09);
+    const gRub = new THREE.DodecahedronGeometry(1, 0);
+    const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _p = new THREE.Vector3();
+
+    function pushShadow(x, z, w, d) { shadowList.push([x, z, w, d]); }
+
+    function addBuilding(x, z, w, d, h, sd) {
+      const r = rng(1000 + sd * 77);
+      const grp = new THREE.Group(); grp.position.set(x, 0, z); root.add(grp);
+      const matL = new THREE.MeshStandardMaterial({
+        map: cloneTex(texConc, Math.max(1, Math.round(w / 10)), Math.max(1, Math.round(h / 8))),
+        roughness: 0.95, metalness: 0.03, color: 0xd6d2c8,
+      });
+      const lowerH = h * (0.56 + r() * 0.12);
+      const body = new THREE.Mesh(new THREE.BoxGeometry(w, lowerH, d), matL);
+      body.position.y = lowerH / 2; body.castShadow = true; body.receiveShadow = true; grp.add(body);
+
+      // collapsed upper block -> stepped ruin silhouette
+      const uw = w * (0.40 + r() * 0.24), ud = d * (0.38 + r() * 0.26), uh = h - lowerH;
+      const ux = (r() - 0.5) * Math.max(0.1, (w - uw)) * 0.9, uz = (r() - 0.5) * Math.max(0.1, (d - ud)) * 0.9;
+      const matU = new THREE.MeshStandardMaterial({
+        map: cloneTex(texConc, Math.max(1, Math.round(uw / 10)), Math.max(1, Math.round(uh / 8))),
+        roughness: 0.96, metalness: 0.03, color: 0xc4c0b6,
+      });
+      const upper = new THREE.Mesh(new THREE.BoxGeometry(uw, uh, ud), matU);
+      upper.position.set(ux, lowerH + uh / 2, uz); upper.castShadow = true; upper.receiveShadow = true; grp.add(upper);
+      // tilted roof slab hanging over the break
+      const slab = new THREE.Mesh(new THREE.BoxGeometry(uw * 1.08, 0.55, ud * 1.12), matU);
+      slab.position.set(ux + (r() - 0.5) * 2.2, lowerH + uh + 0.15, uz + (r() - 0.5) * 2.2);
+      slab.rotation.set((r() - 0.5) * 0.55, r() * 3.1, (r() - 0.5) * 0.65);
+      slab.castShadow = true; grp.add(slab);
+      // dark collapsed floor cavity on the missing side
+      const cav = new THREE.Mesh(new THREE.BoxGeometry(w * 0.52, 2.2, d * 0.5), _mats.dark);
+      cav.position.set(-Math.sign(ux || 1) * w * 0.2, lowerH + 0.6, -Math.sign(uz || 1) * d * 0.2);
+      grp.add(cav);
+
+      // window holes on all 4 facades of the lower body
+      const rowY = [];
+      for (let y = 3.1; y < lowerH - 1.5; y += 3.4) rowY.push(y);
+      function facade(originX, originZ, ax, az, nx, nz, faceW) {
+        // (ax, az) = tangent axis along facade; (nx, nz) = outward normal
+        const n = Math.max(1, Math.floor((faceW - 1.6) / 3.15));
+        const rotY = Math.atan2(nx, nz);
+        for (let row = 0; row < rowY.length; row++) {
+          for (let c = 0; c < n; c++) {
+            if (r() < 0.30) continue;                          // blown-out windows
+            const off = (c - (n - 1) / 2) * 3.15 + (r() - 0.5) * 0.2;
+            const wx = x + originX + ax * off + nx * 0.07;
+            const wz = z + originZ + az * off + nz * 0.07;
+            _e.set(0, rotY, 0); _q.setFromEuler(_e);
+            _p.set(wx, rowY[row] + (r() - 0.5) * 0.25, wz);
+            _s.set(1.55 + r() * 0.35, 2.0, 1);
+            _m4.compose(_p, _q, _s);
+            winList.push(_m4.clone());
+          }
+        }
+      }
+      facade(0, d / 2, 1, 0, 0, 1, w);
+      facade(0, -d / 2, 1, 0, 0, -1, w);
+      facade(w / 2, 0, 0, 1, 1, 0, d);
+      facade(-w / 2, 0, 0, 1, -1, 0, d);
+
+      // exposed rebar along the broken top
+      const topY = lowerH + uh;
+      const nReb = 9 + Math.floor(r() * 5);
+      for (let k = 0; k < nReb; k++) {
+        const alongX = r() < 0.5;
+        const px = x + ux + (r() - 0.5) * uw * 0.9;
+        const pz = z + uz + (r() - 0.5) * ud * 0.9;
+        _e.set((r() - 0.5) * 1.1, r() * 3, (r() - 0.5) * 1.1); _q.setFromEuler(_e);
+        _p.set(alongX ? px : px + (r() < 0.5 ? 1 : -1) * uw * 0.48, topY + 0.55 + r() * 0.5, alongX ? pz + (r() < 0.5 ? 1 : -1) * ud * 0.48 : pz);
+        _s.set(1, 0.5 + r() * 0.5, 1);
+        _m4.compose(_p, _q, _s);
+        rebList.push(_m4.clone());
+      }
+
+      // rubble piles at two base corners
+      const corners = [[1, 1], [-1, -1], [1, -1], [-1, 1]].sort(() => r() - 0.5).slice(0, 2);
+      corners.forEach(cn => {
+        const cx = x + cn[0] * (w / 2 - 1.0), cz = z + cn[1] * (d / 2 - 1.0);
+        const nR = 6 + Math.floor(r() * 5);
+        for (let k = 0; k < nR; k++) {
+          const sc = 0.42 + r() * 0.95;
+          _e.set(r() * 3, r() * 6, r() * 3); _q.setFromEuler(_e);
+          _p.set(cx + (r() - 0.5) * 6.4, sc * 0.42 + r() * 0.4, cz + (r() - 0.5) * 6.4);
+          _s.set(sc * 1.2, sc * 0.72, sc);
+          _m4.compose(_p, _q, _s);
+          rubList.push({ m: _m4.clone(), c: 0.4 + r() * 0.2 });
+        }
+      });
+
+      pushShadow(x, z, w + 7.0, d + 7.0);
+      V135.colliders.push({ minX: x - w / 2 - 0.25, maxX: x + w / 2 + 0.25, minZ: z - d / 2 - 0.25, maxZ: z + d / 2 + 0.25, y0: 0, y1: h, kind: 'bldg' });
+    }
+    BUILDINGS.forEach(bd => addBuilding(bd[0], bd[1], bd[2], bd[3], bd[4], bd[5]));
+
+    // instanced windows / rebar / rubble
+    {
+      const inst = new THREE.InstancedMesh(gWin, _mats.win, winList.length);
+      winList.forEach((m, i) => inst.setMatrixAt(i, m));
+      inst.instanceMatrix.needsUpdate = true; inst.frustumCulled = false; root.add(inst);
+    }
+    {
+      const inst = new THREE.InstancedMesh(gReb, _mats.rebar, rebList.length);
+      rebList.forEach((m, i) => inst.setMatrixAt(i, m));
+      inst.instanceMatrix.needsUpdate = true; inst.frustumCulled = false; inst.castShadow = false; root.add(inst);
+    }
+    {
+      const inst = new THREE.InstancedMesh(gRub, _mats.concreteDark, rubList.length);
+      const tc = new THREE.Color();
+      rubList.forEach((o, i) => { inst.setMatrixAt(i, o.m); tc.setRGB(o.c, o.c * 0.985, o.c * 0.95); inst.setColorAt(i, tc); });
+      inst.instanceMatrix.needsUpdate = true; if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
+      inst.frustumCulled = false; inst.receiveShadow = true; root.add(inst);
+    }
+
+    // ---------- burnt wrecks (cars & APC hulks) ----------
+    const wreckGeo = {
+      carHull: new THREE.BoxGeometry(2.0, 0.78, 4.3),
+      carCab: new THREE.BoxGeometry(1.78, 0.62, 2.1),
+      wheel: new THREE.CylinderGeometry(0.36, 0.36, 0.28, 10),
+      apcHull: new THREE.BoxGeometry(2.9, 1.5, 6.2),
+      apcTurret: new THREE.CylinderGeometry(0.7, 0.9, 0.55, 10),
+      apcWheel: new THREE.CylinderGeometry(0.55, 0.55, 0.34, 10),
+    };
+    function addWreck(def) {
+      const [x, z, rot, kind, burning] = def;
+      const g = new THREE.Group(); g.position.set(x, 0, z); if (rot) g.rotation.y = Math.PI / 2; root.add(g);
+      if (kind === 'apc') {
+        const hull = new THREE.Mesh(wreckGeo.apcHull, _mats.burnt); hull.position.y = 1.15; hull.castShadow = true; g.add(hull);
+        const tur = new THREE.Mesh(wreckGeo.apcTurret, _mats.burntRust); tur.position.set(0.2, 2.05, 0.3); tur.rotation.z = 0.25; g.add(tur);
+        [[-1.5, -2.0], [1.5, -2.0], [-1.5, 0], [1.5, 0], [-1.5, 2.0], [1.5, 2.0]].forEach(w => {
+          const wm = new THREE.Mesh(wreckGeo.apcWheel, _mats.burnt); wm.rotation.z = Math.PI / 2; wm.position.set(w[0], 0.55, w[1]); g.add(wm);
+        });
+        V135.colliders.push({ minX: x - (rot ? 3.3 : 1.7), maxX: x + (rot ? 3.3 : 1.7), minZ: z - (rot ? 1.7 : 3.3), maxZ: z + (rot ? 1.7 : 3.3), y0: 0, y1: 1.9, kind: 'wreck' });
+        pushShadow(x, z, rot ? 9.5 : 5.2, rot ? 5.2 : 9.5);
+        if (burning) V135.fires.push({ x: x, y: 2.0, z: z, s: 1.25 });
+      } else {
+        const hull = new THREE.Mesh(wreckGeo.carHull, _mats.burnt); hull.position.y = 0.78; hull.rotation.z = 0.04; hull.castShadow = true; g.add(hull);
+        const cab = new THREE.Mesh(wreckGeo.carCab, _mats.burntRust); cab.position.set(0.06, 1.42, -0.25); cab.rotation.x = 0.05; cab.castShadow = true; g.add(cab);
+        [[-0.96, -1.4], [0.96, -1.4], [-0.96, 1.4], [0.96, 1.4]].forEach(w => {
+          const wm = new THREE.Mesh(wreckGeo.wheel, _mats.burnt); wm.rotation.z = Math.PI / 2; wm.position.set(w[0], 0.36, w[1]); g.add(wm);
+        });
+        V135.colliders.push({ minX: x - (rot ? 2.4 : 1.25), maxX: x + (rot ? 2.4 : 1.25), minZ: z - (rot ? 1.25 : 2.4), maxZ: z + (rot ? 1.25 : 2.4), y0: 0, y1: 1.7, kind: 'wreck' });
+        pushShadow(x, z, rot ? 7.4 : 4.4, rot ? 4.4 : 7.4);
+        if (burning) V135.fires.push({ x: x, y: 1.5, z: z, s: 1.0 });
+      }
+    }
+    WRECK_DEFS.forEach(addWreck);
+
+    // ---------- static rubble piles ----------
+    function addRubblePile(def) {
+      const [x, z, w, d, h] = def;
+      const r = rng(5000 + Math.round(x * 13 + z * 7));
+      const g = new THREE.Group(); g.position.set(x, 0, z); root.add(g);
+      const n = 10;
+      for (let k = 0; k < n; k++) {
+        const sc = (0.6 + r() * 0.8) * (h / 2.0);
+        const m = new THREE.Mesh(gRub, (k % 3 === 0) ? _mats.concreteDark : _mats.concrete);
+        m.material = _mats.concreteDark;
+        m.position.set((r() - 0.5) * w, 0.4 + r() * (h - 0.7), (r() - 0.5) * d);
+        m.scale.set(sc * 1.3, sc * 0.8, sc * 1.1); m.rotation.set(r() * 3, r() * 6, r() * 3);
+        m.castShadow = true; m.receiveShadow = true; g.add(m);
+      }
+      const slab = new THREE.Mesh(new THREE.BoxGeometry(w * 0.72, 0.4, d * 0.42), _mats.concrete);
+      slab.position.set(0.3, h * 0.72, -0.2); slab.rotation.set(0.42, 0.5, 0.3); slab.castShadow = true; g.add(slab);
+      V135.colliders.push({ minX: x - w / 2, maxX: x + w / 2, minZ: z - d / 2, maxZ: z + d / 2, y0: 0, y1: h, kind: 'rubble' });
+      pushShadow(x, z, w + 3.4, d + 3.4);
+    }
+    RUBBLE_PILE_DEFS.forEach(addRubblePile);
+
+    // ---------- street lamps (warm orange halo + pooled point lights) ----------
+    {
+      const poleG = new THREE.CylinderGeometry(0.085, 0.14, 7.6, 8);
+      const armG = new THREE.BoxGeometry(1.9, 0.1, 0.12);
+      const headG = new THREE.BoxGeometry(0.78, 0.16, 0.34);
+      const bulbG = new THREE.BoxGeometry(0.56, 0.09, 0.24);
+      LAMP_DEFS.forEach(L => {
+        const [x, z, inward, tilt] = L;
+        const g = new THREE.Group(); g.position.set(x, 0, z); root.add(g);
+        const pole = new THREE.Mesh(poleG, _mats.pole); pole.position.y = 3.8; pole.rotation.z = tilt; pole.castShadow = true; g.add(pole);
+        const arm = new THREE.Mesh(armG, _mats.pole); arm.position.set(inward * 0.95, 7.5, 0); arm.rotation.z = -inward * 0.14; g.add(arm);
+        const head = new THREE.Mesh(headG, _mats.pole); head.position.set(inward * 1.86, 7.4, 0); g.add(head);
+        const bulb = new THREE.Mesh(bulbG, bulbMat); bulb.position.set(inward * 1.86, 7.29, 0); g.add(bulb);
+        const halo = new THREE.Sprite(haloMat);
+        halo.scale.set(6.4, 6.4, 1); halo.position.set(inward * 1.86, 7.15, 0);
+        g.add(halo);
+        V135.lamps.push({ x: x + inward * 1.86, y: 7.02, z: z, halo: halo });
+        pushShadow(x, z, 2.4, 2.4);
+      });
+      // 4-light pool (performance-capped)
+      for (let i = 0; i < 4; i++) {
+        const pl = new THREE.PointLight(0xff9a3c, 0, 30, 2);
+        pl.position.set(0, -40 - i, 0);
+        scene.add(pl);
+        V135.lampLights.push(pl);
+      }
+      // warm city front fill (behind the player) — lifts the back-lit street facades of the ruined avenue
+      const cityFill = new THREE.DirectionalLight(0xffd6a6, 0);
+      cityFill.position.set(40, 70, 120); cityFill.target.position.set(0, 0, -30);
+      scene.add(cityFill); scene.add(cityFill.target);
+      V135.cityFill = cityFill;
+
+      // cold blue moon rim light
+      const moon = new THREE.DirectionalLight(0x6fa8ff, 0);
+      moon.position.set(110, 92, 60); moon.target.position.set(0, 0, 0);
+      scene.add(moon); scene.add(moon.target);
+      V135.moon = moon;
+
+      // flash light (muzzle -> lights nearby walls/road)
+      const fl = new THREE.PointLight(0xffc27a, 0, 70, 2);
+      fl.position.set(0, -45, 0); scene.add(fl);
+      V135.flashLight = fl;
+    }
+
+    // ---------- utility poles & sagging wires ----------
+    {
+      const pG = new THREE.CylinderGeometry(0.15, 0.2, 9.6, 8);
+      const cG = new THREE.BoxGeometry(2.4, 0.14, 0.16);
+      const iG = new THREE.BoxGeometry(0.1, 0.24, 0.1);
+      const tops = [];
+      POLE_DEFS.forEach(P => {
+        const [x, z, tilt] = P;
+        const g = new THREE.Group(); g.position.set(x, 0, z); root.add(g);
+        const pole = new THREE.Mesh(pG, _mats.wood); pole.position.y = 4.8; pole.rotation.z = tilt; pole.castShadow = true; g.add(pole);
+        const arm = new THREE.Mesh(cG, _mats.wood); arm.position.set(0, 8.7, 0); arm.castShadow = true; g.add(arm);
+        [-1, -0.35, 0.35, 1].forEach(o => { const ins = new THREE.Mesh(iG, _mats.pole); ins.position.set(o, 8.9, 0); g.add(ins); });
+        tops.push(new THREE.Vector3(x, 8.95, z));
+        pushShadow(x, z, 1.8, 1.8);
+      });
+      const wireMat = new THREE.LineBasicMaterial({ color: 0x181a1d, transparent: true, opacity: 0.8 });
+      const links = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]];
+      links.forEach(lk => {
+        const a = tops[lk[0]], c = tops[lk[1]];
+        if (!a || !c) return;
+        [-0.9, 0, 0.9].forEach(off => {
+          const pts = [];
+          for (let s = 0; s <= 8; s++) {
+            const t = s / 8;
+            const sag = Math.sin(Math.PI * t) * 1.25;
+            pts.push(new THREE.Vector3(a.x + (c.x - a.x) * t + off, a.y + (c.y - a.y) * t - sag, a.z + (c.z - a.z) * t + off * 0.3));
+          }
+          const geo = new THREE.BufferGeometry().setFromPoints(pts);
+          root.add(new THREE.Line(geo, wireMat));
+        });
+      });
+    }
+
+    // ---------- destructible covers ----------
+    buildCovers(root, texConc);
+
+    // ---------- contact shadows (instanced) ----------
+    {
+      const gS = new THREE.PlaneGeometry(1, 1); gS.rotateX(-Math.PI / 2);
+      const inst = new THREE.InstancedMesh(gS, _mats.shadow, shadowList.length);
+      inst.name = 'v135-contact-shadows';
+      shadowList.forEach((s, i) => {
+        _e.set(0, 0, 0); _q.setFromEuler(_e);
+        _p.set(s[0], 0.043, s[1]); _s.set(s[2], 1, s[3]);
+        _m4.compose(_p, _q, _s); inst.setMatrixAt(i, _m4);
+      });
+      inst.instanceMatrix.needsUpdate = true; inst.frustumCulled = false; inst.renderOrder = 1;
+      root.add(inst);
+    }
+
+    // ---------- scorch decal pool ----------
+    for (let i = 0; i < 24; i++) {
+      const mat = new THREE.MeshBasicMaterial({ map: texScorch, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, toneMapped: false });
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+      m.rotation.x = -Math.PI / 2; m.position.set(0, -999, 0); m.renderOrder = 3; m.visible = false;
+      root.add(m);
+      V135.scorchPool.push({ mesh: m, mat: mat, life: 0, max: 24, str: 0 });
+    }
+
+    // ---------- road flash decal (muzzle glow on the street) ----------
+    {
+      const mat = new THREE.MeshBasicMaterial({ map: texHalo, color: 0xffc27a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -5, toneMapped: false });
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+      m.rotation.x = -Math.PI / 2; m.position.set(0, 0.07, 0); m.renderOrder = 4; m.visible = false;
+      root.add(m);
+      V135.roadFlash = m;
+    }
+
+    // ---------- particle pools ----------
+    V135.smokePool = makeParticlePool(150, texPuff, false, 220);
+    V135.smokePool.pts.name = 'v135-smoke';
+    root.add(V135.smokePool.pts);
+    V135.emberPool = makeParticlePool(140, texHalo, true, 96);
+    V135.emberPool.pts.name = 'v135-embers';
+    root.add(V135.emberPool.pts);
+
+    // ---------- fire sprites on burning wrecks ----------
+    V135.fires.forEach(f => {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: texHalo, color: 0xff8a2e, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+      sp.position.set(f.x, f.y, f.z); sp.scale.set(4.2 * f.s, 4.6 * f.s, 1);
+      root.add(sp); V135.fireSprites.push({ sp: sp, f: f, ph: Math.random() * 6.28 });
+    });
+
+    V135.collidersCount = V135.colliders.length;
+    return true;
+  }
+
+  // ------------------------------------------------------------------ destructible covers
+  function buildCovers(root, texConc) {
+    const decalShadow = _mats.shadow;
+    const shG = new THREE.PlaneGeometry(1, 1); shG.rotateX(-Math.PI / 2);
+    COVER_DEFS.forEach((d, idx) => {
+      const halfX = Math.abs(Math.cos(d.rot)) > 0.5 ? d.w / 2 : d.d / 2;
+      const halfZ = Math.abs(Math.cos(d.rot)) > 0.5 ? d.d / 2 : d.w / 2;
+      const grp = new THREE.Group(); grp.position.set(d.x, 0, d.z); grp.rotation.y = d.rot; root.add(grp);
+      const matC = new THREE.MeshStandardMaterial({ map: cloneTex(texConc, 2, 1), roughness: 0.95, metalness: 0.03, color: 0xcfcac0 });
+      const matCD = new THREE.MeshStandardMaterial({ map: cloneTex(texConc, 1, 1), roughness: 0.97, metalness: 0.02, color: 0x9c968c });
+      const h = d.kind === 'rubblebar' ? 2.0 : 1.5;
+      if (d.kind === 'barrier') {
+        const base = new THREE.Mesh(new THREE.BoxGeometry(d.w, h * 0.82, d.d), matC);
+        base.position.y = h * 0.41; base.castShadow = true; base.receiveShadow = true; grp.add(base);
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(d.w - 0.5, h * 0.22, d.d * 0.62), matC);
+        cap.position.y = h * 0.91; cap.castShadow = true; grp.add(cap);
+        // hazard stripe
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(d.w * 0.9, 0.22, d.d + 0.03), new THREE.MeshStandardMaterial({ color: 0xd9a125, roughness: 0.7, metalness: 0.1 }));
+        stripe.position.y = h * 0.62; stripe.castShadow = false; grp.add(stripe);
+        // joints
+        for (let j = -1; j <= 1; j++) {
+          const jm = new THREE.Mesh(new THREE.BoxGeometry(0.16, h * 0.82, d.d + 0.05), matCD);
+          jm.position.set(j * d.w * 0.28, h * 0.41, 0); grp.add(jm);
+        }
+      } else {
+        // rubble barricade: tilted slabs + chunks
+        const r = rng(7000 + idx * 31);
+        for (let k = 0; k < 4; k++) {
+          const sl = new THREE.Mesh(new THREE.BoxGeometry(d.w * 0.42, 0.55, d.d * (1.25 + r() * 0.4)), matC);
+          sl.position.set((k - 1.5) * d.w * 0.24, 0.5 + (k % 2) * 0.55 + r() * 0.25, 0);
+          sl.rotation.set((r() - 0.5) * 0.4, (r() - 0.5) * 0.5, (k - 1.5) * 0.14); sl.castShadow = true; grp.add(sl);
+        }
+        for (let k = 0; k < 7; k++) {
+          const ch = new THREE.Mesh(gRubDummy(), matCD);
+          ch.position.set((r() - 0.5) * d.w * 0.95, 0.3 + r() * (h - 0.5), (r() - 0.5) * d.d);
+          ch.scale.setScalar(0.36 + r() * 0.42); ch.rotation.set(r() * 3, r() * 6, r() * 3); ch.castShadow = true; grp.add(ch);
+        }
+      }
+      // low rubble after collapse (hidden until destroyed)
+      const rub = new THREE.Group(); rub.visible = false; grp.add(rub);
+      {
+        const r2 = rng(9100 + idx * 17);
+        for (let k = 0; k < 6; k++) {
+          const ch = new THREE.Mesh(gRubDummy(), matCD);
+          ch.position.set((r2() - 0.5) * d.w * 0.92, 0.16 + r2() * 0.26, (r2() - 0.5) * d.d * 1.1);
+          ch.scale.set(0.32 + r2() * 0.34, 0.2 + r2() * 0.16, 0.3 + r2() * 0.34); ch.rotation.set(r2() * 2, r2() * 6, r2() * 2);
+          ch.castShadow = false; ch.receiveShadow = true; rub.add(ch);
+        }
+        const dustSlab = new THREE.Mesh(new THREE.BoxGeometry(d.w * 0.95, 0.16, d.d * 1.05), matCD);
+        dustSlab.position.y = 0.09; dustSlab.rotation.y = 0.03; rub.add(dustSlab);
+      }
+      // cover contact shadow
+      const sh = new THREE.Mesh(shG, decalShadow);
+      sh.position.set(d.x, 0.046, d.z); sh.scale.set(halfX * 2 + 3.0, 1, halfZ * 2 + 3.0); sh.renderOrder = 1;
+      root.add(sh);
+
+      V135.covers.push({
+        idx: idx, x: d.x, z: d.z, rot: d.rot, w: d.w, d: d.d, h: h, hp: d.hp, maxHp: d.hp, kind: d.kind,
+        alive: true, mesh: grp, rubbleMesh: rub, shake: 0,
+        minX: d.x - halfX, maxX: d.x + halfX, minZ: d.z - halfZ, maxZ: d.z + halfZ,
+      });
+    });
+  }
+  let _gRubDummy = null;
+  function gRubDummy() { if (!_gRubDummy) _gRubDummy = new THREE.DodecahedronGeometry(1, 0); return _gRubDummy; }
+
+  function resetCovers() {
+    V135.covers.forEach(c => {
+      c.alive = true; c.hp = c.maxHp; c.shake = 0;
+      if (c.mesh) { c.mesh.visible = true; c.mesh.position.x = c.x; c.mesh.position.z = c.z; }
+      if (c.rubbleMesh) c.rubbleMesh.visible = false;
+    });
+  }
+
+  function damageCover(c, dmg, fx, fz) {
+    if (!c || !c.alive) return false;
+    c.hp -= dmg;
+    c.shake = Math.min(1, (c.shake || 0) + 0.6);
+    V135.stats.coverHits++;
+    // chips + dust at hit face
+    const P = V135.smokePool, E = V135.emberPool;
+    if (P && E) {
+      const hx = c.x + clamp(fx || 0, -1, 1) * 0.6, hz = c.z + clamp(fz || 0, -1, 1) * 0.6;
+      for (let k = 0; k < 5; k++) emitParticle(P, hx + (Math.random() - 0.5) * 1.6, 0.7 + Math.random() * 0.9, hz + (Math.random() - 0.5) * 1.6,
+        (Math.random() - 0.5) * 2.2, 0.8 + Math.random() * 1.2, (Math.random() - 0.5) * 2.2, 1.0 + Math.random() * 0.6,
+        0.62, 0.60, 0.56, 1.3, 3.4, 0.42, 0.2, 1.2);
+      for (let k = 0; k < 6; k++) emitParticle(E, hx, 0.9, hz, (Math.random() - 0.5) * 9, 2 + Math.random() * 7, (Math.random() - 0.5) * 9,
+        0.32 + Math.random() * 0.3, 1.0, 0.78, 0.42, 0.5, 0.2, 0.95, -16, 0.4);
+    }
+    if (c.hp <= 0) collapseCover(c);
+    return true;
+  }
+
+  function collapseCover(c) {
+    c.alive = false; c.hp = 0;
+    V135.stats.coversDestroyed++;
+    if (c.mesh) c.mesh.visible = false;
+    if (c.rubbleMesh) c.rubbleMesh.visible = true;
+    const P = V135.smokePool, E = V135.emberPool;
+    if (P) {
+      for (let k = 0; k < 16; k++) {
+        const a = Math.random() * 6.283, rr = Math.random() * Math.max(c.w, c.d) * 0.45;
+        emitParticle(P, c.x + Math.cos(a) * rr, 0.5 + Math.random() * 1.2, c.z + Math.sin(a) * rr,
+          Math.cos(a) * 2.4, 1.2 + Math.random() * 2.0, Math.sin(a) * 2.4, 1.6 + Math.random() * 1.1,
+          0.66, 0.64, 0.6, 1.6, 5.2, 0.5, 0.1, 1.0);
+      }
+    }
+    if (E) {
+      for (let k = 0; k < 14; k++) emitParticle(E, c.x + (Math.random() - 0.5) * c.w * 0.7, 0.6, c.z + (Math.random() - 0.5) * c.d * 0.7,
+        (Math.random() - 0.5) * 11, 2 + Math.random() * 8, (Math.random() - 0.5) * 11, 0.4 + Math.random() * 0.4,
+        1.0, 0.72, 0.36, 0.55, 0.2, 0.95, -18, 0.4);
+    }
+    addScorch(c.x, c.z, Math.max(c.w, c.d) * 0.72, 0.55);
+    try { const b = B(); if (b && b.spawnExplosion) b.spawnExplosion(new THREE.Vector3(c.x, 0.9, c.z), false); } catch (_) { }
+    try { const b = B(); if (b && b.state) b.state.screenShake = Math.max(b.state.screenShake || 0, 0.24); } catch (_) { }
+    try { const b = B(); if (b && b.audio && b.audio.playBounce) b.audio.playBounce(); } catch (_) { }
+    V135.stats.lastCoverToast = T('엄폐물 붕괴!', 'COVER DESTROYED!');
+    if (window.__V134 && window.__V134.toast) window.__V134.toast(T('엄폐물 붕괴!', 'COVER DESTROYED!'), '', 950);
+    else if (window.__V133 && window.__V133.showToast) window.__V133.showToast(T('엄폐물 붕괴!', 'COVER DESTROYED!'));
+  }
+
+  function damageCoversNear(x, z, radius, dmg) {
+    for (let i = 0; i < V135.covers.length; i++) {
+      const c = V135.covers[i];
+      if (!c.alive) continue;
+      const d = Math.hypot(c.x - x, c.z - z);
+      if (d <= radius) damageCover(c, dmg * (1 - 0.4 * (d / radius)), c.x - x, c.z - z);
+    }
+  }
+
+  // ------------------------------------------------------------------ scorch decals
+  function addScorch(x, z, size, strength) {
+    if (!V135.root || !V135.root.visible) return false;
+    const pool = V135.scorchPool;
+    if (!pool || !pool.length) return false;
+    let s = null;
+    for (let i = 0; i < pool.length; i++) { const p = pool[(V135.scorchHead + i) % pool.length]; if (!p.mesh.visible) { s = p; break; } }
+    if (!s) { s = pool[V135.scorchHead % pool.length]; V135.scorchHead++; }
+    s.mesh.visible = true;
+    s.mesh.position.set(x, 0.045 + (V135.scorchHead % 7) * 0.0006, z);
+    s.mesh.rotation.z = Math.random() * 6.28;
+    s.mesh.scale.set(size * (0.85 + Math.random() * 0.3), size * (0.85 + Math.random() * 0.3), 1);
+    s.mat.opacity = 0.86 * (strength == null ? 1 : strength);
+    s.str = 0.86 * (strength == null ? 1 : strength);
+    s.max = 26; s.life = 26;
+    return true;
+  }
+
+  // ------------------------------------------------------------------ impacts
+  function wallImpact(x, y, z, pr) {
+    V135.stats.wallImpacts++;
+    const P = V135.smokePool, E = V135.emberPool;
+    if (!P || !E) return;
+    const dirx = pr && pr.vel ? -pr.vel.x : 0, dirz = pr && pr.vel ? -pr.vel.z : 0;
+    const dl = Math.hypot(dirx, dirz) || 1;
+    for (let k = 0; k < 5; k++) emitParticle(P, x, y, z, -dirx / dl * (1 + Math.random() * 2.4) + (Math.random() - 0.5) * 1.6, 0.6 + Math.random() * 1.4, -dirz / dl * (1 + Math.random() * 2.4) + (Math.random() - 0.5) * 1.6,
+      0.9 + Math.random() * 0.7, 0.7, 0.68, 0.62, 1.0, 3.2, 0.5, 0.2, 1.4);
+    for (let k = 0; k < 10; k++) emitParticle(E, x, y, z, -dirx / dl * (2 + Math.random() * 7) + (Math.random() - 0.5) * 6, 1 + Math.random() * 6, -dirz / dl * (2 + Math.random() * 7) + (Math.random() - 0.5) * 6,
+      0.25 + Math.random() * 0.3, 1.0, 0.8, 0.45, 0.55, 0.2, 1.0, -14, 0.4);
+    if (y < 2.4) addScorch(x, z, 2.2, 0.35);
+  }
+
+  V135.onGroundImpact = function (pos, k) {
+    if (!V135.cityActive) return;
+    if (pos && typeof pos.x === 'number') addScorch(pos.x, pos.z, 2.4 + Math.random() * 1.2, 0.55 * (k || 1));
+  };
+
+  V135.onPlayerFire = function (origin, dir, s) {
+    if (!origin || !dir) return;
+    V135.stats.shots++;
+    try { const _b = B(); V135.stats.lastRecoil = _b && _b.state ? +_b.state.recoil.toFixed(3) : 0; } catch (_) { }
+    V135.stats.lastPitch = (function () { try { const _b = B(); return _b && _b.state ? +_b.state.hullPitch.toFixed(3) : 0; } catch (_) { return 0; } })();
+    const sc = s || 1;
+    if (V135.flashLight) {
+      V135.flashLight.position.set(origin.x + dir.x * 2.4, Math.max(1.2, origin.y + dir.y * 2.4), origin.z + dir.z * 2.4);
+      V135.flashMax = 78 * sc; V135.flashT = 0.16;
+      V135.flashLight.intensity = V135.flashMax;
+    }
+    if (V135.cityActive && V135.roadFlash) {
+      V135.roadFlash.visible = true;
+      V135.roadFlash.position.set(origin.x + dir.x * 5.5, 0.07, origin.z + dir.z * 5.5);
+      const sz = 13 * sc;
+      V135.roadFlash.scale.set(sz, sz, 1);
+      V135.roadFlash.material.opacity = 0.9;
+      V135.roadFlash.userData = { t: 0.20, max: 0.20 };
+      if (V135.emberPool) {
+        for (let k = 0; k < 8; k++) emitParticle(V135.emberPool, origin.x + dir.x * 1.5, origin.y, origin.z + dir.z * 1.5,
+          dir.x * (14 + Math.random() * 26) + (Math.random() - 0.5) * 5, dir.y * 12 + Math.random() * 4, dir.z * (14 + Math.random() * 26) + (Math.random() - 0.5) * 5,
+          0.22 + Math.random() * 0.2, 1.0, 0.74, 0.36, 0.5, 0.18, 0.95, -8, 0.6);
+      }
+    }
+  };
+
+  // ------------------------------------------------------------------ collision hooks (called from the main loop)
+  V135.resolveAABB = function (pos, r) {
+    if (!V135.cityActive) return false;
+    r = r || 3.2;
+    let hit = false;
+    const solve = function (minX, maxX, minZ, maxZ, rad) {
+      const nx = clamp(pos.x, minX, maxX), nz = clamp(pos.z, minZ, maxZ);
+      const dx = pos.x - nx, dz = pos.z - nz;
+      const d = Math.hypot(dx, dz);
+      if (d >= rad) return false;
+      if (d < 0.001) {
+        const dl = pos.x - minX, dr = maxX - pos.x, dn = pos.z - minZ, ds = maxZ - pos.z;
+        const m = Math.min(dl, dr, dn, ds);
+        if (m === dl) pos.x = minX - rad; else if (m === dr) pos.x = maxX + rad;
+        else if (m === dn) pos.z = minZ - rad; else pos.z = maxZ + rad;
+      } else {
+        const push = (rad - d) / d;
+        pos.x += dx * push; pos.z += dz * push;
+      }
+      return true;
+    };
+    for (let i = 0; i < V135.colliders.length; i++) {
+      const c = V135.colliders[i];
+      if (solve(c.minX, c.maxX, c.minZ, c.maxZ, r)) hit = true;
+    }
+    for (let i = 0; i < V135.covers.length; i++) {
+      const c = V135.covers[i];
+      if (!c.alive) continue;
+      if (solve(c.minX, c.maxX, c.minZ, c.maxZ, Math.min(r, 3.0))) hit = true;
+    }
+    return hit;
+  };
+
+  V135.avoidDir = function (pos, dir) {
+    if (!V135.cityActive || !pos || !dir) return dir;
+    const R = 15;
+    for (let i = 0; i < V135.colliders.length; i++) {
+      const c = V135.colliders[i];
+      const nx = clamp(pos.x, c.minX, c.maxX), nz = clamp(pos.z, c.minZ, c.maxZ);
+      let dx = pos.x - nx, dz = pos.z - nz;
+      let d = Math.hypot(dx, dz);
+      if (d < R) {
+        if (d < 0.05) { dx = pos.x - (c.minX + c.maxX) / 2; dz = pos.z - (c.minZ + c.maxZ) / 2; d = Math.hypot(dx, dz) || 1; }
+        const w = ((R - d) / R) * 1.5;
+        dir.x += (dx / d) * w; dir.z += (dz / d) * w;
+      }
+    }
+    for (let i = 0; i < V135.covers.length; i++) {
+      const c = V135.covers[i];
+      if (!c.alive) continue;
+      const nx = clamp(pos.x, c.minX, c.maxX), nz = clamp(pos.z, c.minZ, c.maxZ);
+      const dx = pos.x - nx, dz = pos.z - nz;
+      const d = Math.hypot(dx, dz);
+      if (d < 8 && d > 0.05) {
+        const w = ((8 - d) / 8) * 1.1;
+        dir.x += (dx / d) * w; dir.z += (dz / d) * w;
+      }
+    }
+    dir.y = 0;
+    if (dir.lengthSq() > 1e-6) dir.normalize();
+    return dir;
+  };
+
+  // projectile / shell vs city colliders and destructible cover
+  V135.projHit = function (pr, dt) {
+    if (!V135.cityActive || !pr || !pr.mesh || !pr.mesh.position) return false;
+    const p = pr.mesh.position;
+    const x1 = p.x, y1 = p.y, z1 = p.z;
+    const vx = pr.vel ? pr.vel.x : 0, vy = pr.vel ? pr.vel.y : 0, vz = pr.vel ? pr.vel.z : 0;
+    const step = dt == null ? 0.016 : Math.min(0.05, Math.max(0.004, dt));
+    const x0 = x1 - vx * step, y0 = y1 - vy * step, z0 = z1 - vz * step;
+    for (let i = 0; i < V135.colliders.length; i++) {
+      const c = V135.colliders[i];
+      if (y1 > c.y1 + 0.6 && y0 > c.y1 + 0.6) continue;
+      const th = segAABB(x0, y0, z0, x1, y1, z1, c.minX, c.y0 || 0, c.minZ, c.maxX, c.y1, c.maxZ);
+      if (th >= 0) {
+        V135.stats.projBlocked++;
+        wallImpact(x1, clamp(y1, 0.3, c.y1), z1, pr);
+        return true;
+      }
+    }
+    for (let i = 0; i < V135.covers.length; i++) {
+      const c = V135.covers[i];
+      if (!c.alive) continue;
+      const th = segAABB(x0, y0, z0, x1, y1, z1, c.minX, 0, c.minZ, c.maxX, c.h + 0.3, c.maxZ);
+      if (th >= 0) {
+        V135.stats.projBlocked++;
+        let dmg = Math.max(34, Math.round((pr.dmg || 60) * 0.85));
+        if (pr.isMissile) dmg = Math.round(dmg * 1.7);
+        damageCover(c, dmg, vx, vz);
+        wallImpact(x1, clamp(y1, 0.4, c.h), z1, pr);
+        return true;
+      }
+    }
+    return false;
+  };
+
+  // ------------------------------------------------------------------ camera wall clipping prevention
+  V135.clampCam = function (curPos, desired, target) {
+    if (!V135.cityActive || !desired || !target) return false;
+    let best = 1.0;
+    const dirx = desired.x - target.x, diry = desired.y - target.y, dirz = desired.z - target.z;
+    const dl = Math.hypot(dirx, dirz) || 1;
+    const sx = target.x + (dirx / dl) * 0.8, sy = target.y, sz = target.z + (dirz / dl) * 0.8;
+    for (let i = 0; i < V135.colliders.length; i++) {
+      const c = V135.colliders[i];
+      const th = segAABB(sx, sy, sz, desired.x, desired.y, desired.z, c.minX - 0.5, 0, c.minZ - 0.5, c.maxX + 0.5, c.y1 + 0.6, c.maxZ + 0.5);
+      if (th >= 0 && th < best) best = th;
+    }
+    for (let i = 0; i < V135.covers.length; i++) {
+      const c = V135.covers[i];
+      if (!c.alive) continue;
+      const th = segAABB(sx, sy, sz, desired.x, desired.y, desired.z, c.minX - 0.4, 0, c.minZ - 0.4, c.maxX + 0.4, c.h + 0.5, c.maxZ + 0.4);
+      if (th >= 0 && th < best) best = th;
+    }
+    if (best < 1.0) {
+      const k = Math.max(0.12, best - 0.06);
+      desired.lerpVectors(target, desired, k);
+      const th = B().terrainHeight(desired.x, desired.z) + 1.7;
+      if (desired.y < th) desired.y = th;
+      V135.stats.camClamped++;
+      return true;
+    }
+    return false;
+  };
+
+  V135.hardenCam = function (pos, target) {
+    if (!V135.cityActive || !pos) return false;
+    let did = false;
+    const R = 0.6;
+    for (let pass = 0; pass < 2; pass++) {
+      let pushed = false;
+      for (let i = 0; i < V135.colliders.length; i++) {
+        const c = V135.colliders[i];
+        const minX = c.minX - R, maxX = c.maxX + R, minZ = c.minZ - R, maxZ = c.maxZ + R;
+        if (pos.x > minX && pos.x < maxX && pos.z > minZ && pos.z < maxZ && pos.y < c.y1 + R) {
+          const dl = pos.x - minX, dr = maxX - pos.x, dn = pos.z - minZ, ds = maxZ - pos.z;
+          const m = Math.min(dl, dr, dn, ds);
+          if (m === dl) pos.x = minX; else if (m === dr) pos.x = maxX;
+          else if (m === dn) pos.z = minZ; else pos.z = maxZ;
+          pushed = true; did = true;
+        }
+      }
+      if (!pushed) break;
+    }
+    if (did) {
+      const th = B().terrainHeight(pos.x, pos.z) + 1.7;
+      if (pos.y < th) pos.y = th;
+      V135.stats.camHardened++;
+    }
+    return did;
+  };
+
+  // ------------------------------------------------------------------ routing (side-alley flanking)
+  function lineBlocked2D(x0, z0, x1, z1) {
+    const m = 1.4;
+    for (let i = 0; i < V135.colliders.length; i++) {
+      const c = V135.colliders[i];
+      if (c.y1 < 2.2) continue;
+      if (segAABB2D(x0, z0, x1, z1, c.minX - m, c.minZ - m, c.maxX + m, c.maxZ + m) >= 0) return true;
+    }
+    for (let i = 0; i < V135.covers.length; i++) {
+      const c = V135.covers[i];
+      if (!c.alive) continue;
+      if (segAABB2D(x0, z0, x1, z1, c.minX - 0.6, c.minZ - 0.6, c.maxX + 0.6, c.maxZ + 0.6) >= 0) return true;
+    }
+    return false;
+  }
+  V135.lineBlocked = lineBlocked2D;
+
+  function nearestVisibleNode(x, z) {
+    let best = -1, bd = 1e9;
+    for (let i = 0; i < WP.length; i++) {
+      const d = Math.hypot(WP[i][0] - x, WP[i][1] - z);
+      if (d < bd && !lineBlocked2D(x, z, WP[i][0], WP[i][1])) { bd = d; best = i; }
+    }
+    if (best < 0) {
+      for (let i = 0; i < WP.length; i++) { const d = Math.hypot(WP[i][0] - x, WP[i][1] - z); if (d < bd) { bd = d; best = i; } }
+    }
+    return best;
+  }
+  const ADJ = (function () {
+    const a = WP.map(() => []);
+    WE.forEach(e => { a[e[0]].push(e[1]); a[e[1]].push(e[0]); });
+    return a;
+  })();
+  function bfsRoute(s, g) {
+    if (s === g) return [s];
+    const prev = new Array(WP.length).fill(-1);
+    const seen = new Array(WP.length).fill(false);
+    const q = [s]; seen[s] = true;
+    while (q.length) {
+      const cur = q.shift();
+      if (cur === g) break;
+      for (let k = 0; k < ADJ[cur].length; k++) {
+        const nx = ADJ[cur][k];
+        if (!seen[nx]) { seen[nx] = true; prev[nx] = cur; q.push(nx); }
+      }
+    }
+    if (!seen[g]) return [];
+    const out = []; let cur = g; let guard = 0;
+    while (cur !== -1 && guard++ < 64) { out.unshift(cur); if (cur === s) break; cur = prev[cur]; }
+    return out;
+  }
+
+  V135.routeWaypoints = function (px, pz, tx, tz) {
+    const s = nearestVisibleNode(px, pz);
+    const g = nearestVisibleNode(tx, tz);
+    if (s < 0 || g < 0) return [];
+    const route = bfsRoute(s, g);
+    return route.map(i => [WP[i][0], WP[i][1]]);
+  };
+
+  V135.citySteer = function (u, targetPos, moveDir) {
+    if (!V135.cityActive || !u || !u.root || !moveDir || !targetPos) return moveDir;
+    V135.avoidDir(u.root.position, moveDir);
+    const px = u.root.position.x, pz = u.root.position.z;
+    const tx = targetPos.x, tz = targetPos.z;
+    if (!lineBlocked2D(px, pz, tx, tz)) { u._v135Wp = null; return moveDir; }
+    const now = performance.now();
+    let wp = u._v135Wp;
+    if (!wp || now - (u._v135WpAt || 0) > 1100 || Math.hypot(wp[0] - px, wp[1] - pz) < 7) {
+      const route = V135.routeWaypoints(px, pz, tx, tz);
+      u._v135WpAt = now;
+      // drop the first node if we are already past it
+      wp = null;
+      for (let i = 0; i < route.length; i++) {
+        if (Math.hypot(route[i][0] - px, route[i][1] - pz) > 5) { wp = route[i]; break; }
+      }
+      if (!wp) wp = route[route.length - 1] || null;
+      u._v135Wp = wp;
+      V135.stats.routeHops++;
+    }
+    if (!wp) return moveDir;
+    const dx = wp[0] - px, dz = wp[1] - pz;
+    const dl = Math.hypot(dx, dz) || 1;
+    moveDir.set((dx / dl) * 1.25 + moveDir.x * 0.22, 0, (dz / dl) * 1.25 + moveDir.z * 0.22);
+    V135.avoidDir(u.root.position, moveDir);
+    return moveDir;
+  };
+
+  // ------------------------------------------------------------------ city spawn points
+  V135.spawnPoints = function (idx, S) {
+    if (S && S.boss) {
+      return { boss: [0, -126], esc: [[57, -108], [-57, -100], [0, -88]] };
+    }
+    const PTS = [
+      [[2, 30], [57, -58], [-3, 44], [-57, -52], [0, -104]],
+      [[0, -106], [57, -104], [-57, -110], [0, -124], [57, -128], [-57, -134]],
+      [[0, -134], [8, -140], [-8, -138], [57, -140], [-57, -140]],
+      [[0, -104], [57, -116], [-57, -116], [0, -128], [57, -136], [-57, -136]],
+    ];
+    return { pts: PTS[Math.max(0, Math.min(3, idx | 0))] || PTS[0] };
+  };
+
+  // ------------------------------------------------------------------ barrels layout & reset
+  function syncBarrels() {
+    const V = window.__V133;
+    if (!V || !V.barrels || !V.barrels.length) return;
+    const src = V135.cityActive ? BARRELS_CITY : BARRELS_MOUNTAIN;
+    for (let i = 0; i < V.barrels.length && i < src.length; i++) {
+      const br = V.barrels[i];
+      const x = src[i][0], z = src[i][1];
+      if (br.x !== x || br.z !== z) {
+        br.x = x; br.z = z; br.y = 0;
+        if (br.mesh) br.mesh.position.set(x, 0, z);
+      }
+    }
+  }
+  function resetBarrels() {
+    const V = window.__V133;
+    if (!V || !V.barrels) return;
+    V.barrels.forEach(br => { br.alive = true; if (br.mesh) br.mesh.visible = true; });
+    syncBarrels();
+  }
+
+  function wrapV133() {
+    const V = window.__V133;
+    if (!V || V._v135Wrapped) return;
+    const orig = V.detonateBarrel;
+    if (typeof orig !== 'function') return;
+    V.detonateBarrel = function (idx) {
+      const ret = orig.apply(V, arguments);
+      try {
+        const br = V.barrels[idx];
+        if (br) {
+          V135.stats.barrelBooms++;
+          if (V135.cityActive) {
+            addScorch(br.x, br.z, 7.6, 1.0);
+            damageCoversNear(br.x, br.z, 9.5, 210);
+            if (V135.emberPool) {
+              for (let k = 0; k < 18; k++) {
+                const a = Math.random() * 6.283, sp = 4 + Math.random() * 14;
+                emitParticle(V135.emberPool, br.x, 1.4, br.z, Math.cos(a) * sp, 3 + Math.random() * 13, Math.sin(a) * sp,
+                  0.5 + Math.random() * 0.6, 1.0, 0.7, 0.3, 0.7, 0.2, 0.95, -16, 0.5);
+              }
+            }
+            if (V135.smokePool) {
+              for (let k = 0; k < 12; k++) {
+                const a = Math.random() * 6.283, sp = 1 + Math.random() * 4;
+                emitParticle(V135.smokePool, br.x, 1.4, br.z, Math.cos(a) * sp, 2 + Math.random() * 3.4, Math.sin(a) * sp,
+                  1.6 + Math.random() * 1.4, 0.16, 0.15, 0.14, 2.0, 7.6, 0.62, 0.25, 0.9);
+              }
+            }
+          }
+        }
+      } catch (_) { }
+      return ret;
+    };
+    V._v135Wrapped = true;
+  }
+
+  // ------------------------------------------------------------------ stage switching / run lifecycle
+  let _pillLastStage = '';
+  function refreshPill(force) {
+    const pill = document.getElementById('v135-stage-pill');
+    if (!pill) return;
+    const lang = isEn() ? 'en' : 'ko';
+    if (force || V135.lastLang !== lang || !V135.uiBuilt) {
+      V135.lastLang = lang;
+      V135.uiBuilt = true;
+      pill.setAttribute('aria-label', T('스테이지 선택', 'Stage select'));
+      const bm = pill.querySelector('[data-stage="mountain"]');
+      const bc = pill.querySelector('[data-stage="city"]');
+      if (bm) bm.innerHTML = '<b>' + T('산악 능선', 'Mountain Ridge') + '</b><small>' + T('설원 · 능선 방어', 'RIDGE DEFENSE') + '</small>';
+      if (bc) bc.innerHTML = '<b>' + T('폐허 시가전', 'Ruined City') + '</b><small>' + T('도심 · 파괴 엄폐물', 'URBAN WARFARE') + '</small>';
+      _pillLastStage = '';
+    }
+    if (!force && _pillLastStage === V135.stage) return;
+    _pillLastStage = V135.stage;
+    pill.querySelectorAll('.v135-stage-btn').forEach(el => {
+      const on = el.getAttribute('data-stage') === V135.stage;
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  V135.setStage = function (stage, opt) {
+    const wantCity = stage === 'city';
+    if (wantCity && !V135.built && !buildCity()) return false;
+    V135.stage = wantCity ? 'city' : 'mountain';
+    V135.cityActive = wantCity;
+    V135.flatGround = wantCity;
+    if (V135.root) V135.root.visible = wantCity;
+    if (V135.mw) V135.mw.visible = !wantCity;
+    if (!wantCity) { try { if (V135.mw) V135.mw.visible = true; } catch (_) { } }
+    document.body.classList.toggle('v135-city', wantCity);
+    try { localStorage.setItem('canon_v135_stage', V135.stage); } catch (_) { }
+    resetCovers();
+    resetBarrels();
+    applyMood(V135.mood, true);
+    refreshPill(true);
+    if (window.__V134 && window.__V134.track) { /* stage_switch is local-only */ }
+    return true;
+  };
+
+  V135.onRunStart = function (idx) {
+    wrapV133();
+    resetCovers();
+    resetBarrels();
+    // clear scorch marks for a fresh run
+    (V135.scorchPool || []).forEach(s => { s.life = 0; s.mesh.visible = false; s.mat.opacity = 0; });
+    V135.flashT = 0; if (V135.flashLight) V135.flashLight.intensity = 0;
+    if (V135.roadFlash) { V135.roadFlash.visible = false; V135.roadFlash.material.opacity = 0; }
+    if (window.__V133 && window.__V133.hitArcTimer != null) { /* keep */ }
+  };
+
+  // ------------------------------------------------------------------ mood / lights
+  const MOOD_LIGHT = {
+    day:   { lamp: 0.35, halo: 0.10, bulb: 0.35, moon: 0.0, sunMul: 1.0, hemiMul: 1.32, fill: 1.05, fire: 0.55 },
+    dusk:  { lamp: 2.4,  halo: 0.70, bulb: 1.7,  moon: 0.55, sunMul: 0.86, hemiMul: 1.05, fill: 0.75, fire: 0.85 },
+    night: { lamp: 4.2,  halo: 1.00, bulb: 2.6,  moon: 1.9, sunMul: 0.50, hemiMul: 0.82, fill: 0.30, fire: 1.0 },
+  };
+
+  function applyMood(key, force) {
+    const mk = MOOD_LIGHT[key] ? key : 'day';
+    if (!force && V135.moodApplied && V135.mood === mk) return;
+    V135.mood = mk; V135.moodApplied = true;
+    const M = MOOD_LIGHT[mk];
+    if (_mats && _mats.haloMat) _mats.haloMat.opacity = M.halo;
+    if (_mats && _mats.bulbMat) _mats.bulbMat.emissiveIntensity = M.bulb;
+    V135.lampBase = M.lamp;
+    V135.moonBase = M.moon;
+    V135.sunMul = M.sunMul;
+    V135.hemiMul = M.hemiMul;
+    if (V135.moon) V135.moon.intensity = V135.cityActive ? M.moon : 0;
+    V135.fillBase = M.fill;
+    if (V135.cityFill) V135.cityFill.intensity = V135.cityActive ? M.fill : 0;
+    V135.fireBase = M.fire;
+  }
+
+  function updateMoodAndLamps(dt, tSec) {
+    const V = window.__V133;
+    const key = (V && V.moodKey) || 'day';
+    applyMood(key, false);
+    if (!V135.cityActive) return;
+    // V13.5: V9 웨이브 '야간 악천후' 오버레이(#v9-night)는 마운틴 전용 — 시가전에서는 V13.5 무드(낮/황혼/야간)가 조명을 소유하므로 즉시 해제
+    try {
+      const nEl = document.getElementById('v9-night');
+      if (nEl && nEl.classList.contains('on')) {
+        nEl.classList.remove('on');
+        V135.stats.v9NightBlocked = (V135.stats.v9NightBlocked || 0) + 1;
+      }
+    } catch (_) { }
+    const b = B();
+    if (b && b.state && b.state.running) {
+      // city-only grade: pull the warm sun down so the orange lamps vs cold blue moon read strongly
+      try {
+        if (b.sun) b.sun.intensity = (V && V.MOODS && V.MOODS[key] ? V.MOODS[key].sunInt : 3.85) * V135.sunMul;
+        if (b.hemiLight) b.hemiLight.intensity = (V && V.MOODS && V.MOODS[key] ? V.MOODS[key].hemiInt : 0.52) * V135.hemiMul;
+      } catch (_) { }
+      // moon rim + city front fill follow the player
+      try {
+        const px = b.playerRoot.position.x, pz = b.playerRoot.position.z;
+        if (V135.cityFill) {
+          V135.cityFill.intensity = V135.fillBase || 0;
+          V135.cityFill.position.set(px + 40, 70, pz + 120);
+          V135.cityFill.target.position.set(px, 0, pz - 30);
+          V135.cityFill.target.updateMatrixWorld();
+        }
+        if (V135.moon) {
+          V135.moon.intensity = V135.moonBase || 0;
+          V135.moon.position.set(px + 118, 96, pz + 66);
+          V135.moon.target.position.set(px, 0, pz);
+          V135.moon.target.updateMatrixWorld();
+        }
+      } catch (_) { }
+      // lamp point-light pool: 4 nearest lamps to the player
+      try {
+        const px = b.playerRoot.position.x, pz = b.playerRoot.position.z;
+        const arr = [];
+        for (let i = 0; i < V135.lamps.length; i++) {
+          const L = V135.lamps[i];
+          const d = (L.x - px) * (L.x - px) + (L.z - pz) * (L.z - pz);
+          arr.push([d, i]);
+        }
+        arr.sort((a, c) => a[0] - c[0]);
+        let on = 0;
+        for (let k = 0; k < V135.lampLights.length; k++) {
+          const pl = V135.lampLights[k];
+          if (k < arr.length && arr[k][0] < 95 * 95) {
+            const L = V135.lamps[arr[k][1]];
+            pl.position.set(L.x, L.y, L.z);
+            const flick = 0.86 + 0.14 * Math.sin(tSec * 9.5 + k * 1.7) + 0.05 * Math.sin(tSec * 23 + k);
+            pl.intensity = (V135.lampBase || 0) * flick;
+            on++;
+          } else pl.intensity = 0;
+        }
+        V135.stats.lampLightsOn = on;
+      } catch (_) { }
+      // fire sprite flicker
+      for (let i = 0; i < V135.fireSprites.length; i++) {
+        const fs = V135.fireSprites[i];
+        const fl = 0.7 + 0.3 * Math.sin(tSec * 11 + fs.ph) * Math.sin(tSec * 4.3 + fs.ph * 2);
+        fs.sp.material.opacity = (V135.fireBase || 0.6) * (0.65 + 0.35 * fl);
+        fs.sp.scale.set((3.6 + fl * 1.2) * fs.f.s, (4.2 + fl * 1.6) * fs.f.s, 1);
+      }
+    }
+  }
+
+  // ------------------------------------------------------------------ particles: emitters & step
+  function updateParticles(dt, tSec) {
+    if (!V135.smokePool || !V135.cityActive) return;
+    const P = V135.smokePool, E = V135.emberPool;
+    const b = B();
+    const px = b && b.playerRoot ? b.playerRoot.position.x : 0;
+    const pz = b && b.playerRoot ? b.playerRoot.position.z : 0;
+    // burning wrecks / ruins: smoke + embers (skip far ones to save fill rate)
+    V135.emitAcc += dt;
+    if (V135.emitAcc >= 0.11) {
+      V135.emitAcc = 0;
+      for (let i = 0; i < V135.fires.length; i++) {
+        const f = V135.fires[i];
+        const d = Math.hypot(f.x - px, f.z - pz);
+        if (d > 130) continue;
+        if (Math.random() < 0.62) {
+          emitParticle(P, f.x + (Math.random() - 0.5) * 1.6 * f.s, f.y + 0.3, f.z + (Math.random() - 0.5) * 1.6 * f.s,
+            0.55 + Math.random() * 0.7, 1.5 + Math.random() * 1.4, -0.25 + (Math.random() - 0.5) * 0.5,
+            1.9 + Math.random() * 1.3, 0.13, 0.12, 0.12, 1.8 * f.s, 7.2 * f.s, 0.5, 0.25, 0.55);
+        }
+        if (Math.random() < 0.85) {
+          emitParticle(E, f.x + (Math.random() - 0.5) * 1.2, f.y + 0.2, f.z + (Math.random() - 0.5) * 1.2,
+            (Math.random() - 0.5) * 1.3 + 0.5, 1.8 + Math.random() * 2.6, (Math.random() - 0.5) * 1.3 - 0.2,
+            0.5 + Math.random() * 0.7, 1.0, 0.6 + Math.random() * 0.25, 0.24, 0.55, 0.16, 0.95, 0.35, 0.3);
+        }
+      }
+      // burning building window glow embers (2 high ruin fires)
+      if (V135.built) {
+        [[29, 26, 18], [-88, 28, 15], [88, 6, 16]].forEach(fp => {
+          const d = Math.hypot(fp[0] - px, fp[1] - pz);
+          if (d > 140) return;
+          if (Math.random() < 0.5) emitParticle(P, fp[0] + (Math.random() - 0.5) * 6, fp[2], fp[1] + (Math.random() - 0.5) * 6,
+            0.5 + Math.random() * 0.6, 1.3 + Math.random() * 1.2, -0.2, 2.2 + Math.random() * 1.4, 0.11, 0.11, 0.115, 2.4, 8.4, 0.42, 0.2, 0.5);
+          if (Math.random() < 0.5) emitParticle(E, fp[0] + (Math.random() - 0.5) * 5, fp[2], fp[1] + (Math.random() - 0.5) * 5,
+            (Math.random() - 0.5) * 1.4, 1.4 + Math.random() * 2.2, (Math.random() - 0.5) * 1.4, 0.6 + Math.random() * 0.8, 1.0, 0.55, 0.2, 0.5, 0.14, 0.9, 0.25, 0.3);
+        });
+      }
+    }
+    // floating dust around the player
+    V135.dustAcc += dt;
+    if (V135.dustAcc >= 0.26) {
+      V135.dustAcc = 0;
+      const a = Math.random() * 6.283, rr = 8 + Math.random() * 26;
+      emitParticle(P, px + Math.cos(a) * rr, 0.6 + Math.random() * 2.6, pz + Math.sin(a) * rr,
+        1.0 + Math.random() * 1.2, 0.1 + Math.random() * 0.3, -0.5 + Math.random() * 0.4,
+        2.4 + Math.random() * 1.6, 0.66, 0.6, 0.5, 1.4, 4.2, 0.14, 0.0, 0.25);
+    }
+    stepParticlePool(P, dt);
+    stepParticlePool(E, dt);
+  }
+
+  function updateCovers(dt, now) {
+    for (let i = 0; i < V135.covers.length; i++) {
+      const c = V135.covers[i];
+      if (c.shake > 0) {
+        c.shake = Math.max(0, c.shake - dt * 3.2);
+        if (c.mesh) {
+          const k = c.shake;
+          c.mesh.position.x = c.x + Math.sin(now * 0.09) * 0.07 * k;
+          c.mesh.position.z = c.z + Math.cos(now * 0.071) * 0.05 * k;
+          c.mesh.rotation.z = Math.sin(now * 0.11) * 0.018 * k;
+          if (c.shake === 0 && c.alive) { c.mesh.position.x = c.x; c.mesh.position.z = c.z; c.mesh.rotation.z = 0; }
+        }
+      }
+    }
+  }
+
+  function updateScorch(dt) {
+    const pool = V135.scorchPool;
+    for (let i = 0; i < pool.length; i++) {
+      const s = pool[i];
+      if (s.life > 0) {
+        s.life -= dt;
+        if (s.life <= 0) { s.mesh.visible = false; s.mat.opacity = 0; }
+        else if (s.life < 8) s.mat.opacity = s.str * (s.life / 8);
+      }
+    }
+    if (V135.roadFlash && V135.roadFlash.visible) {
+      const u = V135.roadFlash.userData;
+      u.t -= dt;
+      if (u.t <= 0) { V135.roadFlash.visible = false; V135.roadFlash.material.opacity = 0; }
+      else { const k = u.t / u.max; V135.roadFlash.material.opacity = 0.9 * k * k; }
+    }
+  }
+
+  function updateFlash(dt) {
+    if (V135.flashT > 0) {
+      V135.flashT = Math.max(0, V135.flashT - dt);
+      const k = V135.flashT / 0.16;
+      if (V135.flashLight) V135.flashLight.intensity = V135.flashMax * k * k;
+    } else if (V135.flashLight && V135.flashLight.intensity > 0) {
+      V135.flashLight.intensity = 0;
+    }
+  }
+
+  // ------------------------------------------------------------------ misc polish: card has priority over top toast
+  function hideToastNow() {
+    try {
+      const t = document.getElementById('v133-toast');
+      if (t && t.classList.contains('on')) { t.classList.remove('on'); document.body.classList.remove('v133-toast-on'); }
+    } catch (_) { }
+  }
+  function wrapV132() {
+    const P = window.__V132;
+    if (!P || P._v135Wrapped || typeof P.openPerkBar !== 'function') return;
+    const orig = P.openPerkBar;
+    P.openPerkBar = function () {
+      const r = orig.apply(P, arguments);
+      hideToastNow();
+      return r;
+    };
+    P._v135Wrapped = true;
+  }
+
+  // ------------------------------------------------------------------ main tick
+  let lastT = performance.now();
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min(0.1, Math.max(0.001, (now - lastT) / 1000));
+    lastT = now;
+    const tSec = now / 1000;
+    try {
+      V135._uiAcc = (V135._uiAcc || 0) + dt;
+      if (V135._uiAcc >= 0.35) { V135._uiAcc = 0; refreshPill(false); }
+      if (window.__V132 && window.__V132.perkOpen) hideToastNow();
+      if (!V135.built) {
+        // build lazily on first city request only; nothing to do here otherwise
+      }
+      if (V135.cityActive) {
+        updateMoodAndLamps(dt, tSec);
+        updateParticles(dt, tSec);
+        updateCovers(dt, now);
+        updateScorch(dt);
+        syncBarrels();
+      }
+      updateFlash(dt);
+    } catch (e) { /* keep the frame loop alive */ }
+  }
+  requestAnimationFrame(tick);
+
+  // ------------------------------------------------------------------ boot: URL param / saved stage / DOM
+  function bootStage() {
+    let want = null;
+    try {
+      const q = new URLSearchParams(location.search || '');
+      const s = (q.get('stage') || q.get('map') || '').toLowerCase();
+      if (s === 'city' || s === 'urban' || s === 'ruin') want = 'city';
+      else if (s === 'mountain' || s === 'ridge' || s === 'default') want = 'mountain';
+      if (!want) {
+        const saved = localStorage.getItem('canon_v135_stage');
+        if (saved === 'city') want = 'city';
+      }
+    } catch (_) { }
+    if (want === 'city') V135.setStage('city'); else refreshPill(true);
+  }
+
+  // wait until DOM + bridge ready
+  (function waitBoot() {
+    const b = B();
+    if (!b || !b.scene || !document.body || !document.getElementById('v135-stage-pill')) {
+      if (typeof setTimeout === 'function') setTimeout(waitBoot, 60);
+      return;
+    }
+    wrapV133();
+    wrapV132();
+    refreshPill(true);
+    bootStage();
+  })();
+
+  // ------------------------------------------------------------------ QA / diagnostics hooks
+  V135.state = function () {
+    const b = B();
+    const st = b ? b.state : null;
+    return {
+      version: V135.version, stage: V135.stage, cityActive: V135.cityActive, flatGround: V135.flatGround,
+      built: V135.built, rootVisible: !!(V135.root && V135.root.visible), mwVisible: !!(V135.mw && V135.mw.visible),
+      colliders: V135.colliders.length, lamps: V135.lamps.length,
+      covers: V135.covers.map(c => ({ i: c.idx, x: c.x, z: c.z, hp: +c.hp.toFixed(0), max: c.maxHp, alive: c.alive, kind: c.kind, h: c.h,
+        minX: c.minX, maxX: c.maxX, minZ: c.minZ, maxZ: c.maxZ })),
+      coversAlive: V135.covers.filter(c => c.alive).length,
+      coversDestroyed: V135.covers.filter(c => !c.alive).length,
+      mood: V135.mood, moonInt: V135.moon ? +V135.moon.intensity.toFixed(2) : 0,
+      lampLightsOn: V135.stats.lampLightsOn,
+      lampIntMax: V135.lampLights.reduce((m, l) => Math.max(m, l.intensity), 0),
+      lampIntSum: +V135.lampLights.reduce((s, l) => s + l.intensity, 0).toFixed(2),
+      haloOpacity: _mats && _mats.haloMat ? +_mats.haloMat.opacity.toFixed(2) : 0,
+      bulbEmissive: _mats && _mats.bulbMat ? +_mats.bulbMat.emissiveIntensity.toFixed(2) : 0,
+      sunMul: V135.sunMul, sunInt: b && b.sun ? +b.sun.intensity.toFixed(2) : null,
+      flashLight: V135.flashLight ? +V135.flashLight.intensity.toFixed(1) : 0,
+      roadFlashOn: !!(V135.roadFlash && V135.roadFlash.visible),
+      scorchOn: V135.scorchPool.filter(s => s.life > 0).length, scorch: V135.scorchPool.filter(s => s.life > 0).length,
+      particles: V135.stats.particles, smokeLive: V135.smokePool ? V135.smokePool.live : 0, emberLive: V135.emberPool ? V135.emberPool.live : 0,
+      shadowInstances: (function () { try { const o = V135.root ? V135.root.getObjectByName('v135-contact-shadows') : null; return o ? o.count : 0; } catch (_) { return 0; } })(),
+      stats: Object.assign({}, V135.stats),
+      barrels: window.__V133 ? window.__V133.barrels.map(x => ({ x: x.x, z: x.z, alive: x.alive })) : [],
+      player: b && b.playerRoot ? [+b.playerRoot.position.x.toFixed(2), +b.playerRoot.position.y.toFixed(2), +b.playerRoot.position.z.toFixed(2)] : null,
+      running: st ? !!st.running : null,
+    };
+  };
+  V135.qaDamageCover = function (idx, dmg) {
+    const c = V135.covers[idx];
+    if (!c) return null;
+    damageCover(c, dmg == null ? 9999 : dmg, 0, 0);
+    return { idx: idx, hp: c.hp, alive: c.alive };
+  };
+  V135.qaSetCoverHp = function (idx, hp) { const c = V135.covers[idx]; if (c) c.hp = hp; return c ? c.hp : null; };
+  V135.qaAddScorch = function (x, z, s) { return addScorch(x, z, s || 5, 1); };
+})();
+
 </script>
 </body>
 </html>
