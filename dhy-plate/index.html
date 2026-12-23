@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="PLATE 전체공사">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow">
-<meta name="app-version" content="9.6.1">
+<meta name="app-version" content="9.7">
 <title>약동 PLATE 전체 공사 조회</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='9' y='21' width='46' height='10' rx='2' fill='%23ffd166'/%3E%3Crect x='9' y='35' width='46' height='8' rx='2' fill='%23ffffff'/%3E%3Ccircle cx='48' cy='47' r='7' fill='%230f172a' stroke='%23ffd166' stroke-width='2.5'/%3E%3Crect x='44.5' y='45.5' width='7' height='6' rx='1.5' fill='none' stroke='%23ffd166' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='9' y='21' width='46' height='10' rx='2' fill='%23ffd166'/%3E%3Crect x='9' y='35' width='46' height='8' rx='2' fill='%23ffffff'/%3E%3Ccircle cx='48' cy='47' r='7' fill='%230f172a' stroke='%23ffd166' stroke-width='2.5'/%3E%3Crect x='44.5' y='45.5' width='7' height='6' rx='1.5' fill='none' stroke='%23ffd166' stroke-width='1.6'/%3E%3C/svg%3E">
@@ -220,6 +220,8 @@ body.typing #panelSearch .hint,body.typing #panelSearch .chiprow{display:none}
 .ivtag{display:inline-flex;align-items:center;height:28px;padding:0 9px;border-radius:8px;background:#eef3fb;
   border:1px solid #c7d8f0;color:#0b2b57;font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums}
 .ivtag.dim{background:#f3f4f6;border-color:#dbe2ea;color:#7d8896;font-weight:700}
+.ivtag.wfix{background:#fff1e2;border-color:#f0c48a;color:#b45309;font-weight:900}
+.ivchip .wfix{font-size:11px;font-weight:900;color:#b45309}
 .ivtag.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .invspecc{display:flex;flex-wrap:wrap;gap:6px}
 .ivchip{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 11px;border-radius:10px;
@@ -1304,7 +1306,7 @@ table.fields td.dim{color:#7d8896;font-weight:600}
       <p style="margin:0">원본에 <b>발주일이 0(1900-01-01)로 잘못 들어간 1건</b>(YD-008)과 발주일·공사명이 빈 12건은 날짜를 <b>—</b>로 표시했습니다.
       <b>더파크사이드(사급)</b>은 원본에 발주일이 월·일만 있어 시트 연도로 날짜를 만들고(입고일보다 뒤면 한 해 앞), 입고현황 <b>ㅇ/O</b>를 입고로 계산했습니다.</p>
     </div>
-    <p style="color:#7d8896;font-size:12px;margin-top:14px">PLATE v9.6.1 (2026-12-23) · 기준자료: 전체 공사별 발주현황 및 입고현황 (PLATE) — 2026-12-10 최신 전달본 11개 시트 · 5,614건 · 12월 출하 반영(출하 108매)</p>
+    <p style="color:#7d8896;font-size:12px;margin-top:14px">PLATE v9.7 (2026-12-23) · 기준자료: 전체 공사별 발주현황 및 입고현황 (PLATE) — 2026-12-10 최신 전달본 11개 시트 · 5,614건 · 12월 출하 반영(출하 108매) · 송장 중량 역산 두께 보정</p>
   </div>
 </div>
 </div>
@@ -3594,6 +3596,101 @@ function invProjOfCode(code){
   return best;
 }
 
+/* ---------- v9.7 · 중량으로 두께 되짚기 (7.85 t/m³) ----------
+   거래명세서 규격 칸의 앞자리가 윗줄 끝에 붙어 잘려(18.00 → 8.00) 두께를 잘못 읽어도,
+   같은 줄의 중량(kg)·폭·길이로 이론 두께를 역산해 바로잡는다.
+     두께 1mm·1매 이론 중량(kg) = 7.85 × (폭mm/1000) × (길이mm/1000)
+     역산 두께 t_calc = (중량 ÷ 매수) ÷ (7.85 × 폭m × 길이m)
+   기존 두께로 낸 이론 중량이 실제 중량과 10% 넘게 어긋나고, 역산값을 정수(또는 0.5mm)로
+   반올림해 다시 낸 이론 중량이 3% 안에 들면 그 두께로 고친다. */
+var PL_DENS = 7.85;
+function plTheoKg(t, w, l, q){
+  var qq = (q > 0) ? +q : 1;
+  return PL_DENS * (+t) * (+w / 1000) * (+l / 1000) * qq;
+}
+function plWeightFix(t, w, l, weight, qty){
+  var T = +t, W = +w, L = +l, WT = +weight, Q = (qty > 0) ? +qty : 1;
+  if (!(W > 0 && L > 0 && WT > 0)) return null;
+  var base = PL_DENS * (W / 1000) * (L / 1000);        /* 두께 1mm·1매 이론 중량(kg) */
+  if (!(base > 0)) return null;
+  var calc = (WT / Q) / base;                          /* 중량으로 역산한 두께(mm) */
+  if (!(calc > 1 && calc < 120)) return null;
+  var okT = (T > 0 && T < 120) ? T : null;
+  function errOf(v){ return Math.abs(base * v * Q - WT) / WT; }
+  var oldErr = okT !== null ? errOf(okT) : 1;
+  if (okT !== null && oldErr <= 0.10) return { t: okT, from: okT, to: okT, weight: WT, qty: Q, calc: calc, fixed: false };
+  /* 후보: 정수 → 0.5mm → 0.1mm 순으로 오차 3% 안에 드는 가장 단순한 값 */
+  var cands = [Math.round(calc), Math.round(calc * 2) / 2, Math.round(calc * 10) / 10], i, c;
+  for (i = 0; i < cands.length; i++){
+    c = cands[i];
+    if (!(c > 0.8 && c < 120)) continue;
+    if (errOf(c) > 0.03) continue;
+    if (okT !== null && Math.abs(c - okT) < 0.001) return { t: okT, from: okT, to: okT, weight: WT, qty: Q, calc: calc, fixed: false };
+    return { t: c, from: okT, to: c, weight: WT, qty: Q, calc: calc, fixed: true, oldErr: oldErr, newErr: errOf(c) };
+  }
+  return null;
+}
+function plFixText(fx){
+  if (!fx || !fx.fixed) return '';
+  var from = (fx.from === null || fx.from === undefined) ? '?' : (Math.round(fx.from * 10) / 10);
+  return '중량 역산 보정 ' + from + 'T→' + (Math.round(fx.to * 10) / 10) + 'T';
+}
+/* 규격 앞자리가 윗줄 끝에 붙어 줄바꿈된 글자: 'KS-SM460B-TMC-1\n8.00x1,650' → 'KS-SM460B-TMC-18.00x1,650' */
+function plJoinWrappedSpec(s){
+  return String(s || '').replace(/-(\d)[ \t]*\r?\n[ \t]*(\d{1,2}[.,]\d{1,2}[ \t]*[xX×*][ \t]*(?:\d{1,3}[.,]\d{3}|\d{3,4}))/g, '-$1$2');
+}
+/* 글에서 숫자 토큰만 — 영문·숫자가 붙은 토큰(W03311, FE04455202, YD-046-)과 0으로 시작하는 번호는 뺀다 */
+function plNumToks(s){
+  var str = String(s || ''), out = [], re = /\d{1,3}(?:[.,]\d{3})+|\d{2,6}(?:[.,]\d{1,2})?/g, m;
+  while ((m = re.exec(str))){
+    var b = m.index > 0 ? str.charAt(m.index - 1) : '', a = str.charAt(m.index + m[0].length);
+    if (/[A-Za-z0-9]/.test(b) || /[A-Za-z0-9]/.test(a)) continue;
+    if (/^0\d/.test(m[0])) continue;
+    var v = invNum(m[0]);
+    if (isFinite(v)) out.push(v);
+  }
+  return out;
+}
+/* 숫자 목록에서 '중량'으로 보이는 값 — 길이·폭은 빼고, 이론 중량의 0.7~12배(잘못 읽은 두께 몫 포함) */
+function plWeightNearNums(nums, from, t, w, l, qty){
+  var q = (qty > 0) ? qty : 1, i, v;
+  var theo1 = plTheoKg(t, w, l, 1);
+  if (!(theo1 > 0)) return null;
+  for (i = from; i < nums.length; i++){
+    v = nums[i];
+    if (!(v >= 50 && v <= 60000)) continue;
+    if (Math.abs(v - Math.round(v)) > 0.001) continue;
+    if (Math.abs(v - l) < 1 || Math.abs(v - w) < 1) continue;
+    var r = (v / q) / theo1;
+    if (r >= 0.7 && r <= 12) return Math.round(v);
+  }
+  return null;
+}
+function invWeightAfter(L, at, t, w, l, qty){
+  var rest = String(L).slice(at || 0);
+  return plWeightNearNums(plNumToks(rest), 0, t, w, l, qty);
+}
+/* 줄 하나(글)에서 철판 규격·길이·중량·발주코드 — 현대제철식 'KS-SM460B-TMC-1 8.00x1,650 ... 10,750 ... 2,507 ... YD-046-' */
+function plPlateFromLine(line){
+  var s2 = plJoinWrappedSpec(String(line || '')).replace(/\r?\n/g, ' ');
+  var m = s2.match(/(\d{1,2}(?:[.,]\d{1,2})?)[ \t]*[xX×*][ \t]*(\d{1,3}[.,]\d{3}|\d{3,4})/);
+  if (!m) return null;
+  var t = invNum(m[1]), w = invNum(m[2]);
+  if (!(t > 0.8 && t < 80) || !(w >= 120 && w <= 4600)) return null;
+  var rest = s2.slice(m.index + m[0].length);
+  var nums = plNumToks(rest), i, v;
+  var l = null, li = -1;
+  for (i = 0; i < nums.length; i++){
+    v = nums[i];
+    if (v > w && v >= 300 && v <= 26000 && Math.abs(v - Math.round(v)) < 0.001){ l = Math.round(v); li = i; break; }
+  }
+  var weight = (l !== null) ? plWeightNearNums(nums, li + 1, t, w, l, 1) : null;
+  var fx = (l !== null && weight) ? plWeightFix(t, w, l, weight, 1) : null;
+  var codes = invCodesInLine(s2, null);
+  return { t: (fx && fx.fixed) ? fx.t : t, w: w, l: l, weight: weight,
+           wfix: (fx && fx.fixed) ? fx : null, code: codes.length ? codes[0] : '', raw: m[0] };
+}
+
 /* ---------- 글자에서 규격·수량 뽑기 ---------- */
 function invSpecOk(t, w, l){
   t = +t; w = +w; l = +l;
@@ -3617,6 +3714,9 @@ function invSpecsInLine(line){
   while((m = R3.exec(L))) out.push({ t: m[3].replace(',', '.'), w: m[1], l: m[2], at: m.index + m[0].length });
   var R4 = /(\d{1,2}(?:[.,]\d)?)\s*[Tt]\s+(\d{3,4})\s+(\d{4,5})/g;
   while((m = R4.exec(L))) out.push({ t: m[1].replace(',', '.'), w: m[2], l: m[3], at: m.index + m[0].length });
+  /* v9.7 · 두께x폭 다음에 길이가 따로 떨어진 줄 — 현대제철 명세서 '8.00x1,650 10,750' */
+  var R5 = /(\d{1,2}(?:[.,]\d{1,2})?)\s*[Xx]\s*(\d{1,3}[.,]\d{3}|\d{3,4})[\s,]+(\d{1,2}[.,]\d{3}|\d{4,5})(?!\d)/g;
+  while((m = R5.exec(L))) out.push({ t: m[1].replace(',', '.'), w: m[2].replace(',', ''), l: m[3].replace(/[.,]/g, ''), at: m.index + m[0].length });
   return out;
 }
 /* 규격 뒤에 붙은 수량 (2EA · 2매 · 수량 2 · 숫자 하나) */
@@ -3663,16 +3763,19 @@ function invParseSpecsOn(L, acc){
   for(var i=0;i<cs.length;i++){
     var c = cs[i];
     if(!invSpecOk(c.t, c.w, c.l)) continue;
+    var q = invQtyAfter(L, c.at);
+    var wt = invWeightAfter(L, c.at, +c.t, +c.w, +c.l, q);
+    var fx = wt ? plWeightFix(+c.t, +c.w, +c.l, wt, q) : null;
+    if(fx && fx.fixed) c.t = fx.t;
     var key = (+c.t) + 'x' + (+c.w) + 'x' + (+c.l);
     var dup = false;
     for(var j=0;j<out.length;j++){ if(out[j].key === key){ dup = true; break; } }
     if(dup) continue;
-    var q = invQtyAfter(L, c.at);
-    var o = { t: +c.t, w: +c.w, l: +c.l, qty: (q || null), key: key };
+    var o = { t: +c.t, w: +c.w, l: +c.l, qty: (q || null), key: key, weight: (wt || null), wfix: (fx && fx.fixed ? fx : null) };
     out.push(o);
     if(acc){
       var g = acc.map[key];
-      if(!g){ g = { t: o.t, w: o.w, l: o.l, qty: o.qty, key: key }; acc.map[key] = g; acc.specs.push(g); }
+      if(!g){ g = { t: o.t, w: o.w, l: o.l, qty: o.qty, key: key, wfix: o.wfix, weight: o.weight }; acc.map[key] = g; acc.specs.push(g); }
       else if(g.qty === null && q){ g.qty = q; }
     }
   }
@@ -3680,7 +3783,7 @@ function invParseSpecsOn(L, acc){
 }
 function invParseText(text, acc){
   acc = acc || invNewAcc();
-  var raw = String(text || '');
+  var raw = plJoinWrappedSpec(String(text || ''));   /* v9.7 — 'TMC-1\n8.00x1,650' → 'TMC-18.00x1,650' */
   if(!raw) return acc;
   acc.passes++;
   var lines = raw.split(/\n/);
@@ -3848,7 +3951,8 @@ function invMatchCandidates(){
   var need = {};
   for (var m = 0; m < specs.length; m++){
     var mk = (+specs[m].t) + 'x' + (+specs[m].w) + 'x' + (+specs[m].l);
-    need[mk] = (need[mk] || 0) + Math.max(1, +(specs[m].qty || 1));
+    /* v9.7 — 같은 규격이 여러 줄이면 줄 수만큼 자동 체크 (예: 18×1650×10750 세 줄 → 세 행) */
+    need[mk] = (need[mk] || 0) + Math.max(1, +(specs[m].qty || 1), +(specs[m].lines || 1));
   }
   var picked = {};
   for (var n = 0; n < out.length; n++){
@@ -3888,6 +3992,9 @@ function invReadHTML(){
   }
   for(i=0;i<projs.length;i++) h += '<span class="ivtag">🏗️ '+esc(projs[i])+'</span>';
   if(p.dates.length) h += '<span class="ivtag">📅 '+esc(p.dates[0])+'</span>';
+  for(i=0;i<p.specs.length;i++){
+    if(p.specs[i] && p.specs[i].wfix) h += '<span class="ivtag wfix">⚖ '+esc(plFixText(p.specs[i].wfix))+' ('+intTxt(p.specs[i].wfix.weight)+'kg)</span>';
+  }
   if(!p.codes.length && !p.specs.length){
     h = '<span class="ivtag dim">사진을 찍으면 발주번호·규격·수량을 읽어 채웁니다</span>';
   }
@@ -3901,7 +4008,8 @@ function invSpecChipsHTML(){
     var s = p.specs[i];
     h += '<button type="button" class="ivchip" data-t="'+s.t+'" data-w="'+s.w+'" data-l="'+s.l+'">'
       + '<b>'+s.t+'T × '+s.w+' × '+s.l+'</b>'
-      + '<span>'+(s.qty ? (s.qty+'매로 읽음') : '수량 못 읽음')+'</span></button>';
+      + '<span>'+(s.qty ? (s.qty+'매로 읽음') : '수량 못 읽음')+'</span>'
+      + (s.wfix ? '<span class="wfix">⚖ '+esc(plFixText(s.wfix))+'</span>' : '')+'</button>';
   }
   return h;
 }
@@ -4037,22 +4145,18 @@ function invGrayOf(cv){
   for (i = 0; i < n; i++) g[i] = d[i*4] * 0.299 + d[i*4+1] * 0.587 + d[i*4+2] * 0.114;
   return { w: w, h: h, g: g };
 }
-/* 바로 선 방향 고르기 — 가운데 띠를 실제로 읽어 '숫자가 몇 자 나오는지'로 판단.
-   회전한 사진은 글자가 세로로 서 있어 숫자가 거의 나오지 않는다. */
+/* 바로 선 방향 고르기 — 사진 전체를 조금 줄여 실제로 읽어 '숫자가 몇 자 나오는지'로 판단.
+   v9.7 · 가운데 띠만 읽으면 돌아간 사진에서도 숫자가 나와 엉뚱한 방향이 1등이 되던 문제가 있어
+   전체를 읽도록 바꿨다(바로 선 쪽은 숫자·날짜가 훨씬 많이 읽힌다). */
 function invStripDigits(img, rot){
-  var cv = photoRotated(img, rot, 1400);
+  var cv = photoRotated(img, rot, 1200);
   var G = invGrayOf(cv);
   if (!G) return Promise.resolve(0);
-  var w = G.w, h = G.h;
-  var y0 = Math.round(h * 0.30), y1 = Math.round(h * 0.70);
-  var hh = y1 - y0;
-  if (hh < 20) return Promise.resolve(0);
-  var sub = new Float32Array(w * hh), x, y;
-  for (y = 0; y < hh; y++) for (x = 0; x < w; x++) sub[y*w+x] = G.g[(y0+y)*w + x];
-  var lo = photoPct(sub, 0.02), hi = photoPct(sub, 0.98);
-  var st = photoStretch(sub, lo, hi);
-  var oc = photoFromGray(st, w, hh);
-  return photoOcr(oc, 6, '0123456789.,').then(function(t){
+  var w = G.w, h = G.h, g = G.g;
+  var lo = photoPct(g, 0.02), hi = photoPct(g, 0.98);
+  var st = photoStretch(g, lo, hi);
+  var oc = photoFromGray(st, w, h);
+  return photoOcr(oc, 6, '0123456789.,-').then(function(t){
     var txt = String(t || '');
     var m = txt.match(/\d{4,}/g);
     var sc = m ? m.length : 0;
@@ -4060,15 +4164,58 @@ function invStripDigits(img, rot){
     return sc;
   }).catch(function(){ return 0; });
 }
+/* v9.7 — 글자 줄이 가로인지 세로인지 잉크 줄무늬로 먼저 가른다(OCR 없이 빠르게).
+   0 = 가로쓰기(0°/180°) · 1 = 세로쓰기(90°/270°). 사진이 90도 돌아가 있어도 0/180 과 90/270 중
+   맞는 쪽 둘을 먼저 읽어 보고, 점수가 비슷하면 나머지 둘도 이어서 시도한다. */
+function invInkAxis(cv){
+  var G = invGrayOf(cv);
+  if (!G) return 0;
+  var w = G.w, h = G.h, g = G.g, thr = photoOtsuThr(g), x, y;
+  var rows = new Float64Array(h), cols = new Float64Array(w);
+  for (y = 0; y < h; y++){
+    var base = y * w, n = 0;
+    for (x = 0; x < w; x++) if (g[base + x] < thr) n++;
+    rows[y] = n;
+  }
+  for (x = 0; x < w; x++){
+    var m = 0;
+    for (y = 0; y < h; y++) if (g[y * w + x] < thr) m++;
+    cols[x] = m;
+  }
+  function trans(a, n, cut){
+    var c = 0, on = false, k;
+    for (k = 0; k < n; k++){
+      var v = a[k] > cut;
+      if (v !== on){ c++; on = v; }
+    }
+    return c;
+  }
+  var tr = trans(rows, h, Math.max(2, w * 0.02));
+  var tc = trans(cols, w, Math.max(2, h * 0.02));
+  return tr >= tc ? 0 : 1;
+}
 function invRotOrder(img){
-  var rots = [0, 90, 180, 270], sc = {};
+  var rots = [0, 90, 180, 270], sc = {}, axis = 0;
+  try { axis = invInkAxis(photoRotated(img, 0, 900)); } catch(e){ axis = 0; }
+  var first = (axis === 1) ? [90, 270] : [0, 180];
+  var rest = (axis === 1) ? [0, 180] : [90, 270];
   var p = Promise.resolve();
-  rots.forEach(function(r){
-    p = p.then(function(){ return invStripDigits(img, r).then(function(n){ sc[r] = n; }); });
-  });
+  first.forEach(function(r){ p = p.then(function(){ return invStripDigits(img, r).then(function(n){ sc[r] = n; }); }); });
   return p.then(function(){
-    var order = rots.slice().sort(function(a, b){ return (sc[b] || 0) - (sc[a] || 0); });
-    return { order: order, scores: [sc[0], sc[90], sc[180], sc[270]] };
+    /* 숫자가 거의 안 읽히면(작은 사진·흐림) 나머지 두 방향도 읽어 본다 */
+    if (Math.max(sc[first[0]] || 0, sc[first[1]] || 0) < 8){
+      var q = Promise.resolve();
+      rest.forEach(function(r){ q = q.then(function(){ return invStripDigits(img, r).then(function(n){ sc[r] = n; }); }); });
+      return q;
+    }
+  }).then(function(){
+    var order = rots.slice().sort(function(a, b){
+      var d = (sc[b] === undefined ? -1 : sc[b]) - (sc[a] === undefined ? -1 : sc[a]);
+      if (d) return d;
+      var fa = first.indexOf(a) < 0 ? 1 : 0, fb = first.indexOf(b) < 0 ? 1 : 0;
+      return fa - fb;
+    });
+    return { order: order, scores: [sc[0], sc[90], sc[180], sc[270]], axis: axis };
   });
 }
 /* 행/열의 가장 긴 검은 런 — 격자선 찾기 */
@@ -4180,17 +4327,17 @@ function invNum(str){
   return v;
 }
 function invCellTriple(texts){
-  /* 칸 글자들을 훑어 두께·폭·길이 3연속을 찾는다 */
-  var nums = [], i, v;
+  /* v9.7 — 규격 칸이 '8.00x1,650' 처럼 한 칸에 두 수가 함께 있어도 찾도록,
+     칸마다 숫자를 풀어 한 줄로 이어 놓고 두께·폭·길이 3연속을 찾는다. 그 뒤 중량(kg) 칸도 함께 줍는다. */
+  var nums = [], i, j, v, toks;
   for (i = 0; i < texts.length; i++){
     var t = String(texts[i] || '').trim();
-    if (!t) { nums.push(null); continue; }
-    v = invNum(t);
-    nums.push(isFinite(v) ? v : null);
+    if (!t) continue;
+    toks = plNumToks(t.replace(/(\d)\s*[xX×*]\s*(\d)/g, '$1 $2'));
+    for (j = 0; j < toks.length; j++) nums.push({ v: toks[j], cell: i });
   }
   for (i = 0; i + 2 < nums.length; i++){
-    var A = nums[i], B = nums[i+1], C = nums[i+2];
-    if (A === null || B === null || C === null) continue;
+    var A = nums[i].v, B = nums[i+1].v, C = nums[i+2].v;
     if (!(A > 0.8 && A < 80)) continue;
     if (!(B >= 120 && B <= 4600)) continue;
     if (!(C >= 300 && C <= 26000)) continue;
@@ -4198,10 +4345,13 @@ function invCellTriple(texts){
     /* 규격 뒤 수량(1~3칸 뒤의 작은 정수) */
     var q = null, k;
     for (k = i + 3; k <= i + 4 && k < nums.length; k++){
-      var vv = nums[k];
-      if (vv !== null && vv >= 1 && vv <= 500 && Math.abs(vv - Math.round(vv)) < 0.001 && vv < C){ q = Math.round(vv); break; }
+      var vv = nums[k].v;
+      if (vv >= 1 && vv <= 500 && Math.abs(vv - Math.round(vv)) < 0.001 && vv < C){ q = Math.round(vv); break; }
     }
-    return { t: A, w: B, l: C, at: i, qty: q };
+    var tail = [], m;
+    for (m = i + 3; m < nums.length; m++) tail.push(nums[m].v);
+    var wt = plWeightNearNums(tail, 0, A, B, C, q);
+    return { t: A, w: B, l: C, at: nums[i].cell, qty: q, weight: wt };
   }
   return null;
 }
@@ -4297,7 +4447,7 @@ function invReadTable(img, rot){
       var trip = wideRow ? invRowTriple(texts[0]) : invCellTriple(texts);
       dbg.rows.push({ band: bd, texts: texts.slice(0, 14), trip: trip });
       if (!trip) return;
-      out.push({ t: trip.t, w: trip.w, l: trip.l, qty: trip.qty,
+      out.push({ t: trip.t, w: trip.w, l: trip.l, qty: trip.qty, weight: (trip.weight || null),
                  lot: wideRow ? (texts[0] || '') : '', cells: texts.slice(0, 14), _at: trip.at });
     });
   });
@@ -4365,7 +4515,8 @@ function invRowTriple(text){
       var v = nums[k];
       if (v >= 1 && v <= 500 && v < C){ q = Math.round(v); break; }
     }
-    return { t: A, w: B, l: C, at: i, qty: q };
+    var wt = plWeightNearNums(nums, i + 3, A, B, C, q);
+    return { t: A, w: B, l: C, at: i, qty: q, weight: wt };
   }
   return null;
 }
@@ -4410,7 +4561,8 @@ function invReadFallback(img, rot){
           var vv = nums[k2];
           if (vv >= 1 && vv <= 500 && vv < C) { q = Math.round(vv); break; }
         }
-        rows.push({ t: A, w: B, l: C, qty: q, lot: '', rot: rot, cells: toks.slice(0, 12) });
+        var wt = plWeightNearNums(nums, k + 3, A, B, C, q);
+        rows.push({ t: A, w: B, l: C, qty: q, weight: wt, lot: '', rot: rot, cells: toks.slice(0, 12) });
         break;
       }
     }
@@ -4444,12 +4596,23 @@ function invReadInvoice(img){
   function finish(){
     if (!all.length && !fallbackDone){
       fallbackDone = true;
-      var fr = ro.order[0];
-      invProg('표가 없어 글자 줄로 읽는 중…', 0.85);
-      return invReadFallback(img, fr).then(function(rows){
-        if (rows && rows.length) all = all.concat(rows);
-        return finish2();
-      }).catch(function(){ return finish2(); });
+      /* v9.7 — 표를 못 찾았으면 가장 유력한 방향 → (없으면) 90° 돌린 방향까지 글자 줄로 한 번 더 읽는다 */
+      var frs = [ro.order[0]];
+      for (var k = 1; k < ro.order.length && frs.length < 2; k++){
+        if (Math.abs(ro.order[k] - frs[0]) === 180) continue;   /* 거꾸로 뒤집힌 짝은 건너뛴다 */
+        frs.push(ro.order[k]);
+      }
+      var seq = Promise.resolve();
+      frs.forEach(function(fr){
+        seq = seq.then(function(){
+          if (all.length) return;
+          invProg('표가 없어 글자 줄로 읽는 중…' + (fr ? ' (' + fr + '°)' : ''), 0.85);
+          return invReadFallback(img, fr).then(function(rows){
+            if (rows && rows.length) all = all.concat(rows);
+          }).catch(function(){});
+        });
+      });
+      return seq.then(function(){ return finish2(); });
     }
     return finish2();
   }
@@ -4488,12 +4651,15 @@ function invAnalyzeOcr(img){
     invProgOn(false);
     for (var i = 0; i < rows.length; i++){
       var r = rows[i];
+      /* v9.7 — 중량(kg)이 있으면 이론 중량과 대조해 두께를 바로잡는다(8.00 → 18.00 등) */
+      var fxr = r.weight ? plWeightFix(r.t, r.w, r.l, r.weight, r.qty || 1) : null;
+      if (fxr && fxr.fixed) r.t = fxr.t;
       var key = (+r.t) + 'x' + (+r.w) + 'x' + (+r.l);
       var codes = [];
       if (r.lot) codes = invCodesInLine(r.lot, acc);
-      var spec = { t: +r.t, w: +r.w, l: +r.l, qty: (r.qty ? +r.qty : null), key: key };
+      var spec = { t: +r.t, w: +r.w, l: +r.l, qty: (r.qty ? +r.qty : null), key: key, weight: (r.weight || null), wfix: (fxr && fxr.fixed ? fxr : null) };
       acc.lines.push({ codes: codes, specs: [spec] });
-      if (!acc.map[key]) { acc.map[key] = { t: spec.t, w: spec.w, l: spec.l, qty: (spec.qty || null), key: key, lines: 0 }; acc.specs.push(acc.map[key]); }
+      if (!acc.map[key]) { acc.map[key] = { t: spec.t, w: spec.w, l: spec.l, qty: (spec.qty || null), key: key, wfix: spec.wfix, weight: spec.weight, lines: 0 }; acc.specs.push(acc.map[key]); }
       else if (acc.map[key].qty === null && spec.qty) acc.map[key].qty = spec.qty;
       if (acc.map[key]) acc.map[key].lines = (acc.map[key].lines || 0) + 1;
       for (var c = 0; c < codes.length; c++){
@@ -5670,7 +5836,9 @@ function gemPrompt(mode){
     '- 규격 순서는 두께 T(mm) × 폭(mm) × 길이(mm). 예: "20X1640X19050" → t=20, w=1640, l=19050',
     '- 두께 소수점은 숫자로(60.00 → 60, 5.8 → 5.8), 천 단위 쉼표는 지운다(1,960 → 1960, 13,650 → 13650).',
     '- 수량(EA·매·장·수량)이 적혀 있으면 qty 에 넣고, 없으면 null. 같은 규격이 두 줄이면 두 항목으로 넣는다.',
-    '- 발주번호·제품번호·LOT·Heat No.(예: YD-016, FE015593-02)가 보이면 order_code 에 적는다.',
+    '- v9.7 · 같은 줄에 중량(kg)이 적혀 있으면 weight 에 kg 숫자로 적는다(2,507 → 2507, 없으면 null). 앱이 이 중량으로 두께를 다시 확인한다.',
+    '- v9.7 · 현대제철 명세서는 규격 칸에 강종 코드가 붙어 `KS-SM460B-TMC-1` 다음 줄에 `8.00x1,650` 처럼 인쇄되어 두께 18.00 의 앞자리 1 이 윗줄 끝에 붙어 있다. 보이는 숫자를 그대로 적되 weight 에 그 줄의 중량(kg)을 반드시 함께 적는다.',
+    '- 발주번호 칸(예: YD-046-, YD-038-, YD-016)·LOT·Heat No.가 보이면 order_code 에 적는다. 제품번호(FE04455202 등)는 order_code 가 아니라 lot 에 적는다.',
     '- 한글 공사명이 보이면 project_hint 에 그대로 적는다. 자료의 공사명: ' + projs,
     '- 읽을 수 없는 값은 0 이나 빈 문자열이 아니라 null 로 둔다. 규격을 하나도 못 읽으면 items 는 빈 배열이다.',
     '- kind 는 철판 마킹이면 "plate_marking", 거래명세서·송장이면 "invoice", 판단이 안 되면 "unknown".',
@@ -5696,6 +5864,7 @@ function gemSchema(){
             w: S('NUMBER', { description: '폭 mm' }),
             l: S('NUMBER', { description: '길이 mm' }),
             qty: S('INTEGER', { nullable: true }),
+            weight: S('NUMBER', { nullable: true }),
             order_code: S('STRING', { nullable: true }),
             project_hint: S('STRING', { nullable: true }),
             lot: S('STRING', { nullable: true }),
@@ -5703,7 +5872,7 @@ function gemSchema(){
             note: S('STRING', { nullable: true })
           },
           required: ['t', 'w', 'l'],
-          propertyOrdering: ['t', 'w', 'l', 'qty', 'order_code', 'project_hint', 'lot', 'steel_grade', 'note']
+          propertyOrdering: ['t', 'w', 'l', 'qty', 'weight', 'order_code', 'project_hint', 'lot', 'steel_grade', 'note']
         }
       }
     },
@@ -5837,9 +6006,16 @@ function gemItems(arr){
     if (w && l && w > l && w >= 300){ tmp = w; w = l; l = tmp; }   /* 폭·길이 순서가 바뀌어 오면 바로잡는다 */
     if (!(t > 0 && w > 0 && l > 0)) continue;
     if (!(t <= 200 && w >= 100 && w <= 5000 && l >= 300 && l <= 30000)) continue;
+    var gq = (it.qty === 0 || it.qty) ? Math.max(1, Math.round(gemNum(it.qty))) : null;
+    var gw = gemNum(it.weight);
+    if (!(gw > 0)) gw = 0;
+    /* v9.7 — AI 가 읽은 중량(kg)으로 두께를 다시 확인한다(규격 앞자리 잘림 보정) */
+    var gfx = gw ? plWeightFix(t, w, l, gw, gq || 1) : null;
+    if (gfx && gfx.fixed) t = gfx.t;
     out.push({
       t: t, w: w, l: l,
-      qty: (it.qty === 0 || it.qty) ? Math.max(1, Math.round(gemNum(it.qty))) : null,
+      qty: gq,
+      weight: (gw ? gw : null), wfix: (gfx && gfx.fixed ? gfx : null),
       order_code: gemStr(it.order_code !== undefined ? it.order_code : it.orderCode),
       project_hint: gemStr(it.project_hint !== undefined ? it.project_hint : it.projectHint),
       lot: gemStr(it.lot), steel_grade: gemStr(it.steel_grade !== undefined ? it.steel_grade : it.steelGrade),
@@ -5987,10 +6163,10 @@ function invAccGem(items){
     codes = [];
     if (it.order_code) codes = gemCodes(acc, it.order_code);
     key = (+it.t) + 'x' + (+it.w) + 'x' + (+it.l);
-    spec = { t: +it.t, w: +it.w, l: +it.l, qty: (it.qty ? +it.qty : null), key: key };
+    spec = { t: +it.t, w: +it.w, l: +it.l, qty: (it.qty ? +it.qty : null), key: key, weight: (it.weight || null), wfix: (it.wfix || null) };
     acc.lines.push({ codes: codes, specs: [spec] });
     if (!acc.map[key]){
-      acc.map[key] = { t: spec.t, w: spec.w, l: spec.l, qty: (spec.qty || null), key: key, lines: 0 };
+      acc.map[key] = { t: spec.t, w: spec.w, l: spec.l, qty: (spec.qty || null), key: key, wfix: spec.wfix, weight: spec.weight, lines: 0 };
       acc.specs.push(acc.map[key]);
     } else if (acc.map[key].qty === null && spec.qty) acc.map[key].qty = spec.qty;
     acc.map[key].lines = (acc.map[key].lines || 0) + 1;
@@ -6022,8 +6198,11 @@ function invGemApply(res){
   var rd = $iv('invRead');
   if (rd) rd.innerHTML = invReadHTML() + ((acc.hint && acc.hint !== fromCode) ? '<span class="ivtag">🏗️ ' + esc(acc.hint) + '</span>' : '');
   var name = String(res.model || '').replace(/^gemini-/, '');
+  var wfN = 0, wi;
+  for (wi = 0; wi < res.items.length; wi++) if (res.items[wi] && res.items[wi].wfix) wfN++;
   gemNote('inv', '🤖 <b>Gemini AI</b>(' + esc(name) + ')가 ' + res.items.length + '건을 읽었습니다'
     + ' · ' + (res.ms / 1000).toFixed(1) + '초'
+    + (wfN ? ' · <b>⚖ 중량 역산 보정 ' + wfN + '건</b>' : '')
     + (auto ? ' · <b>' + auto + '건 자동 체크</b>' : ' · 체크할 자재를 확인해 주세요'));
 }
 function gemInvRun(img){
@@ -6308,11 +6487,13 @@ window.PD = (function () {
     ['date', /(작성일|발송일|출하일|입고일|납품일|일자|날짜|date)/i],
     ['proj', /(공사명|공사|현장명|현장|project|site)/i],
     ['name', /(품명|품목|자재명|부재명|재질|material|name)/i],
+    ['prod', /^(제품번호|제품명|제품\s*no\.?|제품|lot|로트)$/i],
     ['code', /(발주코드|발주번호|품번|부재번호|code|pono)/i],
     ['spec', /(규격|사이즈|size|spec)/i],
     ['od', /(외경|직경|diameter|od)/i],
     ['thk', /(두께|thick|thickness)/i],
     ['length', /(길이|장길이|length)/i],
+    ['heat', /^(heat|heat\s*no\.?|히트번호)$/i],
     ['qty', /(수량|매수|본수|개수|qty|ea)/i],
     ['stock', /(잔량|재고량|remaining)/i],
     ['unitw', /(단중|unitweight)/i],
@@ -6405,6 +6586,15 @@ window.PD = (function () {
     var stock = num(g('stock'));
     var Lraw = num(g('length'));
     var weight = num(g('weight'));
+    /* v9.7 — 'KS-SM460B-TMC-1 8.00x1,650' 처럼 강종 코드가 섞인 규격 칸 — 안의 '두께x폭'을 따로 읽는다 */
+    if (!sp || sp.type !== 'plate' || sp.t === null || sp.w === null) {
+      var plx = plPlateFromLine(String(specRaw || '').replace(/\s+/g, ' '));
+      if (plx) {
+        sp = { raw: clean(specRaw), type: 'plate', pair: plx.t + '*' + plx.w, nums: [plx.t, plx.w, plx.l],
+               t: plx.t, w: plx.w, l: plx.l, lengthM: plx.l ? plx.l / 1000 : null, prefix: '' };
+        if (plx.weight && weight === null) weight = plx.weight;
+      }
+    }
     if (!sp && !(Lraw !== null && qty !== null)) return null;
     if (!sp && !qty && !stock) return null;
 
@@ -6428,6 +6618,12 @@ window.PD = (function () {
       h = sp.nums[0];
       w = sp.nums.length > 1 ? sp.nums[1] : sp.nums[0];
     }
+    /* v9.7 — 중량(kg)이 있으면 이론 중량과 대조해 잘못 읽은 두께를 바로잡는다 (중량 역산 보정 8T→18T) */
+    var wfix = null;
+    if (t !== null && w !== null && lmm !== null && weight !== null && weight > 0) {
+      var fxp = plWeightFix(t, w, lmm, weight, (qty === null ? 1 : qty));
+      if (fxp && fxp.fixed) { t = fxp.t; wfix = fxp; }
+    }
     var code = clean(g('code'));
     var note = clean(g('note'));
     if (!code && note) {
@@ -6439,8 +6635,8 @@ window.PD = (function () {
       name: clean(g('name')), code: code,
       spec: specRaw, specPair: sp ? sp.pair : '', specType: sp ? sp.type : '',
       t: t, w: w, h: h, l: lmm, lengthM: lengthM,
-      qty: (qty === null ? null : qty), stock: (stock === null ? null : stock), stockCol: (col.stock !== undefined),
-      weight: (weight === null ? null : weight),
+      qty: (qty === null ? ((weight !== null && t !== null && wfix) ? 1 : null) : qty), stock: (stock === null ? null : stock), stockCol: (col.stock !== undefined),
+      weight: (weight === null ? null : weight), wfix: wfix,
       note: note, status: clean(g('status')), proj: clean(g('proj')),
       doc: clean(g('doc')), date: clean(g('date')), loc: clean(g('loc'))
     };
@@ -6450,7 +6646,12 @@ window.PD = (function () {
   function itemsFromSheet(rows, sheetName) {
     var hd = findHeader(rows);
     var out = [];
-    if (!hd) return out;
+    if (!hd) {
+      /* v9.7 — 머리글이 없는 글줄(OCR로 뽑은 거래명세서 등)은 규격 모양으로 직접 찾는다 */
+      var fb = itemsFromTable(rows);
+      for (var q9 = 0; q9 < fb.length; q9++) fb[q9].sheet = sheetName;
+      return fb;
+    }
     var lenUnit = '';
     if (hd.col.length !== undefined) {
       var htxt = clean((rows[hd.at] || []) [hd.col.length]);
@@ -6484,6 +6685,18 @@ window.PD = (function () {
     }
     for (var r = 0; r < rows.length; r++) {
       var cells = rows[r] || [], spec = '', sp = null, qty = null, code = '', name = '';
+      /* v9.7 — 머리글 없는 글줄: 'KS-SM460B-TMC-1 8.00x1,650 10,750 1등급 2,507 ... YD-046-' 도 규격으로 읽는다 */
+      var plr = plPlateFromLine(cells.join(' '));
+      if (plr && plr.l !== null) {
+        out.push({
+          sheet: '', line: r + 1, no: '', name: '', code: plr.code || '',
+          spec: clean(cells.join(' ')).slice(0, 80), specPair: plr.t + '*' + plr.w, specType: 'plate',
+          t: plr.t, w: plr.w, l: plr.l, lengthM: plr.l / 1000,
+          qty: 1, stock: null, weight: (plr.weight === null ? null : plr.weight), wfix: (plr.wfix || null),
+          note: '', status: '', proj: '', doc: '', date: '', loc: ''
+        });
+        continue;
+      }
       for (var c = 0; c < cells.length; c++) {
         var cell = clean(cells[c]);
         if (!cell) continue;
@@ -6503,7 +6716,7 @@ window.PD = (function () {
         spec: spec, specPair: sp ? sp.pair : '', specType: sp ? sp.type : '',
         t: sp ? sp.t : null, w: sp ? sp.w : null, l: sp ? sp.l : null,
         lengthM: sp && sp.lengthM ? sp.lengthM : null,
-        qty: qty, stock: null, weight: null, note: '', status: '', proj: '', doc: '', date: '', loc: ''
+        qty: qty, stock: null, weight: null, wfix: null, note: '', status: '', proj: '', doc: '', date: '', loc: ''
       });
     }
     return out;
@@ -6520,8 +6733,14 @@ window.PD = (function () {
     else {
       var probe = lines.slice(0, 12).join('\n');
       var counts = { ',': (probe.match(/,/g) || []).length, ';': (probe.match(/;/g) || []).length };
+      /* v9.7 — '10,750' 같은 천 단위 쉼표가 많은 글을 CSV 로 오인하지 않는다:
+         모든 줄의 쉼표 수가 같고, 숫자 사이 천 단위 쉼표(\d,\d{3})가 섞여 있지 않을 때만 CSV 로 본다 */
+      var plines = lines.slice(0, 12).filter(function (x) { return x.trim(); });
+      var c0 = plines.length ? (plines[0].match(/,/g) || []).length : 0;
+      var sameComma = c0 > 0 && plines.every(function (x) { return (x.match(/,/g) || []).length === c0; });
+      var thouN = (probe.match(/\d,\d{3}(?!\d)/g) || []).length;
       if (counts[';'] > counts[',']) delim = ';';
-      else if (counts[','] >= 2) delim = ',';
+      else if (counts[','] >= 2 && sameComma && thouN < counts[',']) delim = ',';
     }
     for (var i = 0; i < lines.length; i++) {
       var ln = lines[i];
@@ -6548,6 +6767,7 @@ window.PD = (function () {
     return out;
   }
   function itemsFromText(text) {
+    text = plJoinWrappedSpec(String(text || ''));     /* v9.7 — 'KS-SM460B-TMC-1\n8.00x1,650' → 'TMC-18.00x1,650' */
     var rows = rowsFromText(text);
     if (!rows.length) return [];
     var flat = rows.filter(function (r) { return r.length; });
@@ -6689,7 +6909,7 @@ window.PD = (function () {
   var META_LABELS = [
     ['proj', /^(공사명|공사|현장명|현장|project)$/],
     ['no', /^(송장번호|전표번호|전표|송장|문서번호|관리번호)$/],
-    ['date', /^(발송일|작성일|출하일|입고일|납품일|일자|날짜)$/],
+    ['date', /^(발송일|작성일|출하일|출고일|입고일|납품일|일자|날짜)$/],
     ['party', /^(인수장소|인수처|납품장소|납품처|입고장소|수신처|거래처|반출장소)$/],
     ['contact', /^(인수담당|담당자|수령인|인수자)$/],
     ['driver', /^(운전기사명|기사명|운전기사|차주)$/],
@@ -6865,6 +7085,12 @@ window.PD = (function () {
       }
       var hd2 = findHeader(sh.rows || []);
       var htxt = hd2 ? (sh.rows[hd2.at] || []).join(' ') : '';
+      /* v9.7 — 머리글 위 제목 줄(예: '거래명세서')도 문서 성격 판단에 함께 쓴다 */
+      if (hd2 && hd2.at > 0) {
+        for (var t9 = 0; t9 < Math.min(hd2.at, 4); t9++) htxt += ' ' + (sh.rows[t9] || []).join(' ');
+      } else if (!hd2) {
+        for (var t8 = 0; t8 < Math.min(sh.rows.length, 4); t8++) htxt += ' ' + (sh.rows[t8] || []).join(' ');
+      }
       outSheets.push({ name: sh.name, role: 'detail', itemCount: its.length, meta: meta, hdr: htxt });
     }
 
@@ -6934,6 +7160,7 @@ window.PD = (function () {
 
   /* ---------- 텍스트 분석 (엑셀 복사·붙여넣기) ---------- */
   function analyzeText(text) {
+    text = plJoinWrappedSpec(String(text || ''));     /* v9.7 — 줄바꿈으로 갈라진 규격 앞자리 붙이기 */
     var rows = rowsFromText(text);
     if (!rows.length) return null;
     var its = itemsFromTable(rows);
@@ -7270,7 +7497,8 @@ function pdBuild() {
     '.pdci button{flex:0 0 auto;height:32px;padding:0 11px;border-radius:8px;border:1.5px solid #0b2b57;background:#0b2b57;color:#fff;font-size:11.5px;font-weight:900}',
     '.pdcorr .cfoot{display:flex;gap:6px;margin-top:8px}',
     '.pdcorr .cfoot button{flex:1;height:34px;border-radius:8px;border:1.5px solid #cdd6e0;background:#fff;color:#42536a;font-size:12px;font-weight:900}',
-    '.pdsel{margin-top:6px;font-size:11.5px;font-weight:900;color:#14713c;line-height:1.45;overflow-wrap:anywhere}'
+    '.pdsel{margin-top:6px;font-size:11.5px;font-weight:900;color:#14713c;line-height:1.45;overflow-wrap:anywhere}',
+    '.pdrow .wfix{display:inline-block;margin-left:4px;font-size:10.5px;font-weight:900;background:#fff1e2;color:#b45309;border:1px solid #f0c48a;border-radius:6px;padding:2px 5px;white-space:nowrap}'
   ].join('\n');
   document.head.appendChild(st);
 
@@ -7569,7 +7797,7 @@ function pdProjName(s) {
 function pdCandRows(item) {
   var t = item.t, w = item.w, l = item.l;
   if (t === null || t === undefined || w === null || w === undefined || l === null || l === undefined) return [];
-  var wantCode = item.code ? String(item.code).toUpperCase() : '';
+  var wantCode = item.code ? String(item.code).toUpperCase().replace(/-+$/, '') : '';
   var wantProj = pdProjName(item.proj || '');
   var out = [];
   for (var i = 0; i < ROWS.length; i++) {
@@ -7578,7 +7806,7 @@ function pdCandRows(item) {
     if (Number(r[F.W]) !== Number(w)) continue;
     if (Number(r[F.L]) !== Number(l)) continue;
     var sc = 0;
-    var code = String(r[F.CODE] || '').toUpperCase();
+    var code = String(r[F.CODE] || '').toUpperCase().replace(/-+$/, '');
     if (wantCode && code && (code === wantCode || code.indexOf(wantCode) >= 0 || wantCode.indexOf(code) >= 0)) sc += 4;
     if (wantProj && projOf(r) === wantProj) sc += 2;
     out.push({ i: i, sc: sc });
@@ -7968,6 +8196,9 @@ function pdRenderDoc() {
     '<span class="no">자료에 없음 ' + c.n + '건</span></div>';
   if (c.n) h += '<div class="pdm" style="margin-top:6px;color:#b91c1c">※ 자료에 없음 ' + c.n + '건 — 앱의 PLATE 입고리스트에 없는 규격입니다(사급·신규·규격 확인 필요). <b>🔎 직접 찾기</b>로 자재를 골라 반영할 수 있습니다.</div>';
   if (c.o) h += '<div class="pdm" style="margin-top:4px;color:#b45309">※ 초과·불일치 ' + c.o + '건 — 송장 수량보다 출하 가능한 자재가 적습니다. <b>🔎 직접 찾기</b>로 자재를 보태면 반영됩니다.</div>';
+  var fixN = 0;
+  for (var fw = 0; fw < PD_STATE.rows.length; fw++){ var wfx = PD_STATE.rows[fw].item.wfix; if (wfx && wfx.fixed) fixN++; }
+  if (fixN) h += '<div class="pdm" style="margin-top:6px;color:#b45309">⚖ <b>중량 역산 보정 ' + fixN + '건</b> — 규격 앞자리가 잘려 잘못 읽힌 두께를 중량(kg)으로 계산해 바로잡았습니다.</div>';
   h += '<div class="pdact">';
   if (kind === 'ship') {
     h += '<button type="button" class="go" data-pda="apply"' + (c.m ? '' : ' disabled') + '>🚚 매칭 ' + c.m + '건 일괄 출하 반영</button>';
@@ -7993,11 +8224,14 @@ function pdRenderDoc() {
     if (fl !== 'all' && row.status !== fl) continue;
     shown++;
     h += '<div class="pdrow">';
-    h += '<div class="l1"><span class="sp">' + esc(it.spec || it.specPair || ('T' + it.t + '×' + it.w)) + '</span>' +
-      (it.l ? '<span class="q">L' + it.l + '</span>' : '') +
+    var wfx2 = (it.wfix && it.wfix.fixed) ? it.wfix : null;
+    h += '<div class="l1"><span class="sp">' + esc(wfx2 ? (it.t + 'T × ' + it.w + ' × ' + it.l) : (it.spec || it.specPair || ('T' + it.t + '×' + it.w))) + '</span>' +
+      (wfx2 ? '<span class="wfix">⚖ 중량 역산 보정 ' + esc(wfx2.from) + 'T→' + esc(wfx2.to) + 'T</span>' : '') +
+      (!wfx2 && it.l ? '<span class="q">L' + it.l + '</span>' : '') +
       (it.qty ? '<span class="q">' + pdInt(it.qty) + '매</span>' : '') +
       '<span class="bg ' + b.cls + '">' + b.txt + '</span></div>';
-    h += '<div class="l2">' + esc(pdRowInfo(row)) + (it.note ? ' · ' + esc(it.note) : '') + '</div>';
+    h += '<div class="l2">' + esc(pdRowInfo(row)) + (it.note ? ' · ' + esc(it.note) : '')
+      + (wfx2 ? ' · 원문 규격 ' + esc(it.spec || '') + ' · ' + pdInt(wfx2.weight) + 'kg' : '') + '</div>';
     var _mk = pdMemoKeyOf(row, doc), _mm = _mk ? memoRaw(_mk) : null;
     var canFix = (row.status === 'none' || row.status === 'over');
     h += '<div class="l3">' +
