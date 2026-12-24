@@ -3346,8 +3346,25 @@ body.v9-mode #banner-msg {
     const gMsg  = qp.get('msg')  || emb.msg  || '';
     if (gFrom || gTo || gMsg) {
       const b = document.getElementById('gift-banner');
+      b.textContent = '';
       b.style.display = 'block';
-      b.innerHTML = `${ICO('gift')} <b>특별 선물 에디션</b> ${gTo ? `— <b>To. ${gTo}</b>` : ''} ${gFrom ? `(From. <b>${gFrom}</b>)` : ''}<br>${gMsg}`;
+      // [SEC 2026-12-24] URL 파라미터(from/to/msg)를 innerHTML 로 넣지 않고 textContent 로만 렌더링 (DOM XSS 차단)
+      // ICO() 는 이 스크립트 뒤쪽(라인 8801)에서 const 로 선언돼 여기서는 TDZ 참조 오류가 나므로 고정 SVG 마크업을 직접 사용(상수라 안전)
+      const addIcon = () => { const w = document.createElement('span'); w.innerHTML = '<svg class="ic"><use href="#i-gift"/></svg>'; return w; };
+      b.appendChild(addIcon());
+      b.appendChild(document.createTextNode(' '));
+      const ttl = document.createElement('b'); ttl.textContent = '특별 선물 에디션'; b.appendChild(ttl);
+      if (gTo) {
+        b.appendChild(document.createTextNode(' — '));
+        const toEl = document.createElement('b'); toEl.textContent = 'To. ' + gTo; b.appendChild(toEl);
+      }
+      if (gFrom) {
+        b.appendChild(document.createTextNode(' (From. '));
+        const fromEl = document.createElement('b'); fromEl.textContent = gFrom; b.appendChild(fromEl);
+        b.appendChild(document.createTextNode(')'));
+      }
+      b.appendChild(document.createElement('br'));
+      b.appendChild(document.createTextNode(gMsg));
     }
   } catch (_) {}
 
@@ -3361,10 +3378,14 @@ body.v9-mode #banner-msg {
       to: (document.getElementById('gift-to').value || '소중한 분').trim(),
       msg: (document.getElementById('gift-msg').value || '멋진 3D 기동전투 게임 선물합니다!').trim()
     };
+    // [SEC 2026-12-24] gift-meta JSON 에서 스크립트 종료 태그 탈출·JS 구분자 깨짐 방지(안전한 JSON 임베드)
+    const metaJson = JSON.stringify(meta)
+      .replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
+      .replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
     let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
     html = html.replace(
       /<script id="gift-meta" type="application\/json">[\s\S]*?<\/script>/,
-      `<script id="gift-meta" type="application/json">${JSON.stringify(meta)}<\/script>`
+      () => `<script id="gift-meta" type="application/json">${metaJson}<\/script>`
     );
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const a = document.createElement('a');
