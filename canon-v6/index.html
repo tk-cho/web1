@@ -3086,7 +3086,7 @@ body.v9-mode #banner-msg {
   <!-- 플로팅 타이틀 헤더 (좌상단) — 뒤의 3D 전장을 가리지 않는다 -->
   <div id="start-head" class="start-head">
     <div class="sh-top">
-      <div class="v9-brand">PROJECT CANON <b id="v143-version">V14.3</b></div>
+      <div class="v9-brand">PROJECT CANON <b id="v143-version">V14.4</b></div>
       <div class="v9-lang" id="v9-lang-title" role="group" aria-label="Language">
         <button type="button" data-lang="ko" onclick="window._v9Lang('ko')">KO</button>
         <button type="button" data-lang="en" onclick="window._v9Lang('en')">EN</button>
@@ -6310,6 +6310,7 @@ body.v9-mode #banner-msg {
   coax.position.set(0.26, -0.02, -0.62); gunPivot.add(coax);
 
   const barrelGrp = new THREE.Group(); gunPivot.add(barrelGrp);
+  barrelGrp.name = 'player-barrel';   // V14.4: 6/6 열광 글로우 위치
   const sleeve = barrelCyl(0.145, 2.5, 14, pDark, 0.16);      // 열차폐 슬리브
   sleeve.position.set(0, 0, -1.35); barrelGrp.add(sleeve);
   const mainBarrel = barrelCyl(0.098, 5.0, 16, matGunMetal, 0.135);
@@ -6331,6 +6332,7 @@ body.v9-mode #banner-msg {
   mrs.position.set(0, 0.15, -4.86); barrelGrp.add(mrs);
 
   const muzzleTip = new THREE.Object3D(); muzzleTip.position.set(0, 0, -5.46); barrelGrp.add(muzzleTip); // V12.2: 반동 동기화
+  muzzleTip.name = 'player-muzzle';   // V14.4: 연출 브리지용
   const muzzleLight = new THREE.PointLight(0xffb14a, 0, 52, 2); muzzleTip.add(muzzleLight);
   // V10.5 다듬기: 총구 화염을 납작한 다각형 판 대신 부드러운 가산 발광으로 (옆에서 봐도 각진 판이 보이지 않게)
   const muzzleCone = new THREE.Mesh(new THREE.ConeGeometry(0.62, 1.9, 12), new THREE.MeshBasicMaterial({ color: 0xffd08a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
@@ -17876,6 +17878,9 @@ body.v9-mode #banner-msg {
     comms,
     spawnDamageTag,
     showBanner,
+    // V14.4 실전형 연출 브리지 (v144 모듈이 사용)
+    emitSmoke, emitSpark, emitDarkSmoke, emitSandDust,
+    spawnMuzzleFlash, spawnMainGunBlast, tacticalTag,
   };
 
   v9Boot();
@@ -22482,7 +22487,7 @@ body.v142 #v9-end .v9-mini-row { display: none !important; }
   ];
 
   const DIV = {
-    version: 'V14.3-squad6',
+    version: 'V14.4-squad6',
     enabled: !CLASSIC,
     classic: CLASSIC,
     maxAllies: MAX_ALLIES,
@@ -22641,7 +22646,7 @@ body.v142 #v9-end .v9-mini-row { display: none !important; }
   // V14.3: 좌상단 버전 배지 — 분대 모드는 V14.3, 클래식 선택 시 V14.3 · 클래식
   function updateVersionBadge() {
     const el = document.getElementById('v143-version');
-    if (el) el.textContent = DIV.enabled ? 'V14.3' : T('V14.3 · 클래식', 'V14.3 · Classic');
+    if (el) el.textContent = DIV.enabled ? 'V14.4' : T('V14.4 · 클래식', 'V14.4 · Classic');
   }
   // V14.3: 타이틀 모드 필(분대 6대 / 클래식 V13.6) 선택 표시
   function updateModePill() {
@@ -22848,8 +22853,8 @@ body.v142 #v9-end .v9-mini-row { display: none !important; }
     DIV.lastCaptureAt = performance.now();
     DIV.lastKillAt = DIV.lastCaptureAt;
 
-    // 연출: 파란 포획 링 + 미세 히트스톱(45ms) + 카메라 흔들림 + 연쇄 폭발
-    spawnCaptureRing(x, z);
+    // V14.4: 파란 파동 링(spawnCaptureRing) 제거 — 실전형 IFF 전환·연기·섬광·무전 비프는 v144 모듈(tryAbsorb 후처리)이 담당
+    // 미세 히트스톱(45ms) + 카메라 흔들림 + 연쇄 폭발은 유지
     try {
       const v133 = window.__V133;
       if (v133 && v133.triggerHitstop) { v133.hitstopCooldown = 0; v133.triggerHitstop(0.045); DIV.hitstopCount++; DIV.lastHitstopAt = performance.now(); }
@@ -23416,7 +23421,7 @@ body.v9-play #v143-aim-toggle { display: inline-flex; }
   function EN() { try { const b = B(); return !!(b && b.getLang && b.getLang() === 'en'); } catch (_) { return false; } }
   function T(ko, en) { return EN() ? en : ko; }
 
-  const V143 = { version: 'V14.3', manualAimDefault: true, _aimKey: '' };
+  const V143 = { version: 'V14.4', manualAimDefault: true, _aimKey: '' };
   window.__V143 = V143;
 
   function updateAimBtn(force) {
@@ -23480,6 +23485,1026 @@ body.v9-play #v143-aim-toggle { display: inline-flex; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { updateAimBtn(true); requestAnimationFrame(tick); });
   else { updateAimBtn(true); requestAnimationFrame(tick); }
+})();
+</script>
+<style id="v144-css">
+/* ===================== PROJECT CANON V14.4 — 실전형 타격감 · IFF 합류 · 분대 결과 카드 CSS ===================== */
+
+/* ① 합류 완료 콜아웃 — 전투 중 중앙(34%), 1.5초 */
+#v144-callout {
+  position: fixed; left: 50%; top: 34%; z-index: 28;
+  transform: translate(-50%, -50%) scale(0.92);
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 6px 16px 7px; border-radius: 11px; pointer-events: none;
+  background: rgba(6, 22, 38, 0.86); border: 1.5px solid rgba(56, 189, 248, 0.85);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.42), 0 8px 22px rgba(0, 0, 0, 0.5);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.12s ease, transform 0.12s ease, visibility 0s linear 0.12s;
+  font-family: system-ui, -apple-system, 'Malgun Gothic', sans-serif; text-align: center; white-space: nowrap;
+}
+#v144-callout.on { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); transition: opacity 0.1s ease, transform 0.1s ease; }
+#v144-callout b { font-size: 17px; font-weight: 900; letter-spacing: 0.6px; color: #e0f2fe; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9); }
+#v144-callout small { font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px; color: #7dd3fc; }
+@media (max-width: 380px) { #v144-callout b { font-size: 15px; } }
+
+/* ③ 도전 목표 배지 — 타이틀 헤더 아래 + 인게임 중앙 */
+#v144-challenge-badge {
+  display: none; align-items: center; gap: 5px; align-self: flex-start; margin-top: 1px;
+  padding: 3px 10px; border-radius: 999px;
+  background: rgba(6, 30, 50, 0.88); border: 1px solid rgba(56, 189, 248, 0.85); color: #e0f2fe;
+  font: 900 10.5px/1.15 system-ui, -apple-system, 'Malgun Gothic', sans-serif; letter-spacing: 0.2px;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.35); white-space: nowrap; pointer-events: none;
+}
+#v144-challenge-badge.on { display: inline-flex; }
+#v144-hud-target {
+  position: fixed; left: 50%; top: calc(150px + env(safe-area-inset-top, 0px)); transform: translateX(-50%);
+  z-index: 26; display: none; align-items: center; gap: 5px; pointer-events: none;
+  padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+  background: rgba(6, 22, 38, 0.84); border: 1px solid rgba(251, 191, 36, 0.8); color: #fde68a;
+  font: 900 10.5px/1.1 system-ui, -apple-system, 'Malgun Gothic', sans-serif; letter-spacing: 0.2px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+body.v9-play #v144-hud-target.on { display: inline-flex; }
+
+/* ③ 판 종료 「내 분대 결과 카드」 + 도전장 링크 1탭 복사 */
+#v144-card {
+  margin: 2px 0 8px; padding: 7px 8px 8px; border-radius: 12px; text-align: left;
+  background: linear-gradient(180deg, rgba(8, 30, 50, 0.95), rgba(5, 16, 30, 0.96));
+  border: 1.5px solid rgba(56, 189, 248, 0.65);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+  font-family: system-ui, -apple-system, 'Malgun Gothic', sans-serif;
+}
+#v144-card .v144-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+#v144-card .v144-card-ttl { font-size: 11.5px; font-weight: 900; letter-spacing: 0.6px; color: #7dd3fc; }
+#v144-card .v144-card-stage { font-size: 10px; font-weight: 900; color: #fde68a; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(251, 191, 36, 0.55); background: rgba(66, 40, 6, 0.6); white-space: nowrap; }
+#v144-card .v144-card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+#v144-card .v144-cell { min-width: 0; padding: 4px 2px 5px; border-radius: 8px; text-align: center; background: rgba(10, 24, 40, 0.9); border: 1px solid rgba(56, 189, 248, 0.26); }
+#v144-card .v144-cell i { display: block; font-style: normal; font-size: 8.5px; font-weight: 800; letter-spacing: 0.5px; color: #8fb8d8; }
+#v144-card .v144-cell b { display: block; font-size: 14px; font-weight: 900; line-height: 1.15; color: #fde68a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#v144-card .v144-card-best { margin-top: 4px; font-size: 9.5px; font-weight: 800; color: #7f9ab0; text-align: center; }
+#v144-card .v144-card-target { margin-top: 5px; padding: 4px 8px; border-radius: 8px; text-align: center; font-size: 10.5px; font-weight: 900; letter-spacing: 0.2px; border: 1px solid rgba(56, 189, 248, 0.6); background: rgba(8, 34, 56, 0.85); color: #bae6fd; }
+#v144-card .v144-card-target.hit { border-color: rgba(52, 211, 153, 0.8); color: #a7f3d0; background: rgba(6, 60, 46, 0.6); }
+#v144-card .v144-card-target.miss { border-color: rgba(248, 113, 113, 0.65); color: #fecaca; background: rgba(60, 12, 18, 0.55); }
+#v144-card .v144-share-row { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+#v144-link { width: 100%; box-sizing: border-box; padding: 5px 8px; border-radius: 7px; border: 1px solid rgba(125, 150, 170, 0.5); background: rgba(4, 12, 22, 0.92); color: #bae6fd; font: 700 9.5px/1.25 ui-monospace, Menlo, Consolas, monospace; }
+#v144-share { width: 100%; min-height: 42px; padding: 8px 10px; border-radius: 9px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; border: 1.5px solid rgba(125, 211, 252, 0.85); background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); color: #fff; font: 900 14px/1 system-ui, -apple-system, 'Malgun Gothic', sans-serif; letter-spacing: 0.5px; box-shadow: 0 5px 16px rgba(14, 165, 233, 0.42); }
+#v144-share:active { transform: scale(0.975); }
+#v144-share.copied { border-color: #86efac; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); }
+
+/* 복사 완료 토스트 */
+#v144-toast {
+  position: fixed; left: 50%; bottom: 20%; transform: translate(-50%, 8px); z-index: 72;
+  padding: 8px 16px; border-radius: 999px;
+  background: rgba(8, 40, 66, 0.95); border: 1px solid rgba(56, 189, 248, 0.85); color: #e0f2fe;
+  font: 900 12px/1 system-ui, -apple-system, 'Malgun Gothic', sans-serif; letter-spacing: 0.2px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5); opacity: 0; pointer-events: none;
+  transition: opacity 0.14s ease, transform 0.14s ease; white-space: nowrap; max-width: 92vw;
+}
+#v144-toast.on { opacity: 1; transform: translate(-50%, 0); }
+</style>
+<script id="v144-module">
+// ===================== PROJECT CANON V14.4 — 실전형 전차 타격감 (소리·화음 없음) =====================
+// ① 노획 → 아군 합류 IFF 전환: 포탑 연기·짧은 섬광 + 적(빨강) → 아군(파랑) IFF 태그 플립("아군 합류" / "JOINED")
+//    + 짧은 군용 무전 확인 비프 + "합류 완료!" / "UNIT JOINED!" 콜아웃. (화음·진공 무음·파동 링 없음)
+// ② 6/6 만편성 화력·타격감: 포신 열광·반동 강화, 황동 탄피 배출, 미세 카메라 킥, 금속 도탄 스파크, 지면 먼지
+// ③ 판 종료 「내 분대 결과 카드」 + ?stage=<stage>&challenge=<score>&seed=<seed> 도전장 링크 1탭 복사
+//    + ?challenge=<score>&seed=<seed> 로드 시 「도전 목표: <score>점」 배지 · 시드 고정(첫 3대 HP 결정적)
+(function () {
+  'use strict';
+  if (typeof THREE === 'undefined') return;
+  if (!window.__V13Bridge || !window.__V14_DIV) return;
+
+  function B() { return window.__V13Bridge || null; }
+  function ST() { const b = B(); return b ? b.state : null; }
+  function DIV() { return window.__V14_DIV || null; }
+  function EN() { try { const b = B(); return !!(b && b.getLang && b.getLang() === 'en'); } catch (_) { return false; } }
+  function T(ko, en) { return EN() ? en : ko; }
+  function fmt(n) { try { return (+n || 0).toLocaleString(EN() ? 'en-US' : 'ko-KR'); } catch (_) { return String(n); } }
+
+  const V144 = window.__V144 = {
+    version: 'V14.4',
+    enabled: true,
+    fullThreshold: 6,
+    runSeed: null,
+    challenge: null,
+    lastSeedApply: null,
+    playerHeat: 0,
+    stats: {
+      iffFlips: 0, callouts: 0, radioBeeps: 0, smokePuffs: 0, flashes: 0,
+      casings: 0, casingBursts: 0, barrelHeatPeak: 0, playerHeatPeak: 0,
+      cameraKicks: 0, ricochetSparks: 0, dustKicks: 0, allyShake: 0, allyShotsSeen: 0,
+      shareCopies: 0, challengeLoads: 0
+    },
+    lastFlip: null, lastCallout: null, lastShare: null, lastRicochet: null, lastKick: null,
+    flips: [], casings: [], glows: []
+  };
+
+  // ---------------------------------------------------------------- URL ?challenge=<score>&seed=<seed>
+  let _qs = null;
+  try { _qs = new URLSearchParams(location.search || ''); } catch (_) { _qs = null; }
+  (function parseChallenge() {
+    try {
+      if (!_qs) return;
+      const rawC = _qs.get('challenge');
+      const rawS = _qs.get('seed');
+      if (rawC == null || rawC === '') return;
+      const c = parseInt(rawC, 10);
+      if (!isFinite(c) || c <= 0) return;
+      const s = parseInt(rawS, 10);
+      const seed = (isFinite(s) && s > 0) ? s : (1000 + (c % 9000));
+      V144.challenge = { active: true, target: c, seed: seed, source: 'url', applied: null };
+      V144.runSeed = seed;
+      V144.stats.challengeLoads = 1;
+    } catch (_) { V144.challenge = null; }
+  })();
+
+  // ============================================================================ ① IFF 전환 태그
+  const _iffTexCache = new Map();
+  function makeIffTexture(text, hex, kind) {
+    const key = text + '|' + hex + '|' + kind;
+    let tex = _iffTexCache.get(key);
+    if (tex) return tex;
+    const W = 384, H = 112;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, W, H);
+    const col = '#' + (hex >>> 0).toString(16).padStart(6, '0');
+    // 짙은 판(가독성)
+    ctx.fillStyle = 'rgba(4, 12, 22, 0.72)';
+    ctx.fillRect(36, 4, W - 72, H - 8);
+    ctx.strokeStyle = col; ctx.lineWidth = 3;
+    ctx.strokeRect(36, 4, W - 72, H - 8);
+    const cx = W / 2, cy = 24;
+    ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 5;
+    if (kind === 'enemy') {
+      // 적 = 아래로 향한 이중 셰브런(▼)
+      ctx.beginPath(); ctx.moveTo(cx - 15, cy - 8); ctx.lineTo(cx, cy + 8); ctx.lineTo(cx + 15, cy - 8); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - 15, cy + 8); ctx.lineTo(cx, cy + 24); ctx.lineTo(cx + 15, cy + 8); ctx.stroke();
+    } else {
+      // 아군 = 위로 향한 이중 셰브런(∧)
+      ctx.beginPath(); ctx.moveTo(cx - 17, cy + 12); ctx.lineTo(cx, cy - 8); ctx.lineTo(cx + 17, cy + 12); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - 11, cy + 14); ctx.lineTo(cx, cy + 2); ctx.lineTo(cx + 11, cy + 14); ctx.stroke();
+    }
+    ctx.fillStyle = col;
+    ctx.font = '900 32px "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, cx, 76);
+    ctx.shadowBlur = 0;
+    tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true;
+    _iffTexCache.set(key, tex);
+    return tex;
+  }
+
+  function spawnIffFlip(x, y, z) {
+    const bb = B(); if (!bb || !bb.scene) return null;
+    try {
+      const grp = new THREE.Group(); grp.name = 'v144-iff-flip'; grp.position.set(x, y + 4.9, z);
+      const redTex = makeIffTexture(T('적', 'ENEMY'), 0xff6b6b, 'enemy');
+      const blueTex = makeIffTexture(T('아군 합류', 'JOINED'), 0x38bdf8, 'ally');
+      function mkSprite(tex) {
+        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false, fog: false, toneMapped: false });
+        const s = new THREE.Sprite(mat);
+        s.scale.set(4.4, 1.28, 1);
+        return s;
+      }
+      const red = mkSprite(redTex); red.visible = true; red.renderOrder = 30;
+      const blue = mkSprite(blueTex); blue.visible = false; blue.renderOrder = 31;
+      grp.add(red); grp.add(blue);
+      bb.scene.add(grp);
+      const f = { grp: grp, red: red, blue: blue, t: 0, dur: 2.4, flipAt: 0.30, blueShown: false,
+        phases: ['red'], y0: y + 4.9, x: +x.toFixed(1), z: +z.toFixed(1) };
+      V144.flips.push(f);
+      return f;
+    } catch (_) { return null; }
+  }
+
+  function updateFlips(adt) {
+    for (let i = V144.flips.length - 1; i >= 0; i--) {
+      const f = V144.flips[i];
+      f.t += adt;   // 프레임 dt(≤0.05s) 누적 — 저프레임 기기에서도 IFF 플립을 눈으로 따라갈 수 있게
+      const k = f.t;
+      if (k >= f.dur) {
+        try { if (f.grp.parent) f.grp.parent.remove(f.grp); } catch (_) {}
+        try { f.red.material.dispose(); f.blue.material.dispose(); } catch (_) {}
+        V144.flips.splice(i, 1);
+        continue;
+      }
+      const baseX = 4.4, baseY = 1.28;
+      if (k < 0.14) {
+        // 1) 적(빨강) 표시
+        f.red.visible = true; f.blue.visible = false;
+        f.red.scale.set(baseX, baseY, 1);
+        f.red.material.opacity = 1;
+      } else if (k < f.flipAt) {
+        // 2) 빨강 태그가 옆으로 접히며 사라짐 (플립)
+        const p = (k - 0.14) / (f.flipAt - 0.14);
+        f.red.visible = true;
+        f.red.scale.set(Math.max(0.02, baseX * Math.abs(Math.cos(p * Math.PI / 2))), baseY, 1);
+        f.red.material.opacity = 1 - 0.25 * p;
+      } else {
+        // 3) 파랑(아군 합류 / JOINED) 태그가 펼쳐지며 등장 → 상승 → 페이드아웃
+        if (!f.blueShown) {
+          f.blueShown = true; f.phases.push('blue');
+          if (V144.lastFlip && V144.lastFlip.flipRef === f) { V144.lastFlip.blueAt = Date.now(); V144.lastFlip.phases = f.phases; }
+          f.red.visible = false;
+        }
+        const p = Math.min(1, (k - f.flipAt) / 0.16);
+        const e = 1 - Math.pow(1 - p, 3);
+        f.blue.visible = true;
+        f.blue.scale.set(Math.max(0.02, baseX * e * (0.96 + 0.10 * Math.sin(Math.min(1, (k - f.flipAt) / 0.5) * Math.PI))),
+          baseY * (0.9 + 0.25 * e), 1);
+        f.blue.material.opacity = k > 1.75 ? Math.max(0, 1 - (k - 1.75) / (f.dur - 1.75)) : 1;
+      }
+      f.grp.position.y = f.y0 + (k > f.flipAt ? Math.min(0.9, (k - f.flipAt) * 0.55) : 0);
+    }
+  }
+
+  // 짧은 섬광 + 포탑 연기 퍼프 + 지면 먼지
+  function spawnJoinFx(x, y, z) {
+    const bb = B(); if (!bb) return;
+    const gy = (bb.terrainHeight ? bb.terrainHeight(x, z) : y) || 0;
+    if (bb.emitSpark) {
+      try {
+        bb.emitSpark(x, gy + 2.3, z, 0, 0, 0, 0xdff2ff, 2.4, 3.2, 0.16, 0.95, 0, 0);
+        bb.emitSpark(x, gy + 2.2, z, 0, 0, 0, 0x7dd3fc, 1.4, 2.2, 0.22, 0.8, 0, 0);
+        for (let i = 0; i < 12; i++) {
+          const a = Math.random() * 6.283;
+          bb.emitSpark(x, gy + 2.1, z, Math.cos(a) * (4 + Math.random() * 8), 2 + Math.random() * 7, Math.sin(a) * (4 + Math.random() * 8),
+            i % 2 ? 0xbfe8ff : 0xffd58a, 0.34, 0.12, 0.25 + Math.random() * 0.25, 0.9, -14, 0.4);
+        }
+        V144.stats.flashes++;
+      } catch (_) {}
+    }
+    if (bb.emitDarkSmoke) {
+      try {
+        for (let i = 0; i < 7; i++) {
+          const a = Math.random() * 6.283, rr = Math.random() * 0.9;
+          bb.emitDarkSmoke(x + Math.cos(a) * rr, gy + 1.5 + Math.random() * 0.8, z + Math.sin(a) * rr,
+            Math.cos(a) * (0.6 + Math.random() * 0.9), 1.8 + Math.random() * 1.6, Math.sin(a) * (0.6 + Math.random() * 0.9),
+            0.65, 2.6, 0.85 + Math.random() * 0.55, 0.34, 0.5, 1.5, 1.6, i % 3 === 0 ? 0xd9d4cf : 0xffffff);
+        }
+        V144.stats.smokePuffs += 7;
+      } catch (_) {}
+    }
+    if (bb.emitSandDust) {
+      try {
+        for (let i = 0; i < 5; i++) {
+          const a = (i / 5) * 6.283 + Math.random() * 0.4;
+          bb.emitSandDust(x + Math.cos(a) * 1.1, gy + 0.3, z + Math.sin(a) * 1.1,
+            Math.cos(a) * (5 + Math.random() * 3), 0.5 + Math.random() * 0.7, Math.sin(a) * (5 + Math.random() * 3),
+            0.9, 3.2, 0.9 + Math.random() * 0.4, 0.26, -0.2, 2.2, 1.8);
+        }
+      } catch (_) {}
+    }
+  }
+
+  // ---------------------------------------------------------------- 합류 완료 콜아웃 (DOM)
+  function ensureCalloutDom() {
+    let el = document.getElementById('v144-callout');
+    if (el) return el;
+    el = document.createElement('div'); el.id = 'v144-callout';
+    el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+    const b = document.createElement('b'); b.id = 'v144-callout-main';
+    const s = document.createElement('small'); s.id = 'v144-callout-sub';
+    el.appendChild(b); el.appendChild(s);
+    document.body.appendChild(el);
+    return el;
+  }
+  let _calloutUntil = 0;
+  function showCallout(main, sub) {
+    try {
+      const el = ensureCalloutDom();
+      const b = document.getElementById('v144-callout-main'); if (b) b.textContent = main;
+      const s = document.getElementById('v144-callout-sub'); if (s) s.textContent = sub || '';
+      el.classList.add('on');
+      V144.stats.callouts++;
+      V144.lastCallout = { main: main, sub: sub || '', at: Date.now() };
+      _calloutUntil = V144._clock + 1.5;   // 애니메이션 시계 기준 1.5초 (저프레임에서도 화면에 남는다)
+    } catch (_) {}
+  }
+
+  // ---------------------------------------------------------------- 짧은 군용 무전 확인 비프 (화음 아님 · 2단 로저 비프)
+  function playJoinBeep() {
+    try {
+      const bb = B(); const a = bb && bb.audio; if (!a) return false;
+      try { if (typeof a.init === 'function') a.init(); } catch (_) {}
+      const ctx = a.ctx; if (!ctx) return false;
+      const bus = a.sfxBus || ctx.destination;
+      const now = ctx.currentTime + 0.01;
+      // (1) PTT 클릭 — 짧은 노이즈 버스트
+      if (a.noiseBuf) {
+        const src = ctx.createBufferSource(); src.buffer = a.noiseBuf; src.playbackRate.value = 2.0;
+        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2300; bp.Q.value = 1.4;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.20, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+        src.connect(bp); bp.connect(g); g.connect(bus);
+        src.start(now); src.stop(now + 0.05);
+      }
+      // (2) 로저 비프 — 1500 → 1980Hz 두 음(0.16초) 확인음
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(1500, now + 0.035);
+      o.frequency.setValueAtTime(1980, now + 0.035 + 0.07);
+      g.gain.setValueAtTime(0.0001, now + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.20, now + 0.042);
+      g.gain.setValueAtTime(0.20, now + 0.035 + 0.062);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.035 + 0.16);
+      o.connect(g); g.connect(bus);
+      o.start(now + 0.03); o.stop(now + 0.035 + 0.18);
+      V144.stats.radioBeeps++;
+      return true;
+    } catch (_) { return false; }
+  }
+
+  // ---------------------------------------------------------------- ① 노획 → 합류 훅 (tryAbsorb 후처리)
+  function onCaptureHook(u, r) {
+    try {
+      const ally = r && r.ally;
+      const p = ally && ally.root ? ally.root.position : null;
+      if (!p) return;
+      const x = p.x, y = p.y || 0, z = p.z;
+      const total = r.total | 0;
+      spawnIffFlip(x, y, z);
+      spawnJoinFx(x, y, z);
+      showCallout(T('합류 완료!', 'UNIT JOINED!'), T('내 분대 ' + total + '/6', 'SQUAD ' + total + '/6'));
+      playJoinBeep();
+      V144.stats.iffFlips++;
+      const fObj = V144.flips.length ? V144.flips[V144.flips.length - 1] : null;
+      V144.lastFlip = { at: Date.now(), x: +x.toFixed(1), z: +z.toFixed(1), total: total, full: total >= 6,
+        redLabel: T('적', 'ENEMY'), blueLabel: T('아군 합류', 'JOINED'),
+        phases: fObj ? fObj.phases : ['red'], blueAt: 0, flipRef: fObj }; 
+    } catch (_) {}
+  }
+
+  function wrapAbsorb() {
+    const abs = window.__V14_ABSORB;
+    if (!abs || abs._v144Wrapped) return;
+    const orig = abs.tryAbsorb;
+    abs.tryAbsorb = function (u) {
+      const r = orig.apply(this, arguments);
+      try { if (r && r.absorbed && r.ally) onCaptureHook(u, r); } catch (_) {}
+      return r;
+    };
+    abs._v144Wrapped = true;
+  }
+
+  // ============================================================================ ② 6/6 만편성 화력·타격감
+  const seenPr = new WeakSet();
+  const trackedPr = new Map();
+  const brassGeo = new THREE.CylinderGeometry(0.032, 0.04, 0.26, 6);
+  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd8b04a, metalness: 0.88, roughness: 0.32, emissive: 0x2a1d06, emissiveIntensity: 0.5 });
+  const glowGeo = new THREE.CylinderGeometry(0.19, 0.24, 4.6, 10, 1, true);
+  const glowGeoPlayer = new THREE.CylinderGeometry(0.16, 0.2, 5.2, 10, 1, true);
+  let playerGlow = null;
+
+  function isFullSquad() {
+    const d = DIV(); if (!d || !d.enabled) return false;
+    return (d.totalDivision ? d.totalDivision() : 1) >= 6;
+  }
+  function isGold() { const d = DIV(); return !!(d && d.goldBuff && d.goldBuff()); }
+
+  function ensureBarrelGlow(ally) {
+    if (!ally || !ally.gunGrp) return null;
+    if (ally._v144Glow) return ally._v144Glow;
+    try {
+      const mat = new THREE.MeshBasicMaterial({ color: 0xff7a1e, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, side: THREE.DoubleSide });
+      const m = new THREE.Mesh(glowGeo, mat);
+      m.rotation.x = Math.PI / 2; m.position.set(0, 0.44, -4.0); m.visible = false; m.name = 'v144-barrel-glow';
+      ally.gunGrp.add(m);
+      ally._v144Glow = m; ally._v144Heat = 0;
+      if (V144.glows.indexOf(ally) < 0) V144.glows.push(ally);
+      return m;
+    } catch (_) { return null; }
+  }
+  function ensurePlayerGlow() {
+    if (playerGlow) return playerGlow;
+    try {
+      const bb = B(); const br = bb.playerRoot ? bb.playerRoot.getObjectByName('player-barrel') : null;
+      if (!br) return null;
+      const mat = new THREE.MeshBasicMaterial({ color: 0xff7a1e, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, side: THREE.DoubleSide });
+      const m = new THREE.Mesh(glowGeoPlayer, mat);
+      m.rotation.x = Math.PI / 2; m.position.set(0, 0, -2.8); m.visible = false; m.name = 'v144-player-barrel-glow';
+      br.add(m); playerGlow = m;
+      return m;
+    } catch (_) { return null; }
+  }
+
+  function spawnCasing(pos, right, up, inten) {
+    const bb = B(); if (!bb || !bb.scene) return false;
+    if (V144.casings.length >= 48) return false;
+    try {
+      const m = new THREE.Mesh(brassGeo, brassMat);
+      m.position.copy(pos);
+      const sp = (2.6 + Math.random() * 2.2) * (0.85 + 0.35 * inten);
+      const vel = new THREE.Vector3(
+        right.x * sp + (Math.random() - 0.5) * 1.4,
+        (1.4 + Math.random() * 1.9) * (0.85 + 0.3 * inten),
+        right.z * sp + (Math.random() - 0.5) * 1.4
+      );
+      m.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
+      bb.scene.add(m);
+      V144.casings.push({ mesh: m, vel: vel, spin: new THREE.Vector3((Math.random() - 0.5) * 30, (Math.random() - 0.5) * 24, (Math.random() - 0.5) * 30), life: 0.9 + Math.random() * 0.35 });
+      V144.stats.casings++;
+      return true;
+    } catch (_) { return false; }
+  }
+  function ejectCasingFromAlly(ally, inten) {
+    try {
+      if (!ally || !ally.turretGrp) return;
+      const wp = new THREE.Vector3(); ally.turretGrp.getWorldPosition(wp);
+      const wq = new THREE.Quaternion(); ally.turretGrp.getWorldQuaternion(wq);
+      const right = new THREE.Vector3(1, 0, 0).applyQuaternion(wq);
+      const up = new THREE.Vector3(0, 1, 0).applyQuaternion(wq);
+      const n = 1 + (Math.random() < 0.55 * inten ? 1 : 0) + (inten >= 0.95 && Math.random() < 0.5 ? 1 : 0);
+      for (let i = 0; i < n; i++) {
+        const pos = new THREE.Vector3(wp.x + right.x * 1.15, wp.y + 0.55 + Math.random() * 0.2, wp.z + right.z * 1.15);
+        spawnCasing(pos, right, up, inten);
+      }
+      V144.stats.casingBursts++;
+    } catch (_) {}
+  }
+  function ejectCasingFromPlayer(inten) {
+    try {
+      const bb = B(); const st = ST(); if (!bb || !bb.playerRoot || !st) return;
+      const yaw = st.hullYaw || 0;
+      const right = new THREE.Vector3(-Math.cos(yaw), 0, Math.sin(yaw));
+      const up = new THREE.Vector3(0, 1, 0);
+      const p = bb.playerRoot.position;
+      const n = 1 + (inten >= 0.95 && Math.random() < 0.6 ? 1 : 0);
+      for (let i = 0; i < n; i++) {
+        const pos = new THREE.Vector3(p.x + right.x * 1.1, p.y + 2.5, p.z + right.z * 1.1);
+        spawnCasing(pos, right, up, inten);
+      }
+      V144.stats.casingBursts++;
+    } catch (_) {}
+  }
+  function updateCasings(dt) {
+    const bb = B();
+    for (let i = V144.casings.length - 1; i >= 0; i--) {
+      const c = V144.casings[i];
+      c.life -= dt;
+      c.vel.y -= 16 * dt;
+      c.mesh.position.addScaledVector(c.vel, dt);
+      c.mesh.rotation.x += c.spin.x * dt; c.mesh.rotation.y += c.spin.y * dt; c.mesh.rotation.z += c.spin.z * dt;
+      let dead = c.life <= 0;
+      if (!dead && bb && bb.terrainHeight) {
+        const gy = bb.terrainHeight(c.mesh.position.x, c.mesh.position.z) + 0.08;
+        if (c.mesh.position.y <= gy) {
+          c.mesh.position.y = gy; c.vel.y *= -0.25; c.vel.x *= 0.4; c.vel.z *= 0.4; c.spin.multiplyScalar(0.4);
+        }
+      }
+      if (dead) { try { bb.scene.remove(c.mesh); } catch (_) {} V144.casings.splice(i, 1); }
+    }
+  }
+  function updateGlow(dt) {
+    const cool = dt * 1.15;
+    const t = performance.now() * 0.03;
+    for (let i = 0; i < V144.glows.length; i++) {
+      const al = V144.glows[i];
+      if (!al || !al._v144Glow) continue;
+      al._v144Heat = Math.max(0, (al._v144Heat || 0) - cool);
+      const g = al._v144Glow;
+      if (al._v144Heat > 0.02) {
+        g.visible = true;
+        g.material.opacity = Math.min(0.95, al._v144Heat * 0.85) * (0.8 + 0.2 * Math.sin(t + i));
+        g.material.color.setHex(al._v144Heat > 0.7 ? 0xffa64a : 0xff6a16);
+        if (al._v144Heat > V144.stats.barrelHeatPeak) V144.stats.barrelHeatPeak = +al._v144Heat.toFixed(2);
+      } else if (g.visible) { g.visible = false; g.material.opacity = 0; }
+    }
+    if (playerGlow) {
+      V144.playerHeat = Math.max(0, (V144.playerHeat || 0) - cool);
+      if (V144.playerHeat > 0.02) {
+        playerGlow.visible = true;
+        playerGlow.material.opacity = Math.min(0.95, V144.playerHeat * 0.8) * (0.8 + 0.2 * Math.sin(t));
+      } else if (playerGlow.visible) { playerGlow.visible = false; playerGlow.material.opacity = 0; }
+      if (V144.playerHeat > V144.stats.playerHeatPeak) V144.stats.playerHeatPeak = +V144.playerHeat.toFixed(2);
+    }
+  }
+  function dustKickAt(x, z, k) {
+    const bb = B(); if (!bb || !bb.emitSandDust) return;
+    try {
+      const gy = bb.terrainHeight ? bb.terrainHeight(x, z) : 0;
+      for (let i = 0; i < 3; i++) {
+        const a = Math.random() * 6.283;
+        bb.emitSandDust(x + Math.cos(a) * 1.5, gy + 0.24, z + Math.sin(a) * 1.5,
+          Math.cos(a) * (4.5 + Math.random() * 3.5) * (k || 1), 0.5 + Math.random() * 0.8, Math.sin(a) * (4.5 + Math.random() * 3.5) * (k || 1),
+          0.55, 2.8, 0.8 + Math.random() * 0.45, 0.26, -0.2, 2.2, 1.8);
+      }
+      V144.stats.dustKicks++;
+    } catch (_) {}
+  }
+
+  // 발사 주체 아군 찾기 — 포탄은 muzzle(아군 중심에서 ~7m 앞)에서 생성되어 프레임마다 전진하므로,
+  // 탄의 진행선을 뒤로 연장해 그 직선 위에 있고 뒤쪽에 있는 아군을 고른다 (프레임 dt 와 무관).
+  function findShooterAlly(mp, vel) {
+    const bb = B(); if (!bb) return null;
+    const list = bb.allies || [];
+    let vx = vel ? vel.x : 0, vz = vel ? vel.z : -1;
+    const len = Math.hypot(vx, vz) || 1; vx /= len; vz /= len;
+    let best = null, bestScore = 1e9;
+    for (let i = 0; i < list.length; i++) {
+      const a = list[i]; if (!a || a.state !== 'active' || !a.root) continue;
+      const rx = a.root.position.x - mp.x, rz = a.root.position.z - mp.z;
+      const along = rx * vx + rz * vz;          // 음수 = 탄 진행선 뒤쪽
+      const perp = Math.abs(rx * vz - rz * vx);  // 진행선까지 수직 거리
+      if (along > -3 || along < -48 || perp > 4.0) continue;
+      const score = perp + Math.abs(along + 13) * 0.05;
+      if (score < bestScore) { bestScore = score; best = a; }
+    }
+    if (best) return best;
+    // 폴백: 가까운 아군 (최대 26m)
+    let bd = 1e9; let near = null;
+    for (let i = 0; i < list.length; i++) {
+      const a = list[i]; if (!a || a.state !== 'active' || !a.root) continue;
+      const d = Math.hypot(a.root.position.x - mp.x, a.root.position.z - mp.z);
+      if (d < bd) { bd = d; near = a; }
+    }
+    return bd <= 26 ? near : null;
+  }
+  function onFullAllyShot(pr, inten) {
+    const bb = B(); const st = ST();
+    const mp = pr.mesh ? pr.mesh.position : null; if (!mp) return;
+    V144.stats.allyShotsSeen++;
+    const al = findShooterAlly(mp, pr.vel);
+    if (!al) return;
+    al.recoil = Math.max(al.recoil || 0, 0.95 + 0.35 * inten);
+    ensureBarrelGlow(al);
+    al._v144Heat = Math.min(1.25, (al._v144Heat || 0) + 0.45 * inten);
+    ejectCasingFromAlly(al, inten);
+    dustKickAt(al.root.position.x, al.root.position.z, 1.0);
+    try {
+      if (st && bb.playerRoot) {
+        const d = Math.hypot(bb.playerRoot.position.x - al.root.position.x, bb.playerRoot.position.z - al.root.position.z);
+        if (d < 50) { st.screenShake = Math.max(st.screenShake || 0, 0.10 + 0.06 * inten); V144.stats.allyShake++; }
+      }
+    } catch (_) {}
+  }
+
+  function onFullPlayerShot(pr, inten) {
+    const bb = B(); const st = ST(); if (!st) return;
+    st.recoil = Math.max(st.recoil || 0, 1.02 + 0.18 * inten);
+    try { if (window.__v13FireKick) window.__v13FireKick(3.1 + 0.7 * inten); } catch (_) {}
+    st.screenShake = Math.max(st.screenShake || 0, 0.42 + 0.08 * inten);
+    V144.stats.cameraKicks++;
+    V144.lastKick = { at: Date.now(), screenShake: +(st.screenShake || 0).toFixed(2), recoil: +(st.recoil || 0).toFixed(2) };
+    ensurePlayerGlow();
+    V144.playerHeat = Math.min(1.25, (V144.playerHeat || 0) + 0.55 * inten);
+    ejectCasingFromPlayer(inten);
+    try { const pp = bb.playerRoot.position; dustKickAt(pp.x, pp.z, 1.2); } catch (_) {}
+  }
+
+  // 아군 포탄 소멸 = 명중/착탄 — 적 근처면 금속 도탄 스파크
+  function onAllyShellGone(pr) {
+    const bb = B(); if (!bb) return;
+    const mp = pr.mesh ? pr.mesh.position : null; if (!mp) return;
+    const es = bb.enemies || []; let hit = null;
+    for (let i = 0; i < es.length; i++) {
+      const e = es[i]; if (!e || e.state !== 'active' || !e.root) continue;
+      const dx = e.root.position.x - mp.x, dz = e.root.position.z - mp.z, dy = (e.root.position.y + 1.5) - mp.y;
+      if (Math.abs(dx) < 6 && Math.abs(dz) < 6 && Math.abs(dy) < 4.5) { hit = e; break; }
+    }
+    if (!hit) return;
+    try {
+      bb.emitSpark(mp.x, mp.y, mp.z, 0, 0, 0, 0xfff3d6, 1.15, 1.5, 0.07, 0.95, 0, 0);
+      for (let k = 0; k < 10; k++) {
+        bb.emitSpark(mp.x, mp.y, mp.z, (Math.random() - 0.5) * 24, Math.random() * 12 + 2, (Math.random() - 0.5) * 24,
+          k % 3 === 0 ? 0xfff6d8 : (k % 3 === 1 ? 0xffc66a : 0xff8a2a), 0.34, 0.12, 0.2 + Math.random() * 0.26, 0.95, -16, 0.4);
+      }
+      if (bb.emitDarkSmoke) bb.emitDarkSmoke(mp.x, mp.y, mp.z, (Math.random() - 0.5) * 1.5, 0.8, (Math.random() - 0.5) * 1.5, 0.5, 1.8, 0.5, 0.24, -0.3, 2.0, 1.6);
+    } catch (_) {}
+    V144.stats.ricochetSparks++;
+    V144.lastRicochet = { at: Date.now(), enemy: hit.name, x: +mp.x.toFixed(1), y: +mp.y.toFixed(1), z: +mp.z.toFixed(1), sparks: 10 };
+  }
+
+  function scanProjectiles() {
+    const bb = B(); const st = ST(); const d = DIV();
+    if (!bb || !st || !d) return;
+    const full = isFullSquad();
+    const inten = full ? (isGold() ? 1 : 0.55) : 0;
+    const prs = bb.projectiles || [];
+    const cur = new Set();
+    for (let i = 0; i < prs.length; i++) {
+      const pr = prs[i]; if (!pr || !pr.mesh) continue;
+      cur.add(pr);
+      if (!seenPr.has(pr)) {
+        seenPr.add(pr);
+        if (full && pr.fromAlly && !pr.isMissile) {
+          try {
+            if (pr.byPlayer) onFullPlayerShot(pr, inten);
+            else if (pr._v14DivAlly) onFullAllyShot(pr, inten);
+          } catch (_) {}
+        }
+      }
+      if (pr.fromAlly && !pr.isMissile) trackedPr.set(pr, true);
+    }
+    if (trackedPr.size) {
+      const done = [];
+      trackedPr.forEach(function (_v, pr) { if (!cur.has(pr)) done.push(pr); });
+      for (let i = 0; i < done.length; i++) {
+        trackedPr.delete(done[i]);
+        if (full) { try { onAllyShellGone(done[i]); } catch (_) {} }
+      }
+    }
+  }
+
+  function clearFx() {
+    for (let i = V144.flips.length - 1; i >= 0; i--) {
+      try {
+        const f = V144.flips[i];
+        if (f.grp.parent) f.grp.parent.remove(f.grp);
+        f.red.material.dispose(); f.blue.material.dispose();
+      } catch (_) {}
+    }
+    V144.flips.length = 0;
+    const bb = B();
+    for (let i = V144.casings.length - 1; i >= 0; i--) {
+      try { if (bb && bb.scene) bb.scene.remove(V144.casings[i].mesh); } catch (_) {}
+    }
+    V144.casings.length = 0;
+    for (let i = 0; i < V144.glows.length; i++) {
+      const al = V144.glows[i];
+      if (al && al._v144Glow) { al._v144Glow.visible = false; al._v144Glow.material.opacity = 0; }
+      if (al) al._v144Heat = 0;
+    }
+    V144.playerHeat = 0;
+    if (playerGlow) { playerGlow.visible = false; playerGlow.material.opacity = 0; }
+    trackedPr.clear();
+    _cardKey = '';
+  }
+
+  // ============================================================================ ③ 결과 카드 · 도전장 링크 · 시드
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function applyChallengeSeed() {
+    const ch = V144.challenge; if (!ch || !ch.active) return;
+    const bb = B(); const d = DIV(); if (!bb || !d) return;
+    const seed = ch.seed >>> 0;
+    const rnd = mulberry32(seed);
+    const off = Math.floor(rnd() * 5) * 4;      // 0·4·8·12·16 — 시드마다 첫 3대 HP 고정
+    const base = [190, 200, 210];
+    const list = d.firstEnemies || [];
+    const out = [];
+    list.forEach(function (fe, idx) {
+      const hp = base[idx % 3] + off;
+      fe.hp = hp;
+      try {
+        const u = (bb.enemies || []).find(function (e) {
+          return e && e.state === 'active' && e._v142EasyFront && Math.hypot(e.root.position.x - fe.x, e.root.position.z - fe.z) < 4;
+        });
+        if (u) { u.hp = hp; u.maxHp = hp; u._v144SeededHp = hp; }
+      } catch (_) {}
+      out.push(hp);
+    });
+    ch.applied = { seed: ch.seed, offset: off, firstHp: out };
+    V144.lastSeedApply = ch.applied;
+  }
+
+  function currentRunSeed() {
+    if (V144.challenge && V144.challenge.active) return V144.challenge.seed;
+    return V144.runSeed || 0;
+  }
+  function stageKey() { try { return (window.__V135 && window.__V135.stage === 'city') ? 'city' : 'mountain'; } catch (_) { return 'mountain'; } }
+  function stageLabel() { return stageKey() === 'city' ? T('폐허 시가전', 'Ruined City') : T('들판', 'Field'); }
+  function buildChallengeUrl() {
+    const st = ST();
+    const score = st ? (st.score | 0) : 0;
+    return location.origin + location.pathname + '?stage=' + stageKey() + '&challenge=' + score + '&seed=' + currentRunSeed();
+  }
+
+  let _cardKey = '';
+  function ensureEndCard() {
+    let card = document.getElementById('v144-card');
+    if (card) return card;
+    const box = document.getElementById('v142-end');
+    if (!box) return null;
+    card = document.createElement('div'); card.id = 'v144-card';
+    const head = document.createElement('div'); head.className = 'v144-card-head';
+    const ttl = document.createElement('span'); ttl.className = 'v144-card-ttl'; ttl.textContent = T('내 분대 결과', 'MY SQUAD RESULT');
+    const stg = document.createElement('span'); stg.className = 'v144-card-stage'; stg.id = 'v144-c-stage'; stg.textContent = stageLabel();
+    head.appendChild(ttl); head.appendChild(stg); card.appendChild(head);
+
+    const grid = document.createElement('div'); grid.className = 'v144-card-grid';
+    const defs = [
+      ['v144-c-squad', '분대', 'SQUAD'],
+      ['v144-c-kills', '격파', 'KILLS'],
+      ['v144-c-score', '점수', 'SCORE'],
+      ['v144-c-seed', '시드', 'SEED']
+    ];
+    for (let i = 0; i < defs.length; i++) {
+      const def = defs[i];
+      const cell = document.createElement('div'); cell.className = 'v144-cell';
+      const lab = document.createElement('i'); lab.textContent = T(def[1], def[2]);
+      const val = document.createElement('b'); val.id = def[0]; val.textContent = '-';
+      cell.appendChild(lab); cell.appendChild(val); grid.appendChild(cell);
+    }
+    card.appendChild(grid);
+
+    const tgt = document.createElement('div'); tgt.id = 'v144-c-target'; tgt.className = 'v144-card-target'; tgt.style.display = 'none';
+    card.appendChild(tgt);
+
+    const best = document.createElement('div'); best.id = 'v144-card-best'; best.className = 'v144-card-best'; best.textContent = '';
+    card.appendChild(best);
+
+    const row = document.createElement('div'); row.className = 'v144-share-row';
+    const inp = document.createElement('input'); inp.id = 'v144-link'; inp.className = 'v144-link'; inp.type = 'text'; inp.readOnly = true;
+    inp.setAttribute('aria-label', T('도전장 링크', 'Challenge link'));
+    inp.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); try { inp.select(); } catch (_) {} });
+    const btn = document.createElement('button'); btn.id = 'v144-share'; btn.type = 'button'; btn.className = 'v144-share-btn';
+    btn.textContent = T('도전장 링크 복사', 'Share Challenge');
+    btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); copyChallengeLink(); });
+    row.appendChild(inp); row.appendChild(btn); card.appendChild(row);
+
+    // V14.3 통계 한 줄(중복)은 숨김 — 결과 카드가 전장·분대·격파·점수·시드·최고 기록을 모두 보여준다
+    const oldStats = document.getElementById('v142-end-stats');
+    if (oldStats) oldStats.style.display = 'none';
+    box.insertBefore(card, box.firstChild);
+    return card;
+  }
+
+  function updateEndCard() {
+    const box = document.getElementById('v142-end');
+    if (!box) return;
+    const card = ensureEndCard(); if (!card) return;
+    const d = DIV(); const st = ST(); if (!d || !st) return;
+    const info = d.endInfo || { peak: d.peakTotal || 1, kills: st.kills | 0 };
+    const peak = Math.max(1, info.peak | 0);
+    const kills = info.kills != null ? (info.kills | 0) : (st.kills | 0);
+    const score = st.score | 0;
+    const seed = currentRunSeed();
+    const ch = (V144.challenge && V144.challenge.active) ? V144.challenge : null;
+    const key = [peak, kills, score, seed, stageKey(), ch ? ch.target : 0, EN() ? 1 : 0].join('|');
+    if (key === _cardKey) return;
+    _cardKey = key;
+    function setTxt(id, txt) { const e = document.getElementById(id); if (e) e.textContent = txt; }
+    setTxt('v144-c-stage', stageLabel());
+    setTxt('v144-c-squad', peak + '/6');
+    setTxt('v144-c-kills', fmt(kills));
+    setTxt('v144-c-score', fmt(score));
+    setTxt('v144-c-seed', String(seed));
+    const ttl = card.querySelector('.v144-card-ttl'); if (ttl) ttl.textContent = T('내 분대 결과', 'MY SQUAD RESULT');
+    const labs = card.querySelectorAll('.v144-cell i');
+    const L = [T('분대', 'SQUAD'), T('격파', 'KILLS'), T('점수', 'SCORE'), T('시드', 'SEED')];
+    for (let i = 0; i < labs.length && i < L.length; i++) labs[i].textContent = L[i];
+    const btn = document.getElementById('v144-share');
+    if (btn && !btn.classList.contains('copied')) btn.textContent = T('도전장 링크 복사', 'Share Challenge');
+    const inp = document.getElementById('v144-link'); if (inp) inp.value = buildChallengeUrl();
+    const best = document.getElementById('v144-card-best');
+    if (best) best.textContent = T('최고 기록: 분대 ' + Math.max(1, d.record.bestSquad | 0) + '/6 · 격파 ' + (d.record.bestKills | 0),
+      'BEST: squad ' + Math.max(1, d.record.bestSquad | 0) + '/6 · ' + (d.record.bestKills | 0) + ' kills');
+    const tgt = document.getElementById('v144-c-target');
+    if (tgt) {
+      if (ch) {
+        tgt.style.display = '';
+        const hit = score >= ch.target;
+        tgt.className = 'v144-card-target ' + (hit ? 'hit' : 'miss');
+        tgt.textContent = EN()
+          ? ('Target: ' + fmt(ch.target) + (hit ? ' — CLEARED!' : ' — not yet') + ' · SEED ' + seed)
+          : ('도전 목표: ' + fmt(ch.target) + '점 — ' + (hit ? '달성!' : '미달') + ' · SEED ' + seed);
+      } else { tgt.style.display = 'none'; tgt.textContent = ''; }
+    }
+  }
+
+  function showToast(text) {
+    let el = document.getElementById('v144-toast');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'v144-toast';
+      el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = text; el.classList.add('on');
+    if (V144._toastT) clearTimeout(V144._toastT);
+    V144._toastT = setTimeout(function () { try { el.classList.remove('on'); } catch (_) {} }, 1900);
+  }
+
+  function copyChallengeLink() {
+    const url = buildChallengeUrl();
+    const inp = document.getElementById('v144-link'); if (inp) inp.value = url;
+    let finished = false;
+    function done(copied, method) {
+      if (finished) return; finished = true;
+      V144.stats.shareCopies++;
+      V144.lastShare = { url: url, copied: !!copied, method: method || '', at: Date.now() };
+      const msg = copied ? T('도전장 링크 복사됨!', 'Challenge link copied!') : T('링크를 길게 눌러 복사하세요', 'Select the link to copy');
+      showToast(msg);
+      try { if (window.__V134 && window.__V134.toast) window.__V134.toast(msg, 'gold', 1500); } catch (_) {}
+      const btn = document.getElementById('v144-share');
+      if (btn && copied) {
+        btn.classList.add('copied'); btn.textContent = T('복사 완료!', 'COPIED!');
+        setTimeout(function () {
+          try { btn.classList.remove('copied'); btn.textContent = T('도전장 링크 복사', 'Share Challenge'); } catch (_) {}
+        }, 1700);
+      }
+    }
+    function fallback() {
+      let ok = false;
+      try {
+        let ta = inp;
+        if (!ta) {
+          ta = document.createElement('textarea'); ta.value = url;
+          ta.style.position = 'fixed'; ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+        } else if (ta.value !== url) ta.value = url;
+        try { ta.focus(); ta.select(); } catch (_) {}
+        try { ta.setSelectionRange(0, url.length); } catch (_) {}
+        ok = !!(document.execCommand && document.execCommand('copy'));
+        if (ta.id !== 'v144-link' && ta.parentNode) ta.parentNode.removeChild(ta);
+      } catch (_) { ok = false; }
+      done(ok, ok ? 'execCommand' : 'manual');
+    }
+    let pending = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        pending = true;
+        navigator.clipboard.writeText(url).then(function () { done(true, 'clipboard'); }, function () { fallback(); });
+      }
+    } catch (_) { pending = false; }
+    if (!pending) fallback();
+  }
+
+  // ---------------------------------------------------------------- 도전 목표 배지 (타이틀 + 인게임)
+  function ensureBadgeDom() {
+    if (!document.getElementById('v144-challenge-badge')) {
+      const head = document.getElementById('start-head');
+      if (head) {
+        const el = document.createElement('div'); el.id = 'v144-challenge-badge';
+        el.setAttribute('role', 'status');
+        head.appendChild(el);
+      }
+    }
+    if (!document.getElementById('v144-hud-target')) {
+      const el = document.createElement('div'); el.id = 'v144-hud-target';
+      document.body.appendChild(el);
+    }
+  }
+  let _badgeTxt = '';
+  function updateBadges() {
+    const ch = V144.challenge;
+    const title = document.getElementById('v144-challenge-badge');
+    const hud = document.getElementById('v144-hud-target');
+    if (!ch || !ch.active) {
+      if (title) title.classList.remove('on');
+      if (hud) hud.classList.remove('on');
+      return;
+    }
+    const txt = EN() ? ('Target: ' + fmt(ch.target) + ' · SEED ' + ch.seed) : ('도전 목표: ' + fmt(ch.target) + '점 · SEED ' + ch.seed);
+    if (txt !== _badgeTxt) {
+      _badgeTxt = txt;
+      if (title) title.textContent = txt;
+      if (hud) hud.textContent = txt;
+    }
+    if (title) title.classList.add('on');
+    if (hud) hud.classList.add('on');
+  }
+
+  // ---------------------------------------------------------------- 판 시작 시 훅 (시드 고정 · 새 시드)
+  function onRunBuilt() {
+    const d = DIV(); if (!d || !d.enabled) return;
+    if (V144.challenge && V144.challenge.active) {
+      V144.runSeed = V144.challenge.seed;
+      applyChallengeSeed();
+    } else {
+      V144.runSeed = 1000 + Math.floor(Math.random() * 9000);
+    }
+    _cardKey = '';
+  }
+
+  function wrapHooks() {
+    const d = window.__V14_DIV;
+    if (d && !d._v144Wrapped) {
+      const origOnBuild = d.onBuildForces;
+      if (typeof origOnBuild === 'function') {
+        d.onBuildForces = function () {
+          const r = origOnBuild.apply(this, arguments);
+          try { onRunBuilt(); } catch (_) {}
+          return r;
+        };
+      }
+      const origReset = d.reset;
+      if (typeof origReset === 'function') {
+        d.reset = function () {
+          const r = origReset.apply(this, arguments);
+          try { clearFx(); } catch (_) {}
+          return r;
+        };
+      }
+      d._v144Wrapped = true;
+    }
+    wrapAbsorb();
+  }
+
+  // ---------------------------------------------------------------- 상태 조회 (QA / 검증용)
+  V144.buildChallengeUrl = buildChallengeUrl;
+  V144.state = function () {
+    const bb = B(); const st = ST(); const d = DIV();
+    const total = (d && d.totalDivision) ? d.totalDivision() : 0;
+    function rect(el) {
+      if (!el) return null;
+      const r = el.getBoundingClientRect(); const cs = getComputedStyle(el);
+      return { shown: cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0,
+        x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height),
+        bottom: Math.round(r.bottom), right: Math.round(r.right) };
+    }
+    let flipsInScene = 0;
+    try { if (bb && bb.scene) bb.scene.traverse(function (o) { if (o && o.name === 'v144-iff-flip') flipsInScene++; }); } catch (_) {}
+    const glows = [];
+    for (let i = 0; i < V144.glows.length; i++) {
+      const al = V144.glows[i];
+      if (al && al._v144Glow) glows.push({ heat: +((al._v144Heat || 0).toFixed(2)), visible: !!al._v144Glow.visible, opacity: +(+al._v144Glow.material.opacity).toFixed(2) });
+    }
+    const cardEl = document.getElementById('v144-card');
+    const targetEl = document.getElementById('v144-c-target');
+    const callEl = document.getElementById('v144-callout');
+    const toastEl = document.getElementById('v144-toast');
+    const badgeEl = document.getElementById('v144-challenge-badge');
+    const hudEl = document.getElementById('v144-hud-target');
+    const lf = V144.lastFlip ? {
+      at: V144.lastFlip.at, x: V144.lastFlip.x, z: V144.lastFlip.z, total: V144.lastFlip.total, full: V144.lastFlip.full,
+      redLabel: V144.lastFlip.redLabel, blueLabel: V144.lastFlip.blueLabel, phases: (V144.lastFlip.phases || []).slice(), blueAt: V144.lastFlip.blueAt
+    } : null;
+    return {
+      version: V144.version,
+      challenge: V144.challenge ? { active: !!V144.challenge.active, target: V144.challenge.target, seed: V144.challenge.seed,
+        applied: V144.challenge.applied ? JSON.parse(JSON.stringify(V144.challenge.applied)) : null } : null,
+      runSeed: V144.runSeed,
+      stats: JSON.parse(JSON.stringify(V144.stats)),
+      total: total, full: total >= 6, goldBuff: !!(d && d.goldBuff && d.goldBuff()),
+      live: {
+        flips: V144.flips.length, flipsInScene: flipsInScene, casings: V144.casings.length, glows: glows,
+        playerGlow: playerGlow ? { visible: !!playerGlow.visible, opacity: +(+playerGlow.material.opacity).toFixed(2) } : null,
+        playerHeat: +(V144.playerHeat || 0).toFixed(2)
+      },
+      lastFlip: lf, lastCallout: V144.lastCallout, lastShare: V144.lastShare, lastRicochet: V144.lastRicochet, lastKick: V144.lastKick,
+      endCard: cardEl ? {
+        shown: rect(cardEl).shown, rect: rect(cardEl),
+        stage: (document.getElementById('v144-c-stage') || {}).textContent || null,
+        squad: (document.getElementById('v144-c-squad') || {}).textContent || null,
+        kills: (document.getElementById('v144-c-kills') || {}).textContent || null,
+        score: (document.getElementById('v144-c-score') || {}).textContent || null,
+        seed: (document.getElementById('v144-c-seed') || {}).textContent || null,
+        target: (targetEl || {}).textContent || null,
+        targetShown: !!(targetEl && getComputedStyle(targetEl).display !== 'none'),
+        link: (document.getElementById('v144-link') || {}).value || null,
+        btn: rect(document.getElementById('v144-share')), linkRect: rect(document.getElementById('v144-link')),
+        text: (cardEl.textContent || '').replace(/\s+/g, ' ').trim(),
+        best: (document.getElementById('v144-card-best') || {}).textContent || null
+      } : null,
+      badge: badgeEl ? { text: badgeEl.textContent, shown: !!rect(badgeEl) && rect(badgeEl).shown && badgeEl.classList.contains('on') } : null,
+      hudTarget: hudEl ? { text: hudEl.textContent, on: hudEl.classList.contains('on'), shown: !!rect(hudEl) && rect(hudEl).shown } : null,
+      calloutEl: callEl ? {
+        main: (document.getElementById('v144-callout-main') || {}).textContent || null,
+        sub: (document.getElementById('v144-callout-sub') || {}).textContent || null,
+        on: callEl.classList.contains('on'),
+        opacity: +getComputedStyle(callEl).opacity
+      } : null,
+      toastEl: toastEl ? { text: toastEl.textContent, on: toastEl.classList.contains('on') } : null,
+      stage: window.__V135 ? window.__V135.stage : null,
+      enemiesEasyFront: (bb && bb.enemies ? bb.enemies.filter(function (e) { return e && e.state === 'active' && e._v142EasyFront; }).map(function (e) { return { name: e.name, hp: Math.round(e.hp), maxHp: Math.round(e.maxHp), seeded: e._v144SeededHp || null }; }) : null)
+    };
+  };
+
+  // ---------------------------------------------------------------- 메인 tick
+  let lastT = performance.now();
+  let _uiAcc = 0;
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min(0.08, Math.max(0.001, (now - lastT) / 1000));
+    lastT = now;
+    try {
+      const bb = B(); const st = ST(); const d = DIV();
+      if (!bb || !st || !d) return;
+      const adt = Math.min(0.05, dt);
+      V144._clock = (V144._clock || 0) + adt;
+      updateFlips(adt);
+      updateCasings(dt);
+      updateGlow(dt);
+      if (st.running) scanProjectiles(); else trackedPr.clear();
+      const callEl = document.getElementById('v144-callout');
+      if (callEl && callEl.classList.contains('on') && V144._clock > _calloutUntil) callEl.classList.remove('on');
+      const endEl = document.getElementById('v9-end');
+      const endShown = !!(endEl && getComputedStyle(endEl).display !== 'none');
+      if (endShown && d.enabled && !d.classic) updateEndCard(); else _cardKey = '';
+      ensureBadgeDom();
+      _uiAcc += dt;
+      if (_uiAcc >= 0.45) { _uiAcc = 0; updateBadges(); }
+    } catch (_) {}
+  }
+
+  wrapHooks();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { try { ensureBadgeDom(); updateBadges(); } catch (_) {} requestAnimationFrame(tick); });
+  } else {
+    try { ensureBadgeDom(); updateBadges(); } catch (_) {}
+    requestAnimationFrame(tick);
+  }
 })();
 </script>
 </body>
