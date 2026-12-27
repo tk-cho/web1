@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="icon" href="data:,"><!-- V10.5: favicon 요청 404 제거 (콘솔 오류 0) -->
-<title>PROJECT CANON V13.6 — K2 Tank Commander · Responsive 3D Combat</title>
+<title>PROJECT CANON V14.5 — K2 Tank Commander · Responsive 3D Combat</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -3086,7 +3086,7 @@ body.v9-mode #banner-msg {
   <!-- 플로팅 타이틀 헤더 (좌상단) — 뒤의 3D 전장을 가리지 않는다 -->
   <div id="start-head" class="start-head">
     <div class="sh-top">
-      <div class="v9-brand">PROJECT CANON <b id="v143-version">V14.4</b></div>
+      <div class="v9-brand">PROJECT CANON <b id="v143-version">V14.5</b></div>
       <div class="v9-lang" id="v9-lang-title" role="group" aria-label="Language">
         <button type="button" data-lang="ko" onclick="window._v9Lang('ko')">KO</button>
         <button type="button" data-lang="en" onclick="window._v9Lang('en')">EN</button>
@@ -15291,8 +15291,8 @@ body.v9-mode #banner-msg {
     document.documentElement.setAttribute('lang', CANON_LANG);
     // V10.5: 글로벌 포털 심사 대응 — 브라우저 탭 제목도 언어에 맞춰 바꾼다
     document.title = isEN()
-      ? 'PROJECT CANON V13.6 — 3D Tank Combat'
-      : 'PROJECT CANON V13.6 — K2 흑표 실전 3D 전차전';
+      ? 'PROJECT CANON V14.5 — 3D Tank Combat'
+      : 'PROJECT CANON V14.5 — K2 흑표 실전 3D 전차전';
     document.body.classList.toggle('lang-en', isEN());
     const ctl = document.getElementById('hud-controls');
     if (ctl) {
@@ -22487,7 +22487,7 @@ body.v142 #v9-end .v9-mini-row { display: none !important; }
   ];
 
   const DIV = {
-    version: 'V14.4-squad6',
+    version: 'V14.5-squad6',
     enabled: !CLASSIC,
     classic: CLASSIC,
     maxAllies: MAX_ALLIES,
@@ -22646,7 +22646,7 @@ body.v142 #v9-end .v9-mini-row { display: none !important; }
   // V14.3: 좌상단 버전 배지 — 분대 모드는 V14.3, 클래식 선택 시 V14.3 · 클래식
   function updateVersionBadge() {
     const el = document.getElementById('v143-version');
-    if (el) el.textContent = DIV.enabled ? 'V14.4' : T('V14.4 · 클래식', 'V14.4 · Classic');
+    if (el) el.textContent = DIV.enabled ? 'V14.5' : T('V14.5 · 클래식', 'V14.5 · Classic');
   }
   // V14.3: 타이틀 모드 필(분대 6대 / 클래식 V13.6) 선택 표시
   function updateModePill() {
@@ -23421,7 +23421,7 @@ body.v9-play #v143-aim-toggle { display: inline-flex; }
   function EN() { try { const b = B(); return !!(b && b.getLang && b.getLang() === 'en'); } catch (_) { return false; } }
   function T(ko, en) { return EN() ? en : ko; }
 
-  const V143 = { version: 'V14.4', manualAimDefault: true, _aimKey: '' };
+  const V143 = { version: 'V14.5', manualAimDefault: true, _aimKey: '' };
   window.__V143 = V143;
 
   function updateAimBtn(force) {
@@ -24505,6 +24505,831 @@ body.v9-play #v144-hud-target.on { display: inline-flex; }
     try { ensureBadgeDom(); updateBadges(); } catch (_) {}
     requestAnimationFrame(tick);
   }
+})();
+</script>
+<style id="v145-css">
+/* ===================== PROJECT CANON V14.5 — PC 통합 패치 + 모바일 HUD 정리 CSS ===================== */
+
+/* ---------- PC 하단 1줄 키바 (데스크톱 ≥900px · 비터치 · 분대 모드 · 전투 중에만) ---------- */
+#v145-keybar {
+  position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%); z-index: 27;
+  display: none; padding: 5px 14px; border-radius: 999px; text-align: center;
+  background: rgba(6, 12, 22, 0.80); border: 1px solid rgba(125, 211, 252, 0.34);
+  color: #dbeafe; font: 800 10.5px/1.15 system-ui, -apple-system, 'Malgun Gothic', sans-serif;
+  letter-spacing: 0.15px; white-space: nowrap; max-width: calc(100vw - 28px);
+  overflow: hidden; text-overflow: ellipsis;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42); pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+body.v9-play.v145-pc.v145-squad #v145-keybar { display: inline-block; }
+body.v145-veil #v145-keybar { display: none !important; }
+body.v145-cov #v145-keybar { opacity: 0; }
+#v145-keybar b { color: #fde68a; font-weight: 900; }
+#v145-keybar b.v145-kb-ver { color: #7dd3fc; letter-spacing: 0.4px; }
+#v145-keybar i { font-style: normal; opacity: 0.55; margin: 0 1px; }
+@media (max-width: 1100px) { #v145-keybar { font-size: 9.5px; padding: 4px 10px; } }
+
+/* ---------- PC 전체화면 버튼 (상단 HUD 우측) ---------- */
+#v145-fs-btn {
+  display: none; align-items: center; justify-content: center;
+  width: 32px; height: 32px; padding: 0; border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.34); background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0; cursor: pointer; flex: 0 0 auto;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+body.v145-pc #v145-fs-btn { display: inline-flex; }
+body.touch-ui #v145-fs-btn, body.cg-env #v145-fs-btn { display: none !important; }
+#v145-fs-btn svg { width: 16px; height: 16px; display: block; }
+#v145-fs-btn.on { background: rgba(8, 47, 73, 0.85); border-color: rgba(56, 189, 248, 0.8); color: #bae6fd; }
+#v145-fs-btn:active { transform: scale(0.95); }
+
+/* ---------- PC 그래픽 품질 (설정 드로어) ---------- */
+#v145-q-sec .v145-q-btn { flex: 1 1 0; min-width: 56px; text-align: center; letter-spacing: 0.4px; }
+#v145-q-sec .v145-q-btn.on { border-color: rgba(251, 191, 36, 0.9) !important; color: #fff3cc !important; background: rgba(60, 32, 6, 0.8) !important; box-shadow: 0 0 12px rgba(251, 191, 36, 0.35); }
+#v145-q-note { margin: 4px 0 0 !important; font-size: 9.5px !important; color: #8fb8d8 !important; opacity: 0.95 !important; }
+
+/* ---------- PC 분대 명령 상태 표시 (Q/E) ---------- */
+#v145-order {
+  position: fixed; left: 14px; top: 146px; z-index: 26;
+  display: none; align-items: center; gap: 6px;
+  padding: 4px 10px 4px 8px; border-radius: 999px; white-space: nowrap;
+  background: rgba(6, 22, 38, 0.86); border: 1px solid rgba(56, 189, 248, 0.7);
+  color: #e0f2fe; font: 900 10.5px/1.15 system-ui, -apple-system, 'Malgun Gothic', sans-serif;
+  letter-spacing: 0.2px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); pointer-events: none;
+}
+body.v9-play.v145-pc.v145-squad #v145-order.on { display: inline-flex; }
+body.v145-veil #v145-order { display: none !important; }
+#v145-order kbd {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 17px; height: 17px; padding: 0 4px; border-radius: 5px;
+  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fde68a; font: 900 10px/1 system-ui, sans-serif;
+}
+#v145-order q { font-size: 11px; font-weight: 900; color: #fde68a; quotes: none; }
+#v145-order span { color: #bae6fd; }
+#v145-order.focus { border-color: rgba(251, 146, 60, 0.9); box-shadow: 0 0 14px rgba(251, 146, 60, 0.35); }
+#v145-order.focus span { color: #fed7aa; }
+#v145-order.spread { border-color: rgba(134, 239, 172, 0.85); box-shadow: 0 0 14px rgba(134, 239, 172, 0.3); }
+#v145-order.spread span { color: #bbf7d0; }
+#v145-order.pulse { animation: v145OrderPulse 0.34s ease-out; }
+@keyframes v145OrderPulse { 0% { transform: scale(0.9); filter: brightness(1.6); } 100% { transform: scale(1); filter: brightness(1); } }
+
+/* ---------- PC 우클릭 스코프 HUD (거리 · 표적 HP% · 합류 가능) ---------- */
+#v145-scope {
+  position: fixed; left: 50%; top: calc(50% + 128px); transform: translateX(-50%);
+  z-index: 25; display: none; align-items: center; gap: 9px;
+  padding: 4px 12px; border-radius: 8px; white-space: nowrap; pointer-events: none;
+  background: rgba(4, 12, 22, 0.80); border: 1px solid rgba(56, 189, 248, 0.62);
+  color: #bae6fd; font: 800 11.5px/1.1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.5px; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+body.v9-play.v145-pc #v145-scope.on { display: inline-flex; }
+#v145-scope .v145-sc-rng { color: #7dd3fc; }
+#v145-scope .v145-sc-rng b { color: #fde68a; font-weight: 900; font-size: 13px; }
+#v145-scope .v145-sc-sep { width: 1px; height: 12px; background: rgba(148, 163, 184, 0.45); }
+#v145-scope .v145-sc-tgt { color: #f1f5f9; }
+#v145-scope .v145-sc-hp { color: #fbbf24; font-weight: 900; }
+#v145-scope .v145-sc-cap {
+  display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
+  background: rgba(6, 60, 46, 0.85); border: 1px solid rgba(52, 211, 153, 0.85); color: #a7f3d0;
+  font: 900 10.5px/1 system-ui, -apple-system, 'Malgun Gothic', sans-serif; letter-spacing: 0.2px;
+}
+#v145-scope .v145-sc-cap.off { display: none; }
+
+/* ---------- 작은 알림 (품질 변경 · 전체화면 차단 안내) ---------- */
+#v145-notice {
+  position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 6px); z-index: 71;
+  padding: 6px 14px; border-radius: 999px; pointer-events: none; opacity: 0;
+  background: rgba(8, 30, 50, 0.94); border: 1px solid rgba(125, 211, 252, 0.8); color: #e0f2fe;
+  font: 900 11px/1.15 system-ui, -apple-system, 'Malgun Gothic', sans-serif; letter-spacing: 0.2px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+#v145-notice.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- V14.5 모바일 HUD 배너 레인 (좁은 화면 ≤600px) ---------- */
+@media (max-width: 600px) {
+  /* 합류 콜아웃: 중앙 34%(≈218px) → 상단 레인(약점 배지 104 · 토스트 148 아래). translate(-50%,-50%) 기준이라 중심 200px → 박스 178~222px */
+  #v144-callout { top: calc(200px + env(safe-area-inset-top, 0px)); padding: 5px 14px 6px; }
+  /* 상단 토스트(유폭·격파·합류): 우측 레인 고정 + 긴 문구 폭 제한(좌측 내 분대 필과 안 겹침) */
+  #v133-toast { top: 148px !important; max-width: 58vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* APS 요격 배지: 하단 배너(bottom 214) 바로 위로 올려 두 배너가 겹치지 않게 */
+  #aps-badge { bottom: calc(254px + env(safe-area-inset-bottom, 0px)) !important; }
+  /* 전투 피드백 한 줄(#tac-feedback, showBeat) — 중앙(50%+62px)에서 콜아웃 아래 전용 레인(232px)으로 */
+  #tac-feedback { top: 232px !important; font-size: 12px !important; max-width: 94vw; }
+  /* 3D 데미지 태그: 좁은 화면에서 동시 2개로 제한·중복 제거(스크립트) + 2번째 줄은 위로 어긋나게 */
+  #dmg-tags .dmg-tag { max-width: 76vw; overflow: hidden; text-overflow: ellipsis; }
+}
+.dmg-tag.v145-tag-off { display: none !important; }
+.dmg-tag.v145-tag-top { visibility: hidden !important; }   /* 상단 HUD 레인(y<236)에 들어오면 숨김 */
+
+/* 레인 가드(안전망) — 겹침이 감지되면 낮은 우선순위 배너를 잠시 숨긴다 */
+.v145-lane-off { visibility: hidden !important; opacity: 0 !important; }
+</style>
+<script id="v145-module">
+// ===================== PROJECT CANON V14.5 — PC + 모바일 통합 패치 =====================
+// PC(데스크톱 ≥900px·비터치):
+//   · [F] 전체화면 토글 (+상단 HUD ⛶ 버튼) — 샌드박스 iframe 차단 시 조용히 안내
+//   · 하단 1줄 키바 (WASD 이동 · 좌클릭 발사 · 우클릭 줌 · Q/E 분대 명령 · 1~4 무기 · F 전체화면 · M 지도)
+//   · Q = 집중 사격·전군 돌격 (FOCUS/CHARGE) · E = 산개·엄폐 (SPREAD/HOLD) + 상태 표시
+//   · ULTRA 그래픽 프리셋 (데스크톱 자동 기본, 설정 드로어에서 LOW/MED/HIGH/ULTRA 선택, 스파크·먼지 보강)
+//   · 우클릭 스코프 HUD — 거리(m) · 표적 이름/HP% · 아군 합류 가능(CAPTURE)
+// 모바일:
+//   · 판 종료 「도전장 링크 복사됨」 토스트를 복사 버튼 바로 위로 재배치 → 3택1 강화 카드와 겹침 0
+//   · 좁은 화면(≤600px) 중앙 배너 레인 정리 + 3D 데미지 태그 중복 제거·동시 2개 제한
+(function () {
+  'use strict';
+  if (typeof THREE === 'undefined') return;
+  if (!window.__V13Bridge || !window.__V14_DIV) return;
+
+  function B() { return window.__V13Bridge || null; }
+  function ST() { const b = B(); return b ? b.state : null; }
+  function DIV() { return window.__V14_DIV || null; }
+  function EN() { try { const b = B(); return !!(b && b.getLang && b.getLang() === 'en'); } catch (_) { return false; } }
+  function T(ko, en) { return EN() ? en : ko; }
+
+  const Q_KEY = 'canon_v145_quality';
+  const PRESETS = {
+    LOW:   { shadow: 512,  radius: 1.2, pixelRatio: 1.00, fog: 0.00125, far: 1200 },
+    MED:   { shadow: 1024, radius: 2.0, pixelRatio: 1.50, fog: 0.00105, far: 1400 },
+    HIGH:  { shadow: 2048, radius: 3.4, pixelRatio: 2.00, fog: 0.00105, far: 1400 },
+    ULTRA: { shadow: 4096, radius: 4.2, pixelRatio: 2.25, fog: 0.00078, far: 1800 }
+  };
+
+  const V145 = window.__V145 = {
+    version: 'V14.5',
+    preset: 'HIGH', presetForced: false, software: false, gpu: '', applied: null,
+    lastFullscreen: null, lastOrder: null, lastToast: null, scope: null,
+    stats: {
+      fullscreenToggles: 0, fullscreenErrors: 0, orderQ: 0, orderE: 0,
+      ultraSparks: 0, ultraDusts: 0, tagDrops: 0, tagDedupes: 0,
+      toastMoves: 0, laneFixes: 0, bannerSuppressed: 0, qualityChanges: 0
+    }
+  };
+
+  // ---------------------------------------------------------------- 환경 판별
+  function isDesktop() {
+    try {
+      if (window.innerWidth < 900) return false;
+      if (document.body && document.body.classList.contains('touch-ui')) return false;
+      if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return false;
+      return true;
+    } catch (_) { return window.innerWidth >= 900; }
+  }
+  function isNarrow() { try { return window.innerWidth <= 600; } catch (_) { return false; } }
+  function gpuName() {
+    try {
+      const r = B().renderer; const gl = r.getContext();
+      const ext = gl.getExtension('WEBGL_debug_renderer_info');
+      return ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '') : String(gl.getParameter(gl.RENDERER) || '');
+    } catch (_) { return ''; }
+  }
+  function isSoftwareGpu() { return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(V145.gpu || ''); }
+
+  // ---------------------------------------------------------------- 그래픽 품질 프리셋
+  function applyPreset(name) {
+    const P = PRESETS[name]; if (!P) return false;
+    const b = B(); const r = b && b.renderer; if (!r) return false;
+    V145.preset = name;
+    const maxTex = (r.capabilities && r.capabilities.maxTextureSize) || 2048;
+    let shadow = Math.min(P.shadow, maxTex);
+    let ratio = P.pixelRatio;
+    if (V145.software) { shadow = Math.min(shadow, 2048); ratio = Math.min(ratio, 1.0); }   // 소프트웨어 렌더러(SwiftShader 등)에서는 4096 그림자·고배율 렌더를 보류
+    ratio = Math.min(ratio, Math.max(1, (window.devicePixelRatio || 1)) * 1.5 + 0.5);
+    try { r.setPixelRatio(ratio); r.setSize(window.innerWidth, window.innerHeight); } catch (_) {}
+    let shadowNow = null;
+    try {
+      const sun = b.sun;
+      if (sun && sun.shadow) {
+        if (sun.shadow.mapSize.x !== shadow || sun.shadow.mapSize.y !== shadow) {
+          sun.shadow.mapSize.set(shadow, shadow);
+          if (sun.shadow.map) { try { sun.shadow.map.dispose(); } catch (_) {} sun.shadow.map = null; }
+          if (sun.shadow.mapPass && sun.shadow.mapPass.dispose) { try { sun.shadow.mapPass.dispose(); } catch (_) {} sun.shadow.mapPass = null; }
+          sun.shadow.needsUpdate = true;
+        }
+        sun.shadow.radius = P.radius;
+        shadowNow = sun.shadow.mapSize.x;
+      }
+    } catch (_) {}
+    try { if (b.scene && b.scene.fog && b.scene.fog.density != null) b.scene.fog.density = P.fog; } catch (_) {}
+    try { const cam = b.camera; if (cam && cam.far !== P.far) { cam.far = P.far; cam.updateProjectionMatrix(); } } catch (_) {}
+    let ratioNow = ratio;
+    try { ratioNow = r.getPixelRatio(); } catch (_) {}
+    V145.applied = { preset: name, shadow: shadowNow, ratio: +(+ratioNow).toFixed(3), radius: P.radius, fog: P.fog, far: P.far };
+    updateQualityUI();
+    return true;
+  }
+  function defaultPreset() { return isDesktop() ? 'ULTRA' : 'MED'; }
+  function initQuality() {
+    V145.gpu = gpuName(); V145.software = isSoftwareGpu();
+    let saved = null; try { saved = localStorage.getItem(Q_KEY); } catch (_) {}
+    if (saved && PRESETS[saved]) { V145.presetForced = true; V145.preset = saved; }
+    else { V145.presetForced = false; V145.preset = defaultPreset(); }
+    applyPreset(V145.preset);
+  }
+  V145.setQuality = function (name, force) {
+    if (!PRESETS[name]) return false;
+    const ok = applyPreset(name);
+    if (!ok) return false;
+    V145.presetForced = true;
+    try { localStorage.setItem(Q_KEY, name); } catch (_) {}
+    V145.stats.qualityChanges++;
+    notify(T('그래픽 품질: ' + name + (V145.software ? ' (소프트웨어 렌더러 보정)' : ''), 'Graphics quality: ' + name));
+    return true;
+  };
+  V145.resetQuality = function () {
+    try { localStorage.removeItem(Q_KEY); } catch (_) {}
+    V145.presetForced = false;
+    return applyPreset(defaultPreset());
+  };
+  V145.PRESETS = PRESETS;
+
+  // 설정 드로어 — 그래픽 품질 섹션
+  function ensureQualityUI() {
+    const body = document.getElementById('v9-drawer-body');
+    if (!body) return;
+    if (document.getElementById('v145-q-sec')) { updateQualityUI(); return; }
+    const sec = document.createElement('div'); sec.className = 'dr-sec'; sec.id = 'v145-q-sec';
+    const h = document.createElement('h4'); h.id = 'v145-q-title'; h.textContent = T('그래픽 품질 (PC ULTRA)', 'Graphics quality (PC ULTRA)');
+    sec.appendChild(h);
+    const row = document.createElement('div'); row.className = 'dr-row'; row.id = 'v145-q-row';
+    ['LOW', 'MED', 'HIGH', 'ULTRA'].forEach(function (k) {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'dr-btn v145-q-btn'; btn.setAttribute('data-q', k); btn.textContent = k;
+      btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); V145.setQuality(k, true); });
+      row.appendChild(btn);
+    });
+    sec.appendChild(row);
+    const note = document.createElement('p'); note.id = 'v145-q-note'; note.className = 'v9-hint-line';
+    sec.appendChild(note);
+    const secs = body.querySelectorAll('.dr-sec');
+    const last = secs.length ? secs[secs.length - 1] : null;
+    if (last && last.parentNode === body) body.insertBefore(sec, last); else body.appendChild(sec);
+    updateQualityUI();
+  }
+  let _qKey = '';
+  function updateQualityUI() {
+    const row = document.getElementById('v145-q-row'); if (!row) return;
+    const ap = V145.applied || {};
+    const key = V145.preset + '|' + (V145.presetForced ? 'f' : 'a') + '|' + EN() + '|' + ap.shadow + '|' + ap.ratio;
+    if (key === _qKey) return; _qKey = key;
+    row.querySelectorAll('.v145-q-btn').forEach(function (b) {
+      const on = b.getAttribute('data-q') === V145.preset;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const h = document.getElementById('v145-q-title'); if (h) h.textContent = T('그래픽 품질 (PC ULTRA)', 'Graphics quality (PC ULTRA)');
+    const note = document.getElementById('v145-q-note');
+    if (note) note.textContent = T(
+      '현재 ' + V145.preset + (V145.presetForced ? ' (고정)' : (isDesktop() ? ' (자동 · PC)' : ' (자동 · 모바일')) +
+      ' · 그림자 ' + (ap.shadow || '-') + ' · 픽셀 ' + (ap.ratio || '-') + 'x · 시야 ' + (ap.far || '-') + 'm',
+      'Now ' + V145.preset + (V145.presetForced ? ' (fixed)' : (isDesktop() ? ' (auto · PC)' : ' (auto · mobile')) +
+      ' · shadow ' + (ap.shadow || '-') + ' · pixel ' + (ap.ratio || '-') + 'x · view ' + (ap.far || '-') + 'm');
+  }
+
+  // ULTRA — 스파크·먼지 보강 (브리지 emitSpark/emitSandDust 래핑, 자신은 직접 원본 호출)
+  function installFxBoost() {
+    const b = B(); if (!b || b._v145Fx) return;
+    const oSpark = b.emitSpark, oDust = b.emitSandDust;
+    const busy = { on: false };
+    if (typeof oSpark === 'function') {
+      b.emitSpark = function (x, y, z, vx, vy, vz, hex, s0, s1, life, a0, grav, drag) {
+        const r = oSpark.apply(this, arguments);
+        if (!busy.on && V145.preset === 'ULTRA') {
+          busy.on = true;
+          try {
+            const n = 1 + (Math.random() < 0.5 ? 1 : 0);
+            for (let i = 0; i < n; i++) {
+              oSpark.call(this, x + (Math.random() - 0.5) * 0.5, y + (Math.random() - 0.5) * 0.5, z + (Math.random() - 0.5) * 0.5,
+                (vx || 0) + (Math.random() - 0.5) * 5, (vy || 0) + Math.random() * 3.5, (vz || 0) + (Math.random() - 0.5) * 5,
+                i ? 0xffe2a8 : hex, Math.max(0.10, (s0 || 0.3) * 0.6), Math.max(0.10, (s1 || 0.15) * 0.6),
+                Math.max(0.08, (life || 0.25) * 0.72), Math.min(1, a0 == null ? 0.9 : a0), grav == null ? -12 : grav, drag == null ? 0.5 : drag);
+            }
+            V145.stats.ultraSparks++;
+          } catch (_) {}
+          busy.on = false;
+        }
+        return r;
+      };
+    }
+    if (typeof oDust === 'function') {
+      b.emitSandDust = function (x, y, z, vx, vy, vz, s0, s1, life, a0, grav, drag, fade, tint) {
+        const r = oDust.apply(this, arguments);
+        if (!busy.on && V145.preset === 'ULTRA' && Math.random() < 0.6) {
+          busy.on = true;
+          try {
+            oDust.call(this, x + (Math.random() - 0.5) * 1.2, y + 0.1, z + (Math.random() - 0.5) * 1.2,
+              (vx || 0) + (Math.random() - 0.5) * 2.4, (vy || 0) + 0.4, (vz || 0) + (Math.random() - 0.5) * 2.4,
+              (s0 || 0.6) * 0.85, (s1 || 3) * 0.85, (life || 0.8) * 1.12, Math.min(1, (a0 == null ? 0.26 : a0) * 0.9),
+              grav == null ? -0.2 : grav, drag == null ? 2.2 : drag, (fade == null ? 1.8 : fade) * 1.1, tint);
+            V145.stats.ultraDusts++;
+          } catch (_) {}
+          busy.on = false;
+        }
+        return r;
+      };
+    }
+    b._v145Fx = true;
+  }
+
+  // ---------------------------------------------------------------- [F] 전체화면
+  function fsElement() {
+    const d = document;
+    return d.fullscreenElement || d.webkitFullscreenElement || d.mozFullScreenElement || d.msFullscreenElement || null;
+  }
+  V145.toggleFullscreen = function () {
+    const d = document, el = d.documentElement;
+    const cur = fsElement();
+    const res = { to: cur ? 'exit' : 'enter', ok: false, error: '', at: Date.now() };
+    function finish(ok, err) {
+      res.ok = !!ok; res.error = err || ''; res.at = Date.now();
+      try { res.fsElement = !!fsElement(); } catch (_) { res.fsElement = false; }
+      V145.lastFullscreen = res;
+      if (ok) V145.stats.fullscreenToggles++; else V145.stats.fullscreenErrors++;
+      updateFsBtn();
+      if (!ok) notify(T('전체화면이 브라우저에 막혔습니다 — 새 창에서 열어 주세요', 'Fullscreen was blocked — open in a new tab'));
+      return res;
+    }
+    try {
+      if (cur) {
+        const fn = d.exitFullscreen || d.webkitExitFullscreen || d.mozCancelFullScreen || d.msExitFullscreen;
+        if (!fn) return finish(false, 'no-exit-api');
+        const p = fn.call(d);
+        if (p && typeof p.then === 'function') p.then(function () { finish(true); }, function (e) { finish(false, (e && e.message) || 'exit-rejected'); });
+        else finish(true);
+      } else {
+        const fn = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+        if (!fn) return finish(false, 'no-request-api');
+        const p = fn.call(el);
+        if (p && typeof p.then === 'function') p.then(function () { finish(true); }, function (e) { finish(false, (e && e.message) || 'request-rejected'); });
+        else finish(true);
+      }
+    } catch (e) { return finish(false, (e && e.message) || 'exception'); }
+    return res;
+  };
+  function ensureFsBtn() {
+    const right = document.getElementById('v9-right');
+    if (!right || document.getElementById('v145-fs-btn')) { updateFsBtn(); return; }
+    const btn = document.createElement('button');
+    btn.id = 'v145-fs-btn'; btn.type = 'button'; btn.setAttribute('data-fs-btn', '');
+    btn.setAttribute('aria-pressed', 'false');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+    btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); V145.toggleFullscreen(); });
+    const mute = document.getElementById('v9-mute-btn');
+    if (mute && mute.parentNode === right) right.insertBefore(btn, mute); else right.appendChild(btn);
+    updateFsBtn();
+  }
+  function updateFsBtn() {
+    const b = document.getElementById('v145-fs-btn'); if (!b) return;
+    const on = !!fsElement();
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    const lbl = on ? T('전체화면 해제 [F]', 'Exit fullscreen [F]') : T('전체화면 [F]', 'Fullscreen [F]');
+    b.title = lbl; b.setAttribute('aria-label', lbl);
+  }
+
+  // ---------------------------------------------------------------- PC 하단 1줄 키바
+  let _kbKey = '';
+  function ensureKeybar() {
+    let el = document.getElementById('v145-keybar');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'v145-keybar';
+      el.setAttribute('role', 'note');
+      document.body.appendChild(el);
+    }
+    const key = EN() ? 'en' : 'ko';
+    if (_kbKey === key) return el;
+    _kbKey = key;
+    const parts = EN()
+      ? [['WASD', 'Move'], ['LMB', 'Fire'], ['RMB', 'Zoom'], ['Q/E', 'Squad orders'], ['1~4', 'Weapons'], ['F', 'Fullscreen'], ['M', 'Tactical map']]
+      : [['WASD', '이동'], ['좌클릭', '발사'], ['우클릭', '줌'], ['Q/E', '분대 명령'], ['1~4', '무기'], ['F', '전체화면'], ['M', '전술 지도']];
+    el.textContent = '';
+    const ver = document.createElement('b'); ver.className = 'v145-kb-ver'; ver.id = 'v145-kb-ver'; ver.textContent = 'V14.5'; el.appendChild(ver);
+    const vs = document.createElement('i'); vs.textContent = ' · '; el.appendChild(vs);
+    parts.forEach(function (p, i) {
+      if (i) { const s = document.createElement('i'); s.textContent = ' · '; el.appendChild(s); }
+      const b = document.createElement('b'); b.textContent = p[0]; el.appendChild(b);
+      el.appendChild(document.createTextNode(' ' + p[1]));
+    });
+    el.setAttribute('aria-label', EN() ? 'PC controls: ' + parts.map(function (p) { return p[0] + ' ' + p[1]; }).join(', ') : 'PC 조작 키: ' + parts.map(function (p) { return p[0] + ' ' + p[1]; }).join(', '));
+    return el;
+  }
+
+  // ---------------------------------------------------------------- Q / E 분대 명령
+  function ensureOrderDom() {
+    let el = document.getElementById('v145-order');
+    if (el) return el;
+    el = document.createElement('div'); el.id = 'v145-order';
+    el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+    document.body.appendChild(el);
+    return el;
+  }
+  function showOrderIndicator(o) {
+    try {
+      const el = ensureOrderDom();
+      el.textContent = '';
+      const k = document.createElement('kbd'); k.textContent = o.key;
+      const q = document.createElement('q'); q.textContent = o.label;
+      el.appendChild(k); el.appendChild(q);
+      el.classList.remove('focus', 'spread', 'pulse');
+      el.classList.add(o.id === 'focus' ? 'focus' : 'spread');
+      void el.offsetWidth; el.classList.add('pulse', 'on');
+    } catch (_) {}
+  }
+  function squadOrder(kind) {
+    const st = ST(), d = DIV();
+    if (!st || !d || !d.enabled) return false;
+    if (!st.running || st.paused || st.adBreak) return false;
+    try {
+      if (kind === 'Q') {
+        // 집중 사격 + 전군 돌격 — 기존 전술 태세(focus)·돌격 기동(allyCharge)·공격 기동(attackOrder) 로직에 연결
+        if (typeof window._setStance === 'function') window._setStance('focus');
+        st.allyCharge = true;
+        st.attackOrder = true;
+        st.attackTimer = Math.max(st.attackTimer || 0, 30);
+        V145.stats.orderQ++;
+        V145.lastOrder = { key: 'Q', id: 'focus', label: T('집중 사격 · 전군 돌격', 'FOCUS FIRE · CHARGE'),
+          stance: st.stance, allyCharge: !!st.allyCharge, attackOrder: !!st.attackOrder, at: Date.now() };
+      } else {
+        // 산개 · 엄폐 유지 — 횡대 방어(line) + 돌격/공격 해제
+        if (typeof window._setStance === 'function') window._setStance('line');
+        st.allyCharge = false;
+        st.attackOrder = false;
+        st.attackTimer = 0;
+        V145.stats.orderE++;
+        V145.lastOrder = { key: 'E', id: 'spread', label: T('산개 · 엄폐 유지', 'SPREAD · HOLD'),
+          stance: st.stance, allyCharge: !!st.allyCharge, attackOrder: !!st.attackOrder, at: Date.now() };
+      }
+      showOrderIndicator(V145.lastOrder);
+      return true;
+    } catch (_) { return false; }
+  }
+  V145.squadOrder = squadOrder;
+
+  // ---------------------------------------------------------------- 우클릭 스코프 HUD
+  let _scopeAcc = 0;
+  function ensureScopeDom() {
+    let el = document.getElementById('v145-scope');
+    if (el) return el;
+    el = document.createElement('div'); el.id = 'v145-scope'; el.setAttribute('data-i18n-skip', '');
+    el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'off');
+    const rng = document.createElement('span'); rng.className = 'v145-sc-rng'; rng.id = 'v145-sc-rng';
+    const sep1 = document.createElement('span'); sep1.className = 'v145-sc-sep'; sep1.id = 'v145-sc-sep1';
+    const tgt = document.createElement('span'); tgt.className = 'v145-sc-tgt'; tgt.id = 'v145-sc-tgt';
+    const sep2 = document.createElement('span'); sep2.className = 'v145-sc-sep'; sep2.id = 'v145-sc-sep2';
+    const cap = document.createElement('span'); cap.className = 'v145-sc-cap'; cap.id = 'v145-sc-cap';
+    el.appendChild(rng); el.appendChild(sep1); el.appendChild(tgt); el.appendChild(sep2); el.appendChild(cap);
+    document.body.appendChild(el);
+    return el;
+  }
+  const _projV = new THREE.Vector3();
+  function updateScope() {
+    const el = ensureScopeDom(); const st = ST(), b = B(), d = DIV();
+    const show = !!(st && st.running && st.zoom && isDesktop() && d && d.enabled);
+    if (!show) {
+      if (el.classList.contains('on')) el.classList.remove('on');
+      V145.scope = V145.scope && V145.scope.shown ? { shown: false } : (V145.scope || { shown: false });
+      return;
+    }
+    const cam = b.camera, camW = window.innerWidth, camH = window.innerHeight;
+    let best = null, bestD = 1e9;
+    const es = b.enemies || [];
+    for (let i = 0; i < es.length; i++) {
+      const e = es[i]; if (!e || e.state !== 'active' || !e.root) continue;
+      _projV.copy(e.root.position); _projV.y += 1.6; _projV.project(cam);
+      if (_projV.z < -1 || _projV.z > 1) continue;
+      const sx = (_projV.x * 0.5 + 0.5) * camW, sy = (-_projV.y * 0.5 + 0.5) * camH;
+      const dd = Math.hypot(sx - camW / 2, sy - camH / 2);
+      if (dd < Math.min(camW, camH) * 0.22 && dd < bestD) { bestD = dd; best = e; }
+    }
+    const stT = ST();
+    let rng = null, tgt = null, capOn = false, label = '';
+    if (best && best.root) {
+      rng = Math.round(best.root.position.distanceTo(b.playerRoot.position));
+      const maxHp = Math.max(1, best.maxHp || best.hp || 1);
+      const hpPct = Math.max(0, Math.min(100, Math.round((best.hp / maxHp) * 100)));
+      const total = (d && d.totalDivision) ? d.totalDivision() : 1;
+      capOn = !!(d && d.enabled && !best.isBoss && !best._v136Elite && total < 6);
+      label = String(best.name || '');
+      tgt = { name: label, hpPct: hpPct, capEligible: capOn, dist: rng, boss: !!best.isBoss, elite: !!best._v136Elite };
+    } else {
+      // 표적 없음 → 조준선이 지면/사물에 닿는 거리(레이 마칭)
+      try {
+        const dir = new THREE.Vector3(); cam.getWorldDirection(dir);
+        const o = cam.position; const th = b.terrainHeight;
+        for (let t = 8; t <= 620; t += 6) {
+          const x = o.x + dir.x * t, y = o.y + dir.y * t, z = o.z + dir.z * t;
+          const gy = th ? th(x, z) : 0;
+          if (y <= gy + 0.25) { rng = Math.round(t); break; }
+        }
+      } catch (_) { rng = null; }
+    }
+    const rngEl = document.getElementById('v145-sc-rng'), tgtEl = document.getElementById('v145-sc-tgt'),
+      capEl = document.getElementById('v145-sc-cap'), s1 = document.getElementById('v145-sc-sep1'), s2 = document.getElementById('v145-sc-sep2');
+    if (rngEl) { rngEl.textContent = ''; const lb = document.createElement('span'); lb.textContent = 'RNG '; const vb = document.createElement('b'); vb.textContent = (rng != null ? rng : '---') + 'm'; rngEl.appendChild(lb); rngEl.appendChild(vb); }
+    if (tgtEl) tgtEl.textContent = best ? (label + ' · HP ' + tgt.hpPct + '%') : T('표적 없음', 'NO TARGET');
+    if (capEl) { capEl.textContent = T('아군 합류 가능', 'CAPTURE'); capEl.classList.toggle('off', !capOn); }
+    if (s1) s1.style.display = '';
+    if (s2) s2.style.display = capOn ? '' : 'none';
+    el.classList.add('on');
+    V145.scope = { shown: true, rng: rng, target: tgt, text: (el.textContent || '').replace(/\s+/g, ' ').trim(), zoom: !!st.zoom };
+  }
+
+  // ---------------------------------------------------------------- 판 종료 복사 토스트 재배치 (3택1 카드와 겹침 0)
+  function placeEndToast() {
+    const el = document.getElementById('v144-toast'); if (!el) return null;
+    const endEl = document.getElementById('v9-end');
+    const endShown = !!(endEl && getComputedStyle(endEl).display !== 'none');
+    if (!endShown) {
+      if (el.style.top || el.style.bottom || el.style.left) { el.style.top = ''; el.style.bottom = ''; el.style.left = ''; el.style.transform = ''; }
+      return null;
+    }
+    const btn = document.getElementById('v144-share'); if (!btn) return null;
+    const cards = document.getElementById('v142-cards');
+    const br = btn.getBoundingClientRect();
+    const cardsR = cards ? cards.getBoundingClientRect() : null;
+    let th = 32; try { th = Math.round(el.getBoundingClientRect().height) || 32; } catch (_) {}
+    const margin = 8;
+    let top = Math.round(br.top - th - margin);
+    if (cardsR && top + th > cardsR.top - 4) top = Math.round(cardsR.top - th - 6);
+    if (top < 6) top = 6;
+    const left = Math.round(br.left + br.width / 2);
+    const prev = V145.lastToast;
+    const same = !!(prev && prev.top === top && prev.left === left && prev.h === th && el.style.top === top + 'px' && el.style.left === left + 'px');
+    if (!same) {
+      el.style.position = 'fixed';
+      el.style.left = left + 'px';
+      el.style.top = top + 'px';
+      el.style.bottom = 'auto';
+      el.style.transform = 'translate(-50%, 0)';
+      el.style.zIndex = '73';
+      V145.stats.toastMoves++;
+      V145.lastToast = { top: top, left: left, h: th, btnTop: Math.round(br.top), cardsTop: cardsR ? Math.round(cardsR.top) : null, at: Date.now() };
+    }
+    return V145.lastToast;
+  }
+
+  // ---------------------------------------------------------------- 좁은 화면 — 3D 데미지 태그 중복 제거·동시 2개 제한
+  function installTagObserver() {
+    const host = document.getElementById('dmg-tags'); if (!host || host._v145Obs) return;
+    host._v145Obs = true;
+    const MAX = 2;
+    function activeTags() {
+      const out = [];
+      const kids = host.children;
+      for (let i = 0; i < kids.length; i++) {
+        const k = kids[i];
+        if (!k || !k.classList || !k.classList.contains('dmg-tag')) continue;
+        if (k.classList.contains('v145-tag-off')) continue;
+        out.push(k);
+      }
+      return out;
+    }
+    function reflow() {
+      const act = activeTags();
+      for (let i = 0; i < act.length; i++) {
+        act[i].style.translate = i === 0 ? '0 0' : '0 -34px';
+        if (isNarrow()) {
+          const r = act[i].getBoundingClientRect();
+          // 상단 HUD 레인(약점배지 104·토스트 148·콜아웃 178~222) 또는 하단 배너 레인(APS 363~386·배너 412~434)에 들어오면 숨김
+          const inLane = r.top > 0 && (r.top < 268 || (r.top + r.height > 356 && r.top < 446));
+          act[i].classList.toggle('v145-tag-top', inLane);
+        } else if (act[i].classList.contains('v145-tag-top')) act[i].classList.remove('v145-tag-top');
+      }
+    }
+    function onAdd(el) {
+      if (!isNarrow()) return;
+      const act = activeTags().filter(function (k) { return k !== el; });
+      const txt = (el.textContent || '').trim();
+      let dup = false;
+      for (let i = 0; i < act.length; i++) { if ((act[i].textContent || '').trim() === txt) { dup = true; break; } }
+      if (dup) {
+        el.classList.add('v145-tag-off'); el.style.translate = '0 0';
+        V145.stats.tagDedupes++;
+        return;
+      }
+      const now = act.concat([el]);
+      if (now.length > MAX) {
+        for (let i = 0; i <= now.length - MAX - 1; i++) {
+          now[i].classList.add('v145-tag-off');
+          V145.stats.tagDrops++;
+        }
+      }
+      reflow();
+    }
+    const mo = new MutationObserver(function (muts) {
+      for (let m = 0; m < muts.length; m++) {
+        const added = muts[m].addedNodes;
+        for (let i = 0; i < added.length; i++) {
+          const n = added[i];
+          if (n && n.nodeType === 1 && n.classList && n.classList.contains('dmg-tag')) onAdd(n);
+        }
+      }
+    });
+    mo.observe(host, { childList: true });
+    V145._tagReflow = reflow;
+  }
+
+  // ---------------------------------------------------------------- 좁은 화면 — 중앙 배너 레인 가드
+  function rectOf(el) {
+    if (!el) return null;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return null;
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return null;
+    return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), right: Math.round(r.right), bottom: Math.round(r.bottom) };
+  }
+  function interArea(a, b) {
+    if (!a || !b) return 0;
+    const w = Math.min(a.right, b.right) - Math.max(a.x, b.x);
+    const h = Math.min(a.bottom, b.bottom) - Math.max(a.y, b.y);
+    return w > 0 && h > 0 ? w * h : 0;
+  }
+  function clearLaneGuard() {
+    ['v132-wp-badge', 'v133-toast', 'v144-callout', 'tac-feedback', 'aps-badge', 'banner-msg'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el && el.classList.contains('v145-lane-off')) el.classList.remove('v145-lane-off');
+    });
+  }
+  function laneState() {
+    const defs = [
+      ['wpBadge', 'v132-wp-badge', function (el) { return el.classList.contains('on'); }],
+      ['toast', 'v133-toast', function (el) { return el.classList.contains('on'); }],
+      ['callout', 'v144-callout', function (el) { return el.classList.contains('on'); }],
+      ['tacFeedback', 'tac-feedback', function (el) { return (el.textContent || '').trim().length > 0; }],
+      ['apsBadge', 'aps-badge', function (el) { return el.classList.contains('on'); }],
+      ['banner', 'banner-msg', function (el) { return (el.textContent || '').trim().length > 0 && el.style.opacity !== '0' && el.style.opacity !== ''; }]
+    ];
+    const out = {};
+    defs.forEach(function (d) {
+      const el = document.getElementById(d[1]);
+      const active = !!(el && d[2](el) && !el.classList.contains('v145-lane-off'));
+      out[d[0]] = { el: el, active: active, rect: active ? rectOf(el) : null };
+    });
+    return out;
+  }
+  function enforceLanes() {
+    if (!isNarrow()) return null;
+    clearLaneGuard();   // CSS 레인이 기본으로 분리 — 가드 표시를 지우고 다시 잰다
+    const L = laneState();
+    const keys = ['wpBadge', 'toast', 'callout', 'tacFeedback', 'apsBadge', 'banner'];
+    const rects = {};
+    keys.forEach(function (k) { if (L[k].active && L[k].rect) rects[k] = L[k].rect; });
+    const intersections = [];
+    const prio = { callout: 6, banner: 5, apsBadge: 4, wpBadge: 3, tacFeedback: 2, toast: 1 };
+    for (let i = 0; i < keys.length; i++) {
+      for (let j = i + 1; j < keys.length; j++) {
+        const a = keys[i], b = keys[j];
+        const ar = L[a].active ? rectOf(L[a].el) : null, br2 = L[b].active ? rectOf(L[b].el) : null;
+        const ia = interArea(ar, br2);
+        if (ia > 0) {
+          intersections.push({ a: a, b: b, area: ia });
+          const loser = prio[a] < prio[b] ? a : b;
+          if (L[loser].el) { L[loser].el.classList.add('v145-lane-off'); V145.stats.laneFixes++; if (loser === 'banner') V145.stats.bannerSuppressed++; }
+        }
+      }
+    }
+    V145._lanes = { rects: rects, intersections: intersections };
+    return V145._lanes;
+  }
+
+  // ---------------------------------------------------------------- 작은 알림
+  let _noticeT = null;
+  function notify(text) {
+    try {
+      let el = document.getElementById('v145-notice');
+      if (!el) { el = document.createElement('div'); el.id = 'v145-notice'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); }
+      el.textContent = text; el.classList.add('on');
+      clearTimeout(_noticeT); _noticeT = setTimeout(function () { try { el.classList.remove('on'); } catch (_) {} }, 1400);
+    } catch (_) {}
+  }
+
+  // ---------------------------------------------------------------- 키보드 ([F] 전체화면 · Q/E 분대 명령) — 캡처 단계 선점
+  window.addEventListener('keydown', function (e) {
+    try {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target; const tag = t && t.tagName ? String(t.tagName).toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+      const st = ST(), d = DIV(); if (!st || !d) return;
+      if (e.code === 'KeyF' && d.enabled) {
+        // PC 전체화면 — 클래식 V13.6(모드 OFF)에서는 기존 F(포신 하강) 유지
+        e.preventDefault(); e.stopImmediatePropagation();
+        V145.toggleFullscreen();
+        return;
+      }
+      if ((e.code === 'KeyQ' || e.code === 'KeyE') && d.enabled && st.running && !st.paused && !st.adBreak) {
+        // 분대 모드에서만 Q/E 를 분대 명령으로 사용 (클래식에서는 기존 포탑 선회 유지)
+        if (isDesktop()) {
+          e.stopImmediatePropagation();
+          squadOrder(e.code === 'KeyQ' ? 'Q' : 'E');
+        }
+      }
+    } catch (_) {}
+  }, true);
+  document.addEventListener('fullscreenchange', function () { updateFsBtn(); });
+  document.addEventListener('webkitfullscreenchange', function () { updateFsBtn(); });
+  window.addEventListener('resize', function () {
+    try {
+      document.body.classList.toggle('v145-pc', isDesktop());
+      if (V145.lastToast && document.getElementById('v144-toast') && document.getElementById('v144-toast').classList.contains('on')) placeEndToast();
+    } catch (_) {}
+  });
+
+  // ---------------------------------------------------------------- 상태 조회 (QA / 검증)
+  V145.state = function () {
+    const b = B(), st = ST(), d = DIV();
+    function box(id) {
+      const el = document.getElementById(id); if (!el) return null;
+      const cs = getComputedStyle(el); const r = el.getBoundingClientRect();
+      return { shown: cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0,
+        x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), right: Math.round(r.right), bottom: Math.round(r.bottom),
+        text: (el.textContent || '').replace(/\s+/g, ' ').trim() };
+    }
+    let live = null;
+    try {
+      live = { pixelRatio: +(+b.renderer.getPixelRatio()).toFixed(3), shadowSize: b.sun.shadow.mapSize.x, shadowRadius: b.sun.shadow.radius,
+        fog: b.scene.fog && b.scene.fog.density != null ? +b.scene.fog.density.toFixed(5) : null, far: b.camera.far,
+        shadowEnabled: !!b.renderer.shadowMap.enabled };
+    } catch (_) {}
+    const toastEl = document.getElementById('v144-toast');
+    const cards = document.getElementById('v142-cards');
+    const toast = toastEl ? box('v144-toast') : null;
+    let overlapCards = [];
+    if (toast && toast.shown && cards) {
+      const cs = cards.querySelectorAll('.v142-card');
+      for (let i = 0; i < cs.length; i++) {
+        const r = cs[i].getBoundingClientRect();
+        const a = interArea({ x: toast.x, y: toast.y, right: toast.right, bottom: toast.bottom }, { x: Math.round(r.x), y: Math.round(r.y), right: Math.round(r.right), bottom: Math.round(r.bottom) });
+        overlapCards.push({ id: cs[i].getAttribute('data-card'), area: a });
+      }
+    }
+    const cardsBox = cards ? box('v142-cards') : null;
+    const qBtns = Array.prototype.slice.call(document.querySelectorAll('#v145-q-row .v145-q-btn')).map(function (x) { return { q: x.getAttribute('data-q'), on: x.classList.contains('on'), text: x.textContent }; });
+    const host = document.getElementById('dmg-tags');
+    let tagsActive = 0, tagsOff = 0, tagsTop = 0, tagTexts = [];
+    if (host) { Array.prototype.forEach.call(host.children, function (k) { if (!k.classList || !k.classList.contains('dmg-tag')) return; if (k.classList.contains('v145-tag-off')) tagsOff++; else { if (k.classList.contains('v145-tag-top')) tagsTop++; else { tagsActive++; tagTexts.push((k.textContent || '').trim()); } } }); }
+    const lanes = laneState();
+    const laneRects = {}; Object.keys(lanes).forEach(function (k) { if (lanes[k].active && lanes[k].rect) laneRects[k] = lanes[k].rect; });
+    return {
+      version: V145.version,
+      desktop: isDesktop(), narrow: isNarrow(),
+      bodyClasses: { pc: document.body.classList.contains('v145-pc'), squad: document.body.classList.contains('v145-squad'), veil: document.body.classList.contains('v145-veil'), play: document.body.classList.contains('v9-play') },
+      quality: { preset: V145.preset, presetForced: V145.presetForced, software: V145.software, gpu: (V145.gpu || '').slice(0, 60), applied: V145.applied, live: live, buttons: qBtns },
+      keybar: (function () { const bx = box('v145-keybar'); return bx ? { shown: bx.shown, rect: bx, text: bx.text } : null; })(),
+      fsBtn: (function () { const bx = box('v145-fs-btn'); return bx ? { shown: bx.shown, rect: bx, title: (document.getElementById('v145-fs-btn') || {}).title || '' } : null; })(),
+      fs: { last: V145.lastFullscreen, element: !!fsElement() },
+      order: { last: V145.lastOrder, indicator: box('v145-order'), stance: st ? st.stance : null, allyCharge: st ? !!st.allyCharge : null, attackOrder: st ? !!st.attackOrder : null, attackTimer: st ? +(st.attackTimer || 0).toFixed(1) : null },
+      scope: V145.scope, scopeBox: box('v145-scope'),
+      toast: { box: toast, cardsBox: cardsBox, overlapCards: overlapCards, last: V145.lastToast },
+      dmgTags: { active: tagsActive, hidden: tagsOff, topHidden: tagsTop, texts: tagTexts },
+      lanes: { rects: laneRects, intersections: V145._lanes ? V145._lanes.intersections : [], guardFixes: V145.stats.laneFixes },
+      notice: box('v145-notice'),
+      stats: JSON.parse(JSON.stringify(V145.stats))
+    };
+  };
+
+  // ---------------------------------------------------------------- 메인 tick
+  let lastT = performance.now(); let _uiAcc = 0; let _scopeAcc2 = 0; let _toastWasOn = false;
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min(0.1, Math.max(0.001, (now - lastT) / 1000)); lastT = now;
+    try {
+      const b = B(), st = ST(), d = DIV(); if (!b || !st || !d) return;
+      _scopeAcc2 += dt;
+      if (_scopeAcc2 >= 0.09) { _scopeAcc2 = 0; updateScope(); }
+      if (V145._tagReflow && isNarrow()) V145._tagReflow();   // 매 프레임 — 상단/하단 배너 레인에 들어온 데미지 태그를 그 프레임에 바로 숨김
+      const toastEl = document.getElementById('v144-toast');
+      const tOn = !!(toastEl && toastEl.classList.contains('on'));
+      if (tOn) placeEndToast();
+      _toastWasOn = tOn;
+      _uiAcc += dt;
+      if (_uiAcc >= 0.16) {
+        _uiAcc = 0;
+        document.body.classList.toggle('v145-pc', isDesktop());
+        document.body.classList.toggle('v145-squad', !!(d && d.enabled));
+        const endEl = document.getElementById('v9-end'), pauseEl = document.getElementById('v9-pause');
+        const veil = !!((endEl && getComputedStyle(endEl).display !== 'none') || (pauseEl && getComputedStyle(pauseEl).display !== 'none'));
+        document.body.classList.toggle('v145-veil', veil);
+        const cov = document.getElementById('v12-controls-ov');
+        document.body.classList.toggle('v145-cov', !!(cov && cov.classList.contains('on')));
+        ensureFsBtn(); ensureKeybar(); ensureQualityUI(); ensureScopeDom(); ensureOrderDom();
+        enforceLanes();
+        updateFsBtn();
+      }
+    } catch (_) {}
+  }
+
+  function boot() {
+    try { document.body.classList.toggle('v145-pc', isDesktop()); } catch (_) {}
+    initQuality();
+    installFxBoost();
+    ensureFsBtn(); ensureKeybar(); ensureScopeDom(); ensureOrderDom(); ensureQualityUI(); installTagObserver();
+    try { document.body.classList.toggle('v145-squad', !!(DIV() && DIV().enabled)); } catch (_) {}
+    requestAnimationFrame(tick);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
 </body>
