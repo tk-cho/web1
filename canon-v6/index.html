@@ -5100,7 +5100,8 @@ body.v9-mode #banner-msg {
     t.needsUpdate = true;
     V146.groundTex = t;
     V105.groundTex = t; V105.loaded['v146_ground_dirt'] = true;   // __v105() 진단(groundOnMesh) 일관성 유지
-    if (ground && ground.material) { ground.material.map = t; ground.material.needsUpdate = true; }
+    // V146_GROUND_GAIN: ground_dirt(평균 루미넌스 ≈74)가 ground_v105(≈119)보다 어두워 119/74≈1.6배 색 보정
+    if (ground && ground.material) { ground.material.map = t; ground.material.color.setRGB(1.6, 1.6, 1.6); ground.material.needsUpdate = true; }
     V146.applied.ground = !!(ground && ground.material && ground.material.map === t);
   });
   // ③ 도시/폐허 벽체 재질 — ruined_wall 로드 후 buildCity 의 texConc 캔버스에 덧칠(아직이면 대기 후 일괄)
@@ -5119,6 +5120,7 @@ body.v9-mode #banner-msg {
       version: 'V14.6', loaded: Object.assign({}, V146.loaded), applied: Object.assign({}, V146.applied),
       armorTexCount: V146.armorTexCount, arms: arm,
       ground: { onMesh: !!(ground && ground.material && ground.material.map === V146.groundTex),
+        color: (ground && ground.material && ground.material.color) ? [+ground.material.color.r.toFixed(3), +ground.material.color.g.toFixed(3), +ground.material.color.b.toFixed(3)] : null,
         repeat: V146.groundTex ? [V146.groundTex.repeat.x, V146.groundTex.repeat.y] : null,
         wrapRepeat: V146.groundTex ? (V146.groundTex.wrapS === THREE.RepeatWrapping && V146.groundTex.wrapT === THREE.RepeatWrapping) : false,
         srgb: V146.groundTex ? V146.groundTex.colorSpace === THREE.SRGBColorSpace : false,
