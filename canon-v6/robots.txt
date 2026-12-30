@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tk-cho.github.io/web1/canon-v6/sitemap.xml
