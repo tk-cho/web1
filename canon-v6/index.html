@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="icon" href="data:,"><!-- V10.5: favicon 요청 404 제거 (콘솔 오류 0) -->
-<title>PROJECT CANON V14.6 — K2 Tank Commander · Responsive 3D Combat</title>
+<title>PROJECT CANON V14.7 — K2 Tank Commander · Responsive 3D Combat</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -3086,7 +3086,7 @@ body.v9-mode #banner-msg {
   <!-- 플로팅 타이틀 헤더 (좌상단) — 뒤의 3D 전장을 가리지 않는다 -->
   <div id="start-head" class="start-head">
     <div class="sh-top">
-      <div class="v9-brand">PROJECT CANON <b id="v143-version">V14.6</b></div>
+      <div class="v9-brand">PROJECT CANON <b id="v143-version">V14.7</b></div>
       <div class="v9-lang" id="v9-lang-title" role="group" aria-label="Language">
         <button type="button" data-lang="ko" onclick="window._v9Lang('ko')">KO</button>
         <button type="button" data-lang="en" onclick="window._v9Lang('en')">EN</button>
@@ -4982,7 +4982,7 @@ body.v9-mode #banner-msg {
   });
   // 2) 지면 타일 — 상하좌우 seamless 1024px WebP
   v105Load('ground_v105.webp', (t) => {
-    if (V146.groundTex) return;   // V14.6: ground_dirt 인라인 텍스처가 우선 — 늦게 도착해도 덮어쓰지 않음(폴백은 V146 미적용 시에만)
+    if (V146.groundTex) return;   // V14.7: ground_dirt 인라인 텍스처가 우선 — 늦게 도착해도 덮어쓰지 않음(폴백은 V146 미적용 시에만)
     t.colorSpace = THREE.SRGBColorSpace;
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.repeat.set(46, 46);
@@ -4998,7 +4998,7 @@ body.v9-mode #banner-msg {
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.anisotropy = MAX_ANISO;
       t.needsUpdate = true;
-      // V14.6: 장갑 재질 — 불러온 위장 위에 armor_plate(철판·리벳)를 합성해 V14.6 텍스처로 사용(plate 미로드 시 위장 그대로 폴백)
+      // V14.7: 장갑 재질 — 불러온 위장 위에 armor_plate(철판·리벳)를 합성해 V14.7 텍스처로 사용(plate 미로드 시 위장 그대로 폴백)
       try { if (window.__V146 && window.__V146.composeArmor) { const ct = window.__V146.composeArmor(t.image); if (ct) t = ct; } } catch (_) {}
       for (const arm of armSets) {
         arm.map = t;
@@ -5012,12 +5012,12 @@ body.v9-mode #banner-msg {
   v105ApplyCamo('camo_k2_v105.webp', [armPlayer, armAlly], 0xfff7ea);
   v105ApplyCamo('camo_t90_v105.webp', [armEnemy, armBoss], 0xf7f1e4);
 
-  /* ===================== V14.6 — 경량 WebP 텍스처 3종 base64 인라인 (armor_plate · ground_dirt · ruined_wall) =====================
+  /* ===================== V14.7 — 경량 WebP 텍스처 3종 base64 인라인 (armor_plate · ground_dirt · ruined_wall) =====================
      단일 HTML 호환: 512×512 WebP 3종(13538 + 63142 + 76128 = 152808 B)을 data URI 로 인라인하고
      THREE.TextureLoader().load(...) 로 읽는다. 로드·적용 실패 시 각 재질은 기존 절차적/외부 텍스처를 그대로 유지(폴백).
      기존 bumpMap·roughnessMap·envMap·조명·게임 로직·무전 음성·KO/EN·첫 10초 보상은 건드리지 않는다. */
   const V146 = {
-    version: 'V14.6',
+    version: 'V14.7',
     loaded: { armor_plate: false, ground_dirt: false, ruined_wall: false },
     applied: { armor: false, ground: false, ruin: false },
     armorImg: null, groundTex: null, ruinImg: null, _ruinPending: [], armorTexCount: 0,
@@ -5074,8 +5074,8 @@ body.v9-mode #banner-msg {
     try {
       _v146Loader.load(V146_URI[name], (t) => {
         V146.loaded[name] = true;
-        try { onLoad(t); } catch (e) { try { console.warn('[V14.6] apply failed: ' + name, e); } catch (_) {} }
-      }, undefined, () => { V146.loaded[name] = false; try { console.warn('[V14.6] texture load failed: ' + name); } catch (_) {} });
+        try { onLoad(t); } catch (e) { try { console.warn('[V14.7] apply failed: ' + name, e); } catch (_) {} }
+      }, undefined, () => { V146.loaded[name] = false; try { console.warn('[V14.7] texture load failed: ' + name); } catch (_) {} });
     } catch (e) { V146.loaded[name] = false; }
   }
   // ① 전차 장갑 재질 — armor_plate 로드 후 현재 arm.map(절차적 위장)과 합성해 4개 세트(arm + __mats) 전부에 적용
@@ -5117,7 +5117,7 @@ body.v9-mode #banner-msg {
       matsV146: a.__mats ? a.__mats.filter(m => m.map && m.map.isV146Armor).length : 0
     }));
     return {
-      version: 'V14.6', loaded: Object.assign({}, V146.loaded), applied: Object.assign({}, V146.applied),
+      version: 'V14.7', loaded: Object.assign({}, V146.loaded), applied: Object.assign({}, V146.applied),
       armorTexCount: V146.armorTexCount, arms: arm,
       ground: { onMesh: !!(ground && ground.material && ground.material.map === V146.groundTex),
         color: (ground && ground.material && ground.material.color) ? [+ground.material.color.r.toFixed(3), +ground.material.color.g.toFixed(3), +ground.material.color.b.toFixed(3)] : null,
@@ -11293,6 +11293,7 @@ body.v9-mode #banner-msg {
     if (e.cancelable) e.preventDefault();
     if (aimPtr.id !== null) return;
     aimPtr.id = e.pointerId; aimPtr.lastX = aimPtr.startX = e.clientX; aimPtr.lastY = aimPtr.startY = e.clientY; aimPtr.moved = 0;
+    if (window.__V147 && window.__V147.beginTouch) window.__V147.beginTouch();   // V14.7: 터치 드래그 목표를 현재 포탑 각도에서 시작
     if (state.introT > 0) state.introT = 0;   // V14.3: 화면 터치(포탑 드래그/탭) = 직진 고정 즉시 해제
     try { renderer.domElement.setPointerCapture(e.pointerId); } catch (_) {}
   });
@@ -11306,8 +11307,8 @@ body.v9-mode #banner-msg {
     }
     const dx = e.clientX - aimPtr.lastX, dy = e.clientY - aimPtr.lastY;
     if (e.pointerType === 'touch') {
-      state.turretYaw = wrapAngle(state.turretYaw - dx * 0.0055);
-      state.gunPitch = Math.max(-0.18, Math.min(0.65, state.gunPitch - dy * 0.0042));
+      if (window.__V147 && window.__V147.onTouchAim) window.__V147.onTouchAim(dx, dy);   // V14.7: 목표만 갱신 → 프레임에서 속도 상한으로 부드럽게 추종
+      else { state.turretYaw = wrapAngle(state.turretYaw - dx * 0.0055); state.gunPitch = Math.max(-0.18, Math.min(0.65, state.gunPitch - dy * 0.0042)); }
     }
     aimPtr.moved += Math.abs(dx) + Math.abs(dy);
     aimPtr.lastX = e.clientX; aimPtr.lastY = e.clientY;
@@ -11322,12 +11323,13 @@ body.v9-mode #banner-msg {
     if (e.pointerId !== aimPtr.id) return;
     const tap = Math.hypot(e.clientX - aimPtr.startX, e.clientY - aimPtr.startY) < 16 && aimPtr.moved < 18;
     aimPtr.id = null;
+    if (window.__V147 && window.__V147.endTouch) window.__V147.endTouch(tap);   // V14.7: 탭 락온이면 터치 회전 목표 양보
     if (!state.running || !tap) return;
     if (state.camMode === 'cmd' || state.markMode) { screenToObjective(e.clientX, e.clientY); return; }
     tapAim(e.clientX, e.clientY);   // V10.5 화면 터치 조준 · 락온
   }
   renderer.domElement.addEventListener('pointerup', aimPointerEnd);
-  renderer.domElement.addEventListener('pointercancel', (e) => { if (e.pointerId === aimPtr.id) aimPtr.id = null; });
+  renderer.domElement.addEventListener('pointercancel', (e) => { if (e.pointerId === aimPtr.id) { aimPtr.id = null; if (window.__V147 && window.__V147.cancelTouchAim) window.__V147.cancelTouchAim(); } });
 
   // ============================================================================
   // V10.5 모바일 조작 — 화면을 톡 치면 적 락온(자동 추적) / 빈 곳이면 지형 방향으로 선회
@@ -11762,6 +11764,191 @@ body.v9-mode #banner-msg {
     const rig = state.zoom ? { d: 6.6, h: 3.2 } : { d: tpsRigCache.d, h: tpsRigCache.hh };
     return window.__rigOverride || rig;   // __rigOverride: 배치 검증용 읽기 전용 훅
   }
+
+  // ============================================================================
+  // V14.7 — 타이틀 포탑 자동 스캔 + 터치/드래그 포탑(좌우 선회)·주포(상하 부앙) 추적 회전
+  //   · 타이틀 대기: ±25° 사인파 자동 스캔(천천히, 왕복 ≈ 10초) — 전투 진입 즉시 종료
+  //   · 타이틀 드래그/탭(터치·마우스): 화면에서 움직인 방향으로 포탑 좌우 + 주포 상하가 속도 상한으로 부드럽게 추종,
+  //     손을 떼고 2.5초 뒤 위상을 맞춰 자동 스캔으로 자연 복귀
+  //   · 전투 터치 드래그: 빈 화면(캔버스)에서 시작한 터치만 매핑 — 좌측 조이스틱·발사·특수기·자동조준 토글·상단 버튼은
+  //     각자 DOM 요소가 이벤트를 받으므로 캔버스 회전 매핑에 아예 닿지 않는다(충돌 0)
+  //   · 회전 속도 상한(Smoothing/Clamp): 타이틀 선회 1.8 rad/s·부앙 1.0 rad/s, 전투 선회 2.4 rad/s·부앙 1.6 rad/s
+  //   · 주포 부앙각 제한(Clamp): -0.18 ~ +0.65 rad (게임 기존 클램프와 동일 — 땅 파묻힘·과앙 방지)
+  //   · PC 마우스(포인터락)·키보드(Q/E/R/F) 조준 경로는 그대로 둔다.
+  // ============================================================================
+  const V147 = {
+    version: 'V14.7',
+    PITCH_MIN: -0.18, PITCH_MAX: 0.65,
+    SCAN_AMP: 25 * Math.PI / 180,
+    SCAN_W: 0.62,
+    RESUME_MS: 2500,
+    YAW_RATE_TITLE: 1.8, PITCH_RATE_TITLE: 1.0,
+    YAW_RATE_COMBAT: 2.4, PITCH_RATE_COMBAT: 1.6,
+    STEER_K: 14,
+    mode: 'auto-scan', scanActive: false, scanPhase: 0,
+    tYaw: 0, tPitch: 0, lastInputMs: -1e9, manualHold: false,
+    cYaw: 0, cPitch: 0, cActive: false,
+    drag: { id: null, lastX: 0, lastY: 0, moved: 0, type: '' },
+    stats: { resumeCount: 0, manualCount: 0, touchCount: 0, scanFrames: 0, manualFrames: 0, touchFrames: 0,
+             maxTitleYawRate: 0, maxTitlePitchRate: 0, maxCombatYawRate: 0, maxCombatPitchRate: 0, maxCombatStepDeg: 0 }
+  };
+  window.__V147 = V147;
+
+  function v147TitleShowing() {
+    const ov = document.getElementById('overlay');
+    return !state.running && !!ov && ov.style.display !== 'none';
+  }
+  function v147ClampPitch(p) { return Math.max(V147.PITCH_MIN, Math.min(V147.PITCH_MAX, p)); }
+  V147.beginTouch = function () {
+    V147.cActive = false; V147.cYaw = state.turretYaw; V147.cPitch = state.gunPitch;
+  };
+  V147.onTouchAim = function (dx, dy) {
+    if (!state.running) return;
+    if (!V147.cActive) { V147.cYaw = state.turretYaw; V147.cPitch = state.gunPitch; V147.cActive = true; V147.stats.touchCount++; }
+    V147.cYaw = wrapAngle(V147.cYaw - dx * 0.0055);
+    V147.cPitch = v147ClampPitch(V147.cPitch - dy * 0.0042);
+  };
+  V147.cancelTouchAim = function () { V147.cActive = false; };
+  V147.endTouch = function (tap) { if (tap) V147.cActive = false; };
+
+  // 타이틀 화면 포인터(터치·마우스) — 캔버스(빈 3D 화면)에서 시작한 입력만 받는다.
+  // 버튼·헤더·패널은 pointer-events:auto 로 이벤트를 자기들이 받으므로 여기까지 오지 않는다.
+  function v147TitleDown(e) {
+    if (!v147TitleShowing()) return;
+    if (document.body.classList.contains('start-menu-open')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (V147.drag.id !== null) return;
+    const d = V147.drag;
+    d.id = e.pointerId; d.lastX = e.clientX; d.lastY = e.clientY; d.moved = 0; d.type = e.pointerType || 'mouse';
+    V147.tYaw = state.turretYaw; V147.tPitch = state.gunPitch;
+    V147.manualHold = true; V147.lastInputMs = performance.now();
+    V147.stats.manualCount++;
+    if (e.pointerType !== 'mouse' && e.cancelable) e.preventDefault();
+    try { renderer.domElement.setPointerCapture(e.pointerId); } catch (_) {}
+  }
+  function v147TitleMove(e) {
+    const d = V147.drag;
+    if (d.id === null || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.lastX, dy = e.clientY - d.lastY;
+    d.moved += Math.abs(dx) + Math.abs(dy);
+    d.lastX = e.clientX; d.lastY = e.clientY;
+    if (dx === 0 && dy === 0) return;
+    // 타이틀은 전차 정면 3/4 뷰 — 손가락이 움직인 화면 방향으로 포탑(좌우)·주포(상하)가 따라 돈다
+    V147.tYaw = wrapAngle(V147.tYaw + dx * 0.0055);
+    V147.tPitch = v147ClampPitch(V147.tPitch - dy * 0.0042);
+    V147.lastInputMs = performance.now(); V147.manualHold = true;
+  }
+  function v147TitleUp(e) {
+    const d = V147.drag;
+    if (d.id === null || e.pointerId !== d.id) return;
+    d.id = null;
+    try { renderer.domElement.releasePointerCapture && renderer.domElement.releasePointerCapture(e.pointerId); } catch (_) {}
+    const tap = d.moved < 18;
+    if (tap) {
+      // 탭: 화면 중앙 기준 방향 — 오른쪽/위 = 화면상 오른쪽 선회·앙각, 왼쪽/아래 = 반대
+      const nx = Math.max(-1, Math.min(1, (e.clientX - window.innerWidth / 2) / (window.innerWidth / 2)));
+      const ny = Math.max(-1, Math.min(1, (window.innerHeight / 2 - e.clientY) / (window.innerHeight / 2)));
+      V147.tYaw = wrapAngle(state.turretYaw + (Math.abs(nx) > 0.12 ? nx * 0.35 : 0));
+      V147.tPitch = v147ClampPitch(state.gunPitch + (Math.abs(ny) > 0.12 ? ny * 0.22 : 0));
+    }
+    V147.lastInputMs = performance.now(); V147.manualHold = true;
+  }
+  renderer.domElement.addEventListener('pointerdown', v147TitleDown);
+  window.addEventListener('pointermove', v147TitleMove);
+  window.addEventListener('pointerup', v147TitleUp);
+  window.addEventListener('pointercancel', v147TitleUp);
+
+  function v147Rate(prevYaw, prevPitch, d, yawKey, pitchKey) {
+    if (!(d > 0)) return;
+    const rY = Math.abs(wrapAngle(state.turretYaw - prevYaw)) / d * 180 / Math.PI;
+    const rP = Math.abs(state.gunPitch - prevPitch) / d * 180 / Math.PI;
+    if (rY > V147.stats[yawKey]) V147.stats[yawKey] = +rY.toFixed(3);
+    if (rP > V147.stats[pitchKey]) V147.stats[pitchKey] = +rP.toFixed(3);
+  }
+  V147.frame = function (dt, tSec) {
+    const prevYaw = state.turretYaw, prevPitch = state.gunPitch;
+    if (state.running) {
+      // 전투 진입 즉시 자동 스캔 종료 — 이후 수동 조준만
+      if (V147.scanActive) { V147.scanActive = false; V147.scanPhase = 0; }
+      V147.manualHold = false;
+      if (V147.cActive) {
+        const d = Math.max(0, Math.min(0.05, dt));
+        const dy = wrapAngle(V147.cYaw - state.turretYaw), dp = V147.cPitch - state.gunPitch;
+        const k = Math.min(1, V147.STEER_K * d);
+        const sy = Math.max(-V147.YAW_RATE_COMBAT * d, Math.min(V147.YAW_RATE_COMBAT * d, dy * k));
+        const sp = Math.max(-V147.PITCH_RATE_COMBAT * d, Math.min(V147.PITCH_RATE_COMBAT * d, dp * k));
+        state.turretYaw = wrapAngle(state.turretYaw + sy);
+        state.gunPitch = v147ClampPitch(state.gunPitch + sp);
+        state.lastAimInput = performance.now();
+        state.turretTraverse = wrapAngle(state.turretYaw - state.hullYaw);
+        playerTurret.rotation.y = state.turretTraverse;
+        gunPivot.rotation.x = state.gunPitch - (state.stab ? state.hullPitch * 0.85 : 0);
+        V147.stats.touchFrames++;
+        v147Rate(prevYaw, prevPitch, d, 'maxCombatYawRate', 'maxCombatPitchRate');
+        const stepDeg = Math.abs(wrapAngle(state.turretYaw - prevYaw)) * 180 / Math.PI;
+        if (stepDeg > V147.stats.maxCombatStepDeg) V147.stats.maxCombatStepDeg = +stepDeg.toFixed(2);
+        if (Math.abs(wrapAngle(V147.cYaw - state.turretYaw)) < 0.002 && Math.abs(V147.cPitch - state.gunPitch) < 0.002) V147.cActive = false;
+      }
+      V147.mode = V147.cActive ? 'combat-touch' : 'combat';
+      return;
+    }
+    if (!v147TitleShowing()) { V147.mode = 'off'; V147.scanActive = false; return; }
+    const d = Math.max(0, Math.min(0.05, dt));
+    const nowMs = performance.now();
+    const holding = V147.drag.id !== null || (V147.manualHold && (nowMs - V147.lastInputMs) < V147.RESUME_MS);
+    if (holding) {
+      V147.mode = 'manual';
+      V147.scanActive = false;   // 수동 중에는 스캔 꺼 둠 → 복귀 시 현재 각도에서 위상 정렬
+      const dy = wrapAngle(V147.tYaw - state.turretYaw), dp = V147.tPitch - state.gunPitch;
+      const k = Math.min(1, V147.STEER_K * d);
+      state.turretYaw = wrapAngle(state.turretYaw + Math.max(-V147.YAW_RATE_TITLE * d, Math.min(V147.YAW_RATE_TITLE * d, dy * k)));
+      state.gunPitch = v147ClampPitch(state.gunPitch + Math.max(-V147.PITCH_RATE_TITLE * d, Math.min(V147.PITCH_RATE_TITLE * d, dp * k)));
+      V147.stats.manualFrames++;
+      v147Rate(prevYaw, prevPitch, d, 'maxTitleYawRate', 'maxTitlePitchRate');
+    } else {
+      // 자동 스캔 — 복귀 시 현재 포탑 각도에서 위상을 정렬해 튀지 않고 이어서 천천히 왕복한다
+      if (!V147.scanActive) {
+        const c = Math.max(-1, Math.min(1, state.turretYaw / V147.SCAN_AMP));
+        V147.scanPhase = Math.asin(c);
+        V147.scanActive = true; V147.stats.resumeCount++;
+        V147.tYaw = state.turretYaw; V147.tPitch = state.gunPitch;
+      }
+      V147.mode = 'auto-scan';
+      V147.manualHold = false;
+      V147.scanPhase += V147.SCAN_W * d;
+      const yawGoal = V147.SCAN_AMP * Math.sin(V147.scanPhase);
+      const pitchGoal = 0.06 + 0.035 * Math.sin(V147.scanPhase * 0.5 + 0.7);
+      const dy = wrapAngle(yawGoal - state.turretYaw), dp = pitchGoal - state.gunPitch;
+      const k = Math.min(1, 6 * d);
+      const maxY = 1.2 * d, maxP = 0.6 * d;
+      state.turretYaw = wrapAngle(state.turretYaw + Math.max(-maxY, Math.min(maxY, dy * k)));
+      state.gunPitch = v147ClampPitch(state.gunPitch + Math.max(-maxP, Math.min(maxP, dp * k)));
+      V147.stats.scanFrames++;
+    }
+    state.turretTraverse = wrapAngle(state.turretYaw - state.hullYaw);
+    playerTurret.rotation.y = state.turretTraverse;
+    gunPivot.rotation.x = state.gunPitch;
+  };
+
+  V147.state = function () {
+    const nowMs = performance.now();
+    return {
+      version: 'V14.7', mode: V147.mode, scanActive: V147.scanActive,
+      running: !!state.running, titleVisible: v147TitleShowing(),
+      turretYaw: +state.turretYaw.toFixed(4), turretYawDeg: +(state.turretYaw * 180 / Math.PI).toFixed(2),
+      gunPitch: +state.gunPitch.toFixed(4), gunPitchDeg: +(state.gunPitch * 180 / Math.PI).toFixed(2),
+      turretLocalYaw: +playerTurret.rotation.y.toFixed(4), gunLocalPitch: +gunPivot.rotation.x.toFixed(4),
+      hullYaw: +state.hullYaw.toFixed(4),
+      scanAmpDeg: +(V147.SCAN_AMP * 180 / Math.PI).toFixed(1),
+      targetYaw: +V147.tYaw.toFixed(4), targetPitch: +V147.tPitch.toFixed(4),
+      touchActive: V147.cActive, touchTargetYaw: +V147.cYaw.toFixed(4), touchTargetPitch: +V147.cPitch.toFixed(4),
+      dragging: V147.drag.id !== null, idleMs: Math.round(nowMs - V147.lastInputMs),
+      resumeInMs: Math.max(0, Math.round(V147.RESUME_MS - (nowMs - V147.lastInputMs))),
+      pitchMin: V147.PITCH_MIN, pitchMax: V147.PITCH_MAX,
+      rate: { titleYaw: V147.YAW_RATE_TITLE, titlePitch: V147.PITCH_RATE_TITLE, combatYaw: V147.YAW_RATE_COMBAT, combatPitch: V147.PITCH_RATE_COMBAT },
+      stats: Object.assign({}, V147.stats)
+    };
+  };
 
   function animate(now) {
     requestAnimationFrame(animate);
@@ -12800,6 +12987,7 @@ body.v9-mode #banner-msg {
     renderMap(miniCtx, 210, 290);
     if (state.bigMapOpen) renderTacMap();
     updateLockHUD();
+    if (window.__V147 && window.__V147.frame) window.__V147.frame(dt, tSec);   // V14.7: 타이틀 자동 스캔 · 터치 추적 회전(속도 상한·부앙 클램프)
     renderer.render(scene, camera);
     if (!state.running) v103BlitHero(tSec);      // V10.5 타이틀 히어로 캔버스에 실시간 장면 복사
   }
@@ -15413,8 +15601,8 @@ body.v9-mode #banner-msg {
     document.documentElement.setAttribute('lang', CANON_LANG);
     // V10.5: 글로벌 포털 심사 대응 — 브라우저 탭 제목도 언어에 맞춰 바꾼다
     document.title = isEN()
-      ? 'PROJECT CANON V14.6 — 3D Tank Combat'
-      : 'PROJECT CANON V14.6 — K2 흑표 실전 3D 전차전';
+      ? 'PROJECT CANON V14.7 — 3D Tank Combat'
+      : 'PROJECT CANON V14.7 — K2 흑표 실전 3D 전차전';
     document.body.classList.toggle('lang-en', isEN());
     const ctl = document.getElementById('hud-controls');
     if (ctl) {
@@ -20155,7 +20343,7 @@ body.v9-mode #banner-msg {
     const texAsph = makeAsphaltTex('#33353a', 11);
     const texAsphRoad = makeAsphaltTex('#2b2d32', 23);
     const texConc = makeConcreteRuinTex();
-    // V14.6: ruined_wall 인라인 텍스처가 로드돼 있으면 폐허 콘크리트 캔버스에 덧칠(미로드면 로드 시 일괄 처리) — 실패 시 절차적 유지
+    // V14.7: ruined_wall 인라인 텍스처가 로드돼 있으면 폐허 콘크리트 캔버스에 덧칠(미로드면 로드 시 일괄 처리) — 실패 시 절차적 유지
     try { if (window.__V146 && window.__V146.paintRuin) window.__V146.paintRuin(texConc); } catch (_) {}
     const texShadow = makeSoftShadowTex();
     const texScorch = makeScorchTex();
@@ -22611,7 +22799,7 @@ body.v142 #v9-end .v9-mini-row { display: none !important; }
   ];
 
   const DIV = {
-    version: 'V14.6-squad6',
+    version: 'V14.7-squad6',
     enabled: !CLASSIC,
     classic: CLASSIC,
     maxAllies: MAX_ALLIES,
@@ -22770,7 +22958,7 @@ body.v142 #v9-end .v9-mini-row { display: none !important; }
   // V14.3: 좌상단 버전 배지 — 분대 모드는 V14.3, 클래식 선택 시 V14.3 · 클래식
   function updateVersionBadge() {
     const el = document.getElementById('v143-version');
-    if (el) el.textContent = DIV.enabled ? 'V14.6' : T('V14.6 · 클래식', 'V14.6 · Classic');
+    if (el) el.textContent = DIV.enabled ? 'V14.7' : T('V14.7 · 클래식', 'V14.7 · Classic');
   }
   // V14.3: 타이틀 모드 필(분대 6대 / 클래식 V13.6) 선택 표시
   function updateModePill() {
@@ -23545,7 +23733,7 @@ body.v9-play #v143-aim-toggle { display: inline-flex; }
   function EN() { try { const b = B(); return !!(b && b.getLang && b.getLang() === 'en'); } catch (_) { return false; } }
   function T(ko, en) { return EN() ? en : ko; }
 
-  const V143 = { version: 'V14.6', manualAimDefault: true, _aimKey: '' };
+  const V143 = { version: 'V14.7', manualAimDefault: true, _aimKey: '' };
   window.__V143 = V143;
 
   function updateAimBtn(force) {
@@ -24632,7 +24820,7 @@ body.v9-play #v144-hud-target.on { display: inline-flex; }
 })();
 </script>
 <style id="v145-css">
-/* ===================== PROJECT CANON V14.6 — PC 통합 패치 + 모바일 HUD 정리 CSS ===================== */
+/* ===================== PROJECT CANON V14.7 — PC 통합 패치 + 모바일 HUD 정리 CSS ===================== */
 
 /* ---------- PC 하단 1줄 키바 (데스크톱 ≥900px · 비터치 · 분대 모드 · 전투 중에만) ---------- */
 #v145-keybar {
@@ -24733,7 +24921,7 @@ body.v9-play.v145-pc #v145-scope.on { display: inline-flex; }
 }
 #v145-notice.on { opacity: 1; transform: translate(-50%, 0); }
 
-/* ---------- V14.6 모바일 HUD 배너 레인 (좁은 화면 ≤600px) ---------- */
+/* ---------- V14.7 모바일 HUD 배너 레인 (좁은 화면 ≤600px) ---------- */
 @media (max-width: 600px) {
   /* 합류 콜아웃: 중앙 34%(≈218px) → 상단 레인(약점 배지 104 · 토스트 148 아래). translate(-50%,-50%) 기준이라 중심 200px → 박스 178~222px */
   #v144-callout { top: calc(200px + env(safe-area-inset-top, 0px)); padding: 5px 14px 6px; }
@@ -24753,7 +24941,7 @@ body.v9-play.v145-pc #v145-scope.on { display: inline-flex; }
 .v145-lane-off { visibility: hidden !important; opacity: 0 !important; }
 </style>
 <script id="v145-module">
-// ===================== PROJECT CANON V14.6 — PC + 모바일 통합 패치 =====================
+// ===================== PROJECT CANON V14.7 — PC + 모바일 통합 패치 =====================
 // PC(데스크톱 ≥900px·비터치):
 //   · [F] 전체화면 토글 (+상단 HUD ⛶ 버튼) — 샌드박스 iframe 차단 시 조용히 안내
 //   · 하단 1줄 키바 (WASD 이동 · 좌클릭 발사 · 우클릭 줌 · Q/E 분대 명령 · 1~4 무기 · F 전체화면 · M 지도)
@@ -24783,7 +24971,7 @@ body.v9-play.v145-pc #v145-scope.on { display: inline-flex; }
   };
 
   const V145 = window.__V145 = {
-    version: 'V14.6',
+    version: 'V14.7',
     preset: 'HIGH', presetForced: false, software: false, gpu: '', applied: null,
     lastFullscreen: null, lastOrder: null, lastToast: null, scope: null,
     stats: {
@@ -25029,7 +25217,7 @@ body.v9-play.v145-pc #v145-scope.on { display: inline-flex; }
       ? [['WASD', 'Move'], ['LMB', 'Fire'], ['RMB', 'Zoom'], ['Q/E', 'Squad orders'], ['1~4', 'Weapons'], ['F', 'Fullscreen'], ['M', 'Tactical map']]
       : [['WASD', '이동'], ['좌클릭', '발사'], ['우클릭', '줌'], ['Q/E', '분대 명령'], ['1~4', '무기'], ['F', '전체화면'], ['M', '전술 지도']];
     el.textContent = '';
-    const ver = document.createElement('b'); ver.className = 'v145-kb-ver'; ver.id = 'v145-kb-ver'; ver.textContent = 'V14.6'; el.appendChild(ver);
+    const ver = document.createElement('b'); ver.className = 'v145-kb-ver'; ver.id = 'v145-kb-ver'; ver.textContent = 'V14.7'; el.appendChild(ver);
     const vs = document.createElement('i'); vs.textContent = ' · '; el.appendChild(vs);
     parts.forEach(function (p, i) {
       if (i) { const s = document.createElement('i'); s.textContent = ' · '; el.appendChild(s); }
