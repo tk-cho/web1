@@ -4287,7 +4287,7 @@ body.v9-mode #banner-msg {
       // V9.4: 재생한 클립을 이력에 남긴다 — 이 태그의 다음 교신은 이 클립을 피해 다른 대사를 쓴다
       this.clipHist.push(name); if (this.clipHist.length > 16) this.clipHist.shift();
       this.clipAt.set(name, t);
-      this._lastChain = { hp: 280, hpQ: 0.7, lp: 4500, lpQ: 0.8, peak: null, peakGain: 0, peakQ: 0, drive: 0.35, out: 0.70, dur: +playDur.toFixed(2), rate: +rate.toFixed(3), skip: +skip.toFixed(3) };
+      this._lastChain = { hp: 280, hpQ: 0.7, lp: 4500, lpQ: 0.8, peak: null, peakGain: 0, peakQ: 0, drive: 0.35, out: 0.70, dur: +playDur.toFixed(2), rate: +rate.toFixed(3), skip: +skip.toFixed(4) };
       src.onended = () => {
         if (this._radioCurGen !== myGen) return;            // 교체·절단된 이전 소스는 무시
         if (this.radioSrc === src) { this.radioSrc = null; this.radioEnd = 0; }

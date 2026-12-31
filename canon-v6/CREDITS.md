@@ -35,9 +35,21 @@
 
 `gen_sfx.py` 는 V10.1 의 순수 합성(CC0 자체 제작) 생성기다. 지금은 쓰지 않고 기록용으로 남긴다.
 
-## radio/*.mp3 — 무전 음성 (V9.3~V9.4)
+## radio/*.mp3 — 무전 음성 (V9.3~V9.4 → **V14.12 Qwen3-TTS 1.7B 재생성 2026-12-31**)
 
-가상의 아군 콜사인 대사 38종(한글) + 14종(영문). 제니스가 합성 음성으로 제작했고 CC0 로 취급한다.
+가상의 아군 콜사인 대사 66종(**한글 52종 + 영문 14종**). V14.12에서 전량을 **Qwen3-TTS 12Hz 1.7B Base**(Apache-2.0)로 다시 생성했다.
+
+| 항목 | 내용 |
+|---|---|
+| 모델 | `Qwen/Qwen3-TTS-12Hz-1.7B-Base` (Apache-2.0) · Hugging Face |
+| 화자 | 전차장(cmd) ← 기준 음성 `cmd_zh_calm_0.wav` (딥 남성, F0≈105Hz) · 포수(gun) ← 기준 음성 `gun_ref_dylan06.wav` (Dylan, F0≈198Hz) · 2인 대사 4종은 세그먼트별로 각 화자 음성 합성 후 0.12초 간격 연결 |
+| 규격 | 44.1kHz 모노 MP3 128kbps · 총 2.90MB · 66파일 (평균 2.85초, 1.52~5.38초) |
+| 무음 정리 | ffmpeg `silenceremove`(start_periods=1, start_duration=0.02, start_threshold=-40dB)로 앞·뒤 무음을 제거 — 전 66파일 앞 무음 0ms 확인(2차 패스 7파일: air_2·boss_1·charge_2·charge_3·lowhp·spot·start_2) |
+| 생성 | 무료 Google Colab T4 · `work/qwen3_colab/` 패키지(`radio_manifest.json` · `generate_66clips.py`) · 결과 `canon_v1412_qwen3_radio_66.zip` + `sha256_manifest.json` |
+| 라이선스 | 기준 음성 2종은 자체 합성(CC0 취급), 모델 출력은 PROJECT CANON 자체 제작물로 취급한다(CC0). 모델 자체는 Apache-2.0. |
+
+- 이전 세대(V9.3~V14.11)의 같은 대사 합성 음성은 `backups/radio_v1411_before_qwen3_66/` 에 보존한다.
+- 대사 텍스트·화자·언어 매핑은 `work/qwen3_colab/radio_manifest.json` 과 같은 내용의 `radio_manifest.json`(ZIP 내 포함).
 
 ## 영상용 베드 (게임 배포본에는 없음)
 
